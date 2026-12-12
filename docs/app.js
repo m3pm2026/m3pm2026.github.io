@@ -275,6 +275,7 @@
   }
 
   function renderRegBadge(person, showLabel) {
+    if (!isAttendee(person)) return "";
     const status = normalizeRegStatus(person.registration_status);
     if (status === "registered") {
       return showLabel
@@ -312,8 +313,15 @@
 
   function renderActionIcons(person, options = {}) {
     const showCopy = Boolean(options.showCopy);
+    const includeDuties = options.includeDuties !== false;
     const showOps = state.mode === "ops";
     const btns = [];
+
+    if (includeDuties && isMainVolunteer(person)) {
+      btns.push(
+        `<button type="button" class="icon-action act-duties" data-open-duties-person="${esc(person.person_id)}" onclick="event.stopPropagation()" title="Roles & Responsibilities" aria-label="View Roles and Responsibilities for ${esc(person.name)}">${SVG.clipboard}</button>`
+      );
+    }
 
     if (showOps && person.phone) {
       btns.push(
@@ -865,7 +873,6 @@
             </div>
           </div>
           <div class="card-top-meta">
-            ${renderDutiesButton(p, false)}
             ${renderRegBadge(p, false)}
             <span class="badge ${categoryBadgeClass(p.primary_category)}">${esc(p.primary_category)}</span>
           </div>
@@ -876,7 +883,7 @@
             ${(p.roles || []).map((r) => `<span class="badge">${esc(r)}</span>`).join("")}
             ${p.paper_id ? `<span class="paper-chip">${esc(p.paper_id)}</span>` : ""}
           </div>
-          ${renderActionIcons(p)}
+          ${renderActionIcons(p, { includeDuties: true })}
         </div>
       </article>
     `;
@@ -893,12 +900,7 @@
             <h3 class="card-title">${esc(g.group_name)}</h3>
             <p class="card-sub">${esc(g.zone_or_venue)} | ${esc(g.reporting_time)}</p>
           </div>
-          <div class="card-top-meta">
-            <button type="button" class="icon-action act-duties" data-open-duties-group="${esc(g.group_id)}" onclick="event.stopPropagation()" title="Roles & Responsibilities" aria-label="View Roles and Responsibilities for ${esc(g.group_name)}">
-              ${SVG.clipboard}
-            </button>
-            <span class="badge cat-vol">${g.filled_count} Assigned</span>
-          </div>
+          <span class="badge cat-vol">${g.filled_count} Assigned</span>
         </div>
         <div class="badge-row">
           ${(g.main_volunteers || []).map((m) => `<span class="badge">Lead: ${esc(m)}</span>`).join("")}
@@ -906,6 +908,12 @@
           ${openBadge}
         </div>
         <p class="card-snippet">${esc(g.responsibilities)}</p>
+        <div class="card-footer-row">
+          <button type="button" class="duties-pill-btn" data-open-duties-group="${esc(g.group_id)}" onclick="event.stopPropagation()">
+            ${SVG.clipboard}
+            <span>Roles & Responsibilities</span>
+          </button>
+        </div>
       </article>
     `;
   }
@@ -1150,7 +1158,7 @@
 
       <div class="detail-block">
         <h4>Quick Actions & Academic Profiles</h4>
-        ${renderActionIcons(p, { showCopy: true })}
+        ${renderActionIcons(p, { showCopy: true, includeDuties: false })}
         ${showOps ? `
           <div class="ops-meta-strip">
             ${p.roll_id ? `<span><strong>ID:</strong> ${esc(p.roll_id)}</span>` : ""}
@@ -1190,17 +1198,18 @@
     return `
       <div class="mini-link-card" data-open-kind="person" data-open-id="${esc(person.person_id)}">
         <div class="mini-person-row">
-          <div class="person-head">
-            ${renderAvatar(person, "avatar-sm")}
-            <div class="person-head-text">
-              <strong>${esc(person.name)}</strong>
-              <div class="muted-text" style="margin:0;">${esc((person.roles || []).join(" | "))}${person.department_or_affiliation ? " | " + esc(person.department_or_affiliation) : ""}</div>
+          <div class="mini-person-top">
+            <div class="person-head">
+              ${renderAvatar(person, "avatar-sm")}
+              <div class="person-head-text">
+                <strong class="mini-person-name">${esc(person.name)}</strong>
+                <div class="muted-text mini-person-sub">${esc((person.roles || []).join(" | "))}${person.department_or_affiliation ? " | " + esc(person.department_or_affiliation) : ""}</div>
+              </div>
             </div>
-          </div>
-          <div class="card-top-meta">
-            ${renderDutiesButton(person, false)}
             ${renderRegBadge(person, false)}
-            ${renderActionIcons(person)}
+          </div>
+          <div class="mini-person-actions">
+            ${renderActionIcons(person, { includeDuties: true })}
           </div>
         </div>
       </div>
