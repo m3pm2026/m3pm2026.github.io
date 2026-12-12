@@ -90,6 +90,7 @@
     mobileSection: document.getElementById("mobileSection"),
     participantsPill: document.getElementById("participantsPill"),
     alertsBtn: document.getElementById("alertsBtn"),
+    browserNotifyBtn: document.getElementById("browserNotifyBtn"),
     alertsStatusDot: document.getElementById("alertsStatusDot"),
     alertsModal: document.getElementById("alertsModal"),
     closeAlertsBtn: document.getElementById("closeAlertsBtn"),
@@ -110,10 +111,8 @@
     alertSessionForm: document.getElementById("alertSessionForm"),
     alertSessionPicker: document.getElementById("alertSessionPicker"),
     alertSessionAdd: document.getElementById("alertSessionAdd"),
-    alertEnabledToggle: document.getElementById("alertEnabledToggle"),
     alertAllToggle: document.getElementById("alertAllToggle"),
     alertsPermStatus: document.getElementById("alertsPermStatus"),
-    testAlertBtn: document.getElementById("testAlertBtn"),
     exportAllIcsBtn: document.getElementById("exportAllIcsBtn"),
     exportSelectedIcsBtn: document.getElementById("exportSelectedIcsBtn"),
     calendarDownloadStatus: document.getElementById("calendarDownloadStatus"),
@@ -2113,43 +2112,7 @@
         if (button) selectAlertsPanel(button);
       });
     }
-    if (els.alertEnabledToggle) {
-      els.alertEnabledToggle.addEventListener("change", async () => {
-        const prefs = getAlertsPrefs();
-        if (els.alertEnabledToggle.checked) {
-          if ("Notification" in window && Notification.permission === "default") {
-            try {
-              const perm = await Notification.requestPermission();
-              if (perm === "denied") {
-                els.alertEnabledToggle.checked = false;
-                prefs.enabled = false;
-                saveAlertsPrefs(prefs);
-                renderAlertsModal();
-                showToast("Browser notifications blocked. Try a calendar reminder instead.");
-                return;
-              }
-            } catch (_) {}
-          } else if ("Notification" in window && Notification.permission === "denied") {
-            els.alertEnabledToggle.checked = false;
-            prefs.enabled = false;
-            saveAlertsPrefs(prefs);
-            renderAlertsModal();
-            showToast("Browser notifications are blocked. Try a calendar reminder instead.");
-            return;
-          }
-          prefs.enabled = true;
-          saveAlertsPrefs(prefs);
-          renderAlertsModal();
-          checkUpcomingAlerts();
-          showToast("Live 5-minute session alerts enabled.");
-        } else {
-          prefs.enabled = false;
-          saveAlertsPrefs(prefs);
-          renderAlertsModal();
-          showToast("Live browser alerts paused.");
-        }
-      });
-    }
+    els.browserNotifyBtn.addEventListener("click", toggleBrowserNotifications);
     if (els.alertAllToggle) {
       els.alertAllToggle.addEventListener("change", () => {
         const prefs = getAlertsPrefs();
@@ -2157,19 +2120,6 @@
         saveAlertsPrefs(prefs);
         renderAlertsModal();
         checkUpcomingAlerts();
-      });
-    }
-    if (els.testAlertBtn) {
-      els.testAlertBtn.addEventListener("click", async () => {
-        if ("Notification" in window && Notification.permission === "default") {
-          try { await Notification.requestPermission(); } catch (_) {}
-        }
-        await dispatchSessionNotification(
-          "M3PM 2026 | Starts in 5 min",
-          "Plenary Lecture at Kalidas Auditorium (Test Alert)",
-          "test-alert-" + Date.now()
-        );
-        renderAlertsModal();
       });
     }
     if (els.exportAllIcsBtn) {
@@ -2765,9 +2715,68 @@
     }
   }
 
+  function browserNotificationPermission() {
+    return "Notification" in window ? Notification.permission : "unavailable";
+  }
+
+  function browserNotificationsEnabled(prefs = getAlertsPrefs()) {
+    return prefs.enabled && browserNotificationPermission() === "granted";
+  }
+
+  function updateBrowserNotificationButton(prefs) {
+    const active = browserNotificationsEnabled(prefs);
+    const button = els.browserNotifyBtn;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+    button.querySelector("span").textContent = active ? "Notifications on" : "Allow notifications";
+    button.title = active ? "Pause browser notifications" : "Enable browser notifications";
+  }
+
+  async function toggleBrowserNotifications() {
+    let permission = browserNotificationPermission();
+    const prefs = getAlertsPrefs();
+    if (permission === "granted" && prefs.enabled) {
+      saveAlertsPrefs({ ...prefs, enabled: false });
+      showToast("Browser notifications paused.");
+      return;
+    }
+
+    if (permission === "default") {
+      els.browserNotifyBtn.disabled = true;
+      try {
+        permission = await Notification.requestPermission();
+      } catch (_) {
+        permission = browserNotificationPermission();
+      } finally {
+        els.browserNotifyBtn.disabled = false;
+      }
+    }
+
+    if (permission !== "granted") {
+      const messages = {
+        denied: "Notifications are blocked. Allow them in your browser's site settings.",
+        unavailable: "Browser notifications are unavailable here. Use calendar reminders from Alerts.",
+        default: "Allow notifications in the browser prompt to turn them on."
+      };
+      updateAlertsButtonUI();
+      showToast(messages[permission]);
+      return;
+    }
+
+    saveAlertsPrefs({ ...getAlertsPrefs(), enabled: true });
+    dispatchSessionNotification(
+      "M3PM 2026 | Notifications on",
+      "You'll receive announcements and session reminders while the conference app is open.",
+      "m3pm-notifications-enabled"
+    );
+    checkUpcomingAlerts();
+    pollLiveUpdates();
+  }
+
   function updateAlertsButtonUI() {
     if (!els.alertsBtn) return;
     const prefs = getAlertsPrefs();
+    updateBrowserNotificationButton(prefs);
     const count = prefs.selectedSlots.length;
     const dismissed = getBroadcastIdSet(DISMISSED_BROADCASTS_KEY);
     const activeBroadcasts = getVisibleBroadcasts().filter((b) => !dismissed.includes(b.broadcast_id));
@@ -2837,20 +2846,19 @@
     const slots = state.data?.schedule || [];
     const selected = getSelectedReminders(slots, prefs.selectedSlots);
     renderAlertSessionPicker(slots, prefs.selectedSlots);
-    els.alertEnabledToggle.checked = prefs.enabled;
     els.alertAllToggle.checked = prefs.allSessions;
     els.selectedAlertsCount.textContent = String(selected.length);
     els.exportAllIcsBtn.disabled = !slots.length;
     els.exportSelectedIcsBtn.disabled = !selected.length;
 
-    const permission = "Notification" in window ? Notification.permission : "unavailable";
+    const permission = browserNotificationPermission();
     const notifyStatus = {
       denied: "Notifications blocked by browser",
       unavailable: "This browser supports in-app alerts only"
     };
-    els.alertsPermStatus.textContent = notifyStatus[permission] || (prefs.enabled
-      ? (prefs.allSessions ? "Alerts on · all sessions" : "Alerts on · selected sessions")
-      : "Browser alerts off");
+    els.alertsPermStatus.textContent = notifyStatus[permission] || (browserNotificationsEnabled(prefs)
+      ? (prefs.allSessions ? "Reminders on · all sessions" : "Reminders on · selected sessions")
+      : "Turn on browser notifications from the top bar.");
 
     els.selectedAlertsList.innerHTML = selected.map((s) => `
       <div class="mini-link-card" data-open-slot="${esc(s.slot_id)}" data-open-reminder="${esc(s.reminder_id || "")}">
@@ -2900,11 +2908,11 @@
 
   async function dispatchSessionNotification(title, body, tag) {
     showToast(`${title}: ${body}`);
-    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    if (!browserNotificationsEnabled()) return;
     try {
       if ("serviceWorker" in navigator) {
-        const reg = await navigator.serviceWorker.ready;
-        if (reg && reg.showNotification) {
+        const reg = await navigator.serviceWorker.getRegistration();
+        if (reg?.active && reg.showNotification) {
           await reg.showNotification(title, {
             body,
             icon: "./icons/icon-192.png",
@@ -3030,7 +3038,7 @@
   }
 
   function pollLiveUpdates() {
-    if (document.hidden || !getAppsScriptUrl()) return;
+    if (!getAppsScriptUrl() || (document.hidden && !browserNotificationsEnabled())) return;
     const now = Date.now();
     if (now - state.lastPollAt < 20000) return;
     state.lastPollAt = now;
@@ -3053,6 +3061,8 @@
   setInterval(pollLiveUpdates, 60000);
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) {
+      updateAlertsButtonUI();
+      if (!els.alertsModal.classList.contains("hidden")) renderAlertsModal();
       checkUpcomingAlerts();
       pollLiveUpdates();
     }

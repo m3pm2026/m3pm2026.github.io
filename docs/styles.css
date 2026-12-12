@@ -1691,6 +1691,23 @@ body:has(.modal-backdrop:not(.hidden)) {
   color: #92400e;
 }
 
+.browser-notify-chip {
+  white-space: nowrap;
+  background: #edf4ff;
+  border-color: #a9c2f3;
+  color: #173f8a;
+}
+
+.browser-notify-chip.is-active {
+  background: #ddf5e9;
+  border-color: #89c9ad;
+  color: #075a43;
+}
+
+.browser-notify-chip:disabled {
+  cursor: wait;
+}
+
 .alerts-chip.is-active .alerts-dot {
   background: #16a34a;
 }
@@ -1874,7 +1891,6 @@ body:has(.modal-backdrop:not(.hidden)) {
 }
 
 .reminder-notification-head,
-.reminder-status-row,
 .calendar-flow,
 .alerts-actions-grid {
   display: flex;
@@ -1923,13 +1939,8 @@ body:has(.modal-backdrop:not(.hidden)) {
   flex-shrink: 0;
 }
 
-.reminder-status-row {
-  justify-content: space-between;
-  margin-top: 7px;
-}
-
-.reminder-status-row p {
-  margin: 0;
+#alertsPermStatus {
+  margin: 7px 0 0;
 }
 
 .calendar-flow {

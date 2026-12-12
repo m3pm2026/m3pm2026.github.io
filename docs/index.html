@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="./styles.css?v=25">
+  <link rel="stylesheet" href="./styles.css?v=29">
 </head>
 <body class="landing-mode">
   <div class="app-shell">
@@ -24,6 +24,12 @@
             </svg>
             <span>Alerts</span>
             <span class="alerts-dot" id="alertsStatusDot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="install-chip browser-notify-chip" id="browserNotifyBtn" aria-label="Browser notifications" aria-pressed="false" title="Enable browser notifications">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0M3 9a9 9 0 0 1 2-5m16 5a9 9 0 0 0-2-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Allow notifications</span>
           </button>
           <button type="button" class="install-chip" id="installAppBtn" title="Install M3PM 2026 App on your device">
             <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
@@ -287,17 +293,10 @@
             </div>
 
             <label class="alert-toggle-row">
-              <input type="checkbox" id="alertEnabledToggle">
-              <strong>Browser alerts while the app is open</strong>
-            </label>
-            <label class="alert-toggle-row">
               <input type="checkbox" id="alertAllToggle" checked>
               <span>Include all sessions</span>
             </label>
-            <div class="reminder-status-row">
-              <p class="muted-text" id="alertsPermStatus" role="status"></p>
-              <button type="button" class="contact-btn" id="testAlertBtn">Send device test</button>
-            </div>
+            <p class="muted-text" id="alertsPermStatus" role="status"></p>
           </section>
 
           <section class="reminder-panel tone-green" id="reminderCalendar" aria-labelledby="reminderCalendarTitle" hidden>
@@ -358,6 +357,6 @@
   </div>
 
   <script src="./config.js"></script>
-  <script src="./app.js?v=28"></script>
+  <script src="./app.js?v=29"></script>
 </body>
 </html>
