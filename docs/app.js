@@ -1146,7 +1146,7 @@
           const phone = String((state.mode === "ops" && person.phone) || listed || "").replace(/\D/g, "");
           const international = phone.length === 10 ? "91" + phone : phone;
           return `<span class="venue-contact-person">${esc(person.name)}
-            ${international && group === "Registration Desk" ? renderContactIcon("call", "+" + international, "Call " + person.name) : ""}
+            ${international ? renderContactIcon("call", "+" + international, "Call " + person.name) : ""}
             ${international ? renderContactIcon("wa", international, "WhatsApp " + person.name) : ""}
           </span>`;
         }).join("")}
