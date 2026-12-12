@@ -168,6 +168,17 @@ function doPost(e) {
   }
 
   var action = str_(body.action).toLowerCase();
+  if (["web_push_grant", "web_push_feed", "web_push_subscribe", "web_push_unsubscribe", "web_push_prune"].indexOf(action) !== -1) {
+    return jsonResponse_(handleWebPush_(action, body));
+  }
+
+  if (action === "forget_ops_session") {
+    var token = str_(body.remember_token);
+    if (isOpsRememberToken_(token)) {
+      PropertiesService.getScriptProperties().deleteProperty(opsRememberKey_(token));
+    }
+    return jsonResponse_({ ok: true });
+  }
   if (action === "broadcast") {
     var authB = verifyOpsAuth_(body, true);
     if (!authB.ok) return jsonResponse_(authB);
@@ -229,7 +240,243 @@ function doPost(e) {
   var payload = buildDirectoryPayload_(true);
   payload.ok = true;
   payload.logged_in_email = auth.email;
+  if (auth.email && !body.remember_token && isOpsRememberToken_(body.remember_device)) {
+    payload.remember_until = saveOpsRememberedSession_(body.remember_device, auth.email);
+  }
   return jsonResponse_(payload);
+}
+
+function handleWebPush_(action, body) {
+  var secret = PropertiesService.getScriptProperties().getProperty("WEB_PUSH_SHARED_SECRET");
+  if (!secret || secret.length < 32) return { ok: false, error: "WEB_PUSH_NOT_CONFIGURED" };
+
+  if (action === "web_push_subscribe" || action === "web_push_unsubscribe") {
+    return updateWebPushDevice_(action, body, secret);
+  }
+  if (action === "web_push_feed" || action === "web_push_prune") {
+    if (!sameWebPushSecret_(body.secret, secret)) return { ok: false, error: "UNAUTHORIZED" };
+    if (action === "web_push_prune") return pruneWebPushDevices_(body);
+    var sheet = SpreadsheetApp.getActiveSpreadsheet();
+    var schedule = readObjects_(sheet.getSheetByName("Schedule")).map(function (slot) {
+      return {
+        slot_id: str_(slot.slot_id),
+        day_key: str_(slot.day_key),
+        start_time: str_(slot.start_time),
+        end_time: str_(slot.end_time),
+        format: str_(slot.format),
+        session_title: str_(slot.session_title),
+        venue_full: str_(slot.venue_full),
+        paper_ids: splitComma_(slot.paper_ids)
+      };
+    });
+    var broadcasts = readBroadcasts_(sheet.getSheetByName("Broadcasts"), true).map(function (item) {
+      if (item.audience === "organizers") {
+        delete item.title;
+        delete item.message;
+      }
+      delete item.sender_email;
+      return item;
+    });
+    var properties = PropertiesService.getScriptProperties();
+    var revision = properties.getProperty("WEB_PUSH_DEVICE_REVISION") || "0";
+    var response = { ok: true, mode: "web_push", schedule: schedule, broadcasts: broadcasts, revision: revision };
+    if (body.device_revision !== revision) {
+      var records = properties.getProperties();
+      response.devices = Object.keys(records).filter(function (key) {
+        return key.indexOf("WEB_PUSH_DEVICE_") === 0 && key !== "WEB_PUSH_DEVICE_REVISION";
+      }).map(function (key) {
+        return JSON.parse(records[key]);
+      });
+    }
+    return response;
+  }
+
+  var auth = verifyOpsAuth_(body, true);
+  if (!auth.ok || !isAuthorizedEmail_(auth.email)) return { ok: false, error: "UNAUTHORIZED" };
+  var token = str_(body.device_token);
+  if (!/^[a-f0-9]{64}$/.test(token)) return { ok: false, error: "INVALID_DEVICE" };
+  var expires = Math.min(auth.expires || Infinity, Date.now() + 24 * 60 * 60 * 1000 - 60000);
+  return { ok: true, expires: expires, signature: signWebPushGrant_(token, expires, secret) };
+}
+
+function webPushHex_(bytes) {
+  return bytes.map(function (value) {
+    return ("0" + ((value + 256) % 256).toString(16)).slice(-2);
+  }).join("");
+}
+
+function webPushHash_(text) {
+  return webPushHex_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, text, Utilities.Charset.UTF_8));
+}
+
+function signWebPushGrant_(token, expires, secret) {
+  return webPushHex_(Utilities.computeHmacSha256Signature(token + ":" + expires, secret, Utilities.Charset.UTF_8));
+}
+
+function updateWebPushDevice_(action, body, secret) {
+  var token = str_(body.token);
+  if (!/^[a-f0-9]{64}$/.test(token)) return { ok: false, error: "INVALID_DEVICE" };
+  var tokenHash = webPushHash_(token);
+  var properties = PropertiesService.getScriptProperties();
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(3000)) return { ok: false, error: "TRY_AGAIN" };
+
+  try {
+    if (action === "web_push_unsubscribe") {
+      var stored = properties.getProperties();
+      Object.keys(stored).filter(function (key) {
+        return key.indexOf("WEB_PUSH_DEVICE_") === 0 && key !== "WEB_PUSH_DEVICE_REVISION";
+      }).forEach(function (key) {
+        if (JSON.parse(stored[key]).token_hash === tokenHash) properties.deleteProperty(key);
+      });
+      properties.setProperty("WEB_PUSH_DEVICE_REVISION", Utilities.getUuid());
+      return { ok: true };
+    }
+
+    var subscription = body.subscription || {};
+    var endpoint = typeof subscription.endpoint === "string" ? subscription.endpoint : "";
+    var hostPattern = /^https:\/\/(?:fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|(?:[a-z0-9-]+\.)+push\.apple\.com|(?:[a-z0-9-]+\.)+notify\.windows\.com)\/[a-zA-Z0-9_!$&'()*+,;=:@/?%.~-]+$/;
+    var keys = subscription.keys || {};
+    if (endpoint.length > 2048 || !hostPattern.test(endpoint) ||
+        typeof keys.p256dh !== "string" || !/^[A-Za-z0-9_-]{87}$/.test(keys.p256dh) ||
+        typeof keys.auth !== "string" || !/^[A-Za-z0-9_-]{22}$/.test(keys.auth) ||
+        !Array.isArray(body.selectedSlots) || body.selectedSlots.length > 100 ||
+        body.selectedSlots.some(function (id) { return typeof id !== "string" || !id.length || id.length > 180; })) {
+      return { ok: false, error: "INVALID_SUBSCRIPTION" };
+    }
+
+    var deviceKey = "WEB_PUSH_DEVICE_" + webPushHash_(endpoint);
+    var existing = properties.getProperty(deviceKey);
+    var previous = existing ? JSON.parse(existing) : null;
+    if (previous && previous.token_hash !== tokenHash) return { ok: false, error: "SUBSCRIPTION_IN_USE" };
+
+    var now = Date.now();
+    var grant = body.grant || {};
+    var expires = grant.expires;
+    var authorized = Number.isSafeInteger(expires) && expires > now && expires <= now + 24 * 60 * 60 * 1000 &&
+      sameWebPushSecret_(grant.signature, signWebPushGrant_(token, expires, secret));
+    var row = {
+      token_hash: tokenHash,
+      endpoint: endpoint,
+      subscription: { endpoint: endpoint, keys: { p256dh: keys.p256dh, auth: keys.auth } },
+      prefs: { allSessions: body.allSessions === true, selectedSlots: Array.from(new Set(body.selectedSlots)) },
+      created_at: previous ? previous.created_at : now,
+      organizer_until: authorized ? expires : 0
+    };
+    var serialized = JSON.stringify(row);
+    if (Utilities.newBlob(serialized).getBytes().length > 8500) return { ok: false, error: "SELECTION_TOO_LARGE" };
+    if (serialized !== existing) {
+      var changes = {};
+      changes[deviceKey] = serialized;
+      changes.WEB_PUSH_DEVICE_REVISION = Utilities.getUuid();
+      properties.setProperties(changes);
+    }
+    return { ok: true, organizerUntil: row.organizer_until };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function pruneWebPushDevices_(body) {
+  var devices = Array.isArray(body.devices) ? body.devices.slice(0, 100) : [];
+  var properties = PropertiesService.getScriptProperties();
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(3000)) return { ok: false, error: "TRY_AGAIN" };
+  try {
+    var changed = false;
+    devices.forEach(function (device) {
+      if (typeof device.endpoint !== "string" || !/^[a-f0-9]{64}$/.test(device.token_hash)) return;
+      var key = "WEB_PUSH_DEVICE_" + webPushHash_(device.endpoint);
+      var stored = properties.getProperty(key);
+      if (stored && JSON.parse(stored).token_hash === device.token_hash) {
+        properties.deleteProperty(key);
+        changed = true;
+      }
+    });
+    if (changed) properties.setProperty("WEB_PUSH_DEVICE_REVISION", Utilities.getUuid());
+    return { ok: true };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function sameWebPushSecret_(candidate, expected) {
+  if (typeof candidate !== "string" || candidate.length !== expected.length) return false;
+  var mismatch = 0;
+  for (var i = 0; i < expected.length; i++) {
+    mismatch |= candidate.charCodeAt(i) ^ expected.charCodeAt(i);
+  }
+  return mismatch === 0;
+}
+
+var OPS_REMEMBER_PREFIX_ = "M3PM_OPS_DEVICE_";
+var OPS_REMEMBER_MS_ = 7 * 24 * 60 * 60 * 1000;
+
+function isOpsRememberToken_(value) {
+  return typeof value === "string" && /^[0-9a-f]{64}$/.test(value);
+}
+
+function opsRememberKey_(token) {
+  return OPS_REMEMBER_PREFIX_ + Utilities.base64EncodeWebSafe(
+    Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, token, Utilities.Charset.UTF_8)
+  );
+}
+
+function opsRememberProof_(token, password) {
+  return Utilities.base64EncodeWebSafe(
+    Utilities.computeHmacSha256Signature("m3pm-remember:" + token, password, Utilities.Charset.UTF_8)
+  );
+}
+
+function saveOpsRememberedSession_(token, email) {
+  var props = PropertiesService.getScriptProperties();
+  var password = props.getProperty("TEAM_LOGIN_PASSWORD") || props.getProperty("VOLUNTEER_OPS_PIN");
+  if (!password) return 0;
+  var now = Date.now();
+  var expires = now + OPS_REMEMBER_MS_;
+  var lock = LockService.getScriptLock();
+  try {
+    if (!lock.tryLock(3000)) return 0;
+    var records = props.getProperties();
+    var devices = [];
+    Object.keys(records).forEach(function (key) {
+      if (key.indexOf(OPS_REMEMBER_PREFIX_) !== 0) return;
+      var record = JSON.parse(records[key]);
+      if (record.expires <= now) props.deleteProperty(key);
+      else if (record.email === email) devices.push({ key: key, expires: record.expires });
+    });
+    devices.sort(function (a, b) { return a.expires - b.expires; });
+    devices.slice(0, Math.max(0, devices.length - 4)).forEach(function (device) {
+      props.deleteProperty(device.key);
+    });
+    props.setProperty(opsRememberKey_(token), JSON.stringify({
+      email: email, expires: expires, proof: opsRememberProof_(token, String(password).trim())
+    }));
+    return expires;
+  } catch (_) {
+    return 0;
+  } finally {
+    if (lock.hasLock()) lock.releaseLock();
+  }
+}
+
+function verifyRememberedOps_(token, password, props) {
+  var rejected = { ok: false, error: "INVALID_REMEMBERED_SESSION", message: "Your saved sign-in expired. Please sign in again." };
+  if (!isOpsRememberToken_(token)) return rejected;
+  var key = opsRememberKey_(token);
+  var stored = props.getProperty(key);
+  if (!stored) return rejected;
+  var session = JSON.parse(stored);
+  if (session.expires <= Date.now() || session.proof !== opsRememberProof_(token, String(password).trim())) {
+    props.deleteProperty(key);
+    return rejected;
+  }
+  var strict = String(props.getProperty("STRICT_EMAIL_ALLOWLIST") || "").toLowerCase() === "true";
+  if (strict && !isAuthorizedEmail_(session.email)) {
+    props.deleteProperty(key);
+    return rejected;
+  }
+  return { ok: true, email: session.email, expires: session.expires };
 }
 
 function verifyOpsAuth_(body, requireEmail) {
@@ -242,6 +489,8 @@ function verifyOpsAuth_(body, requireEmail) {
       message: "Set VOLUNTEER_OPS_PIN or TEAM_LOGIN_PASSWORD in Apps Script Project Settings before signing in."
     };
   }
+
+  if (body.remember_token) return verifyRememberedOps_(body.remember_token, expectedPin, props);
 
   var providedEmail = str_(body.email).toLowerCase();
   if (requireEmail && !providedEmail) {

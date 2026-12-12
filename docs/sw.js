@@ -1,15 +1,18 @@
-const CACHE_NAME = "m3pm-2026-v29";
+const CACHE_NAME = "m3pm-2026-v31";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=29",
-  "./config.js",
-  "./app.js?v=29",
+  "./styles.css?v=31",
+  "./config.js?v=30",
+  "./reminder-schedule.js?v=30",
+  "./web-push.js?v=30",
+  "./app.js?v=31",
   "./manifest.webmanifest",
   "./data/public_snapshot.json",
   "./data/profiles_enrichment.json",
   "./data/scheduled_papers.json",
   "./data/parallel_tracks.json",
+  "./data/keynote_talks.json",
   "./data/venue_contacts.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
@@ -51,14 +54,34 @@ self.addEventListener("fetch", (event) => {
   );
 });
 
+self.addEventListener("push", (event) => {
+  let message;
+  try {
+    message = event.data?.json();
+  } catch (_) {
+    return;
+  }
+  if (!message || typeof message.title !== "string" || typeof message.body !== "string") return;
+  event.waitUntil(self.registration.showNotification(message.title, {
+    body: message.body,
+    icon: "./icons/icon-192.png",
+    badge: "./icons/icon-192.png",
+    tag: message.tag,
+    data: { view: message.view === "announcements" ? "announcements" : "reminders" }
+  }));
+});
+
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   event.waitUntil(
     clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+      const view = event.notification.data?.view === "announcements" ? "announcements" : "reminders";
       for (const client of list) {
-        if ("focus" in client) return client.focus();
+        if (!client.url.startsWith(self.registration.scope) || !("focus" in client)) continue;
+        client.postMessage({ type: "m3pm-open-alerts", view });
+        return client.focus();
       }
-      if (clients.openWindow) return clients.openWindow("./");
+      if (clients.openWindow) return clients.openWindow("./?alert=" + view);
     })
   );
 });

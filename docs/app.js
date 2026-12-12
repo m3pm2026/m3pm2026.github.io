@@ -10,14 +10,14 @@
   const FIRED_ALERTS_KEY = "m3pm_2026_fired_alerts_v1";
   const SEEN_BROADCASTS_KEY = "m3pm_2026_seen_broadcasts_v1";
   const DISMISSED_BROADCASTS_KEY = "m3pm_2026_dismissed_broadcasts_v1";
+  const REMOVED_BROADCASTS_KEY = "m3pm_2026_removed_broadcasts_v1";
   const SNAPSHOT_URL = (window.M3PM_CONFIG && window.M3PM_CONFIG.snapshotUrl) || "./data/public_snapshot.json";
   const ORGANIZING_CATS = ["Chief Patron", "Convener", "Co-Convener", "Secretary", "Treasurer"];
-  const DAY_DATE_MAP = {
-    day1: "2026-12-17",
-    day2: "2026-12-18",
-    day3: "2026-12-19",
-    day4: "2026-12-20"
-  };
+  const reminderSchedule = window.M3PM_REMINDER_SCHEDULE;
+  const { TRACK_HALLS, getReminderId, trackReminder, parseSessionWindow } = reminderSchedule;
+  const getParallelTracks = (slot) => reminderSchedule.getParallelTracks(slot, state.parallelTracks);
+  const getSelectedReminders = (slots, ids) => reminderSchedule.getSelectedReminders(slots, ids, state.parallelTracks);
+  const upcomingReminderSessions = (slots, prefs) => reminderSchedule.upcomingReminderSessions(slots, prefs, state.parallelTracks);
 
   const SVG = {
     phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -34,12 +34,6 @@
     clipboard: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="9" y="3" width="6" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><line x1="9" y1="12" x2="15" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="9" y1="16" x2="13" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
   };
 
-  const TRACK_HALLS = {
-    G: { label: "Gargi Auditorium", group: "Session (Keynote + Paper) (Gargi)" },
-    M: { label: "Maitreyi Auditorium", group: "Session (Keynote + Paper) (Maitreyi)" },
-    V3: { label: "V3 Hall", group: "Session (Keynote + Paper) (V3)" },
-    V4: { label: "V4 Hall", group: "Session (Keynote + Paper) (V4)" }
-  };
   const TECHNICAL_LEAD_GROUP = "Head of Technical Sessions";
   const ANSYS_WORKSHOP_CONTACT = {
     nameKey: "vivek kumar",
@@ -68,9 +62,11 @@
     scheduledPapers: {},
     parallelTracks: {},
     venueContacts: {},
+    keynoteTalks: [],
     mode: "public",
     loggedInEmail: "",
     sessionPin: "",
+    rememberedOps: null,
     lastPollAt: 0,
     deferredInstallPrompt: null,
     toastTimer: null,
@@ -80,6 +76,18 @@
   };
 
   let alertSessionOptions = "";
+  let organizerPushGrant;
+  let reminderSyncRevision = 0;
+  const backgroundPush = window.createConferencePushClient({
+    endpoint: window.M3PM_CONFIG?.webPushEnabled ? window.M3PM_CONFIG.appsScriptUrl : "",
+    publicKey: window.M3PM_CONFIG?.webPushPublicKey,
+    getPreferences: getAlertsPrefs,
+    getOrganizerGrant: getOrganizerPushGrant,
+    onChange: () => {
+      updateAlertsButtonUI();
+      if (!els.alertsModal.classList.contains("hidden")) renderAlertsModal();
+    }
+  });
 
   const els = {
     searchInput: document.getElementById("searchInput"),
@@ -118,6 +126,7 @@
     calendarDownloadStatus: document.getElementById("calendarDownloadStatus"),
     selectedAlertsCount: document.getElementById("selectedAlertsCount"),
     selectedAlertsList: document.getElementById("selectedAlertsList"),
+    pushSelectionStatus: document.getElementById("pushSelectionStatus"),
     toastBanner: document.getElementById("toastBanner"),
     toastText: document.getElementById("toastText"),
     closeToastBtn: document.getElementById("closeToastBtn"),
@@ -149,6 +158,7 @@
     opsForm: document.getElementById("opsForm"),
     opsEmailInput: document.getElementById("opsEmailInput"),
     opsPinInput: document.getElementById("opsPinInput"),
+    rememberOpsInput: document.getElementById("rememberOpsInput"),
     appsUrlInput: document.getElementById("appsUrlInput"),
     opsError: document.getElementById("opsError"),
     opsSubmitBtn: document.getElementById("opsSubmitBtn"),
@@ -606,13 +616,6 @@
     return paper ? [id, paper.title, paper.applicant].join(" ") : id;
   }
 
-  function getParallelTracks(slot) {
-    const tracks = state.parallelTracks[slot.slot_id] || [];
-    const ids = new Set(slot.paper_ids || []);
-    const trackIds = new Set(tracks.flatMap((track) => track.paper_ids));
-    return ids.size === trackIds.size && [...ids].every((id) => trackIds.has(id)) ? tracks : [];
-  }
-
   function scheduleSearchBlob(s) {
     return [
       s.day_label,
@@ -723,8 +726,13 @@
   }
 
   function setModeUI(mode, email) {
+    const sessionChanged = state.mode !== mode || (email !== undefined && state.loggedInEmail !== email);
     state.mode = mode;
     if (email !== undefined) state.loggedInEmail = email;
+    if (sessionChanged) {
+      organizerPushGrant = undefined;
+      backgroundPush.sync();
+    }
     if (mode === "ops") {
       els.opsBanner.classList.remove("hidden");
       if (els.opsBannerText) {
@@ -760,12 +768,53 @@
     return {};
   }
 
+  function savedOrganizerAccess(operation, value) {
+    return new Promise((resolve, reject) => {
+      const request = indexedDB.open("m3pm_organizer_access", 1);
+      request.onupgradeneeded = () => request.result.createObjectStore("credentials");
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => {
+        const db = request.result;
+        const tx = db.transaction("credentials", operation === "get" ? "readonly" : "readwrite");
+        const store = tx.objectStore("credentials");
+        const access = operation === "put" ? store.put(value, "device") : store[operation]("device");
+        tx.oncomplete = () => { db.close(); resolve(access.result); };
+        tx.onabort = () => { db.close(); reject(tx.error); };
+      };
+    });
+  }
+
+  function getOpsCredentials() {
+    return state.rememberedOps ? { remember_token: state.rememberedOps.token } :
+      { email: state.loggedInEmail, pin: state.sessionPin };
+  }
+
+  function hasOpsCredentials() {
+    return Boolean(state.rememberedOps || state.sessionPin);
+  }
+
+  async function restoreOrganizerAccess() {
+    try {
+      const access = await savedOrganizerAccess("get");
+      if (!access) return false;
+      if (access.expires <= Date.now() || access.url !== getAppsScriptUrl()) {
+        await savedOrganizerAccess("delete");
+        return false;
+      }
+      state.rememberedOps = access;
+      if (await syncOpsData(true)) return true;
+      if (state.rememberedOps === access) state.rememberedOps = null;
+    } catch (_) {}
+    return false;
+  }
+
   async function loadInitialData() {
-    [state.enrichment, state.scheduledPapers, state.parallelTracks, state.venueContacts] = await Promise.all([
+    [state.enrichment, state.scheduledPapers, state.parallelTracks, state.venueContacts, state.keynoteTalks] = await Promise.all([
       loadPublicLookup("./data/profiles_enrichment.json"),
       loadPublicLookup("./data/scheduled_papers.json"),
       loadPublicLookup("./data/parallel_tracks.json"),
-      loadPublicLookup("./data/venue_contacts.json")
+      loadPublicLookup("./data/venue_contacts.json"),
+      loadPublicLookup("./data/keynote_talks.json")
     ]);
 
     const opsSession = sessionStorage.getItem(CACHE_OPS_KEY);
@@ -788,6 +837,7 @@
     }
 
     restorePublicCache();
+    if (await restoreOrganizerAccess()) return;
 
     const liveUrl = getAppsScriptUrl();
     const liveSync = liveUrl ? syncPublicData(liveUrl) : null;
@@ -796,6 +846,42 @@
       if (!state.data || !liveUrl) applyPublicPayload(snapshot, false);
     }
     await liveSync;
+  }
+
+  async function clearRememberedOrganizer() {
+    let access = state.rememberedOps;
+    state.rememberedOps = null;
+    try {
+      access ||= await savedOrganizerAccess("get");
+      await savedOrganizerAccess("delete");
+    } catch (_) {}
+    if (!access || access.url !== getAppsScriptUrl()) return;
+    fetch(access.url, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "forget_ops_session", remember_token: access.token }),
+      keepalive: true
+    }).catch(() => {});
+  }
+
+  async function signOutOfOps() {
+    clearRememberedOrganizer();
+    sessionStorage.removeItem(CACHE_OPS_KEY);
+    sessionStorage.removeItem(CACHE_OPS_PIN_KEY);
+    state.sessionPin = "";
+    if (els.broadcastFeedback) els.broadcastFeedback.classList.add("hidden");
+    state.data = null;
+    els.dutiesModal.classList.add("hidden");
+    els.dutiesBody.replaceChildren();
+    els.detailModal.classList.add("hidden");
+    els.detailBody.replaceChildren();
+    setModeUI("public", "");
+    if (!restorePublicCache()) render();
+    renderBroadcastBanner();
+    renderBroadcastFeed();
+    if (!(await syncPublicData()) && !state.data) {
+      applyPublicPayload(await loadPublicLookup(SNAPSHOT_URL), false);
+    }
   }
 
   function restorePublicCache() {
@@ -808,26 +894,34 @@
 
   async function syncOpsData(silent = true) {
     const appsUrl = getAppsScriptUrl();
-    const { sessionPin, loggedInEmail } = state;
-    if (!appsUrl || !sessionPin) return false;
+    const { sessionPin, loggedInEmail, rememberedOps } = state;
+    if (!appsUrl || !hasOpsCredentials()) return false;
+    if (rememberedOps && rememberedOps.expires <= Date.now()) {
+      await signOutOfOps();
+      return false;
+    }
     try {
       const res = await fetch(appsUrl, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
           mode: "ops",
-          email: loggedInEmail,
-          pin: sessionPin,
+          ...getOpsCredentials(),
           silent: Boolean(silent)
         })
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = await res.json();
-      if (state.mode !== "ops" || state.sessionPin !== sessionPin || state.loggedInEmail !== loggedInEmail) return false;
+      if (state.sessionPin !== sessionPin || state.rememberedOps !== rememberedOps ||
+          state.loggedInEmail !== loggedInEmail) return false;
+      if (rememberedOps && json?.error === "INVALID_REMEMBERED_SESSION") {
+        await signOutOfOps();
+        return false;
+      }
       if (json && json.ok && json.mode === "ops" && Array.isArray(json.people)) {
         json.logged_in_email = json.logged_in_email || loggedInEmail;
         state.data = applyEnrichment(json, true);
-        sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(state.data));
+        if (!rememberedOps) sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(state.data));
         setModeUI("ops", json.logged_in_email);
         updateAttendeeCount();
         processIncomingBroadcasts(state.data.broadcasts || []);
@@ -1071,13 +1165,11 @@
     const hasLeads = Boolean(g.main_volunteers?.length);
     const showCoList = Boolean(hasLeads && g.co_volunteers?.length);
     const leadRows = getVolunteerRoster(g.group_name, !hasLeads).map((person) => {
-      const dept = person.department_or_affiliation ? `<span class="group-lead-dept">${esc(person.department_or_affiliation)}</span>` : "";
       return `
         <div class="group-lead-row">
           ${renderAvatar(person, "avatar-md")}
           <div class="group-lead-text">
             <div class="group-lead-name">${esc(person.name)}</div>
-            ${dept}
           </div>
         </div>
       `;
@@ -1095,7 +1187,6 @@
         </div>
         <div class="group-role-block">
           <div class="group-role-title">${esc(g.group_name)}</div>
-          <p class="card-sub">${esc(g.zone_or_venue)} | ${esc(g.reporting_time)}</p>
         </div>
         ${(showCoList || openBadge) ? `
           <div class="badge-row">
@@ -1342,10 +1433,8 @@
     let html = "";
     if (tab === "venues") {
       html = `<div class="venue-filters" role="group" aria-label="Choose an auditorium">
-        ${[["", "All venues"], ["V3", "V3 Hall"], ["V4", "V4 Hall"]].map(([code, label]) => `
-          <button type="button" class="pill tone-gold" data-venue-filter="${code}"
-            aria-pressed="${(f?.type === "venue" ? f.value : "") === code}">${label}</button>
-        `).join("")}
+        <button type="button" class="pill tone-gold" data-venue-filter=""
+          aria-pressed="${f?.type !== "venue"}">All venues</button>
       </div>`;
     }
     if (showSchedule) {
@@ -1373,6 +1462,37 @@
     if (!target) return undefined;
     const matches = (state.data.people || []).filter((p) => canonicalNameKey(p.name) === target);
     return matches.length === 1 ? matches[0] : undefined;
+  }
+
+  function renderKeynoteTalkDetails(person) {
+    const isKeynote = (person.roles || []).some((role) => /keynote/i.test(role));
+    if (!isKeynote) return "";
+
+    const name = canonicalNameKey(person.name);
+    const talks = (Array.isArray(state.keynoteTalks) ? state.keynoteTalks : []).filter((talk) =>
+      (talk.title || talk.venue || talk.venue_id) && canonicalNameKey(talk.speaker) === name
+    );
+    if (!talks.length) {
+      return '<div class="detail-block"><h4>Keynote / Invited Talk</h4><p class="muted-text">Talk title and venue to be announced.</p></div>';
+    }
+
+    const schedule = state.data.schedule || [];
+    const venueInfo = state.data.venues_info || [];
+    return `<div class="detail-block">
+      <h4>Keynote Talk</h4>
+      ${talks.map((talk) => {
+        const slot = schedule.find((session) => session.slot_id === talk.slot_id);
+        const venue = talk.venue_id && venueInfo.find((item) => item.item_id === talk.venue_id);
+        const venueName = venue?.title || talk.venue || "Venue to be announced";
+        const mapLink = venue && getVenueMapLinks(venue)[0];
+        const time = [slot?.day_label, slot?.start_time].filter(Boolean).join(" · ");
+        return `<div class="mini-link-card">
+          <strong>${esc(talk.title || "Talk title to be announced")}</strong>
+          <div class="muted-text">${esc([time, venueName].filter(Boolean).join(" · "))}</div>
+          ${mapLink ? `<a class="map-link-pill" href="${esc(mapLink.url)}" target="_blank" rel="noopener">${SVG.mapPin}Venue map</a>` : ""}
+        </div>`;
+      }).join("")}
+    </div>`;
   }
 
   function openPersonDetail(personId) {
@@ -1404,6 +1524,8 @@
           ${renderDutiesButton(p, true)}
         </div>
       </div>
+
+      ${renderKeynoteTalkDetails(p)}
 
       <div class="detail-block">
         <h4>Quick Actions & Academic Profiles</h4>
@@ -1439,7 +1561,7 @@
     els.detailModal.classList.remove("hidden");
   }
 
-  function renderMiniPersonCard(person, { roles = person.roles || [], workshopEmail } = {}) {
+  function renderMiniPersonCard(person, { roles = person.roles || [], workshopEmail, showAffiliation = true } = {}) {
     return `
       <div class="mini-link-card ${personToneClass(person)}" data-open-kind="person" data-open-id="${esc(person.person_id)}">
         <div class="mini-person-row">
@@ -1448,7 +1570,7 @@
               ${renderAvatar(person, "avatar-sm")}
               <div class="person-head-text">
                 <strong class="mini-person-name">${esc(person.name)}</strong>
-                <div class="muted-text mini-person-sub">${esc([...roles, person.department_or_affiliation].filter(Boolean).join(" | "))}</div>
+                <div class="muted-text mini-person-sub">${esc([...roles, showAffiliation && person.department_or_affiliation].filter(Boolean).join(" | "))}</div>
               </div>
             </div>
             ${renderRegBadge(person, false)}
@@ -1570,12 +1692,12 @@
     });
   }
 
-  function renderRosterPerson(person, groups) {
+  function renderRosterPerson(person, groups, showAffiliation = true) {
     if (!person.person_id) {
       return `<div class="mini-link-card"><strong class="mini-person-name">${esc(person.name)}</strong></div>`;
     }
     const roles = (person.roles || []).filter((role) => groups.some((group) => isRoleForGroup(role, group)));
-    return renderMiniPersonCard(person, { roles });
+    return renderMiniPersonCard(person, { roles, showAffiliation });
   }
 
   function renderTechnicalVolunteers(groupName, heading) {
@@ -1676,7 +1798,7 @@
     if (!g) return;
     const members = getVolunteerRoster(g.group_name, true);
 
-    els.detailEyebrow.textContent = `${g.zone_or_venue} | ${g.reporting_time}`;
+    els.detailEyebrow.textContent = "Volunteer Team";
     els.detailTitle.textContent = g.group_name;
 
     els.detailBody.innerHTML = `
@@ -1695,7 +1817,7 @@
       ` : ""}
       <div class="detail-block">
         <h4>Team Members (${members.length})</h4>
-        ${members.map((person) => renderRosterPerson(person, [g.group_name])).join("")}
+        ${members.map((person) => renderRosterPerson(person, [g.group_name], false)).join("")}
       </div>
     `;
     els.detailModal.classList.remove("hidden");
@@ -1907,7 +2029,7 @@
       els.refreshBtn.disabled = true;
       els.refreshBtn.textContent = "Syncing…";
       try {
-        const synced = state.mode === "ops" && state.sessionPin
+        const synced = state.mode === "ops" && hasOpsCredentials()
           ? await syncOpsData(true)
           : await syncPublicData();
         showToast(synced ? "Directory synced." : "Couldn’t sync the directory. Please try again.");
@@ -1924,6 +2046,7 @@
         els.opsEmailInput.value = localStorage.getItem(LAST_EMAIL_KEY) || "";
       }
       els.opsPinInput.value = "";
+      els.rememberOpsInput.checked = false;
       els.opsModal.classList.remove("hidden");
       if (els.opsEmailInput && !els.opsEmailInput.value) {
         els.opsEmailInput.focus();
@@ -1937,24 +2060,7 @@
       if (e.target === els.opsModal) els.opsModal.classList.add("hidden");
     });
 
-    els.lockOpsBtn.addEventListener("click", async () => {
-      sessionStorage.removeItem(CACHE_OPS_KEY);
-      sessionStorage.removeItem(CACHE_OPS_PIN_KEY);
-      state.sessionPin = "";
-      if (els.broadcastFeedback) els.broadcastFeedback.classList.add("hidden");
-      state.data = null;
-      els.dutiesModal.classList.add("hidden");
-      els.dutiesBody.replaceChildren();
-      els.detailModal.classList.add("hidden");
-      els.detailBody.replaceChildren();
-      setModeUI("public", "");
-      if (!restorePublicCache()) render();
-      renderBroadcastBanner();
-      renderBroadcastFeed();
-      if (!(await syncPublicData()) && !state.data) {
-        applyPublicPayload(await loadPublicLookup(SNAPSHOT_URL), false);
-      }
-    });
+    els.lockOpsBtn.addEventListener("click", signOutOfOps);
 
     if (els.openBroadcastBtn) {
       els.openBroadcastBtn.addEventListener("click", () => {
@@ -1986,6 +2092,15 @@
 
     if (els.broadcastFeedList) {
       els.broadcastFeedList.addEventListener("click", (e) => {
+        const removeBtn = e.target.closest("[data-remove-broadcast]");
+        if (removeBtn) {
+          addBroadcastIdToSet(REMOVED_BROADCASTS_KEY, removeBtn.dataset.removeBroadcast);
+          renderBroadcastBanner();
+          renderBroadcastFeed();
+          updateAlertsButtonUI();
+          showToast("Announcement removed on this device.");
+          return;
+        }
         const hideBtn = e.target.closest("[data-hide-broadcast]");
         if (hideBtn) {
           deactivateBroadcast(hideBtn.dataset.hideBroadcast, hideBtn);
@@ -2013,6 +2128,9 @@
       const email = els.opsEmailInput ? els.opsEmailInput.value.trim().toLowerCase() : "";
       const pin = els.opsPinInput.value.trim();
       if (!email || !pin) return;
+      const token = els.rememberOpsInput.checked
+        ? Array.from(crypto.getRandomValues(new Uint8Array(32)), (byte) => byte.toString(16).padStart(2, "0")).join("")
+        : "";
 
       els.opsSubmitBtn.disabled = true;
       els.opsSubmitBtn.textContent = "Signing in...";
@@ -2020,18 +2138,33 @@
         const res = await fetch(appsUrl, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ mode: "ops", email, pin })
+          body: JSON.stringify({ mode: "ops", email, pin, remember_device: token || undefined })
         });
         const json = await res.json();
         if (!json.ok || json.mode !== "ops") {
           throw new Error(json.message || json.error || "Invalid login credentials");
         }
         localStorage.setItem(LAST_EMAIL_KEY, email);
-        state.sessionPin = pin;
-        sessionStorage.setItem(CACHE_OPS_PIN_KEY, pin);
+        await clearRememberedOrganizer();
+        if (token && json.remember_until > Date.now()) {
+          try {
+            const access = { token, url: appsUrl, expires: json.remember_until };
+            await savedOrganizerAccess("put", access);
+            state.rememberedOps = access;
+          } catch (_) {}
+        }
+        if (state.rememberedOps) {
+          state.sessionPin = "";
+          sessionStorage.removeItem(CACHE_OPS_PIN_KEY);
+          sessionStorage.removeItem(CACHE_OPS_KEY);
+        } else {
+          state.sessionPin = pin;
+          sessionStorage.setItem(CACHE_OPS_PIN_KEY, pin);
+          if (token) showToast("Signed in for this visit. This device could not save your sign-in.");
+        }
         json.logged_in_email = json.logged_in_email || email;
         state.data = applyEnrichment(json, true);
-        sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(state.data));
+        if (!state.rememberedOps) sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(state.data));
         setModeUI("ops", json.logged_in_email);
         updateAttendeeCount();
         processIncomingBroadcasts(state.data.broadcasts || []);
@@ -2367,46 +2500,28 @@
   }
 
   function saveAlertsPrefs(prefs) {
+    const previous = getAlertsPrefs();
     localStorage.setItem(ALERTS_PREFS_KEY, JSON.stringify(prefs));
     updateAlertsButtonUI();
-  }
+    if (!prefs.enabled) {
+      reminderSyncRevision++;
+      els.pushSelectionStatus.hidden = true;
+      return;
+    }
+    const sync = backgroundPush.sync();
+    if (!backgroundPush.active || !backgroundPush.supported) return;
+    if (previous.allSessions === prefs.allSessions &&
+        JSON.stringify(previous.selectedSlots) === JSON.stringify(prefs.selectedSlots)) return;
 
-  function getReminderId(session) {
-    return session.reminder_id || session.slot_id;
-  }
-
-  function trackReminder(slot, track) {
-    const hall = TRACK_HALLS[track.venue_code];
-    const title = slot.format === "Parallel Keynotes" ? "Keynote (" + track.title + ")" : track.title;
-    return {
-      slot_id: slot.slot_id,
-      reminder_id: slot.slot_id + "::" + track.title,
-      day_key: slot.day_key,
-      day_label: slot.day_label,
-      date: slot.date,
-      start_time: slot.start_time,
-      end_time: slot.end_time,
-      session_title: title,
-      venue_full: hall?.label || slot.venue_full,
-      tracks_summary: track.keynote && slot.format !== "Parallel Keynotes" ? title + " · Includes a keynote" : title
-    };
-  }
-
-  function getSelectedReminders(slots, ids) {
-    const selectedIds = new Set(ids);
-    return slots.flatMap((slot) => {
-      const tracks = getParallelTracks(slot).map((track) => trackReminder(slot, track));
-      return [slot, ...tracks].filter((session) => selectedIds.has(getReminderId(session)));
+    const revision = ++reminderSyncRevision;
+    els.pushSelectionStatus.hidden = false;
+    els.pushSelectionStatus.textContent = "Saving reminders for background delivery…";
+    sync.then((result) => {
+      if (revision !== reminderSyncRevision) return;
+      els.pushSelectionStatus.textContent = result
+        ? "Reminder choices saved for background delivery."
+        : "Could not sync reminder choices. Reopen the app when online to retry.";
     });
-  }
-
-  function upcomingReminderSessions(slots, prefs) {
-    const selected = getSelectedReminders(slots, prefs.selectedSlots);
-    const specificBlocks = new Set(selected.filter((session) => session.reminder_id).map((session) => session.slot_id));
-    const matching = selected.filter((session) => session.reminder_id || !specificBlocks.has(session.slot_id));
-    if (!prefs.allSessions) return matching;
-    const selectedBlocks = new Set(matching.map((session) => session.slot_id));
-    return [...slots.filter((slot) => !selectedBlocks.has(slot.slot_id)), ...matching];
   }
 
   function reminderBellLabel(session, selected) {
@@ -2457,7 +2572,8 @@
 
   function getVisibleBroadcasts() {
     const raw = (state.data && Array.isArray(state.data.broadcasts)) ? state.data.broadcasts : [];
-    return raw.filter((b) => state.mode === "ops" || b.audience !== "organizers");
+    const removed = getBroadcastIdSet(REMOVED_BROADCASTS_KEY);
+    return raw.filter((b) => (state.mode === "ops" || b.audience !== "organizers") && !removed.includes(b.broadcast_id));
   }
 
   function getBroadcastIdSet(key) {
@@ -2507,7 +2623,8 @@
       (b) => state.mode === "ops" || b.audience !== "organizers"
     );
     const seen = getBroadcastIdSet(SEEN_BROADCASTS_KEY);
-    const unseen = visible.filter((b) => b.broadcast_id && !seen.includes(b.broadcast_id));
+    const removed = getBroadcastIdSet(REMOVED_BROADCASTS_KEY);
+    const unseen = visible.filter((b) => b.broadcast_id && !seen.includes(b.broadcast_id) && !removed.includes(b.broadcast_id));
     if (unseen.length) {
       unseen.forEach((b) => addBroadcastIdToSet(SEEN_BROADCASTS_KEY, b.broadcast_id));
       const now = Date.now();
@@ -2521,7 +2638,8 @@
         dispatchSessionNotification(
           `M3PM 2026 | ${audTag}`,
           `${newest.title}: ${newest.message}`,
-          newest.broadcast_id
+          newest.broadcast_id,
+          { privateAnnouncement: newest.audience === "organizers" }
         );
       }
     }
@@ -2587,7 +2705,11 @@
               <span class="broadcast-pill ${isOrg ? "aud-organizers" : "aud-all"}">${isOrg ? "Organizers & Volunteers Only" : "Everyone"}</span>
               <span class="broadcast-time">${esc(formatBroadcastTime(b.timestamp_utc))}</span>
             </div>
-            ${state.mode === "ops" ? `<button type="button" class="link-btn" data-hide-broadcast="${esc(b.broadcast_id)}">Hide</button>` : ""}
+            <div class="broadcast-banner-actions">
+              <button type="button" class="link-btn" data-remove-broadcast="${esc(b.broadcast_id)}"
+                aria-label="Remove announcement on this device">Remove</button>
+              ${state.mode === "ops" ? `<button type="button" class="link-btn" data-hide-broadcast="${esc(b.broadcast_id)}">Hide for everyone</button>` : ""}
+            </div>
           </div>
           <div class="broadcast-card-title">${renderTextWithContactIcons(b.title)}</div>
           <p class="broadcast-card-msg">${renderTextWithContactIcons(b.message)}</p>
@@ -2611,7 +2733,7 @@
       showBroadcastFeedback("Apps Script Web App URL is not configured.", false);
       return;
     }
-    if (state.mode !== "ops" || !state.loggedInEmail || !state.sessionPin) {
+    if (state.mode !== "ops" || !state.loggedInEmail || !hasOpsCredentials()) {
       showBroadcastFeedback("Please sign out and sign back in via Organizer Login to send a live broadcast.", false);
       return;
     }
@@ -2632,8 +2754,7 @@
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
           action: "broadcast",
-          email: state.loggedInEmail,
-          pin: state.sessionPin,
+          ...getOpsCredentials(),
           audience,
           title,
           message
@@ -2652,7 +2773,7 @@
       }
       if (state.data) {
         state.data.broadcasts = Array.isArray(json.broadcasts) ? json.broadcasts : [];
-        sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(state.data));
+        if (!state.rememberedOps) sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(state.data));
       }
       if (els.broadcastTitle) els.broadcastTitle.value = "";
       if (els.broadcastMessage) els.broadcastMessage.value = "";
@@ -2675,7 +2796,7 @@
 
   async function deactivateBroadcast(broadcastId, btnEl) {
     const appsUrl = getAppsScriptUrl();
-    if (!appsUrl || state.mode !== "ops" || !state.sessionPin) {
+    if (!appsUrl || state.mode !== "ops" || !hasOpsCredentials()) {
       showToast("Please sign in via Organizer Login to hide announcements.");
       return;
     }
@@ -2689,8 +2810,7 @@
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
           action: "deactivate_broadcast",
-          email: state.loggedInEmail,
-          pin: state.sessionPin,
+          ...getOpsCredentials(),
           broadcast_id: broadcastId
         })
       });
@@ -2700,7 +2820,7 @@
       }
       if (state.data) {
         state.data.broadcasts = Array.isArray(json.broadcasts) ? json.broadcasts : [];
-        sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(state.data));
+        if (!state.rememberedOps) sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(state.data));
       }
       renderBroadcastBanner();
       renderBroadcastFeed();
@@ -2728,49 +2848,92 @@
     const button = els.browserNotifyBtn;
     button.classList.toggle("is-active", active);
     button.setAttribute("aria-pressed", String(active));
-    button.querySelector("span").textContent = active ? "Notifications on" : "Allow notifications";
-    button.title = active ? "Pause browser notifications" : "Enable browser notifications";
+    const needsBackground = active && backgroundPush.supported && !backgroundPush.active;
+    if (!prefs.enabled && backgroundPush.active) {
+      button.querySelector("span").textContent = "Retry pause";
+      button.title = "Retry pausing browser notifications";
+      return;
+    }
+    button.querySelector("span").textContent =
+      needsBackground ? "Enable background push" : (active ? "Notifications on" : "Allow notifications");
+    button.title = needsBackground ? "Enable notifications when the app is closed" :
+      (active ? "Pause browser notifications" : "Enable browser notifications");
+  }
+
+  async function getOrganizerPushGrant(token) {
+    const { mode, sessionPin, loggedInEmail, rememberedOps } = state;
+    const url = getAppsScriptUrl();
+    if (mode !== "ops" || !url || url !== window.M3PM_CONFIG?.appsScriptUrl ||
+        !hasOpsCredentials() || !loggedInEmail || (rememberedOps && rememberedOps.expires <= Date.now())) return null;
+    if (organizerPushGrant?.token === token && organizerPushGrant.expires > Date.now() + 15 * 60_000) {
+      return organizerPushGrant;
+    }
+
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "web_push_grant", device_token: token, ...getOpsCredentials() }),
+        signal: AbortSignal.timeout(8_000)
+      });
+      if (!res.ok) return null;
+      const grant = await res.json();
+      if (grant.ok && grant.signature && state.mode === "ops" &&
+          state.sessionPin === sessionPin && state.rememberedOps === rememberedOps && state.loggedInEmail === loggedInEmail) {
+        organizerPushGrant = { token, expires: grant.expires, signature: grant.signature };
+        return organizerPushGrant;
+      }
+    } catch (_) {}
+    return null;
   }
 
   async function toggleBrowserNotifications() {
-    let permission = browserNotificationPermission();
+    const permission = browserNotificationPermission();
     const prefs = getAlertsPrefs();
-    if (permission === "granted" && prefs.enabled) {
-      saveAlertsPrefs({ ...prefs, enabled: false });
-      showToast("Browser notifications paused.");
-      return;
-    }
-
-    if (permission === "default") {
-      els.browserNotifyBtn.disabled = true;
-      try {
-        permission = await Notification.requestPermission();
-      } catch (_) {
-        permission = browserNotificationPermission();
-      } finally {
-        els.browserNotifyBtn.disabled = false;
+    const button = els.browserNotifyBtn;
+    button.disabled = true;
+    try {
+      if ((prefs.enabled || backgroundPush.active) && (backgroundPush.active || !backgroundPush.supported)) {
+        saveAlertsPrefs({ ...prefs, enabled: false });
+        const stopped = await backgroundPush.stop();
+        showToast(stopped ? "Browser notifications paused." : "Could not pause background notifications. Try again when online.");
+        return;
       }
-    }
 
-    if (permission !== "granted") {
-      const messages = {
-        denied: "Notifications are blocked. Allow them in your browser's site settings.",
-        unavailable: "Browser notifications are unavailable here. Use calendar reminders from Alerts.",
-        default: "Allow notifications in the browser prompt to turn them on."
-      };
+      if (backgroundPush.supported && (permission === "granted" || permission === "default")) {
+        const subscription = await backgroundPush.subscribe();
+        saveAlertsPrefs({ ...getAlertsPrefs(), enabled: true });
+        await backgroundPush.finishSubscription(subscription);
+        await dispatchSessionNotification("M3PM 2026 | Notifications on",
+          "Announcements and reminders can arrive while the app is closed.", "m3pm-notifications-enabled",
+          { localOnly: true });
+      } else {
+        const granted = permission === "default" ? await Notification.requestPermission() : permission;
+        if (granted !== "granted") {
+          const messages = {
+            denied: "Notifications are blocked. Allow them in your browser's site settings.",
+            unavailable: "This browser cannot enable notifications. On iPhone or iPad, open the app from your Home Screen.",
+            default: "Allow notifications in the browser prompt to turn them on."
+          };
+          showToast(messages[granted]);
+          return;
+        }
+        saveAlertsPrefs({ ...getAlertsPrefs(), enabled: true });
+        await dispatchSessionNotification("M3PM 2026 | Notifications on",
+          "You'll receive announcements and reminders while the conference app is open.", "m3pm-notifications-enabled");
+      }
+
+      checkUpcomingAlerts();
+      pollLiveUpdates();
+    } catch (_) {
+      const currentPermission = browserNotificationPermission();
+      showToast(currentPermission === "denied"
+        ? "Notifications are blocked. Allow them in your browser's site settings."
+        : "Background notifications are unavailable right now. Try again from the top bar.");
+    } finally {
+      button.disabled = false;
       updateAlertsButtonUI();
-      showToast(messages[permission]);
-      return;
     }
-
-    saveAlertsPrefs({ ...getAlertsPrefs(), enabled: true });
-    dispatchSessionNotification(
-      "M3PM 2026 | Notifications on",
-      "You'll receive announcements and session reminders while the conference app is open.",
-      "m3pm-notifications-enabled"
-    );
-    checkUpcomingAlerts();
-    pollLiveUpdates();
   }
 
   function updateAlertsButtonUI() {
@@ -2856,9 +3019,16 @@
       denied: "Notifications blocked by browser",
       unavailable: "This browser supports in-app alerts only"
     };
-    els.alertsPermStatus.textContent = notifyStatus[permission] || (browserNotificationsEnabled(prefs)
+    let status = notifyStatus[permission] || (browserNotificationsEnabled(prefs)
       ? (prefs.allSessions ? "Reminders on · all sessions" : "Reminders on · selected sessions")
       : "Turn on browser notifications from the top bar.");
+    if (browserNotificationsEnabled(prefs) && backgroundPush.active) {
+      status += " · Background delivery on";
+      if (state.mode === "ops") {
+        status += backgroundPush.organizerUntil > Date.now() ? " · Organizer announcements on" : " · Organizer push not authorized";
+      }
+    }
+    els.alertsPermStatus.textContent = status;
 
     els.selectedAlertsList.innerHTML = selected.map((s) => `
       <div class="mini-link-card" data-open-slot="${esc(s.slot_id)}" data-open-reminder="${esc(s.reminder_id || "")}">
@@ -2867,8 +3037,8 @@
             <strong>${esc(s.session_title)}</strong>
             <div class="muted-text">${esc([s.day_label, s.start_time, s.venue_full].filter(Boolean).join(" · "))}</div>
           </div>
-          <button type="button" class="icon-action act-bell is-selected" data-toggle-alert="${esc(getReminderId(s))}"
-            aria-label="Remove ${esc(s.session_title)} from selected sessions">${SVG.bellFilled}</button>
+          <button type="button" class="link-btn" data-toggle-alert="${esc(getReminderId(s))}"
+            aria-label="Delete reminder for ${esc(s.session_title)}">Delete reminder</button>
         </div>
       </div>
     `).join("");
@@ -2884,31 +3054,15 @@
     }, 5500);
   }
 
-  function parseSessionWindow(s) {
-    const dateStr = DAY_DATE_MAP[s.day_key];
-    const mStart = String(s.start_time || "").match(/^(\d{1,2}):(\d{2})$/);
-    if (!dateStr || !mStart) return null;
-    const hh = mStart[1].padStart(2, "0");
-    const mm = mStart[2];
-    const startMs = Date.parse(`${dateStr}T${hh}:${mm}:00+05:30`);
-    if (Number.isNaN(startMs)) return null;
-
-    let endMs = startMs + 90 * 60 * 1000;
-    const mEnd = String(s.end_time || "").match(/^(\d{1,2}):(\d{2})$/);
-    if (mEnd) {
-      const eh = mEnd[1].padStart(2, "0");
-      const em = mEnd[2];
-      const parsedEnd = Date.parse(`${dateStr}T${eh}:${em}:00+05:30`);
-      if (!Number.isNaN(parsedEnd) && parsedEnd > startMs) {
-        endMs = parsedEnd;
-      }
-    }
-    return { startMs, endMs };
-  }
-
-  async function dispatchSessionNotification(title, body, tag) {
+  async function dispatchSessionNotification(title, body, tag, { localOnly, privateAnnouncement } = {}) {
     showToast(`${title}: ${body}`);
-    if (!browserNotificationsEnabled()) return;
+    const deliveredByPush = backgroundPush.active &&
+      (!privateAnnouncement || backgroundPush.organizerUntil > Date.now());
+    if (!browserNotificationsEnabled() || (!localOnly && deliveredByPush)) return;
+    if (privateAnnouncement) {
+      title = "M3PM 2026 | Organizer announcement";
+      body = "Open the conference app and sign in to read it.";
+    }
     try {
       if ("serviceWorker" in navigator) {
         const reg = await navigator.serviceWorker.getRegistration();
@@ -3033,7 +3187,13 @@
 
   function registerServiceWorker() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker.register("./sw.js")
+        .then(() => backgroundPush.supported ? navigator.serviceWorker.ready : null)
+        .then((registration) => registration && backgroundPush.start(registration))
+        .catch(() => {});
+      navigator.serviceWorker.addEventListener("message", (e) => {
+        if (e.data?.type === "m3pm-open-alerts") openAlertsModal(e.data.view === "announcements" ? "announcements" : "reminders");
+      });
     }
   }
 
@@ -3042,7 +3202,7 @@
     const now = Date.now();
     if (now - state.lastPollAt < 20000) return;
     state.lastPollAt = now;
-    if (state.mode === "ops" && state.sessionPin) {
+    if (state.mode === "ops" && hasOpsCredentials()) {
       syncOpsData(true);
     } else {
       syncPublicData();
@@ -3051,6 +3211,8 @@
 
   bindEvents();
   updateAlertsButtonUI();
+  const linkedAlertView = new URLSearchParams(window.location.search).get("alert");
+  if (linkedAlertView === "announcements" || linkedAlertView === "reminders") openAlertsModal(linkedAlertView);
   loadInitialData().finally(() => {
     state.initialLoading = false;
     render();
@@ -3059,8 +3221,10 @@
   });
   setInterval(checkUpcomingAlerts, 30000);
   setInterval(pollLiveUpdates, 60000);
+  if (backgroundPush.supported) setInterval(() => backgroundPush.sync(), 120_000);
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) {
+      backgroundPush.sync();
       updateAlertsButtonUI();
       if (!els.alertsModal.classList.contains("hidden")) renderAlertsModal();
       checkUpcomingAlerts();

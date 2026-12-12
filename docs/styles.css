@@ -97,12 +97,24 @@ body.landing-mode .brand-badge {
 
 body.landing-mode .brand-title {
   max-width: 16ch;
-  margin: 24px 0 12px;
+  margin: 24px 0 5px;
   color: inherit;
   font-size: clamp(2rem, 5.8vw, 4.1rem);
   line-height: 1.06;
   letter-spacing: -0.05em;
   text-wrap: balance;
+}
+
+.brand-kicker {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+body.landing-mode .brand-kicker {
+  margin-bottom: 12px;
+  font-size: clamp(1rem, 2.7vw, 1.4rem);
 }
 
 body.landing-mode .brand-sub {
@@ -209,6 +221,21 @@ button:focus-visible, a:focus-visible {
   margin: 0;
   font-size: 0.92rem;
   color: var(--muted);
+}
+
+.remember-ops-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.remember-ops-label input {
+  margin: 0;
+}
+
+.remember-ops-help {
+  margin: 0;
 }
 
 .ops-banner {
@@ -476,7 +503,7 @@ body:not(.landing-mode) .quick-days small::before {
   }
 
   body.landing-mode .brand-title {
-    margin: 17px 0 8px;
+    margin: 17px 0 5px;
     font-size: clamp(1.8rem, 8vw, 2.6rem);
   }
 
@@ -539,7 +566,7 @@ body:not(.landing-mode) .quick-days small::before {
     content: "‹ ";
   }
 
-  body:not(.landing-mode) :is(.brand-title, .brand-sub, .filter-bar, .quick-pills),
+  body:not(.landing-mode) :is(.brand-heading, .brand-sub, .filter-bar, .quick-pills),
   body:not(.landing-mode) #installAppBtn {
     display: none;
   }
@@ -1407,7 +1434,7 @@ body:has(.modal-backdrop:not(.hidden)) {
   color: var(--navy);
 }
 
-.ops-form input {
+.ops-form input:not([type="checkbox"]) {
   width: 100%;
   padding: 10px 12px;
   border: 1px solid var(--border-strong);

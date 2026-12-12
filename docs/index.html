@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="./styles.css?v=29">
+  <link rel="stylesheet" href="./styles.css?v=31">
 </head>
 <body class="landing-mode">
   <div class="app-shell">
@@ -38,7 +38,10 @@
             <span>Install App</span>
           </button>
         </div>
-        <h1 class="brand-title">Conference Directory & Schedule</h1>
+        <div class="brand-heading">
+          <h1 class="brand-title">M3PM 2026</h1>
+          <p class="brand-kicker">Conference Directory &amp; Schedule</p>
+        </div>
         <p class="brand-sub">IIT Kharagpur | 17 to 20 December 2026</p>
       </div>
 
@@ -192,6 +195,12 @@
           <label class="field-label" for="opsPinInput">Common Password</label>
           <input id="opsPinInput" type="password" inputmode="text" autocomplete="current-password" placeholder="Enter common team password" required>
 
+          <label class="remember-ops-label">
+            <input id="rememberOpsInput" type="checkbox" aria-describedby="rememberOpsHelp">
+            <span>Keep me signed in</span>
+          </label>
+          <p class="muted-text remember-ops-help" id="rememberOpsHelp">Stay signed in on this device for 7 days. Use this on a device you trust.</p>
+
           <details class="advanced-box">
             <summary>Backend Endpoint (Optional Override)</summary>
             <label class="field-label" for="appsUrlInput">Google Apps Script Web App URL</label>
@@ -278,6 +287,7 @@
               </select>
               <button type="submit" class="primary-btn" id="alertSessionAdd" disabled>Add</button>
             </form>
+            <p class="muted-text" id="pushSelectionStatus" role="status" hidden></p>
             <div id="selectedAlertsList"></div>
           </section>
 
@@ -356,7 +366,9 @@
     </button>
   </div>
 
-  <script src="./config.js"></script>
-  <script src="./app.js?v=29"></script>
+  <script src="./config.js?v=30"></script>
+  <script src="./reminder-schedule.js?v=30"></script>
+  <script src="./web-push.js?v=30"></script>
+  <script src="./app.js?v=31"></script>
 </body>
 </html>

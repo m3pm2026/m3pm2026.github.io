@@ -1,0 +1,151 @@
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createECDH, createHmac, createHash, randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+import { createPushSender } from './server.mjs';
+
+const tracks = JSON.parse(readFileSync(new URL('../docs/data/parallel_tracks.json', import.meta.url), 'utf8'));
+const snapshot = JSON.parse(readFileSync(new URL('../docs/data/public_snapshot.json', import.meta.url), 'utf8'));
+
+test('sender delivers exact track reminders, separates organizer notices, and deduplicates', async (t) => {
+  const slots = snapshot.schedule.filter((s) => s.slot_id === 'S004');
+  const start = Date.parse('2026-12-17T' + slots[0].start_time + ':00+05:30');
+  let now = start - 15 * 60_000;
+  const directory = { schedule: slots, broadcasts: [] };
+  const sent = [], expired = [];
+  const key = createECDH('prime256v1').generateKeys().toString('base64url');
+  function device(number, organizer = false, hostname = 'fcm.googleapis.com') {
+    const endpoint = 'https://' + hostname + '/fcm/send/device-' + number;
+    return {
+      endpoint, token_hash: String(number).repeat(64),
+      subscription: {endpoint, keys:{p256dh:key,auth:Buffer.alloc(16,number).toString('base64url')}},
+      prefs: {allSessions:false,selectedSlots:['S004::Track 2']},
+      created_at: now, organizer_until: organizer ? now + 60 * 60_000 : 0
+    };
+  }
+  const organizer = device(1, true), attendee = device(2);
+  const devices = [organizer, attendee, device(3, false, 'fcm.googleapis.com.example.org'), device(4)];
+  const sender = createPushSender({
+    database: ':memory:', clock: () => now,
+    loadSources: async () => ({ directory, tracks, devices }),
+    pruneDevices: async (invalid) => expired.push(...invalid),
+    sendPush: async (subscriber, message, options) => {
+      if (subscriber.endpoint.endsWith('device-4')) throw Object.assign(new Error('Expired'), {statusCode:410});
+      sent.push({ endpoint: subscriber.endpoint, ...JSON.parse(message), options });
+    }
+  });
+  t.after(sender.close);
+
+  now = start - 5 * 60_000;
+  const fresh = new Date(now - 60_000).toISOString();
+  directory.broadcasts.push(
+    {broadcast_id:'B-public', audience:'all', timestamp_utc:fresh, title:'Welcome', message:'Public update'},
+    {broadcast_id:'B-private', audience:'organizers', timestamp_utc:fresh, title:'Private title', message:'Private contents'}
+  );
+  assert.equal(await sender.tick(), true);
+  assert.equal(sent.length, 5);
+  assert.equal(expired.length, 2);
+  const privateMessage = sent.find((item) => item.title.includes('Organizer announcement'));
+  assert.match(privateMessage.endpoint, /device-1$/);
+  assert.doesNotMatch(JSON.stringify(sent), /Private title|Private contents/);
+  const reminders = sent.filter((item) => item.view === 'reminders');
+  assert.equal(reminders.length, 2);
+  assert.ok(reminders.every((item) => item.body === 'Keynote (Track 2) at Maitreyi Auditorium'));
+  assert.ok(reminders.every((item) => item.options.TTL === 300));
+
+  devices.splice(2,2);
+  await sender.tick();
+  assert.equal(sent.length, 5);
+  organizer.organizer_until = 0;
+  devices.pop();
+  now += 60_000;
+  directory.broadcasts.push(
+    {broadcast_id:'B-later-private', audience:'organizers', timestamp_utc:new Date(now).toISOString(), title:'Private again'},
+    {broadcast_id:'B-later-public', audience:'all', timestamp_utc:new Date(now).toISOString(), title:'Public again'}
+  );
+  await sender.tick();
+  assert.equal(sent.length, 6);
+  assert.match(sent.at(-1).title, /Public again/);
+  assert.match(sent.at(-1).endpoint, /device-1$/);
+});
+
+test('the worker displays a push with no client page and opens Alerts on click', async () => {
+  const handlers = {};
+  const shown = [];
+  const opened = [];
+  const self = { registration:{showNotification:async (...args)=>shown.push(args)}, addEventListener:(name, fn)=>handlers[name]=fn };
+  const clients = { matchAll:async()=>[], openWindow:async (url)=>opened.push(url) };
+  vm.runInNewContext(readFileSync(new URL('../docs/sw.js', import.meta.url),'utf8'), { self, clients });
+  let completion;
+  const waitUntil = (promise) => { completion = promise; };
+  handlers.push({waitUntil, data:{json:()=>({title:'M3PM', body:'Update', tag:'test', view:'announcements'})}});
+  await completion;
+  assert.equal(shown[0][0], 'M3PM');
+  assert.equal(shown[0][1].data.view, 'announcements');
+  handlers.notificationclick({waitUntil, notification:{data:shown[0][1].data, close(){}}});
+  await completion;
+  assert.equal(opened[0], './?alert=announcements');
+});
+
+
+
+test('Apps Script enrolls private devices, binds organizer access to their token, and honors opt-out', () => {
+  const secret = 'same test shared secret passed to the sender';
+  const properties = {WEB_PUSH_SHARED_SECRET: secret};
+  const propertyStore = {
+    getProperty:key=>properties[key]??null, getProperties:()=>({...properties}),
+    setProperty:(key,value)=>{properties[key]=value;}, setProperties:updates=>Object.assign(properties,updates),
+    deleteProperty:key=>{delete properties[key];}
+  };
+  const ctx = vm.createContext({
+    PropertiesService:{getScriptProperties:()=>propertyStore},
+    LockService:{getScriptLock:()=>({tryLock:()=>true,releaseLock(){}})},
+    Utilities:{
+      Charset:{UTF_8:'utf-8'}, DigestAlgorithm:{SHA_256:'sha256'}, getUuid:randomUUID,
+      computeHmacSha256Signature:(text, secret)=>[...createHmac('sha256',secret).update(text).digest()],
+      computeDigest:(algorithm,text)=>[...createHash(algorithm).update(text).digest()],
+      newBlob:text=>({getBytes:()=>Buffer.from(text)})
+    },
+    SpreadsheetApp:{getActiveSpreadsheet:()=>({getSheetByName:name=>name})}
+  });
+  vm.runInContext(readFileSync(new URL('../apps_script/Code.gs',import.meta.url),'utf8'),ctx);
+  Object.assign(ctx,{
+    verifyOpsAuth_:body=>({ok:body.pin === 'test-pin',email:body.email}),
+    isAuthorizedEmail_:email=>email === 'organizer@example.org',
+    readObjects_:()=>[{slot_id:'S004',paper_ids:'paper-a,paper-b'}],
+    readBroadcasts_:()=>[
+      {audience:'all', title:'Public title', sender_email:'test@example.org'},
+      {audience:'organizers', title:'Private title', message:'Private body', sender_email:'test@example.org'}
+    ]
+  });
+
+  const call = (action, body) => ctx.handleWebPush_(action,body);
+  assert.equal(call('web_push_feed',{secret:'wrong'}).ok,false);
+  const token = 'a'.repeat(64), other = 'b'.repeat(64);
+  assert.equal(call('web_push_grant',{pin:'test-pin',email:'unknown@example.org',device_token:token}).ok,false);
+  const grant = call('web_push_grant',{pin:'test-pin',email:'organizer@example.org',device_token:token});
+
+  const enrollment = {
+    token, grant, selectedSlots:['S004::Track 2'],
+    subscription:{endpoint:'https://fcm.googleapis.com/fcm/send/test-a',
+      keys:{p256dh:createECDH('prime256v1').generateKeys().toString('base64url'),auth:Buffer.alloc(16).toString('base64url')}}
+  };
+  assert.equal(call('web_push_subscribe',enrollment).organizerUntil,grant.expires);
+  assert.equal(call('web_push_subscribe',{...enrollment,token:other}).error,'SUBSCRIPTION_IN_USE');
+  const otherEnrollment = {...enrollment,token:other,subscription:{...enrollment.subscription,endpoint:'https://fcm.googleapis.com/fcm/send/test-b'}};
+  assert.equal(call('web_push_subscribe',otherEnrollment).organizerUntil,0);
+  const feed = call('web_push_feed',{secret});
+  assert.equal(feed.devices.length,2);
+  assert.ok(!('devices' in call('web_push_feed',{secret,device_revision:feed.revision})));
+  assert.match(JSON.stringify(feed),/Public title/);
+  assert.doesNotMatch(JSON.stringify(feed),/Private title|Private body|test@example.org/);
+  assert.equal(call('web_push_subscribe',{...enrollment,grant:null}).organizerUntil,0);
+  assert.equal(call('web_push_unsubscribe',{token}).ok,true);
+  const remaining = call('web_push_feed',{secret});
+  assert.equal(remaining.devices.length,1);
+  assert.notEqual(remaining.revision,feed.revision);
+  assert.equal(call('web_push_prune',{secret,devices:remaining.devices}).ok,true);
+  assert.equal(call('web_push_feed',{secret}).devices.length,0);
+});
