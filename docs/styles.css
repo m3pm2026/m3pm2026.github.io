@@ -1173,3 +1173,96 @@ body.landing-mode .app-footer {
   padding: 3px 8px;
   border-radius: 6px;
 }
+
+/* Session Alerts, Bell Buttons & Toast */
+.alerts-chip .alerts-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  display: inline-block;
+}
+
+.alerts-chip.is-active {
+  border-color: #d97706;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.alerts-chip.is-active .alerts-dot {
+  background: #16a34a;
+}
+
+.icon-action.act-bell {
+  background: #ffffff;
+  border-color: var(--border-strong);
+  color: var(--subtle);
+}
+
+.icon-action.act-bell:hover {
+  border-color: #d97706;
+  color: #b45309;
+  background: #fffbeb;
+}
+
+.icon-action.act-bell.is-selected {
+  background: #d97706;
+  border-color: #d97706;
+  color: #ffffff;
+}
+
+.alert-toggle-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #f8fafc;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.alert-toggle-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--navy);
+  flex-shrink: 0;
+}
+
+.alerts-actions-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toast-banner {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 70;
+  width: min(92vw, 520px);
+  background: var(--navy-deep);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 11px 14px;
+  box-shadow: 0 16px 36px rgba(9, 27, 45, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.86rem;
+}
+
+.toast-banner .icon-btn {
+  color: #cbd5e1;
+  min-width: 30px;
+  min-height: 30px;
+}
+
+.toast-banner .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}

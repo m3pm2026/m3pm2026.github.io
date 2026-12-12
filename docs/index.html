@@ -18,6 +18,13 @@
       <div class="brand-row" id="brandRow">
         <div class="brand-top-actions">
           <div class="brand-badge">M3PM 2026</div>
+          <button type="button" class="install-chip alerts-chip" id="alertsBtn" title="Session alerts (5 min before start)">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Alerts</span>
+            <span class="alerts-dot" id="alertsStatusDot" aria-hidden="true"></span>
+          </button>
           <button type="button" class="install-chip" id="installAppBtn" title="Install M3PM 2026 App on your device">
             <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
               <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -188,6 +195,67 @@
         </ul>
       </div>
     </div>
+  </div>
+
+  <!-- Session Alerts & Reminders Modal -->
+  <div class="modal-backdrop hidden" id="alertsModal" role="dialog" aria-modal="true" aria-labelledby="alertsModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-eyebrow">5-Minute Session Reminders</div>
+          <h2 class="modal-title" id="alertsModalTitle">Conference Alerts</h2>
+        </div>
+        <button type="button" class="icon-btn" id="closeAlertsBtn" aria-label="Close session alerts dialog">
+          <svg viewBox="0 0 24 24" width="20" height="20">
+            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <label class="alert-toggle-row">
+          <input type="checkbox" id="alertEnabledToggle">
+          <div>
+            <strong>Enable live browser alerts (5 min before)</strong>
+            <div class="muted-text" style="margin:0;">Requests browser notification permission to alert 5 minutes before sessions start while the app is open or active in background.</div>
+          </div>
+        </label>
+
+        <label class="alert-toggle-row">
+          <input type="checkbox" id="alertAllToggle" checked>
+          <div>
+            <strong>Notify 5 min before every conference session</strong>
+            <div class="muted-text" style="margin:0;">Covers all plenary lectures, parallel keynotes, contributed talks, workshops, posters, and ceremonies across Days 1 to 4.</div>
+          </div>
+        </label>
+
+        <p class="muted-text" id="alertsPermStatus" style="margin: 10px 0 12px;"></p>
+
+        <div class="alerts-actions-grid">
+          <button type="button" class="contact-btn" id="testAlertBtn">Send Test Alert</button>
+          <button type="button" class="contact-btn primary" id="exportAllIcsBtn">Add All Sessions to Calendar (.ics)</button>
+          <button type="button" class="contact-btn" id="exportSelectedIcsBtn">Add Selected to Calendar (.ics)</button>
+        </div>
+        <p class="muted-text" style="margin-top:8px;">
+          Tip: Exporting to your phone Calendar guarantees lock-screen 5-minute alarms on Android and iPhone even when the browser is closed.
+        </p>
+
+        <div class="detail-block" style="margin-top:16px; margin-bottom:0;">
+          <h4>Your Selected Sessions (<span id="selectedAlertsCount">0</span>)</h4>
+          <p class="muted-text" style="margin-bottom:8px;">Tap the bell icon on any plenary or contributed session card to bookmark it here.</p>
+          <div id="selectedAlertsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast Banner -->
+  <div class="toast-banner hidden" id="toastBanner" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button type="button" class="icon-btn" id="closeToastBtn" aria-label="Dismiss notification">
+      <svg viewBox="0 0 24 24" width="16" height="16">
+        <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
   </div>
 
   <script src="./config.js"></script>

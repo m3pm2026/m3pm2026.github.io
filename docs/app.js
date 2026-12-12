@@ -5,8 +5,16 @@
   const CACHE_OPS_KEY = "m3pm_2026_ops_session_v3";
   const CUSTOM_URL_KEY = "m3pm_2026_apps_url_override";
   const LAST_EMAIL_KEY = "m3pm_2026_last_login_email";
+  const ALERTS_PREFS_KEY = "m3pm_2026_alerts_prefs_v1";
+  const FIRED_ALERTS_KEY = "m3pm_2026_fired_alerts_v1";
   const ENRICHMENT_URL = "./data/profiles_enrichment.json";
   const ORGANIZING_CATS = ["Chief Patron", "Convener", "Co-Convener", "Secretary", "Treasurer"];
+  const DAY_DATE_MAP = {
+    day1: "2026-12-17",
+    day2: "2026-12-18",
+    day3: "2026-12-19",
+    day4: "2026-12-20"
+  };
 
   const SVG = {
     phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -17,7 +25,9 @@
     scholar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12v5c3 3 9 3 12 0v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     checkCircle: '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     xCircle: '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>',
-    mapPin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
+    mapPin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    bell: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    bellFilled: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.73 21a2 2 0 0 1-3.46 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
   };
 
   const DEFAULT_VENUE_MAPS = {
@@ -40,6 +50,7 @@
     mode: "public",
     loggedInEmail: "",
     deferredInstallPrompt: null,
+    toastTimer: null,
     query: "",
     activeTab: "all",
     activeFilter: null,
@@ -51,6 +62,21 @@
     clearBtn: document.getElementById("clearBtn"),
     quickPills: document.getElementById("quickPills"),
     participantsPill: document.getElementById("participantsPill"),
+    alertsBtn: document.getElementById("alertsBtn"),
+    alertsStatusDot: document.getElementById("alertsStatusDot"),
+    alertsModal: document.getElementById("alertsModal"),
+    closeAlertsBtn: document.getElementById("closeAlertsBtn"),
+    alertEnabledToggle: document.getElementById("alertEnabledToggle"),
+    alertAllToggle: document.getElementById("alertAllToggle"),
+    alertsPermStatus: document.getElementById("alertsPermStatus"),
+    testAlertBtn: document.getElementById("testAlertBtn"),
+    exportAllIcsBtn: document.getElementById("exportAllIcsBtn"),
+    exportSelectedIcsBtn: document.getElementById("exportSelectedIcsBtn"),
+    selectedAlertsCount: document.getElementById("selectedAlertsCount"),
+    selectedAlertsList: document.getElementById("selectedAlertsList"),
+    toastBanner: document.getElementById("toastBanner"),
+    toastText: document.getElementById("toastText"),
+    closeToastBtn: document.getElementById("closeToastBtn"),
     installAppBtn: document.getElementById("installAppBtn"),
     installModal: document.getElementById("installModal"),
     closeInstallBtn: document.getElementById("closeInstallBtn"),
@@ -665,6 +691,7 @@
   function renderScheduleCard(s) {
     const papers = (s.paper_ids || []).slice(0, 6);
     const extraCount = Math.max(0, (s.paper_ids || []).length - 6);
+    const selected = isSlotAlertSelected(s.slot_id);
     return `
       <article class="card schedule-card ${dayThemeClass(s.day_key)}" data-kind="schedule" data-id="${esc(s.slot_id)}">
         <div class="card-top">
@@ -672,7 +699,12 @@
             <h3 class="card-title">${esc(s.session_title)}</h3>
             <p class="card-sub">${esc(s.day_label)} (${esc(s.date)}) | ${esc(s.venue_full)}</p>
           </div>
-          <span class="badge cat-time">${esc(s.start_time)}${s.end_time ? " - " + esc(s.end_time) : ""}</span>
+          <div class="card-top-meta">
+            <button type="button" class="icon-action act-bell${selected ? " is-selected" : ""}" data-toggle-alert="${esc(s.slot_id)}" onclick="event.stopPropagation()" title="${selected ? "Remove 5-min session alert" : "Notify me 5 min before this session"}" aria-label="${selected ? "Remove alert for " + esc(s.session_title) : "Enable alert for " + esc(s.session_title)}">
+              ${selected ? SVG.bellFilled : SVG.bell}
+            </button>
+            <span class="badge cat-time">${esc(s.start_time)}${s.end_time ? " - " + esc(s.end_time) : ""}</span>
+          </div>
         </div>
         <div class="badge-row">
           <span class="badge">${esc(s.format)}</span>
@@ -1089,6 +1121,7 @@
     els.detailTitle.textContent = s.session_title;
 
     const schedMap = getScheduleVenueMapLink(s);
+    const slotAlertOn = isSlotAlertSelected(s.slot_id);
     els.detailBody.innerHTML = `
       <div class="detail-block">
         <h4>Venue & Format</h4>
@@ -1098,6 +1131,9 @@
             ${SVG.mapPin}
             <span>${esc(schedMap.label)}</span>
           </a>
+          <button type="button" class="icon-action act-bell${slotAlertOn ? " is-selected" : ""}" data-toggle-alert="${esc(s.slot_id)}" title="${slotAlertOn ? "Remove 5-min session alert" : "Notify me 5 min before this session"}" aria-label="Toggle 5-minute alert for this session">
+            ${slotAlertOn ? SVG.bellFilled : SVG.bell}
+          </button>
         </div>
       </div>
 
@@ -1408,13 +1444,379 @@
       });
     }
 
+    // Session Alerts & 5-minute notification bindings
+    if (els.alertsBtn) {
+      els.alertsBtn.addEventListener("click", () => {
+        renderAlertsModal();
+        els.alertsModal.classList.remove("hidden");
+      });
+    }
+    if (els.closeAlertsBtn) {
+      els.closeAlertsBtn.addEventListener("click", () => els.alertsModal.classList.add("hidden"));
+    }
+    if (els.alertsModal) {
+      els.alertsModal.addEventListener("click", (e) => {
+        if (e.target === els.alertsModal) els.alertsModal.classList.add("hidden");
+      });
+    }
+    if (els.alertEnabledToggle) {
+      els.alertEnabledToggle.addEventListener("change", async () => {
+        const prefs = getAlertsPrefs();
+        if (els.alertEnabledToggle.checked) {
+          if ("Notification" in window && Notification.permission === "default") {
+            try {
+              const perm = await Notification.requestPermission();
+              if (perm === "denied") {
+                els.alertEnabledToggle.checked = false;
+                prefs.enabled = false;
+                saveAlertsPrefs(prefs);
+                renderAlertsModal();
+                showToast("Browser notifications blocked. Use Add to Calendar (.ics) for guaranteed phone alarms.");
+                return;
+              }
+            } catch (_) {}
+          } else if ("Notification" in window && Notification.permission === "denied") {
+            els.alertEnabledToggle.checked = false;
+            prefs.enabled = false;
+            saveAlertsPrefs(prefs);
+            renderAlertsModal();
+            showToast("Browser notifications are blocked in settings. Use Calendar (.ics) export instead.");
+            return;
+          }
+          prefs.enabled = true;
+          saveAlertsPrefs(prefs);
+          renderAlertsModal();
+          checkUpcomingAlerts();
+          showToast("Live 5-minute session alerts enabled.");
+        } else {
+          prefs.enabled = false;
+          saveAlertsPrefs(prefs);
+          renderAlertsModal();
+          showToast("Live browser alerts paused.");
+        }
+      });
+    }
+    if (els.alertAllToggle) {
+      els.alertAllToggle.addEventListener("change", () => {
+        const prefs = getAlertsPrefs();
+        prefs.allSessions = Boolean(els.alertAllToggle.checked);
+        saveAlertsPrefs(prefs);
+        renderAlertsModal();
+        checkUpcomingAlerts();
+      });
+    }
+    if (els.testAlertBtn) {
+      els.testAlertBtn.addEventListener("click", async () => {
+        if ("Notification" in window && Notification.permission === "default") {
+          try { await Notification.requestPermission(); } catch (_) {}
+        }
+        await dispatchSessionNotification(
+          "M3PM 2026 | Starts in 5 min",
+          "Plenary Lecture at Kalidas Auditorium (Test Alert)",
+          "test-alert-" + Date.now()
+        );
+        renderAlertsModal();
+      });
+    }
+    if (els.exportAllIcsBtn) {
+      els.exportAllIcsBtn.addEventListener("click", () => {
+        const slots = (state.data && state.data.schedule) || [];
+        downloadCalendarIcs(slots, "M3PM_2026_All_Sessions_Alerts.ics");
+      });
+    }
+    if (els.exportSelectedIcsBtn) {
+      els.exportSelectedIcsBtn.addEventListener("click", () => {
+        const prefs = getAlertsPrefs();
+        const slots = ((state.data && state.data.schedule) || []).filter((s) => prefs.selectedSlots.includes(s.slot_id));
+        if (!slots.length) {
+          showToast("Tap the bell icon on any session first to select it.");
+          return;
+        }
+        downloadCalendarIcs(slots, "M3PM_2026_Selected_Sessions.ics");
+      });
+    }
+    if (els.selectedAlertsList) {
+      els.selectedAlertsList.addEventListener("click", (e) => {
+        if (e.target.closest("[data-toggle-alert]")) return;
+        const card = e.target.closest("[data-open-slot]");
+        if (card) {
+          els.alertsModal.classList.add("hidden");
+          openScheduleDetail(card.dataset.openSlot);
+        }
+      });
+    }
+    if (els.closeToastBtn) {
+      els.closeToastBtn.addEventListener("click", () => els.toastBanner.classList.add("hidden"));
+    }
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-toggle-alert]");
+      if (!btn) return;
+      e.stopPropagation();
+      toggleSlotAlert(btn.dataset.toggleAlert);
+    });
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         els.detailModal.classList.add("hidden");
         els.opsModal.classList.add("hidden");
         if (els.installModal) els.installModal.classList.add("hidden");
+        if (els.alertsModal) els.alertsModal.classList.add("hidden");
       }
     });
+  }
+
+  function getAlertsPrefs() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(ALERTS_PREFS_KEY) || "{}");
+      return {
+        enabled: Boolean(parsed.enabled),
+        allSessions: parsed.allSessions !== undefined ? Boolean(parsed.allSessions) : true,
+        selectedSlots: Array.isArray(parsed.selectedSlots) ? parsed.selectedSlots : []
+      };
+    } catch (_) {
+      return { enabled: false, allSessions: true, selectedSlots: [] };
+    }
+  }
+
+  function saveAlertsPrefs(prefs) {
+    localStorage.setItem(ALERTS_PREFS_KEY, JSON.stringify(prefs));
+    updateAlertsButtonUI();
+  }
+
+  function isSlotAlertSelected(slotId) {
+    return getAlertsPrefs().selectedSlots.includes(slotId);
+  }
+
+  function toggleSlotAlert(slotId) {
+    const prefs = getAlertsPrefs();
+    const idx = prefs.selectedSlots.indexOf(slotId);
+    let added = false;
+    if (idx === -1) {
+      prefs.selectedSlots.push(slotId);
+      added = true;
+    } else {
+      prefs.selectedSlots.splice(idx, 1);
+    }
+    saveAlertsPrefs(prefs);
+    render();
+    if (!els.alertsModal.classList.contains("hidden")) {
+      renderAlertsModal();
+    }
+    const openDetailTitle = els.detailTitle && !els.detailModal.classList.contains("hidden");
+    if (openDetailTitle) {
+      document.querySelectorAll(`#detailBody [data-toggle-alert="${slotId}"]`).forEach((b) => {
+        b.classList.toggle("is-selected", added);
+        b.innerHTML = added ? SVG.bellFilled : SVG.bell;
+      });
+    }
+    showToast(added ? "Session added to your 5-minute alerts." : "Removed from selected session alerts.");
+  }
+
+  function updateAlertsButtonUI() {
+    if (!els.alertsBtn) return;
+    const prefs = getAlertsPrefs();
+    const count = prefs.selectedSlots.length;
+    els.alertsBtn.classList.toggle("is-active", prefs.enabled || count > 0);
+    const labelSpan = els.alertsBtn.querySelector("span:not(.alerts-dot)");
+    if (labelSpan) {
+      labelSpan.textContent = count > 0 ? `Alerts (${count})` : "Alerts";
+    }
+  }
+
+  function renderAlertsModal() {
+    const prefs = getAlertsPrefs();
+    if (els.alertEnabledToggle) els.alertEnabledToggle.checked = prefs.enabled;
+    if (els.alertAllToggle) els.alertAllToggle.checked = prefs.allSessions;
+    if (els.selectedAlertsCount) els.selectedAlertsCount.textContent = String(prefs.selectedSlots.length);
+
+    if (els.alertsPermStatus) {
+      if (!("Notification" in window)) {
+        els.alertsPermStatus.textContent = "Browser notifications are unsupported on this browser; use Calendar (.ics) export below for 5-min phone alarms.";
+      } else {
+        els.alertsPermStatus.textContent = `Notification permission: ${Notification.permission} | Mode: ${prefs.enabled ? (prefs.allSessions ? "All sessions + selected" : "Selected sessions only") : "Paused (tap toggle above to enable)"}`;
+      }
+    }
+
+    if (els.selectedAlertsList) {
+      const slots = (state.data && state.data.schedule) || [];
+      const selected = slots.filter((s) => prefs.selectedSlots.includes(s.slot_id));
+      if (!selected.length) {
+        els.selectedAlertsList.innerHTML = `<p class="muted-text" style="margin:0;">No individual sessions selected yet.</p>`;
+      } else {
+        els.selectedAlertsList.innerHTML = selected.map((s) => `
+          <div class="mini-link-card" data-open-slot="${esc(s.slot_id)}">
+            <div class="mini-person-row">
+              <div>
+                <strong>${esc(s.day_label)} | ${esc(s.start_time)}${s.end_time ? " - " + esc(s.end_time) : ""}</strong>
+                <div>${esc(s.session_title)}</div>
+                <div class="muted-text" style="margin:0;">${esc(s.venue_full)}</div>
+              </div>
+              <button type="button" class="icon-action act-bell is-selected" data-toggle-alert="${esc(s.slot_id)}" title="Remove alert">${SVG.bellFilled}</button>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+  }
+
+  function showToast(msg) {
+    if (!els.toastBanner || !els.toastText) return;
+    els.toastText.textContent = msg;
+    els.toastBanner.classList.remove("hidden");
+    if (state.toastTimer) clearTimeout(state.toastTimer);
+    state.toastTimer = setTimeout(() => {
+      els.toastBanner.classList.add("hidden");
+    }, 5500);
+  }
+
+  function parseSessionWindow(s) {
+    const dateStr = DAY_DATE_MAP[s.day_key];
+    const mStart = String(s.start_time || "").match(/^(\d{1,2}):(\d{2})$/);
+    if (!dateStr || !mStart) return null;
+    const hh = mStart[1].padStart(2, "0");
+    const mm = mStart[2];
+    const startMs = Date.parse(`${dateStr}T${hh}:${mm}:00+05:30`);
+    if (Number.isNaN(startMs)) return null;
+
+    let endMs = startMs + 90 * 60 * 1000;
+    const mEnd = String(s.end_time || "").match(/^(\d{1,2}):(\d{2})$/);
+    if (mEnd) {
+      const eh = mEnd[1].padStart(2, "0");
+      const em = mEnd[2];
+      const parsedEnd = Date.parse(`${dateStr}T${eh}:${em}:00+05:30`);
+      if (!Number.isNaN(parsedEnd) && parsedEnd > startMs) {
+        endMs = parsedEnd;
+      }
+    }
+    return { startMs, endMs };
+  }
+
+  async function dispatchSessionNotification(title, body, tag) {
+    showToast(`${title}: ${body}`);
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    try {
+      if ("serviceWorker" in navigator) {
+        const reg = await navigator.serviceWorker.ready;
+        if (reg && reg.showNotification) {
+          await reg.showNotification(title, {
+            body,
+            icon: "./icons/icon-192.png",
+            badge: "./icons/icon-192.png",
+            tag: tag || "m3pm-2026-alert",
+            renotify: true
+          });
+          return;
+        }
+      }
+      new Notification(title, { body, icon: "./icons/icon-192.png", tag });
+    } catch (_) {}
+  }
+
+  function checkUpcomingAlerts() {
+    const prefs = getAlertsPrefs();
+    if (!prefs.enabled || !state.data || !Array.isArray(state.data.schedule)) return;
+
+    let fired = {};
+    try { fired = JSON.parse(localStorage.getItem(FIRED_ALERTS_KEY) || "{}"); } catch (_) {}
+
+    const now = Date.now();
+    const fiveMinMs = 5 * 60 * 1000;
+    let changed = false;
+
+    state.data.schedule.forEach((s) => {
+      const isSelected = prefs.selectedSlots.includes(s.slot_id);
+      if (!prefs.allSessions && !isSelected) return;
+      const win = parseSessionWindow(s);
+      if (!win) return;
+      const diff = win.startMs - now;
+      if (diff > 0 && diff <= fiveMinMs) {
+        const fireKey = `${s.slot_id}:${win.startMs}`;
+        if (!fired[fireKey]) {
+          fired[fireKey] = now;
+          changed = true;
+          const minsLeft = Math.max(1, Math.ceil(diff / 60000));
+          const prefix = isSelected ? "Selected Session" : s.format;
+          dispatchSessionNotification(
+            `M3PM 2026 | Starts in ${minsLeft} min`,
+            `${prefix}: ${s.session_title} at ${s.venue_full}`,
+            fireKey
+          );
+        }
+      }
+    });
+
+    if (changed) {
+      localStorage.setItem(FIRED_ALERTS_KEY, JSON.stringify(fired));
+    }
+  }
+
+  function toIcsUtc(ms) {
+    const d = new Date(ms);
+    const pad = (n) => String(n).padStart(2, "0");
+    return (
+      d.getUTCFullYear() +
+      pad(d.getUTCMonth() + 1) +
+      pad(d.getUTCDate()) + "T" +
+      pad(d.getUTCHours()) +
+      pad(d.getUTCMinutes()) +
+      pad(d.getUTCSeconds()) + "Z"
+    );
+  }
+
+  function escapeIcsText(str) {
+    return String(str || "")
+      .replace(/\\/g, "\\\\")
+      .replace(/;/g, "\\;")
+      .replace(/,/g, "\\,")
+      .replace(/\r?\n/g, "\\n");
+  }
+
+  function buildIcsContent(slots) {
+    const nowStamp = toIcsUtc(Date.now());
+    const lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//M3PM 2026//Conference Directory//EN",
+      "CALSCALE:GREGORIAN",
+      "X-WR-CALNAME:M3PM 2026 Schedule"
+    ];
+    slots.forEach((s) => {
+      const win = parseSessionWindow(s);
+      if (!win) return;
+      lines.push(
+        "BEGIN:VEVENT",
+        `UID:${s.slot_id}@m3pm2026.github.io`,
+        `DTSTAMP:${nowStamp}`,
+        `DTSTART:${toIcsUtc(win.startMs)}`,
+        `DTEND:${toIcsUtc(win.endMs)}`,
+        `SUMMARY:${escapeIcsText(`M3PM 2026: ${s.session_title} (${s.format})`)}`,
+        `LOCATION:${escapeIcsText(`${s.venue_full}, IIT Kharagpur`)}`,
+        `DESCRIPTION:${escapeIcsText(s.tracks_summary || s.session_title)}`,
+        "BEGIN:VALARM",
+        "ACTION:DISPLAY",
+        `DESCRIPTION:${escapeIcsText(`${s.session_title} starts in 5 minutes at ${s.venue_full}`)}`,
+        "TRIGGER:-PT5M",
+        "END:VALARM",
+        "END:VEVENT"
+      );
+    });
+    lines.push("END:VCALENDAR");
+    return lines.join("\r\n");
+  }
+
+  function downloadCalendarIcs(slots, filename) {
+    const ics = buildIcsContent(slots);
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(`Downloaded ${filename} with 5-minute alarms.`);
   }
 
   function registerServiceWorker() {
@@ -1424,6 +1826,14 @@
   }
 
   bindEvents();
-  loadInitialData().then(render);
+  updateAlertsButtonUI();
+  loadInitialData().then(() => {
+    render();
+    checkUpcomingAlerts();
+  });
+  setInterval(checkUpcomingAlerts, 30000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) checkUpcomingAlerts();
+  });
   registerServiceWorker();
 })();
