@@ -124,8 +124,20 @@
       });
     }
 
+    async function getPhoneTestCode() {
+      if (!active || !(await sync())) return "";
+      const token = getToken();
+      if (!token) return "";
+      const encoder = new TextEncoder();
+      const hash = async (value) => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", encoder.encode(value))),
+        (byte) => byte.toString(16).padStart(2, "0")).join("");
+      const deviceHash = await hash(token);
+      const window = Math.floor(Date.now() / 300_000);
+      return (await hash("m3pm-phone-test:" + deviceHash + ":" + window)).slice(0, 16);
+    }
+
     return { supported, get active() { return active; },
       get organizerUntil() { return synced?.result.organizerUntil || 0; },
-      start, subscribe, finishSubscription, sync, stop };
+      start, subscribe, finishSubscription, sync, stop, getPhoneTestCode };
   };
 })();

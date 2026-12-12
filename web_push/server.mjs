@@ -33,6 +33,26 @@ function validateSubscription(value) {
   return { endpoint: url.href, keys: { p256dh: value.keys.p256dh, auth: value.keys.auth } };
 }
 
+export async function sendPhoneTest({ code, devices, sendPush, now = Date.now() }) {
+  if (typeof code !== 'string' || !/^[a-f0-9]{16}$/.test(code)) throw new Error('Invalid phone test code');
+  const window = Math.floor(now / 300_000);
+  const matched = devices.filter((device) => [window, window - 1].some((interval) =>
+    digest('m3pm-phone-test:' + device.token_hash + ':' + interval).slice(0, 16) === code));
+  if (matched.length !== 1) throw new Error('No unique current subscription matches this test code');
+  const subscription = validateSubscription(matched[0].subscription);
+  const message = {
+    title: 'M3PM 2026 | Phone notification test',
+    body: 'If you saw this while the app was closed, background delivery is working on this phone.',
+    tag: 'm3pm-phone-test',
+    view: 'reminders'
+  };
+  try {
+    await sendPush(subscription, JSON.stringify(message), { TTL: 180, urgency: 'high', timeout: 8_000 });
+  } catch (error) {
+    throw new Error('The push provider did not accept the test' + (error.statusCode ? ' (HTTP ' + error.statusCode + ')' : ''));
+  }
+}
+
 function notificationsFor(device, directory, tracks, now) {
   const items = [];
   for (const broadcast of directory.broadcasts) {
@@ -193,7 +213,16 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   const tracksUrl = new URL(process.env.WEB_PUSH_TRACKS_URL || 'https://m3pm2026.github.io/data/parallel_tracks.json');
   webPush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
   const sources = createSources({ directoryUrl, tracksUrl, sharedSecret: WEB_PUSH_SHARED_SECRET });
-  if (process.argv.includes('--check')) {
+  const phoneTestIndex = process.argv.indexOf('--test-code');
+  if (phoneTestIndex !== -1) {
+    const { devices } = await sources.loadSources(Date.now());
+    await sendPhoneTest({
+      code: process.argv[phoneTestIndex + 1],
+      devices,
+      sendPush: (...args) => webPush.sendNotification(...args)
+    });
+    console.log('Push provider accepted the test for exactly one device');
+  } else if (process.argv.includes('--check')) {
     await sources.loadSources(Date.now());
     console.log('Authenticated Apps Script push feed is available');
   } else {

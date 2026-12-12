@@ -121,6 +121,8 @@
     alertSessionAdd: document.getElementById("alertSessionAdd"),
     alertAllToggle: document.getElementById("alertAllToggle"),
     alertsPermStatus: document.getElementById("alertsPermStatus"),
+    phoneTestCodeBtn: document.getElementById("phoneTestCodeBtn"),
+    phoneTestCodeStatus: document.getElementById("phoneTestCodeStatus"),
     exportAllIcsBtn: document.getElementById("exportAllIcsBtn"),
     exportSelectedIcsBtn: document.getElementById("exportSelectedIcsBtn"),
     calendarDownloadStatus: document.getElementById("calendarDownloadStatus"),
@@ -2246,6 +2248,20 @@
       });
     }
     els.browserNotifyBtn.addEventListener("click", toggleBrowserNotifications);
+    els.phoneTestCodeBtn.addEventListener("click", async () => {
+      els.phoneTestCodeBtn.disabled = true;
+      els.phoneTestCodeStatus.hidden = false;
+      try {
+        const code = await backgroundPush.getPhoneTestCode();
+        els.phoneTestCodeStatus.textContent = code
+          ? "Phone test code: " + code + ". Share it with the conference support contact within 5 minutes."
+          : "The device could not sync. Check your connection and try again.";
+      } catch (_) {
+        els.phoneTestCodeStatus.textContent = "The device could not complete the check. Try again.";
+      } finally {
+        els.phoneTestCodeBtn.disabled = false;
+      }
+    });
     if (els.alertAllToggle) {
       els.alertAllToggle.addEventListener("change", () => {
         const prefs = getAlertsPrefs();
@@ -3029,6 +3045,8 @@
       }
     }
     els.alertsPermStatus.textContent = status;
+    els.phoneTestCodeBtn.hidden = !backgroundPush.active || !browserNotificationsEnabled(prefs);
+    if (els.phoneTestCodeBtn.hidden) els.phoneTestCodeStatus.hidden = true;
 
     els.selectedAlertsList.innerHTML = selected.map((s) => `
       <div class="mini-link-card" data-open-slot="${esc(s.slot_id)}" data-open-reminder="${esc(s.reminder_id || "")}">

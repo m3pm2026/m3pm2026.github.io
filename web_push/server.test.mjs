@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { createECDH, createHmac, createHash, randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
-import { createPushSender } from './server.mjs';
+import { createPushSender, sendPhoneTest } from './server.mjs';
 
 const tracks = JSON.parse(readFileSync(new URL('../docs/data/parallel_tracks.json', import.meta.url), 'utf8'));
 const snapshot = JSON.parse(readFileSync(new URL('../docs/data/public_snapshot.json', import.meta.url), 'utf8'));
@@ -148,4 +148,25 @@ test('Apps Script enrolls private devices, binds organizer access to their token
   assert.notEqual(remaining.revision,feed.revision);
   assert.equal(call('web_push_prune',{secret,devices:remaining.devices}).ok,true);
   assert.equal(call('web_push_feed',{secret}).devices.length,0);
+});
+
+test('phone test picks exactly one subscription and refuses unmatched or ambiguous codes', async () => {
+  const now = 300_000 * 20;
+  const key = createECDH('prime256v1').generateKeys().toString('base64url');
+  const devices = ['a', 'b'].map((letter) => ({
+    token_hash: letter.repeat(64),
+    subscription: {
+      endpoint: 'https://fcm.googleapis.com/fcm/send/' + letter,
+      keys: { p256dh: key, auth: Buffer.alloc(16).toString('base64url') }
+    }
+  }));
+  const sent = [];
+  const sendPush = async (subscription, payload) => sent.push({ endpoint: subscription.endpoint, ...JSON.parse(payload) });
+  const code = createHash('sha256').update('m3pm-phone-test:' + devices[1].token_hash + ':19').digest('hex').slice(0, 16);
+  await sendPhoneTest({ code, devices, sendPush, now });
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].endpoint, devices[1].subscription.endpoint);
+  await assert.rejects(sendPhoneTest({ code, devices, sendPush, now: now + 300_000 }), /No unique/);
+  await assert.rejects(sendPhoneTest({ code, devices: [...devices, devices[1]], sendPush, now }), /No unique/);
+  assert.equal(sent.length, 1);
 });
