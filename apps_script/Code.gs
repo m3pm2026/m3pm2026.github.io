@@ -15,6 +15,143 @@ function setOpsPin() {
   PropertiesService.getScriptProperties().setProperty("VOLUNTEER_OPS_PIN", "CHANGE_ME_PIN");
 }
 
+function setupMissingTabs() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  ensureSheetWithHeaders_(ss, "Attendees", [
+    "name", "paper_id", "paper_title", "presentation_type", "registration_status",
+    "department_or_affiliation", "institute", "phone", "email",
+    "linkedin_url", "scholar_url", "photo_url", "public_notes", "ops_notes"
+  ]);
+
+  ensureSheetWithHeaders_(ss, "Roles_Responsibilities", [
+    "person_name", "group_name", "day_or_phase", "responsibility", "notes"
+  ]);
+
+  ensureSheetWithHeaders_(ss, "Broadcasts", [
+    "broadcast_id", "timestamp_utc", "audience", "title", "message",
+    "sender_email", "active"
+  ]);
+
+  ensureSheetWithHeaders_(ss, "Access_Log", [
+    "timestamp_utc", "email"
+  ]);
+
+  var peopleSheet = ss.getSheetByName("People");
+  if (peopleSheet) {
+    ensureColumns_(peopleSheet, [
+      "photo_url", "linkedin_url", "scholar_url", "paper_id", "registration_status", "responsibilities"
+    ]);
+  }
+
+  var venuesSheet = ss.getSheetByName("Venues_Info");
+  if (venuesSheet) {
+    ensureColumns_(venuesSheet, ["coordinates", "map_url"]);
+    var vVals = venuesSheet.getDataRange().getValues();
+    if (vVals.length >= 2) {
+      var vHeaders = vVals[0].map(function (h) { return str_(h).toLowerCase(); });
+      var idCol = vHeaders.indexOf("item_id");
+      var coordCol = vHeaders.indexOf("coordinates");
+      var mapCol = vHeaders.indexOf("map_url");
+      var venueDefaults = {
+        "V001": ["22.3164, 87.3106", "https://www.google.com/maps/search/?api=1&query=Kalidas+Auditorium,+IIT+Kharagpur"],
+        "V002": ["22.3164, 87.3106", "https://www.google.com/maps/search/?api=1&query=Kalidas+Auditorium,+IIT+Kharagpur"],
+        "V003": ["22.3164, 87.3106", "https://www.google.com/maps/search/?api=1&query=Gargi+Auditorium,+IIT+Kharagpur"],
+        "V004": ["22.3164, 87.3106", "https://www.google.com/maps/search/?api=1&query=Maitreyi+Auditorium,+IIT+Kharagpur"],
+        "V005": ["22.3164, 87.3106", "https://www.google.com/maps/search/?api=1&query=Vikramshila,+IIT+Kharagpur"],
+        "V006": ["22.318354, 87.307487", "https://www.google.com/maps/search/?api=1&query=Radhakrishnan+Hall+of+Residence,+IIT+Kharagpur"],
+        "V007": ["22.342222, 87.316778", "https://www.google.com/maps/search/?api=1&query=22.342222,87.316778"],
+        "V008": ["", "https://www.google.com/maps/search/?api=1&query=Wonder+Country+Club+%26+Resort,+Kharagpur"]
+      };
+      if (idCol !== -1) {
+        for (var r = 1; r < vVals.length; r++) {
+          var vid = str_(vVals[r][idCol]).toUpperCase();
+          var def = venueDefaults[vid];
+          if (!def) continue;
+          if (coordCol !== -1 && str_(vVals[r][coordCol]) === "" && def[0]) {
+            venuesSheet.getRange(r + 1, coordCol + 1).setValue(def[0]);
+          }
+          if (mapCol !== -1 && str_(vVals[r][mapCol]) === "" && def[1]) {
+            venuesSheet.getRange(r + 1, mapCol + 1).setValue(def[1]);
+          }
+        }
+      }
+    }
+  }
+
+  var schedSheet = ss.getSheetByName("Schedule");
+  if (schedSheet) {
+    var sVals = schedSheet.getDataRange().getValues();
+    if (sVals.length >= 2) {
+      var sHeaders = sVals[0].map(function (h) { return str_(h).toLowerCase(); });
+      var titleCol = sHeaders.indexOf("session_title");
+      var fmtCol = sHeaders.indexOf("format");
+      var tracksCol = sHeaders.indexOf("tracks_summary");
+      var grpCol = sHeaders.indexOf("linked_volunteer_groups");
+      var ansysBullets = [
+        "- Morning Lectures: Introduction to Ansys Fluent & Discovery, latest Fluent updates, and MSMD battery modeling.",
+        "- Morning Hands-On Workshops: Geometry creation/repair in Discovery, Mixing Tee single-window workflow, and 1P3S battery cell & pack simulations.",
+        "- Afternoon Sessions: Two-way FSI simulation of a hyper-elastic beam and dynamic meshing (store separation using overset approach).",
+        "- Conducted By: Ansys (part of Synopsys) & infinipoint.ai (Shri. Vivek Kumar, connect@infinipoint.ai)."
+      ].join("\n");
+
+      for (var sr = 1; sr < sVals.length; sr++) {
+        var titleStr = titleCol !== -1 ? str_(sVals[sr][titleCol]).toLowerCase() : "";
+        var fmtStr = fmtCol !== -1 ? str_(sVals[sr][fmtCol]).toLowerCase() : "";
+
+        if (grpCol !== -1 && (titleStr.indexOf("inaugur") !== -1 || titleStr.indexOf("plenary") !== -1 || titleStr.indexOf("cultural") !== -1 || fmtStr.indexOf("inaugur") !== -1)) {
+          var existingGroups = splitPipe_(sVals[sr][grpCol]);
+          var filteredGroups = existingGroups.filter(function (g) { return g !== "Guest Hospitality"; });
+          if (filteredGroups.length !== existingGroups.length) {
+            schedSheet.getRange(sr + 1, grpCol + 1).setValue(filteredGroups.join(" | "));
+          }
+        }
+
+        if (tracksCol !== -1 && (titleStr.indexOf("ansys") !== -1 || fmtStr.indexOf("workshop") !== -1)) {
+          var rawTracks = sVals[sr][tracksCol] === null || sVals[sr][tracksCol] === undefined ? "" : String(sVals[sr][tracksCol]);
+          if (rawTracks.indexOf("\n- ") === -1) {
+            schedSheet.getRange(sr + 1, tracksCol + 1).setValue(ansysBullets);
+          }
+        }
+      }
+    }
+  }
+
+  Logger.log("setupMissingTabs completed successfully.");
+}
+
+function ensureSheetWithHeaders_(ss, name, headers) {
+  var sheet = ss.getSheetByName(name);
+  if (!sheet) {
+    sheet = ss.insertSheet(name);
+    sheet.appendRow(headers);
+    sheet.setFrozenRows(1);
+    var hdrRange = sheet.getRange(1, 1, 1, headers.length);
+    hdrRange.setBackground("#0f2942").setFontColor("#ffffff").setFontWeight("bold");
+  }
+  return sheet;
+}
+
+function ensureColumns_(sheet, extraHeaders) {
+  var lastCol = sheet.getLastColumn();
+  if (lastCol < 1) return;
+  var firstRow = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
+  var existing = {};
+  for (var c = 0; c < firstRow.length; c++) {
+    var key = str_(firstRow[c]).toLowerCase();
+    if (key) existing[key] = true;
+  }
+  var nextCol = lastCol + 1;
+  for (var i = 0; i < extraHeaders.length; i++) {
+    var colName = extraHeaders[i];
+    if (!existing[colName.toLowerCase()]) {
+      sheet.getRange(1, nextCol).setValue(colName).setBackground("#0f2942").setFontColor("#ffffff").setFontWeight("bold");
+      existing[colName.toLowerCase()] = true;
+      nextCol += 1;
+    }
+  }
+}
+
 function doGet(e) {
   var payload = buildDirectoryPayload_(false);
   return jsonResponse_(payload);
