@@ -30,7 +30,8 @@
     xCircle: '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>',
     mapPin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
     bell: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    bellFilled: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.73 21a2 2 0 0 1-3.46 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+    bellFilled: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.73 21a2 2 0 0 1-3.46 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    clipboard: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="9" y="3" width="6" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><line x1="9" y1="12" x2="15" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="9" y1="16" x2="13" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
   };
 
   const DEFAULT_VENUE_MAPS = {
@@ -114,6 +115,11 @@
     detailTitle: document.getElementById("detailTitle"),
     detailBody: document.getElementById("detailBody"),
     closeDetailBtn: document.getElementById("closeDetailBtn"),
+    dutiesModal: document.getElementById("dutiesModal"),
+    dutiesEyebrow: document.getElementById("dutiesEyebrow"),
+    dutiesTitle: document.getElementById("dutiesTitle"),
+    dutiesBody: document.getElementById("dutiesBody"),
+    closeDutiesBtn: document.getElementById("closeDutiesBtn"),
     opsModal: document.getElementById("opsModal"),
     opsForm: document.getElementById("opsForm"),
     opsEmailInput: document.getElementById("opsEmailInput"),
@@ -168,6 +174,9 @@
     if (!dataset) return dataset;
     if (!Array.isArray(dataset.broadcasts)) {
       dataset.broadcasts = [];
+    }
+    if (!Array.isArray(dataset.roles_responsibilities)) {
+      dataset.roles_responsibilities = [];
     }
     const map = state.enrichment || {};
     if (Array.isArray(dataset.people)) {
@@ -489,6 +498,32 @@
   function isVolunteer(p) {
     const cats = p.all_categories || [];
     return cats.includes("Volunteer") || cats.includes("Volunteer Leadership");
+  }
+
+  function isMainVolunteer(p) {
+    if (!p) return false;
+    const cats = p.all_categories || [];
+    if (p.primary_category === "Volunteer Leadership" || cats.includes("Volunteer Leadership")) {
+      return true;
+    }
+    return (p.roles || []).some((r) => /main volunteer|\blead\b|\bhead\b/i.test(r));
+  }
+
+  function renderDutiesButton(person, asPill) {
+    if (!isMainVolunteer(person)) return "";
+    if (asPill) {
+      return `
+        <button type="button" class="duties-pill-btn" data-open-duties-person="${esc(person.person_id)}">
+          ${SVG.clipboard}
+          <span>Roles & Responsibilities</span>
+        </button>
+      `;
+    }
+    return `
+      <button type="button" class="icon-action act-duties" data-open-duties-person="${esc(person.person_id)}" onclick="event.stopPropagation()" title="Roles & Responsibilities" aria-label="View Roles and Responsibilities for ${esc(person.name)}">
+        ${SVG.clipboard}
+      </button>
+    `;
   }
 
   function categoryBadgeClass(cat) {
@@ -830,6 +865,7 @@
             </div>
           </div>
           <div class="card-top-meta">
+            ${renderDutiesButton(p, false)}
             ${renderRegBadge(p, false)}
             <span class="badge ${categoryBadgeClass(p.primary_category)}">${esc(p.primary_category)}</span>
           </div>
@@ -857,7 +893,12 @@
             <h3 class="card-title">${esc(g.group_name)}</h3>
             <p class="card-sub">${esc(g.zone_or_venue)} | ${esc(g.reporting_time)}</p>
           </div>
-          <span class="badge cat-vol">${g.filled_count} Assigned</span>
+          <div class="card-top-meta">
+            <button type="button" class="icon-action act-duties" data-open-duties-group="${esc(g.group_id)}" onclick="event.stopPropagation()" title="Roles & Responsibilities" aria-label="View Roles and Responsibilities for ${esc(g.group_name)}">
+              ${SVG.clipboard}
+            </button>
+            <span class="badge cat-vol">${g.filled_count} Assigned</span>
+          </div>
         </div>
         <div class="badge-row">
           ${(g.main_volunteers || []).map((m) => `<span class="badge">Lead: ${esc(m)}</span>`).join("")}
@@ -1103,6 +1144,7 @@
             ${(p.roles || []).map((r) => `<span class="badge">${esc(r)}</span>`).join("")}
             ${p.paper_id ? `<span class="paper-chip">${esc(p.paper_id)}</span>` : ""}
           </div>
+          ${renderDutiesButton(p, true)}
         </div>
       </div>
 
@@ -1156,6 +1198,7 @@
             </div>
           </div>
           <div class="card-top-meta">
+            ${renderDutiesButton(person, false)}
             ${renderRegBadge(person, false)}
             ${renderActionIcons(person)}
           </div>
@@ -1251,6 +1294,12 @@
         <h4>Responsibilities</h4>
         <p style="margin:0 0 8px;">${esc(g.responsibilities)}</p>
         ${state.mode === "ops" && g.open_slots > 0 ? `<span class="badge cat-open">${g.open_slots} Open Slot(s) Pending Assignment</span>` : ""}
+        <div>
+          <button type="button" class="duties-pill-btn" data-open-duties-group="${esc(g.group_id)}">
+            ${SVG.clipboard}
+            <span>Roles & Responsibilities</span>
+          </button>
+        </div>
       </div>
       <div class="detail-block">
         <h4>Team Members (${members.length})</h4>
@@ -1383,6 +1432,23 @@
     els.detailModal.addEventListener("click", (e) => {
       if (e.target === els.detailModal) els.detailModal.classList.add("hidden");
     });
+
+    if (els.closeDutiesBtn) {
+      els.closeDutiesBtn.addEventListener("click", () => els.dutiesModal.classList.add("hidden"));
+    }
+    if (els.dutiesModal) {
+      els.dutiesModal.addEventListener("click", (e) => {
+        if (e.target === els.dutiesModal) els.dutiesModal.classList.add("hidden");
+      });
+    }
+    if (els.dutiesBody) {
+      els.dutiesBody.addEventListener("click", (e) => {
+        const linkCard = e.target.closest("[data-open-kind=\"schedule\"]");
+        if (!linkCard) return;
+        els.dutiesModal.classList.add("hidden");
+        openScheduleDetail(linkCard.dataset.openId);
+      });
+    }
 
     els.refreshBtn.addEventListener("click", async () => {
       els.syncStatus.textContent = "Syncing...";
@@ -1667,6 +1733,18 @@
     }
 
     document.addEventListener("click", (e) => {
+      const dutiesPersonBtn = e.target.closest("[data-open-duties-person]");
+      if (dutiesPersonBtn) {
+        e.stopPropagation();
+        openDutiesForPerson(dutiesPersonBtn.dataset.openDutiesPerson);
+        return;
+      }
+      const dutiesGroupBtn = e.target.closest("[data-open-duties-group]");
+      if (dutiesGroupBtn) {
+        e.stopPropagation();
+        openDutiesForGroup(dutiesGroupBtn.dataset.openDutiesGroup);
+        return;
+      }
       const btn = e.target.closest("[data-toggle-alert]");
       if (!btn) return;
       e.stopPropagation();
@@ -1675,12 +1753,179 @@
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        if (els.dutiesModal && !els.dutiesModal.classList.contains("hidden")) {
+          els.dutiesModal.classList.add("hidden");
+          return;
+        }
         els.detailModal.classList.add("hidden");
         els.opsModal.classList.add("hidden");
         if (els.installModal) els.installModal.classList.add("hidden");
         if (els.alertsModal) els.alertsModal.classList.add("hidden");
       }
     });
+  }
+
+  function renderDutiesModalContent(eyebrow, title, summaryBadges, customItems, groupOverviews, linkedSlots) {
+    if (!els.dutiesModal) return;
+    els.dutiesEyebrow.textContent = eyebrow;
+    els.dutiesTitle.textContent = title;
+
+    const allItems = [...customItems];
+    groupOverviews.forEach((go) => {
+      if (!allItems.some((x) => norm(x.responsibility) === norm(go.responsibility))) {
+        allItems.push(go);
+      }
+    });
+
+    const hasDetailedCustom = customItems.length > 0;
+    els.dutiesBody.innerHTML = `
+      ${summaryBadges.length ? `<div class="badge-row" style="margin-top:0; margin-bottom:14px;">${summaryBadges.join("")}</div>` : ""}
+
+      <div class="detail-block">
+        <h4>Conference Roles & Responsibilities (${allItems.length})</h4>
+        ${allItems.length ? `
+          <ul class="duties-checklist">
+            ${allItems.map((item) => `
+              <li class="duty-item">
+                <div class="duty-item-head">
+                  ${item.phase ? `<span class="duty-phase-tag">${esc(item.phase)}</span>` : `<span class="duty-phase-tag">General Duty</span>`}
+                  ${item.group ? `<span class="badge cat-vol">${esc(item.group)}</span>` : ""}
+                </div>
+                <p class="duty-item-text">${esc(item.responsibility)}</p>
+                ${item.notes ? `<p class="duty-item-note">${esc(item.notes)}</p>` : ""}
+              </li>
+            `).join("")}
+          </ul>
+        ` : ""}
+        ${!hasDetailedCustom ? `
+          <div class="duties-placeholder-note">
+            Detailed conference-wide duties for this role will be added soon via the Master Google Sheet (<code>Roles_Responsibilities</code> tab or the <code>responsibilities</code> column).
+          </div>
+        ` : ""}
+      </div>
+
+      ${linkedSlots.length ? `
+        <div class="detail-block" style="margin-bottom:0;">
+          <h4>Assigned Conference Sessions (${linkedSlots.length})</h4>
+          ${linkedSlots.map((s) => `
+            <div class="mini-link-card" data-open-kind="schedule" data-open-id="${esc(s.slot_id)}">
+              <strong>${esc(s.day_label)} (${esc(s.date)}) | ${esc(s.start_time)}${s.end_time ? " - " + esc(s.end_time) : ""}</strong>
+              <div>${esc(s.session_title)}</div>
+              <div class="muted-text" style="margin:0;">${esc(s.venue_full)}</div>
+            </div>
+          `).join("")}
+        </div>
+      ` : ""}
+    `;
+    els.dutiesModal.classList.remove("hidden");
+  }
+
+  function openDutiesForPerson(personId) {
+    const p = (state.data && state.data.people || []).find((x) => x.person_id === personId);
+    if (!p) return;
+
+    const pKey = canonicalNameKey(p.name);
+    const pGroups = (p.groups || []);
+    const allGroups = (state.data && state.data.volunteer_groups) || [];
+    const matchingGroups = allGroups.filter((g) => pGroups.includes(g.group_name));
+
+    const sheetRows = (state.data && state.data.roles_responsibilities) || [];
+    const customItems = [];
+
+    sheetRows.forEach((row) => {
+      const rPersonKey = canonicalNameKey(row.person_name);
+      const personMatch = Boolean(
+        rPersonKey && (rPersonKey === pKey || norm(row.person_name) === norm(p.person_id))
+      );
+      const groupLeadMatch = Boolean(!rPersonKey && row.group_name && pGroups.includes(row.group_name));
+      if (personMatch || groupLeadMatch) {
+        customItems.push({
+          phase: row.day_or_phase || "Conference Duty",
+          group: row.group_name || "",
+          responsibility: row.responsibility,
+          notes: row.notes || ""
+        });
+      }
+    });
+
+    (p.responsibilities || []).forEach((line) => {
+      customItems.push({
+        phase: "Assigned Role",
+        group: pGroups[0] || "",
+        responsibility: line,
+        notes: ""
+      });
+    });
+
+    const groupOverviews = matchingGroups
+      .filter((g) => g.responsibilities)
+      .map((g) => ({
+        phase: "Team Overview",
+        group: g.group_name,
+        responsibility: g.responsibilities,
+        notes: [g.zone_or_venue, g.reporting_time].filter(Boolean).join(" | ")
+      }));
+
+    const linkedSlots = ((state.data && state.data.schedule) || []).filter((s) =>
+      (s.linked_volunteer_groups || []).some((gn) => pGroups.includes(gn))
+    );
+
+    const summaryBadges = [
+      ...(p.roles || []).map((r) => `<span class="badge cat-vol">${esc(r)}</span>`),
+      ...matchingGroups.map((g) => `<span class="badge">${esc(g.zone_or_venue)} | ${esc(g.reporting_time)}</span>`)
+    ];
+
+    renderDutiesModalContent(
+      "Main Volunteer | Roles & Responsibilities",
+      p.name,
+      summaryBadges,
+      customItems,
+      groupOverviews,
+      linkedSlots
+    );
+  }
+
+  function openDutiesForGroup(groupId) {
+    const g = (state.data && state.data.volunteer_groups || []).find((x) => x.group_id === groupId);
+    if (!g) return;
+
+    const sheetRows = (state.data && state.data.roles_responsibilities) || [];
+    const customItems = [];
+    sheetRows.forEach((row) => {
+      if (norm(row.group_name) === norm(g.group_name)) {
+        customItems.push({
+          phase: row.day_or_phase || "Conference Duty",
+          group: row.person_name ? `Lead: ${row.person_name}` : g.group_name,
+          responsibility: row.responsibility,
+          notes: row.notes || ""
+        });
+      }
+    });
+
+    const groupOverviews = g.responsibilities ? [{
+      phase: "Team Overview",
+      group: g.group_name,
+      responsibility: g.responsibilities,
+      notes: [g.zone_or_venue, g.reporting_time].filter(Boolean).join(" | ")
+    }] : [];
+
+    const linkedSlots = ((state.data && state.data.schedule) || []).filter((s) =>
+      (s.linked_volunteer_groups || []).includes(g.group_name)
+    );
+
+    const summaryBadges = [
+      ...(g.main_volunteers || []).map((m) => `<span class="badge cat-vol">Lead: ${esc(m)}</span>`),
+      `<span class="badge">${esc(g.zone_or_venue)} | ${esc(g.reporting_time)}</span>`
+    ];
+
+    renderDutiesModalContent(
+      "Team Roles & Responsibilities",
+      g.group_name,
+      summaryBadges,
+      customItems,
+      groupOverviews,
+      linkedSlots
+    );
   }
 
   function getAlertsPrefs() {

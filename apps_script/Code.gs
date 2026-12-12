@@ -273,6 +273,7 @@ function buildDirectoryPayload_(includeOps) {
   var groups = readObjects_(ss.getSheetByName("Volunteer_Groups"));
   var venues = readObjects_(ss.getSheetByName("Venues_Info"));
   var broadcasts = readBroadcasts_(ss.getSheetByName("Broadcasts"), includeOps);
+  var rolesResponsibilities = readRolesResponsibilities_(ss.getSheetByName("Roles_Responsibilities"));
 
   // Live-merge Volunteer_Live_Mirror (populated by =IMPORTRANGE) if active
   var mirrorRows = readMirrorRows_(ss.getSheetByName("Volunteer_Live_Mirror"));
@@ -301,6 +302,7 @@ function buildDirectoryPayload_(includeOps) {
       scholar_url: str_(p.scholar_url),
       paper_id: str_(p.paper_id),
       registration_status: readRegStatus_(p),
+      responsibilities: splitLinesOrPipe_(p.responsibilities),
       public_notes: str_(p.public_notes)
     };
     if (includeOps) {
@@ -386,7 +388,8 @@ function buildDirectoryPayload_(includeOps) {
     schedule: cleanSchedule,
     volunteer_groups: cleanGroups,
     venues_info: cleanVenues,
-    broadcasts: broadcasts
+    broadcasts: broadcasts,
+    roles_responsibilities: rolesResponsibilities
   };
 }
 
@@ -462,6 +465,7 @@ function mergeLiveVolunteers_(basePeople, baseGroups, mirrorRows) {
       scholar_url: str_(p.scholar_url),
       paper_id: str_(p.paper_id),
       registration_status: readRegStatus_(p),
+      responsibilities: rawStr_(p.responsibilities),
       public_notes: str_(p.public_notes),
       ops_notes: str_(p.ops_notes)
     };
@@ -553,6 +557,7 @@ function mergeLiveVolunteers_(basePeople, baseGroups, mirrorRows) {
           scholar_url: "",
           paper_id: "",
           registration_status: "",
+          responsibilities: "",
           public_notes: "",
           ops_notes: ""
         };
@@ -602,6 +607,7 @@ function mergeLiveVolunteers_(basePeople, baseGroups, mirrorRows) {
       scholar_url: rec.scholar_url,
       paper_id: rec.paper_id,
       registration_status: rec.registration_status,
+      responsibilities: rec.responsibilities,
       public_notes: rec.public_notes,
       ops_notes: rec.ops_notes
     };
@@ -656,6 +662,7 @@ function mergeParticipants_(basePeople, participantRows) {
       scholar_url: str_(p.scholar_url),
       paper_id: str_(p.paper_id),
       registration_status: readRegStatus_(p),
+      responsibilities: rawStr_(p.responsibilities),
       public_notes: str_(p.public_notes),
       ops_notes: str_(p.ops_notes)
     };
@@ -704,6 +711,7 @@ function mergeParticipants_(basePeople, participantRows) {
         scholar_url: scholar,
         paper_id: paperId,
         registration_status: regStatus,
+        responsibilities: "",
         public_notes: noteCombined,
         ops_notes: opsNote
       };
@@ -747,10 +755,29 @@ function mergeParticipants_(basePeople, participantRows) {
       scholar_url: rec.scholar_url,
       paper_id: rec.paper_id,
       registration_status: rec.registration_status,
+      responsibilities: rec.responsibilities,
       public_notes: rec.public_notes,
       ops_notes: rec.ops_notes
     };
   });
+}
+
+function readRolesResponsibilities_(sheet) {
+  var rows = readObjects_(sheet);
+  var out = [];
+  for (var i = 0; i < rows.length; i++) {
+    var row = rows[i];
+    var resp = str_(row.responsibility || row.responsibilities || row.duty);
+    if (!resp) continue;
+    out.push({
+      person_name: str_(row.person_name || row.name),
+      group_name: str_(row.group_name || row.team || row.group),
+      day_or_phase: str_(row.day_or_phase || row.phase || row.day),
+      responsibility: resp,
+      notes: str_(row.notes)
+    });
+  }
+  return out;
 }
 
 function readRegStatus_(row) {
@@ -771,9 +798,20 @@ function str_(v) {
   return String(v).replace(/\s+/g, " ").trim();
 }
 
+function rawStr_(v) {
+  if (v === null || v === undefined) return "";
+  return String(v).trim();
+}
+
 function splitPipe_(v) {
   if (Array.isArray(v)) return v;
   return str_(v).split("|").map(str_).filter(Boolean);
+}
+
+function splitLinesOrPipe_(v) {
+  if (Array.isArray(v)) return v;
+  if (v === null || v === undefined) return [];
+  return String(v).split(/\r?\n|\|/).map(str_).filter(Boolean);
 }
 
 function splitComma_(v) {

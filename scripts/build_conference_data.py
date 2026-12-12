@@ -995,6 +995,15 @@ def write_master_workbook(
     ws_mirror.column_dimensions["A"].width = 95
 
     add_sheet(
+        "Roles_Responsibilities",
+        [
+            "person_name", "group_name", "day_or_phase", "responsibility", "notes",
+        ],
+        [],
+        [26, 34, 18, 56, 32],
+    )
+
+    add_sheet(
         "Broadcasts",
         [
             "broadcast_id", "timestamp_utc", "audience", "title", "message",
@@ -1109,6 +1118,7 @@ def write_public_snapshot(
         "volunteer_groups": public_groups,
         "venues_info": venues,
         "broadcasts": [],
+        "roles_responsibilities": [],
     }
 
     serialized = json.dumps(payload, indent=2, ensure_ascii=False)
