@@ -668,14 +668,14 @@ def parse_schedule() -> list[dict[str, Any]]:
                 "- Morning Lectures: Introduction to Ansys Fluent & Discovery, latest Fluent updates, and MSMD battery modeling.\n"
                 "- Morning Hands-On Workshops: Geometry creation/repair in Discovery, Mixing Tee single-window workflow, and 1P3S battery cell & pack simulations.\n"
                 "- Afternoon Sessions: Two-way FSI simulation of a hyper-elastic beam and dynamic meshing (store separation using overset approach).\n"
-                "- Conducted By: Ansys (part of Synopsys) & infinipoint.ai (Shri. Vivek Kumar, connect@infinipoint.ai)."
+                "- Conducted By: Ansys (part of Synopsys) & infinipoint.ai (Shri. Vivek Kumar)."
             ),
             "paper_ids": [],
             "venue_code": "Workshop Venue",
             "venue_full": "Pre-Conference Workshop Venue (IIT Kharagpur)",
             "linked_speakers": ["Shri. Vivek Kumar"],
             "linked_volunteer_groups": ["Ansys Workshop"],
-            "public_notes": "Conducted by Ansys (part of Synopsys) & infinipoint.ai (connect@infinipoint.ai).",
+            "public_notes": "Conducted by Ansys (part of Synopsys) & infinipoint.ai.",
             "ops_notes": "Coordinate lab readiness and participant check-in with Ansys Workshop main volunteers.",
         }
     )
@@ -1074,7 +1074,13 @@ def write_public_snapshot(
             "name": p["name"],
             "primary_category": p["primary_category"],
             "all_categories": p["all_categories"],
-            "roles": p["roles"],
+            "roles": [
+                role for role in p["roles"]
+                if not (
+                    {"Volunteer", "Volunteer Leadership"}.intersection(p["all_categories"])
+                    and any(role == group or role.startswith(group + " (") for group in p["groups"])
+                )
+            ],
             "groups": p["groups"],
             "department_or_affiliation": p["department_or_affiliation"],
             "institute": p["institute"],
@@ -1091,7 +1097,7 @@ def write_public_snapshot(
         {k: v for k, v in s.items() if k != "ops_notes"} for s in schedule
     ]
     public_groups = [
-        {k: v for k, v in g.items() if k not in {"ops_notes", "open_slots"}}
+        {k: v for k, v in g.items() if k not in {"ops_notes", "open_slots", "responsibilities"}}
         for g in groups
     ]
 
@@ -1112,7 +1118,6 @@ def write_public_snapshot(
         "volunteer_groups": public_groups,
         "venues_info": venues,
         "broadcasts": [],
-        "roles_responsibilities": [],
     }
 
     serialized = json.dumps(payload, indent=2, ensure_ascii=False)

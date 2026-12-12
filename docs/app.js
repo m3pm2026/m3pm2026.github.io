@@ -41,6 +41,11 @@
     V4: { label: "V4 Hall", group: "Session (Keynote + Paper) (V4)" }
   };
   const TECHNICAL_LEAD_GROUP = "Head of Technical Sessions";
+  const ANSYS_WORKSHOP_CONTACT = {
+    nameKey: "vivek kumar",
+    affiliation: "ansys (part of synopsys)",
+    email: "connect@infinipoint.ai"
+  };
 
   const DEFAULT_VENUE_MAPS = {
     V001: [{ label: "Kalidas Auditorium Map", coords: "22.3164, 87.3106", query: "Kalidas Auditorium, IIT Kharagpur" }],
@@ -74,6 +79,8 @@
     activeFilter: null
   };
 
+  let alertSessionOptions = "";
+
   const els = {
     searchInput: document.getElementById("searchInput"),
     clearBtn: document.getElementById("clearBtn"),
@@ -99,12 +106,17 @@
     broadcastSignInLink: document.getElementById("broadcastSignInLink"),
     broadcastCount: document.getElementById("broadcastCount"),
     broadcastFeedList: document.getElementById("broadcastFeedList"),
+    reminderBell: document.getElementById("reminderBell"),
+    alertSessionForm: document.getElementById("alertSessionForm"),
+    alertSessionPicker: document.getElementById("alertSessionPicker"),
+    alertSessionAdd: document.getElementById("alertSessionAdd"),
     alertEnabledToggle: document.getElementById("alertEnabledToggle"),
     alertAllToggle: document.getElementById("alertAllToggle"),
     alertsPermStatus: document.getElementById("alertsPermStatus"),
     testAlertBtn: document.getElementById("testAlertBtn"),
     exportAllIcsBtn: document.getElementById("exportAllIcsBtn"),
     exportSelectedIcsBtn: document.getElementById("exportSelectedIcsBtn"),
+    calendarDownloadStatus: document.getElementById("calendarDownloadStatus"),
     selectedAlertsCount: document.getElementById("selectedAlertsCount"),
     selectedAlertsList: document.getElementById("selectedAlertsList"),
     toastBanner: document.getElementById("toastBanner"),
@@ -188,7 +200,7 @@
     return role === groupName || role.startsWith(groupName + " (");
   }
 
-  function reconcileVolunteerAssignments(people, groups) {
+  function reconcileVolunteerAssignments(people, groups, includeOps) {
     if (!groups?.length) return people;
 
     const byName = new Map();
@@ -238,22 +250,42 @@
         primary_category: categories.includes(person.primary_category) ? person.primary_category : categories[0] || person.primary_category,
         all_categories: categories,
         groups: [...previousGroups.filter((group) => !managedGroups.has(group)), ...current.map(({ group }) => group)],
-        roles: [...roles, ...current.map(({ role }) => role)]
+        roles: includeOps ? [...roles, ...current.map(({ role }) => role)] : roles
       }];
     });
   }
 
-  function applyEnrichment(dataset) {
+  function isAnsysWorkshop(slot) {
+    return norm(slot.session_title).includes("ansys fluent multiphysics modeling") && norm(slot.format).includes("workshop");
+  }
+
+  function removeWorkshopEmail(text) {
+    const email = ANSYS_WORKSHOP_CONTACT.email;
+    return String(text || "").replace(", " + email, "").replace(" (" + email + ")", "");
+  }
+
+  function applyEnrichment(dataset, includeOps) {
     if (!dataset) return dataset;
     if (!Array.isArray(dataset.broadcasts)) {
       dataset.broadcasts = [];
     }
-    if (!Array.isArray(dataset.roles_responsibilities)) {
-      dataset.roles_responsibilities = [];
+    if (!includeOps) {
+      delete dataset.roles_responsibilities;
+      for (const group of dataset.volunteer_groups || []) {
+        delete group.responsibilities;
+      }
+      for (const person of dataset.people || []) {
+        delete person.responsibilities;
+        if (isVolunteer(person)) {
+          person.roles = (person.roles || []).filter((role) =>
+            !(person.groups || []).some((group) => isRoleForGroup(role, group))
+          );
+        }
+      }
     }
     const map = state.enrichment || {};
     if (Array.isArray(dataset.people)) {
-      dataset.people = reconcileVolunteerAssignments(dataset.people, dataset.volunteer_groups).map((p) => {
+      dataset.people = reconcileVolunteerAssignments(dataset.people, dataset.volunteer_groups, includeOps).map((p) => {
         const ckey = canonicalNameKey(p.name);
         const deptKey = p.department_or_affiliation ? `${ckey}::${norm(p.department_or_affiliation)}` : "";
         const enr = (deptKey && map[deptKey]) || map[ckey] || {};
@@ -288,7 +320,9 @@
         let linkedGroups = Array.isArray(s.linked_volunteer_groups) ? [...s.linked_volunteer_groups] : [];
         let tracks = String(s.tracks_summary || "");
 
-        if (titleLower.includes("ansys fluent multiphysics modeling") && fmtLower.includes("workshop")) {
+        const ansysWorkshop = isAnsysWorkshop(s);
+        if (ansysWorkshop) {
+          tracks = removeWorkshopEmail(tracks);
           linkedGroups = linkedGroups.filter((group) => !["registration desk", "volunteer tech support"].includes(norm(group)));
         }
 
@@ -298,12 +332,12 @@
         }
 
         // Convert legacy single-paragraph ANSYS Workshop text from live Sheet into 4 clean bullet points
-        if ((titleLower.includes("ansys") || fmtLower.includes("workshop")) && !tracks.includes("\n- ")) {
+        if (ansysWorkshop && !tracks.includes("\n- ")) {
           tracks = [
             "- Morning Lectures: Introduction to Ansys Fluent & Discovery, latest Fluent updates, and MSMD battery modeling.",
             "- Morning Hands-On Workshops: Geometry creation/repair in Discovery, Mixing Tee single-window workflow, and 1P3S battery cell & pack simulations.",
             "- Afternoon Sessions: Two-way FSI simulation of a hyper-elastic beam and dynamic meshing (store separation using overset approach).",
-            "- Conducted By: Ansys (part of Synopsys) & infinipoint.ai (Shri. Vivek Kumar, connect@infinipoint.ai)."
+            "- Conducted By: Ansys (part of Synopsys) & infinipoint.ai (Shri. Vivek Kumar)."
           ].join("\n");
         }
 
@@ -317,7 +351,8 @@
         return {
           ...s,
           linked_volunteer_groups: linkedGroups,
-          tracks_summary: tracks
+          tracks_summary: tracks,
+          public_notes: ansysWorkshop ? removeWorkshopEmail(s.public_notes) : s.public_notes
         };
       });
     }
@@ -443,7 +478,7 @@
     const showOps = state.mode === "ops";
     const btns = [];
 
-    if (includeDuties && isMainVolunteer(person)) {
+    if (showOps && includeDuties && isMainVolunteer(person)) {
       btns.push(
         `<button type="button" class="icon-action act-duties" data-open-duties-person="${esc(person.person_id)}" title="Roles & Responsibilities" aria-label="View Roles and Responsibilities for ${esc(person.name)}">${SVG.clipboard}</button>`
       );
@@ -461,7 +496,11 @@
       }
     }
 
-    if (showOps && person.email) {
+    const workshopEmail = options.workshopEmail;
+    if (workshopEmail) {
+      btns.push(renderContactIcon("mail", workshopEmail, "Email the ANSYS workshop team"));
+    }
+    if (showOps && person.email && norm(person.email) !== norm(workshopEmail)) {
       btns.push(renderContactIcon("mail", person.email, "Email " + person.name));
     }
 
@@ -657,7 +696,7 @@
   }
 
   function renderDutiesButton(person, asPill) {
-    if (!isMainVolunteer(person)) return "";
+    if (state.mode !== "ops" || !isMainVolunteer(person)) return "";
     if (asPill) {
       return `
         <button type="button" class="duties-pill-btn" data-open-duties-person="${esc(person.person_id)}">
@@ -734,9 +773,10 @@
     if (opsSession) {
       try {
         const parsed = JSON.parse(opsSession);
-        if (parsed && parsed.mode === "ops" && Array.isArray(parsed.people)) {
-          state.sessionPin = sessionStorage.getItem(CACHE_OPS_PIN_KEY) || "";
-          state.data = applyEnrichment(parsed);
+        const pin = sessionStorage.getItem(CACHE_OPS_PIN_KEY);
+        if (pin && parsed?.mode === "ops" && Array.isArray(parsed.people)) {
+          state.sessionPin = pin;
+          state.data = applyEnrichment(parsed, true);
           setModeUI("ops", parsed.logged_in_email || localStorage.getItem(LAST_EMAIL_KEY) || "");
           updateAttendeeCount();
           processIncomingBroadcasts(state.data.broadcasts || []);
@@ -748,20 +788,7 @@
       } catch (_) {}
     }
 
-    const cachedPublic = localStorage.getItem(CACHE_PUBLIC_KEY);
-    if (cachedPublic) {
-      try {
-        const parsed = JSON.parse(cachedPublic);
-        if (parsed && Array.isArray(parsed.people)) {
-          state.data = applyEnrichment(parsed);
-          setModeUI("public");
-          updateAttendeeCount();
-          renderBroadcastBanner();
-        }
-      } catch (_) {}
-    }
-
-    if (state.data) render();
+    restorePublicCache();
 
     const liveUrl = getAppsScriptUrl();
     const liveSync = liveUrl ? syncPublicData(liveUrl) : null;
@@ -772,25 +799,35 @@
     await liveSync;
   }
 
+  function restorePublicCache() {
+    try {
+      return applyPublicPayload(JSON.parse(localStorage.getItem(CACHE_PUBLIC_KEY)), true);
+    } catch (_) {
+      return false;
+    }
+  }
+
   async function syncOpsData(silent = true) {
     const appsUrl = getAppsScriptUrl();
-    if (!appsUrl || !state.sessionPin) return false;
+    const { sessionPin, loggedInEmail } = state;
+    if (!appsUrl || !sessionPin) return false;
     try {
       const res = await fetch(appsUrl, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
           mode: "ops",
-          email: state.loggedInEmail,
-          pin: state.sessionPin,
+          email: loggedInEmail,
+          pin: sessionPin,
           silent: Boolean(silent)
         })
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = await res.json();
+      if (state.mode !== "ops" || state.sessionPin !== sessionPin || state.loggedInEmail !== loggedInEmail) return false;
       if (json && json.ok && json.mode === "ops" && Array.isArray(json.people)) {
-        json.logged_in_email = json.logged_in_email || state.loggedInEmail;
-        state.data = applyEnrichment(json);
+        json.logged_in_email = json.logged_in_email || loggedInEmail;
+        state.data = applyEnrichment(json, true);
         sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(state.data));
         setModeUI("ops", json.logged_in_email);
         updateAttendeeCount();
@@ -803,9 +840,9 @@
   }
 
   function applyPublicPayload(payload, saveToCache) {
-    if (state.mode === "ops" || !Array.isArray(payload?.people)) return false;
+    if (state.mode === "ops" || payload?.mode !== "public" || !Array.isArray(payload.people)) return false;
 
-    state.data = applyEnrichment(payload);
+    state.data = applyEnrichment(payload, false);
     if (saveToCache) localStorage.setItem(CACHE_PUBLIC_KEY, JSON.stringify(state.data));
     setModeUI("public");
     updateAttendeeCount();
@@ -939,7 +976,7 @@
   }
 
   function renderScheduleCard(s) {
-    const selected = isSlotAlertSelected(s.slot_id);
+    const tracks = getParallelTracks(s);
     return `
       <article class="card schedule-card ${dayThemeClass(s.day_key)}" data-kind="schedule" data-id="${esc(s.slot_id)}">
         <div class="card-top">
@@ -948,9 +985,10 @@
             <p class="card-sub">${esc(s.day_label)} (${esc(s.date)}) | ${esc(s.venue_full)}</p>
           </div>
           <div class="card-top-meta">
-            <button type="button" class="icon-action act-bell${selected ? " is-selected" : ""}" data-toggle-alert="${esc(s.slot_id)}" title="${selected ? "Remove 5-min session alert" : "Notify me 5 min before this session"}" aria-label="${selected ? "Remove alert for " + esc(s.session_title) : "Enable alert for " + esc(s.session_title)}">
-              ${selected ? SVG.bellFilled : SVG.bell}
-            </button>
+            ${tracks.length ? `
+              <button type="button" class="icon-action act-bell" data-choose-track-alert="${esc(s.slot_id)}"
+                title="Choose a track reminder" aria-label="Choose a track reminder for ${esc(s.session_title)}">${SVG.bell}</button>
+            ` : renderReminderBell(s)}
             <span class="badge cat-time">${esc(s.start_time)}${s.end_time ? " - " + esc(s.end_time) : ""}</span>
           </div>
         </div>
@@ -1066,12 +1104,14 @@
             ${openBadge}
           </div>
         ` : ""}
-        <div class="card-footer-row">
-          <button type="button" class="duties-pill-btn" data-open-duties-group="${esc(g.group_id)}">
-            ${SVG.clipboard}
-            <span>Roles & Responsibilities</span>
-          </button>
-        </div>
+        ${state.mode === "ops" ? `
+          <div class="card-footer-row">
+            <button type="button" class="duties-pill-btn" data-open-duties-group="${esc(g.group_id)}">
+              ${SVG.clipboard}
+              <span>Roles & Responsibilities</span>
+            </button>
+          </div>
+        ` : ""}
       </article>
     `;
   }
@@ -1183,6 +1223,7 @@
 
   function render() {
     renderFooterContacts();
+    if (!els.alertsModal.classList.contains("hidden")) renderAlertsModal();
     updateLayoutState();
     if (!isActiveView()) {
       els.resultsContainer.innerHTML = "";
@@ -1399,7 +1440,7 @@
     els.detailModal.classList.remove("hidden");
   }
 
-  function renderMiniPersonCard(person, { roles = person.roles || [] } = {}) {
+  function renderMiniPersonCard(person, { roles = person.roles || [], workshopEmail } = {}) {
     return `
       <div class="mini-link-card ${personToneClass(person)}" data-open-kind="person" data-open-id="${esc(person.person_id)}">
         <div class="mini-person-row">
@@ -1408,13 +1449,13 @@
               ${renderAvatar(person, "avatar-sm")}
               <div class="person-head-text">
                 <strong class="mini-person-name">${esc(person.name)}</strong>
-                <div class="muted-text mini-person-sub">${esc(roles.join(" | "))}${person.department_or_affiliation ? " | " + esc(person.department_or_affiliation) : ""}</div>
+                <div class="muted-text mini-person-sub">${esc([...roles, person.department_or_affiliation].filter(Boolean).join(" | "))}</div>
               </div>
             </div>
             ${renderRegBadge(person, false)}
           </div>
           <div class="mini-person-actions">
-            ${renderActionIcons(person, { includeDuties: true })}
+            ${renderActionIcons(person, { includeDuties: true, workshopEmail })}
           </div>
         </div>
       </div>
@@ -1455,14 +1496,15 @@
     `;
   }
 
-  function renderParallelTracks(slot, tracks) {
+  function renderParallelTracks(slot, tracks, reminderId) {
     const keynoteOnly = slot.format === "Parallel Keynotes";
     const query = state.query.trim();
     const scores = tracks.map((track) => {
       return Math.max(0, ...[track.title, ...track.paper_ids.map(scheduledPaperSearchText)]
         .map((entry) => scoreQueryMatch(entry, query)));
     });
-    const selectedIndex = scores.indexOf(Math.max(...scores));
+    const requestedIndex = tracks.findIndex((track) => trackReminder(slot, track).reminder_id === reminderId);
+    const selectedIndex = requestedIndex >= 0 ? requestedIndex : scores.indexOf(Math.max(...scores));
     const time = [slot.start_time, slot.end_time].filter(Boolean).join(" – ");
     return `
       <div class="detail-block parallel-tracks">
@@ -1489,13 +1531,14 @@
               <div class="track-panel-heading">
                 <h3>${esc(track.title)}${keynoteOnly ? " · Keynote" : ""}</h3>
                 <p class="card-sub">${esc(metadata.join(" · "))}</p>
-                ${hall ? `
-                  <div class="map-links-row">
+                <div class="map-links-row">
+                  ${hall ? `
                     <a class="map-link-pill" href="${esc(googleMapsSearchUrl(hall.label + ", IIT Kharagpur"))}" target="_blank" rel="noopener">
                       ${SVG.mapPin} <span>Hall map</span>
                     </a>
-                  </div>
-                ` : ""}
+                  ` : ""}
+                  ${renderReminderBell(trackReminder(slot, track))}
+                </div>
               </div>
               ${track.paper_ids.length
                 ? renderScheduledPapers(track.paper_ids)
@@ -1547,7 +1590,7 @@
     `;
   }
 
-  function openScheduleDetail(slotId) {
+  function openScheduleDetail(slotId, reminderId) {
     const s = (state.data.schedule || []).find((x) => x.slot_id === slotId);
     if (!s) return;
 
@@ -1570,25 +1613,22 @@
     els.detailTitle.textContent = s.session_title;
 
     const schedMap = getScheduleVenueMapLink(s);
-    const slotAlertOn = isSlotAlertSelected(s.slot_id);
     els.detailBody.innerHTML = `
       <div class="detail-block detail-panel tone-blue">
         <h4>${useHallTabs ? "Format" : "Venue & Format"}</h4>
         <p style="margin:0;">${useHallTabs ? esc(s.format) : `<strong>${esc(s.venue_full)}</strong> | Format: ${esc(s.format)}`}</p>
-        <div class="map-links-row">
-          ${tracks.length ? "" : `
+        ${tracks.length ? "" : `
+          <div class="map-links-row">
             <a class="map-link-pill" href="${esc(schedMap.url)}" target="_blank" rel="noopener">
               ${SVG.mapPin}
               <span>${esc(schedMap.label)}</span>
             </a>
-          `}
-          <button type="button" class="icon-action act-bell${slotAlertOn ? " is-selected" : ""}" data-toggle-alert="${esc(s.slot_id)}" title="${slotAlertOn ? "Remove 5-min session alert" : "Notify me 5 min before this session"}" aria-label="Toggle 5-minute alert for this session">
-            ${slotAlertOn ? SVG.bellFilled : SVG.bell}
-          </button>
-        </div>
+            ${renderReminderBell(s)}
+          </div>
+        `}
       </div>
 
-      ${tracks.length ? renderParallelTracks(s, tracks) : `
+      ${tracks.length ? renderParallelTracks(s, tracks, reminderId) : `
         <div class="detail-block detail-panel tone-gold">
           <h4>Tracks & Schedule Details</h4>
           ${renderTracksSummary(s.tracks_summary, false)}
@@ -1601,7 +1641,16 @@
           <h4>Linked Speakers / Dignitaries</h4>
           ${s.linked_speakers.map((spName) => {
             const sp = findPersonByName(spName);
-            return sp ? renderMiniPersonCard(sp) : `<div class="mini-link-card"><strong>${esc(spName)}</strong></div>`;
+            const workshopEmail = isAnsysWorkshop(s) &&
+              canonicalNameKey(spName) === ANSYS_WORKSHOP_CONTACT.nameKey &&
+              (!sp || norm(sp.department_or_affiliation) === ANSYS_WORKSHOP_CONTACT.affiliation)
+              ? ANSYS_WORKSHOP_CONTACT.email
+              : "";
+            return sp ? renderMiniPersonCard(sp, { workshopEmail }) : `
+              <div class="mini-link-card mini-person-row">
+                <strong>${esc(spName)}</strong>
+                ${workshopEmail ? renderContactIcon("mail", workshopEmail, "Email the ANSYS workshop team") : ""}
+              </div>`;
           }).join("")}
         </div>
       ` : ""}
@@ -1632,17 +1681,19 @@
     els.detailTitle.textContent = g.group_name;
 
     els.detailBody.innerHTML = `
-      <div class="detail-block">
-        <h4>Responsibilities</h4>
-        <p style="margin:0 0 8px;">${renderTextWithContactIcons(g.responsibilities)}</p>
-        ${state.mode === "ops" && g.open_slots > 0 ? `<span class="badge cat-open">${g.open_slots} Open Slot(s) Pending Assignment</span>` : ""}
-        <div>
-          <button type="button" class="duties-pill-btn" data-open-duties-group="${esc(g.group_id)}">
-            ${SVG.clipboard}
-            <span>Roles & Responsibilities</span>
-          </button>
+      ${state.mode === "ops" ? `
+        <div class="detail-block">
+          <h4>Responsibilities</h4>
+          ${g.responsibilities ? `<p style="margin:0 0 8px;">${renderTextWithContactIcons(g.responsibilities)}</p>` : ""}
+          ${g.open_slots > 0 ? `<span class="badge cat-open">${g.open_slots} Open Slot(s) Pending Assignment</span>` : ""}
+          <div>
+            <button type="button" class="duties-pill-btn" data-open-duties-group="${esc(g.group_id)}">
+              ${SVG.clipboard}
+              <span>Roles & Responsibilities</span>
+            </button>
+          </div>
         </div>
-      </div>
+      ` : ""}
       <div class="detail-block">
         <h4>Team Members (${members.length})</h4>
         ${members.map((person) => renderRosterPerson(person, [g.group_name])).join("")}
@@ -1757,6 +1808,11 @@
     });
 
     els.resultsContainer.addEventListener("click", (e) => {
+      const trackAlert = e.target.closest("[data-choose-track-alert]");
+      if (trackAlert) {
+        openScheduleDetail(trackAlert.dataset.chooseTrackAlert);
+        return;
+      }
       const venueFilter = e.target.closest("[data-venue-filter]");
       if (venueFilter) {
         state.query = "";
@@ -1887,19 +1943,25 @@
       sessionStorage.removeItem(CACHE_OPS_PIN_KEY);
       state.sessionPin = "";
       if (els.broadcastFeedback) els.broadcastFeedback.classList.add("hidden");
+      state.data = null;
+      els.dutiesModal.classList.add("hidden");
+      els.dutiesBody.replaceChildren();
+      els.detailModal.classList.add("hidden");
+      els.detailBody.replaceChildren();
       setModeUI("public", "");
-      await syncPublicData();
+      if (!restorePublicCache()) render();
       renderBroadcastBanner();
       renderBroadcastFeed();
-      render();
+      if (!(await syncPublicData()) && !state.data) {
+        applyPublicPayload(await loadPublicLookup(SNAPSHOT_URL), false);
+      }
     });
 
     if (els.openBroadcastBtn) {
       els.openBroadcastBtn.addEventListener("click", () => {
         if (els.broadcastFeedback) els.broadcastFeedback.classList.add("hidden");
-        renderAlertsModal();
-        els.alertsModal.classList.remove("hidden");
-        if (els.broadcastTitle) els.broadcastTitle.focus();
+        openAlertsModal("announcements");
+        els.broadcastTitle.focus();
       });
     }
 
@@ -1918,8 +1980,7 @@
           return;
         }
         if (e.target.closest("[data-view-broadcasts]")) {
-          renderAlertsModal();
-          els.alertsModal.classList.remove("hidden");
+          openAlertsModal("announcements");
         }
       });
     }
@@ -1970,7 +2031,7 @@
         state.sessionPin = pin;
         sessionStorage.setItem(CACHE_OPS_PIN_KEY, pin);
         json.logged_in_email = json.logged_in_email || email;
-        state.data = applyEnrichment(json);
+        state.data = applyEnrichment(json, true);
         sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(state.data));
         setModeUI("ops", json.logged_in_email);
         updateAttendeeCount();
@@ -2030,18 +2091,26 @@
     }
 
     // Session Alerts & 5-minute notification bindings
-    if (els.alertsBtn) {
-      els.alertsBtn.addEventListener("click", () => {
-        renderAlertsModal();
-        els.alertsModal.classList.remove("hidden");
-      });
-    }
+    els.reminderBell.innerHTML = SVG.bell;
+    els.alertsBtn.addEventListener("click", () => openAlertsModal("reminders"));
+    els.alertSessionPicker.addEventListener("change", () => {
+      els.alertSessionAdd.disabled = !els.alertSessionPicker.value;
+    });
+    els.alertSessionForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const slotId = els.alertSessionPicker.value;
+      if (!slotId || isSlotAlertSelected(slotId)) return;
+      toggleSlotAlert(slotId);
+      els.alertSessionPicker.focus();
+    });
     if (els.closeAlertsBtn) {
       els.closeAlertsBtn.addEventListener("click", () => els.alertsModal.classList.add("hidden"));
     }
     if (els.alertsModal) {
       els.alertsModal.addEventListener("click", (e) => {
         if (e.target === els.alertsModal) els.alertsModal.classList.add("hidden");
+        const button = e.target.closest("[data-alert-view], [data-alert-step]");
+        if (button) selectAlertsPanel(button);
       });
     }
     if (els.alertEnabledToggle) {
@@ -2056,7 +2125,7 @@
                 prefs.enabled = false;
                 saveAlertsPrefs(prefs);
                 renderAlertsModal();
-                showToast("Browser notifications blocked. Use Add to Calendar (.ics) for guaranteed phone alarms.");
+                showToast("Browser notifications blocked. Try a calendar reminder instead.");
                 return;
               }
             } catch (_) {}
@@ -2065,7 +2134,7 @@
             prefs.enabled = false;
             saveAlertsPrefs(prefs);
             renderAlertsModal();
-            showToast("Browser notifications are blocked in settings. Use Calendar (.ics) export instead.");
+            showToast("Browser notifications are blocked. Try a calendar reminder instead.");
             return;
           }
           prefs.enabled = true;
@@ -2112,9 +2181,9 @@
     if (els.exportSelectedIcsBtn) {
       els.exportSelectedIcsBtn.addEventListener("click", () => {
         const prefs = getAlertsPrefs();
-        const slots = ((state.data && state.data.schedule) || []).filter((s) => prefs.selectedSlots.includes(s.slot_id));
+        const slots = getSelectedReminders(state.data?.schedule || [], prefs.selectedSlots);
         if (!slots.length) {
-          showToast("Tap the bell icon on any session first to select it.");
+          showToast("Pick a session before downloading selected reminders.");
           return;
         }
         downloadCalendarIcs(slots, "M3PM_2026_Selected_Sessions.ics");
@@ -2126,7 +2195,7 @@
         const card = e.target.closest("[data-open-slot]");
         if (card) {
           els.alertsModal.classList.add("hidden");
-          openScheduleDetail(card.dataset.openSlot);
+          openScheduleDetail(card.dataset.openSlot, card.dataset.openReminder);
         }
       });
     }
@@ -2223,6 +2292,7 @@
   }
 
   function openDutiesForPerson(personId) {
+    if (state.mode !== "ops") return;
     const p = (state.data && state.data.people || []).find((x) => x.person_id === personId);
     if (!p) return;
 
@@ -2290,6 +2360,7 @@
   }
 
   function openDutiesForGroup(groupId) {
+    if (state.mode !== "ops") return;
     const g = (state.data && state.data.volunteer_groups || []).find((x) => x.group_id === groupId);
     if (!g) return;
 
@@ -2350,6 +2421,57 @@
     updateAlertsButtonUI();
   }
 
+  function getReminderId(session) {
+    return session.reminder_id || session.slot_id;
+  }
+
+  function trackReminder(slot, track) {
+    const hall = TRACK_HALLS[track.venue_code];
+    const title = slot.format === "Parallel Keynotes" ? "Keynote (" + track.title + ")" : track.title;
+    return {
+      slot_id: slot.slot_id,
+      reminder_id: slot.slot_id + "::" + track.title,
+      day_key: slot.day_key,
+      day_label: slot.day_label,
+      date: slot.date,
+      start_time: slot.start_time,
+      end_time: slot.end_time,
+      session_title: title,
+      venue_full: hall?.label || slot.venue_full,
+      tracks_summary: track.keynote && slot.format !== "Parallel Keynotes" ? title + " · Includes a keynote" : title
+    };
+  }
+
+  function getSelectedReminders(slots, ids) {
+    const selectedIds = new Set(ids);
+    return slots.flatMap((slot) => {
+      const tracks = getParallelTracks(slot).map((track) => trackReminder(slot, track));
+      return [slot, ...tracks].filter((session) => selectedIds.has(getReminderId(session)));
+    });
+  }
+
+  function upcomingReminderSessions(slots, prefs) {
+    const selected = getSelectedReminders(slots, prefs.selectedSlots);
+    const specificBlocks = new Set(selected.filter((session) => session.reminder_id).map((session) => session.slot_id));
+    const matching = selected.filter((session) => session.reminder_id || !specificBlocks.has(session.slot_id));
+    if (!prefs.allSessions) return matching;
+    const selectedBlocks = new Set(matching.map((session) => session.slot_id));
+    return [...slots.filter((slot) => !selectedBlocks.has(slot.slot_id)), ...matching];
+  }
+
+  function reminderBellLabel(session, selected) {
+    return selected ? "Remove reminder for " + session.session_title : "Set reminder for " + session.session_title;
+  }
+
+  function renderReminderBell(session) {
+    const id = getReminderId(session);
+    const selected = isSlotAlertSelected(id);
+    const label = reminderBellLabel(session, selected);
+    return `<button type="button" class="icon-action act-bell${selected ? " is-selected" : ""}"
+      data-toggle-alert="${esc(id)}" data-reminder-title="${esc(session.session_title)}"
+      title="${esc(label)}" aria-label="${esc(label)}" aria-pressed="${selected}">${selected ? SVG.bellFilled : SVG.bell}</button>`;
+  }
+
   function isSlotAlertSelected(slotId) {
     return getAlertsPrefs().selectedSlots.includes(slotId);
   }
@@ -2366,17 +2488,21 @@
     }
     saveAlertsPrefs(prefs);
     render();
-    if (!els.alertsModal.classList.contains("hidden")) {
-      renderAlertsModal();
-    }
     const openDetailTitle = els.detailTitle && !els.detailModal.classList.contains("hidden");
     if (openDetailTitle) {
-      document.querySelectorAll(`#detailBody [data-toggle-alert="${slotId}"]`).forEach((b) => {
-        b.classList.toggle("is-selected", added);
-        b.innerHTML = added ? SVG.bellFilled : SVG.bell;
+      els.detailBody.querySelectorAll("[data-reminder-title]").forEach((button) => {
+        if (button.dataset.toggleAlert !== slotId) return;
+        const label = reminderBellLabel({ session_title: button.dataset.reminderTitle }, added);
+        button.classList.toggle("is-selected", added);
+        button.setAttribute("aria-pressed", String(added));
+        button.setAttribute("aria-label", label);
+        button.title = label;
+        button.innerHTML = added ? SVG.bellFilled : SVG.bell;
       });
     }
-    showToast(added ? "Session added to your 5-minute alerts." : "Removed from selected session alerts.");
+    if (els.alertsModal.classList.contains("hidden")) {
+      showToast(added ? "Session selected." : "Session removed.");
+    }
   }
 
   function getVisibleBroadcasts() {
@@ -2497,7 +2623,9 @@
     const items = getVisibleBroadcasts();
     if (els.broadcastCount) els.broadcastCount.textContent = String(items.length);
     if (!items.length) {
-      els.broadcastFeedList.innerHTML = `<p class="muted-text" style="margin:0;">No live announcements posted yet.</p>`;
+      els.broadcastFeedList.innerHTML = `<div class="alerts-empty tone-pink">
+        <span aria-hidden="true">!</span><p>No live announcements yet.</p>
+      </div>`;
       return;
     }
     els.broadcastFeedList.innerHTML = items.map((b) => {
@@ -2591,7 +2719,7 @@
       showBroadcastFeedback(err.message || "Failed to send broadcast.", false);
     } finally {
       els.broadcastSubmitBtn.disabled = false;
-      els.broadcastSubmitBtn.textContent = "Send Live Broadcast";
+      els.broadcastSubmitBtn.textContent = "Send announcement";
     }
   }
 
@@ -2652,41 +2780,90 @@
     }
   }
 
+  function selectAlertsPanel(activeButton) {
+    activeButton.parentElement.querySelectorAll("button[aria-controls]").forEach((button) => {
+      const active = button === activeButton;
+      button.setAttribute("aria-pressed", String(active));
+      document.getElementById(button.getAttribute("aria-controls")).hidden = !active;
+    });
+  }
+
+  function openAlertsModal(view) {
+    els.calendarDownloadStatus.classList.add("hidden");
+    selectAlertsPanel(els.alertsModal.querySelector(`[data-alert-view="${view}"]`));
+    renderAlertsModal();
+    els.alertsModal.classList.remove("hidden");
+  }
+
+  function renderAlertSessionPicker(slots, selectedIds) {
+    const grouped = new Map();
+    for (const slot of slots) {
+      const tracks = getParallelTracks(slot);
+      const choices = tracks.length ? tracks.map((track) => trackReminder(slot, track)) : [slot];
+      for (const session of choices) {
+        const id = getReminderId(session);
+        if (selectedIds.includes(id)) continue;
+        const day = session.day_label || session.date || "Schedule";
+        if (!grouped.has(day)) grouped.set(day, []);
+        const label = [session.start_time, session.session_title].filter(Boolean).join(" · ") +
+          (session.reminder_id ? " — " + session.venue_full : "");
+        grouped.get(day).push(`<option value="${esc(id)}">${esc(label)}</option>`);
+      }
+    }
+
+    let prompt = "Choose a session";
+    if (!slots.length) {
+      prompt = state.initialLoading ? "Loading sessions…" : "Schedule unavailable";
+    } else if (!grouped.size) {
+      prompt = "All sessions selected";
+    }
+    const options = [`<option value="">${prompt}</option>`,
+      ...[...grouped].map(([day, entries]) => `<optgroup label="${esc(day)}">${entries.join("")}</optgroup>`)
+    ].join("");
+    if (options !== alertSessionOptions) {
+      const previous = els.alertSessionPicker.value;
+      els.alertSessionPicker.innerHTML = options;
+      els.alertSessionPicker.value = [...els.alertSessionPicker.options].some((option) => option.value === previous)
+        ? previous : "";
+      alertSessionOptions = options;
+    }
+    els.alertSessionPicker.disabled = !grouped.size;
+    els.alertSessionAdd.disabled = !els.alertSessionPicker.value || els.alertSessionPicker.disabled;
+  }
+
   function renderAlertsModal() {
     renderBroadcastFeed();
     const prefs = getAlertsPrefs();
-    if (els.alertEnabledToggle) els.alertEnabledToggle.checked = prefs.enabled;
-    if (els.alertAllToggle) els.alertAllToggle.checked = prefs.allSessions;
-    if (els.selectedAlertsCount) els.selectedAlertsCount.textContent = String(prefs.selectedSlots.length);
+    const slots = state.data?.schedule || [];
+    const selected = getSelectedReminders(slots, prefs.selectedSlots);
+    renderAlertSessionPicker(slots, prefs.selectedSlots);
+    els.alertEnabledToggle.checked = prefs.enabled;
+    els.alertAllToggle.checked = prefs.allSessions;
+    els.selectedAlertsCount.textContent = String(selected.length);
+    els.exportAllIcsBtn.disabled = !slots.length;
+    els.exportSelectedIcsBtn.disabled = !selected.length;
 
-    if (els.alertsPermStatus) {
-      if (!("Notification" in window)) {
-        els.alertsPermStatus.textContent = "Browser notifications are unsupported on this browser; use Calendar (.ics) export below for 5-min phone alarms.";
-      } else {
-        els.alertsPermStatus.textContent = `Notification permission: ${Notification.permission} | Mode: ${prefs.enabled ? (prefs.allSessions ? "All sessions + selected" : "Selected sessions only") : "Paused (tap toggle above to enable)"}`;
-      }
-    }
+    const permission = "Notification" in window ? Notification.permission : "unavailable";
+    const notifyStatus = {
+      denied: "Notifications blocked by browser",
+      unavailable: "This browser supports in-app alerts only"
+    };
+    els.alertsPermStatus.textContent = notifyStatus[permission] || (prefs.enabled
+      ? (prefs.allSessions ? "Alerts on · all sessions" : "Alerts on · selected sessions")
+      : "Browser alerts off");
 
-    if (els.selectedAlertsList) {
-      const slots = (state.data && state.data.schedule) || [];
-      const selected = slots.filter((s) => prefs.selectedSlots.includes(s.slot_id));
-      if (!selected.length) {
-        els.selectedAlertsList.innerHTML = `<p class="muted-text" style="margin:0;">No individual sessions selected yet.</p>`;
-      } else {
-        els.selectedAlertsList.innerHTML = selected.map((s) => `
-          <div class="mini-link-card" data-open-slot="${esc(s.slot_id)}">
-            <div class="mini-person-row">
-              <div>
-                <strong>${esc(s.day_label)} | ${esc(s.start_time)}${s.end_time ? " - " + esc(s.end_time) : ""}</strong>
-                <div>${esc(s.session_title)}</div>
-                <div class="muted-text" style="margin:0;">${esc(s.venue_full)}</div>
-              </div>
-              <button type="button" class="icon-action act-bell is-selected" data-toggle-alert="${esc(s.slot_id)}" title="Remove alert">${SVG.bellFilled}</button>
-            </div>
+    els.selectedAlertsList.innerHTML = selected.map((s) => `
+      <div class="mini-link-card" data-open-slot="${esc(s.slot_id)}" data-open-reminder="${esc(s.reminder_id || "")}">
+        <div class="mini-person-row">
+          <div>
+            <strong>${esc(s.session_title)}</strong>
+            <div class="muted-text">${esc([s.day_label, s.start_time, s.venue_full].filter(Boolean).join(" · "))}</div>
           </div>
-        `).join("");
-      }
-    }
+          <button type="button" class="icon-action act-bell is-selected" data-toggle-alert="${esc(getReminderId(s))}"
+            aria-label="Remove ${esc(s.session_title)} from selected sessions">${SVG.bellFilled}</button>
+        </div>
+      </div>
+    `).join("");
   }
 
   function showToast(msg) {
@@ -2753,22 +2930,19 @@
     const fiveMinMs = 5 * 60 * 1000;
     let changed = false;
 
-    state.data.schedule.forEach((s) => {
-      const isSelected = prefs.selectedSlots.includes(s.slot_id);
-      if (!prefs.allSessions && !isSelected) return;
+    upcomingReminderSessions(state.data.schedule, prefs).forEach((s) => {
       const win = parseSessionWindow(s);
       if (!win) return;
       const diff = win.startMs - now;
       if (diff > 0 && diff <= fiveMinMs) {
-        const fireKey = `${s.slot_id}:${win.startMs}`;
+        const fireKey = `${getReminderId(s)}:${win.startMs}`;
         if (!fired[fireKey]) {
           fired[fireKey] = now;
           changed = true;
           const minsLeft = Math.max(1, Math.ceil(diff / 60000));
-          const prefix = isSelected ? "Selected Session" : s.format;
           dispatchSessionNotification(
             `M3PM 2026 | Starts in ${minsLeft} min`,
-            `${prefix}: ${s.session_title} at ${s.venue_full}`,
+            `${s.session_title} at ${s.venue_full}`,
             fireKey
           );
         }
@@ -2815,11 +2989,11 @@
       if (!win) return;
       lines.push(
         "BEGIN:VEVENT",
-        `UID:${s.slot_id}@m3pm2026.github.io`,
+        `UID:${encodeURIComponent(getReminderId(s))}@m3pm2026.github.io`,
         `DTSTAMP:${nowStamp}`,
         `DTSTART:${toIcsUtc(win.startMs)}`,
         `DTEND:${toIcsUtc(win.endMs)}`,
-        `SUMMARY:${escapeIcsText(`M3PM 2026: ${s.session_title} (${s.format})`)}`,
+        `SUMMARY:${escapeIcsText("M3PM 2026: " + s.session_title + (!s.reminder_id && s.format ? " (" + s.format + ")" : ""))}`,
         `LOCATION:${escapeIcsText(`${s.venue_full}, IIT Kharagpur`)}`,
         `DESCRIPTION:${escapeIcsText(s.tracks_summary || s.session_title)}`,
         "BEGIN:VALARM",
@@ -2845,7 +3019,8 @@
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast(`Downloaded ${filename} with 5-minute alarms.`);
+    els.calendarDownloadStatus.textContent = "Download started. Open the file in Calendar to import.";
+    els.calendarDownloadStatus.classList.remove("hidden");
   }
 
   function registerServiceWorker() {

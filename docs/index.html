@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="./styles.css?v=23">
+  <link rel="stylesheet" href="./styles.css?v=25">
 </head>
 <body class="landing-mode">
   <div class="app-shell">
@@ -230,85 +230,119 @@
 
   <!-- Session Alerts & Live Broadcasts Modal -->
   <div class="modal-backdrop hidden" id="alertsModal" role="dialog" aria-modal="true" aria-labelledby="alertsModalTitle">
-    <div class="modal-card">
+    <div class="modal-card alerts-dialog">
       <div class="modal-head">
-        <div>
-          <div class="modal-eyebrow">Live Broadcasts & Session Reminders</div>
-          <h2 class="modal-title" id="alertsModalTitle">Alerts & Announcements</h2>
-        </div>
+        <h2 class="modal-title" id="alertsModalTitle">Alerts &amp; Announcements</h2>
         <button type="button" class="icon-btn" id="closeAlertsBtn" aria-label="Close session alerts dialog">
-          <svg viewBox="0 0 24 24" width="20" height="20">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
             <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           </svg>
         </button>
       </div>
+
       <div class="modal-body">
-        <div class="detail-block broadcast-composer hidden" id="broadcastComposerBox">
-          <h4>Send Live Broadcast</h4>
-          <form id="broadcastForm" class="ops-form broadcast-form">
-            <label class="field-label" for="broadcastAudience">Target Audience</label>
-            <select id="broadcastAudience">
-              <option value="all">Everyone (All Attendees, Speakers & Team)</option>
-              <option value="organizers">Organizers & Volunteers Only</option>
-            </select>
-
-            <label class="field-label" for="broadcastTitle">Announcement Title</label>
-            <input id="broadcastTitle" type="text" maxlength="120" placeholder="e.g. Session Hall Change or Plenary Starting Soon" required>
-
-            <label class="field-label" for="broadcastMessage">Message</label>
-            <textarea id="broadcastMessage" rows="3" maxlength="600" placeholder="Write the live announcement for participants or organizers..." required></textarea>
-
-            <div class="form-error hidden" id="broadcastFeedback"></div>
-            <button type="submit" class="primary-btn" id="broadcastSubmitBtn">Send Live Broadcast</button>
-          </form>
+        <div class="alerts-view-switch" role="group" aria-label="Alerts and announcements">
+          <button type="button" data-alert-view="reminders" aria-controls="alertReminders" aria-pressed="true">Reminders</button>
+          <button type="button" data-alert-view="announcements" aria-controls="alertAnnouncements" aria-pressed="false">
+            Announcements <span class="alert-count" id="broadcastCount">0</span>
+          </button>
         </div>
 
-        <div class="broadcast-login-hint" id="broadcastLoginPrompt">
-          <span>Organizers & volunteers can sign in via Organizer Login to send live announcements.</span>
-          <button type="button" class="link-btn" id="broadcastSignInLink">Organizer Login</button>
-        </div>
-
-        <div class="detail-block" id="broadcastFeedSection">
-          <h4>Live Announcements (<span id="broadcastCount">0</span>)</h4>
-          <div id="broadcastFeedList"></div>
-        </div>
-
-        <div class="detail-block" style="margin-bottom:8px;">
-          <h4>5-Minute Session Reminders</h4>
-        </div>
-
-        <label class="alert-toggle-row">
-          <input type="checkbox" id="alertEnabledToggle">
-          <div>
-            <strong>Enable live browser alerts (5 min before)</strong>
-            <div class="muted-text" style="margin:0;">Requests browser notification permission to alert 5 minutes before sessions start while the app is open or active in background.</div>
+        <section id="alertReminders" aria-label="Session reminders">
+          <div class="reminder-steps" role="group" aria-label="Reminder actions">
+            <button type="button" class="reminder-step tone-blue" data-alert-step="sessions" aria-controls="reminderSessions" aria-pressed="true">
+              <span class="reminder-art reminder-art-pick" aria-hidden="true">✓</span>
+              <span>Pick sessions</span>
+            </button>
+            <button type="button" class="reminder-step tone-pink" data-alert-step="preview" aria-controls="reminderPreview" aria-pressed="false">
+              <span class="reminder-art reminder-art-bell" id="reminderBell" aria-hidden="true"></span>
+              <span>Preview alert</span>
+            </button>
+            <button type="button" class="reminder-step tone-green" data-alert-step="calendar" aria-controls="reminderCalendar" aria-pressed="false">
+              <span class="reminder-art reminder-art-calendar" aria-hidden="true"></span>
+              <span>Add to calendar</span>
+            </button>
           </div>
-        </label>
 
-        <label class="alert-toggle-row">
-          <input type="checkbox" id="alertAllToggle" checked>
-          <div>
-            <strong>Notify 5 min before every conference session</strong>
-            <div class="muted-text" style="margin:0;">Covers all plenary lectures, parallel keynotes, contributed talks, workshops, posters, and ceremonies across Days 1 to 4.</div>
+          <section class="reminder-panel tone-blue" id="reminderSessions" aria-labelledby="reminderSessionsTitle">
+            <h3 id="reminderSessionsTitle">Selected sessions <span class="alert-count" id="selectedAlertsCount">0</span></h3>
+            <form id="alertSessionForm" class="alert-session-picker">
+              <select id="alertSessionPicker" aria-label="Choose a session">
+                <option value="">Choose a session</option>
+              </select>
+              <button type="submit" class="primary-btn" id="alertSessionAdd" disabled>Add</button>
+            </form>
+            <div id="selectedAlertsList"></div>
+          </section>
+
+          <section class="reminder-panel tone-pink" id="reminderPreview" aria-label="Preview a reminder" hidden>
+            <div class="reminder-notification">
+              <div class="reminder-notification-head">
+                <span>Example notification</span>
+                <time datetime="10:25">10:25</time>
+              </div>
+              <strong>Plenary Lecture</strong>
+              <p>Starts at 10:30 · Kalidas Auditorium</p>
+              <span class="reminder-timing">5 min before</span>
+            </div>
+
+            <label class="alert-toggle-row">
+              <input type="checkbox" id="alertEnabledToggle">
+              <strong>Browser alerts while the app is open</strong>
+            </label>
+            <label class="alert-toggle-row">
+              <input type="checkbox" id="alertAllToggle" checked>
+              <span>Include all sessions</span>
+            </label>
+            <div class="reminder-status-row">
+              <p class="muted-text" id="alertsPermStatus" role="status"></p>
+              <button type="button" class="contact-btn" id="testAlertBtn">Send device test</button>
+            </div>
+          </section>
+
+          <section class="reminder-panel tone-green" id="reminderCalendar" aria-labelledby="reminderCalendarTitle" hidden>
+            <h3 id="reminderCalendarTitle">Calendar reminders</h3>
+            <div class="calendar-flow" aria-label="Download the calendar file, then open and import it">
+              <span>Download .ics</span><span aria-hidden="true">→</span><span>Open and import in Calendar</span>
+            </div>
+            <p class="muted-text">Each event includes a reminder 5 minutes before it starts.</p>
+            <div class="alerts-actions-grid">
+              <button type="button" class="contact-btn primary" id="exportAllIcsBtn">Download all sessions</button>
+              <button type="button" class="contact-btn" id="exportSelectedIcsBtn" disabled>Download selected sessions</button>
+            </div>
+            <p class="calendar-download-status muted-text hidden" id="calendarDownloadStatus" role="status"></p>
+          </section>
+        </section>
+
+        <section id="alertAnnouncements" aria-label="Live announcements" hidden>
+          <div class="detail-block" id="broadcastFeedSection">
+            <div id="broadcastFeedList"></div>
           </div>
-        </label>
 
-        <p class="muted-text" id="alertsPermStatus" style="margin: 10px 0 12px;"></p>
+          <div class="detail-block broadcast-composer hidden" id="broadcastComposerBox">
+            <h3>New announcement</h3>
+            <form id="broadcastForm" class="ops-form broadcast-form">
+              <label class="field-label" for="broadcastAudience">Audience</label>
+              <select id="broadcastAudience">
+                <option value="all">Everyone</option>
+                <option value="organizers">Organizers &amp; volunteers only</option>
+              </select>
 
-        <div class="alerts-actions-grid">
-          <button type="button" class="contact-btn" id="testAlertBtn">Send Test Alert</button>
-          <button type="button" class="contact-btn primary" id="exportAllIcsBtn">Add All Sessions to Calendar (.ics)</button>
-          <button type="button" class="contact-btn" id="exportSelectedIcsBtn">Add Selected to Calendar (.ics)</button>
-        </div>
-        <p class="muted-text" style="margin-top:8px;">
-          Tip: Exporting to your phone Calendar guarantees lock-screen 5-minute alarms on Android and iPhone even when the browser is closed.
-        </p>
+              <label class="field-label" for="broadcastTitle">Title</label>
+              <input id="broadcastTitle" type="text" maxlength="120" required>
 
-        <div class="detail-block" style="margin-top:16px; margin-bottom:0;">
-          <h4>Your Selected Sessions (<span id="selectedAlertsCount">0</span>)</h4>
-          <p class="muted-text" style="margin-bottom:8px;">Tap the bell icon on any plenary or contributed session card to bookmark it here.</p>
-          <div id="selectedAlertsList"></div>
-        </div>
+              <label class="field-label" for="broadcastMessage">Message</label>
+              <textarea id="broadcastMessage" rows="3" maxlength="600" required></textarea>
+
+              <div class="form-error hidden" id="broadcastFeedback"></div>
+              <button type="submit" class="primary-btn" id="broadcastSubmitBtn">Send announcement</button>
+            </form>
+          </div>
+
+          <div class="broadcast-login-hint" id="broadcastLoginPrompt">
+            <button type="button" class="link-btn" id="broadcastSignInLink">Organizer Login</button>
+          </div>
+        </section>
       </div>
     </div>
   </div>
@@ -324,6 +358,6 @@
   </div>
 
   <script src="./config.js"></script>
-  <script src="./app.js?v=24"></script>
+  <script src="./app.js?v=28"></script>
 </body>
 </html>

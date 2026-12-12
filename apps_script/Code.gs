@@ -92,7 +92,7 @@ function setupMissingTabs() {
         "- Morning Lectures: Introduction to Ansys Fluent & Discovery, latest Fluent updates, and MSMD battery modeling.",
         "- Morning Hands-On Workshops: Geometry creation/repair in Discovery, Mixing Tee single-window workflow, and 1P3S battery cell & pack simulations.",
         "- Afternoon Sessions: Two-way FSI simulation of a hyper-elastic beam and dynamic meshing (store separation using overset approach).",
-        "- Conducted By: Ansys (part of Synopsys) & infinipoint.ai (Shri. Vivek Kumar, connect@infinipoint.ai)."
+        "- Conducted By: Ansys (part of Synopsys) & infinipoint.ai (Shri. Vivek Kumar)."
       ].join("\n");
 
       for (var sr = 1; sr < sVals.length; sr++) {
@@ -410,7 +410,6 @@ function buildDirectoryPayload_(includeOps) {
   var groups = readObjects_(ss.getSheetByName("Volunteer_Groups"));
   var venues = readObjects_(ss.getSheetByName("Venues_Info"));
   var broadcasts = readBroadcasts_(ss.getSheetByName("Broadcasts"), includeOps);
-  var rolesResponsibilities = readRolesResponsibilities_(ss.getSheetByName("Roles_Responsibilities"));
 
   // Live-merge Volunteer_Live_Mirror (populated by =IMPORTRANGE) if active
   var mirrorRows = readMirrorRows_(ss.getSheetByName("Volunteer_Live_Mirror"));
@@ -425,13 +424,23 @@ function buildDirectoryPayload_(includeOps) {
   }
 
   var cleanPeople = people.map(function (p) {
+    var categories = splitPipe_(p.all_categories);
+    var roles = splitPipe_(p.roles);
+    var personGroups = splitPipe_(p.groups);
+    if (!includeOps && (categories.indexOf("Volunteer") !== -1 || categories.indexOf("Volunteer Leadership") !== -1)) {
+      roles = roles.filter(function (role) {
+        return !personGroups.some(function (group) {
+          return role === group || role.indexOf(group + " (") === 0;
+        });
+      });
+    }
     var item = {
       person_id: str_(p.person_id),
       name: str_(p.name),
       primary_category: str_(p.primary_category),
-      all_categories: splitPipe_(p.all_categories),
-      roles: splitPipe_(p.roles),
-      groups: splitPipe_(p.groups),
+      all_categories: categories,
+      roles: roles,
+      groups: personGroups,
       department_or_affiliation: str_(p.department_or_affiliation),
       institute: str_(p.institute),
       photo_url: str_(p.photo_url),
@@ -439,10 +448,10 @@ function buildDirectoryPayload_(includeOps) {
       scholar_url: str_(p.scholar_url),
       paper_id: str_(p.paper_id),
       registration_status: readRegStatus_(p),
-      responsibilities: splitLinesOrPipe_(p.responsibilities),
       public_notes: str_(p.public_notes)
     };
     if (includeOps) {
+      item.responsibilities = splitLinesOrPipe_(p.responsibilities);
       item.phone = cleanPhone_(p.phone);
       item.whatsapp = str_(p.whatsapp) || (item.phone.length === 10 ? "91" + item.phone : item.phone);
       item.email = cleanEmail_(p.email);
@@ -484,10 +493,10 @@ function buildDirectoryPayload_(includeOps) {
       main_volunteers: splitPipe_(g.main_volunteers),
       co_volunteers: splitPipe_(g.co_volunteers),
       filled_count: Number(g.filled_count || 0),
-      reporting_time: str_(g.reporting_time),
-      responsibilities: str_(g.responsibilities)
+      reporting_time: str_(g.reporting_time)
     };
     if (includeOps) {
+      item.responsibilities = str_(g.responsibilities);
       item.open_slots = Number(g.open_slots || 0);
       item.ops_notes = str_(g.ops_notes);
     }
@@ -508,7 +517,7 @@ function buildDirectoryPayload_(includeOps) {
     };
   });
 
-  return {
+  var payload = {
     ok: true,
     mode: includeOps ? "ops" : "public",
     generated_at: new Date().toISOString(),
@@ -525,9 +534,12 @@ function buildDirectoryPayload_(includeOps) {
     schedule: cleanSchedule,
     volunteer_groups: cleanGroups,
     venues_info: cleanVenues,
-    broadcasts: broadcasts,
-    roles_responsibilities: rolesResponsibilities
+    broadcasts: broadcasts
   };
+  if (includeOps) {
+    payload.roles_responsibilities = readRolesResponsibilities_(ss.getSheetByName("Roles_Responsibilities"));
+  }
+  return payload;
 }
 
 function readConfigMap_(sheet) {
