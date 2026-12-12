@@ -38,8 +38,13 @@
 
       <div class="ops-banner hidden" id="opsBanner">
         <span id="opsBannerText">Organizer & Volunteer Mode Active (Live Contacts Visible)</span>
-        <button type="button" class="link-btn" id="lockOpsBtn">Sign Out</button>
+        <div class="ops-banner-actions">
+          <button type="button" class="ops-broadcast-btn" id="openBroadcastBtn">Broadcast</button>
+          <button type="button" class="link-btn" id="lockOpsBtn">Sign Out</button>
+        </div>
       </div>
+
+      <div class="broadcast-banner hidden" id="broadcastBanner" role="status" aria-live="polite"></div>
 
       <div class="search-bar-wrap">
         <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -197,13 +202,13 @@
     </div>
   </div>
 
-  <!-- Session Alerts & Reminders Modal -->
+  <!-- Session Alerts & Live Broadcasts Modal -->
   <div class="modal-backdrop hidden" id="alertsModal" role="dialog" aria-modal="true" aria-labelledby="alertsModalTitle">
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <div class="modal-eyebrow">5-Minute Session Reminders</div>
-          <h2 class="modal-title" id="alertsModalTitle">Conference Alerts</h2>
+          <div class="modal-eyebrow">Live Broadcasts & Session Reminders</div>
+          <h2 class="modal-title" id="alertsModalTitle">Alerts & Announcements</h2>
         </div>
         <button type="button" class="icon-btn" id="closeAlertsBtn" aria-label="Close session alerts dialog">
           <svg viewBox="0 0 24 24" width="20" height="20">
@@ -212,6 +217,40 @@
         </button>
       </div>
       <div class="modal-body">
+        <div class="detail-block broadcast-composer hidden" id="broadcastComposerBox">
+          <h4>Send Live Broadcast</h4>
+          <form id="broadcastForm" class="ops-form broadcast-form">
+            <label class="field-label" for="broadcastAudience">Target Audience</label>
+            <select id="broadcastAudience">
+              <option value="all">Everyone (All Attendees, Speakers & Team)</option>
+              <option value="organizers">Organizers & Volunteers Only</option>
+            </select>
+
+            <label class="field-label" for="broadcastTitle">Announcement Title</label>
+            <input id="broadcastTitle" type="text" maxlength="120" placeholder="e.g. Session Hall Change or Plenary Starting Soon" required>
+
+            <label class="field-label" for="broadcastMessage">Message</label>
+            <textarea id="broadcastMessage" rows="3" maxlength="600" placeholder="Write the live announcement for participants or organizers..." required></textarea>
+
+            <div class="form-error hidden" id="broadcastFeedback"></div>
+            <button type="submit" class="primary-btn" id="broadcastSubmitBtn">Send Live Broadcast</button>
+          </form>
+        </div>
+
+        <div class="broadcast-login-hint" id="broadcastLoginPrompt">
+          <span>Organizers & volunteers can sign in via Organizer Login to send live announcements.</span>
+          <button type="button" class="link-btn" id="broadcastSignInLink">Organizer Login</button>
+        </div>
+
+        <div class="detail-block" id="broadcastFeedSection">
+          <h4>Live Announcements (<span id="broadcastCount">0</span>)</h4>
+          <div id="broadcastFeedList"></div>
+        </div>
+
+        <div class="detail-block" style="margin-bottom:8px;">
+          <h4>5-Minute Session Reminders</h4>
+        </div>
+
         <label class="alert-toggle-row">
           <input type="checkbox" id="alertEnabledToggle">
           <div>

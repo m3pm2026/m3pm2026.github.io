@@ -30,57 +30,201 @@ function doPost(e) {
     return jsonResponse_({ ok: false, error: "INVALID_REQUEST_BODY" });
   }
 
+  var action = str_(body.action).toLowerCase();
+  if (action === "broadcast") {
+    var authB = verifyOpsAuth_(body, true);
+    if (!authB.ok) return jsonResponse_(authB);
+
+    var title = str_(body.title).slice(0, 120);
+    var message = str_(body.message).slice(0, 600);
+    var rawAudience = str_(body.audience).toLowerCase();
+    var audience = rawAudience === "organizers" ? "organizers" : "all";
+
+    if (!title || !message) {
+      return jsonResponse_({
+        ok: false,
+        error: "MISSING_FIELDS",
+        message: "Both broadcast title and message are required."
+      });
+    }
+
+    var created = appendBroadcast_(audience, title, message, authB.email);
+    return jsonResponse_({
+      ok: true,
+      action: "broadcast",
+      broadcast: created.record,
+      broadcasts: created.broadcasts
+    });
+  }
+
+  if (action === "deactivate_broadcast") {
+    var authD = verifyOpsAuth_(body, true);
+    if (!authD.ok) return jsonResponse_(authD);
+
+    var targetId = str_(body.broadcast_id);
+    if (!targetId) {
+      return jsonResponse_({
+        ok: false,
+        error: "MISSING_BROADCAST_ID",
+        message: "Broadcast ID is required."
+      });
+    }
+
+    var remaining = deactivateBroadcast_(targetId);
+    return jsonResponse_({
+      ok: true,
+      action: "deactivate_broadcast",
+      broadcasts: remaining
+    });
+  }
+
   if (body.mode !== "ops") {
     return jsonResponse_(buildDirectoryPayload_(false));
   }
 
+  var auth = verifyOpsAuth_(body, false);
+  if (!auth.ok) return jsonResponse_(auth);
+
+  if (auth.email && !body.silent) {
+    logTeamAccess_(auth.email);
+  }
+
+  var payload = buildDirectoryPayload_(true);
+  payload.ok = true;
+  payload.logged_in_email = auth.email;
+  return jsonResponse_(payload);
+}
+
+function verifyOpsAuth_(body, requireEmail) {
   var props = PropertiesService.getScriptProperties();
   var expectedPin = props.getProperty("TEAM_LOGIN_PASSWORD") || props.getProperty("VOLUNTEER_OPS_PIN");
   if (!expectedPin || expectedPin === "CHANGE_ME_PIN") {
-    return jsonResponse_({
+    return {
       ok: false,
       error: "OPS_PIN_NOT_CONFIGURED",
       message: "Set VOLUNTEER_OPS_PIN or TEAM_LOGIN_PASSWORD in Apps Script Project Settings before signing in."
-    });
+    };
   }
 
   var providedEmail = str_(body.email).toLowerCase();
+  if (requireEmail && !providedEmail) {
+    return {
+      ok: false,
+      error: "MISSING_EMAIL",
+      message: "Please sign in with your organizer or volunteer email address first."
+    };
+  }
   if (providedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(providedEmail)) {
-    return jsonResponse_({
+    return {
       ok: false,
       error: "INVALID_EMAIL",
       message: "Please enter a valid organizer or volunteer email address."
-    });
+    };
   }
 
   var providedPin = String(body.pin || body.password || "").trim();
   if (!providedPin || providedPin !== String(expectedPin).trim()) {
-    return jsonResponse_({
+    return {
       ok: false,
       error: "INVALID_PIN",
       message: "Incorrect password. Please check the common team password."
-    });
+    };
   }
 
   var strictAllowlist = String(props.getProperty("STRICT_EMAIL_ALLOWLIST") || "").toLowerCase() === "true";
   if (strictAllowlist) {
     if (!providedEmail || !isAuthorizedEmail_(providedEmail)) {
-      return jsonResponse_({
+      return {
         ok: false,
         error: "EMAIL_NOT_AUTHORIZED",
         message: "This email is not on the authorized organizer or volunteer list."
-      });
+      };
     }
   }
 
-  if (providedEmail) {
-    logTeamAccess_(providedEmail);
+  return { ok: true, email: providedEmail };
+}
+
+function getOrCreateBroadcastsSheet_(ss) {
+  var sheet = ss.getSheetByName("Broadcasts");
+  if (!sheet) {
+    sheet = ss.insertSheet("Broadcasts");
+    sheet.appendRow(["broadcast_id", "timestamp_utc", "audience", "title", "message", "sender_email", "active"]);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function appendBroadcast_(audience, title, message, senderEmail) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = getOrCreateBroadcastsSheet_(ss);
+  var nowIso = new Date().toISOString();
+  var id = "B-" + new Date().getTime();
+  sheet.appendRow([id, nowIso, audience, title, message, senderEmail, "yes"]);
+  return {
+    record: {
+      broadcast_id: id,
+      timestamp_utc: nowIso,
+      audience: audience,
+      title: title,
+      message: message,
+      sender_email: senderEmail,
+      active: "yes"
+    },
+    broadcasts: readBroadcasts_(sheet, true)
+  };
+}
+
+function deactivateBroadcast_(broadcastId) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName("Broadcasts");
+  if (!sheet) return [];
+  var vals = sheet.getDataRange().getValues();
+  for (var r = 1; r < vals.length; r++) {
+    if (str_(vals[r][0]) === broadcastId) {
+      sheet.getRange(r + 1, 7).setValue("no");
+      break;
+    }
+  }
+  return readBroadcasts_(sheet, true);
+}
+
+function readBroadcasts_(sheet, includeOps) {
+  var rows = readObjects_(sheet);
+  var out = [];
+  for (var i = 0; i < rows.length; i++) {
+    var row = rows[i];
+    var activeRaw = str_(row.active).toLowerCase();
+    var isActive = !activeRaw || ["yes", "true", "1", "active"].indexOf(activeRaw) !== -1;
+    if (!isActive) continue;
+
+    var audRaw = str_(row.audience).toLowerCase();
+    var audience = (audRaw === "organizers" || audRaw === "team" || audRaw === "internal") ? "organizers" : "all";
+    if (!includeOps && audience === "organizers") continue;
+
+    var title = str_(row.title);
+    var message = str_(row.message);
+    if (!title && !message) continue;
+
+    var ts = str_(row.timestamp_utc);
+    var id = str_(row.broadcast_id) || ("B-ROW-" + (i + 2));
+    var item = {
+      broadcast_id: id,
+      timestamp_utc: ts,
+      audience: audience,
+      title: title,
+      message: message
+    };
+    if (includeOps) {
+      item.sender_email = cleanEmail_(row.sender_email);
+    }
+    out.push(item);
   }
 
-  var payload = buildDirectoryPayload_(true);
-  payload.ok = true;
-  payload.logged_in_email = providedEmail;
-  return jsonResponse_(payload);
+  out.sort(function (a, b) {
+    return String(b.timestamp_utc || "").localeCompare(String(a.timestamp_utc || ""));
+  });
+  return out.slice(0, 25);
 }
 
 function isAuthorizedEmail_(email) {
@@ -128,6 +272,7 @@ function buildDirectoryPayload_(includeOps) {
   var schedule = readObjects_(ss.getSheetByName("Schedule"));
   var groups = readObjects_(ss.getSheetByName("Volunteer_Groups"));
   var venues = readObjects_(ss.getSheetByName("Venues_Info"));
+  var broadcasts = readBroadcasts_(ss.getSheetByName("Broadcasts"), includeOps);
 
   // Live-merge Volunteer_Live_Mirror (populated by =IMPORTRANGE) if active
   var mirrorRows = readMirrorRows_(ss.getSheetByName("Volunteer_Live_Mirror"));
@@ -240,7 +385,8 @@ function buildDirectoryPayload_(includeOps) {
     people: cleanPeople,
     schedule: cleanSchedule,
     volunteer_groups: cleanGroups,
-    venues_info: cleanVenues
+    venues_info: cleanVenues,
+    broadcasts: broadcasts
   };
 }
 

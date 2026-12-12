@@ -994,6 +994,16 @@ def write_master_workbook(
     ws_mirror["A2"] = VOLUNTEER_IMPORTRANGE_FORMULA
     ws_mirror.column_dimensions["A"].width = 95
 
+    add_sheet(
+        "Broadcasts",
+        [
+            "broadcast_id", "timestamp_utc", "audience", "title", "message",
+            "sender_email", "active",
+        ],
+        [],
+        [18, 24, 14, 34, 58, 30, 10],
+    )
+
     add_sheet("Config", ["key", "value"], [[k, v] for k, v in config_rows], [28, 65])
 
     out_path = MASTER_DIR / "M3PM_2026_Master_Database.xlsx"
@@ -1098,6 +1108,7 @@ def write_public_snapshot(
         "schedule": public_schedule,
         "volunteer_groups": public_groups,
         "venues_info": venues,
+        "broadcasts": [],
     }
 
     serialized = json.dumps(payload, indent=2, ensure_ascii=False)

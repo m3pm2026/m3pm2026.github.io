@@ -3,10 +3,13 @@
 
   const CACHE_PUBLIC_KEY = "m3pm_2026_public_cache_v3";
   const CACHE_OPS_KEY = "m3pm_2026_ops_session_v3";
+  const CACHE_OPS_PIN_KEY = "m3pm_2026_ops_pin_v1";
   const CUSTOM_URL_KEY = "m3pm_2026_apps_url_override";
   const LAST_EMAIL_KEY = "m3pm_2026_last_login_email";
   const ALERTS_PREFS_KEY = "m3pm_2026_alerts_prefs_v1";
   const FIRED_ALERTS_KEY = "m3pm_2026_fired_alerts_v1";
+  const SEEN_BROADCASTS_KEY = "m3pm_2026_seen_broadcasts_v1";
+  const DISMISSED_BROADCASTS_KEY = "m3pm_2026_dismissed_broadcasts_v1";
   const ENRICHMENT_URL = "./data/profiles_enrichment.json";
   const ORGANIZING_CATS = ["Chief Patron", "Convener", "Co-Convener", "Secretary", "Treasurer"];
   const DAY_DATE_MAP = {
@@ -49,6 +52,8 @@
     enrichment: {},
     mode: "public",
     loggedInEmail: "",
+    sessionPin: "",
+    lastPollAt: 0,
     deferredInstallPrompt: null,
     toastTimer: null,
     query: "",
@@ -66,6 +71,19 @@
     alertsStatusDot: document.getElementById("alertsStatusDot"),
     alertsModal: document.getElementById("alertsModal"),
     closeAlertsBtn: document.getElementById("closeAlertsBtn"),
+    broadcastBanner: document.getElementById("broadcastBanner"),
+    openBroadcastBtn: document.getElementById("openBroadcastBtn"),
+    broadcastComposerBox: document.getElementById("broadcastComposerBox"),
+    broadcastForm: document.getElementById("broadcastForm"),
+    broadcastAudience: document.getElementById("broadcastAudience"),
+    broadcastTitle: document.getElementById("broadcastTitle"),
+    broadcastMessage: document.getElementById("broadcastMessage"),
+    broadcastFeedback: document.getElementById("broadcastFeedback"),
+    broadcastSubmitBtn: document.getElementById("broadcastSubmitBtn"),
+    broadcastLoginPrompt: document.getElementById("broadcastLoginPrompt"),
+    broadcastSignInLink: document.getElementById("broadcastSignInLink"),
+    broadcastCount: document.getElementById("broadcastCount"),
+    broadcastFeedList: document.getElementById("broadcastFeedList"),
     alertEnabledToggle: document.getElementById("alertEnabledToggle"),
     alertAllToggle: document.getElementById("alertAllToggle"),
     alertsPermStatus: document.getElementById("alertsPermStatus"),
@@ -148,6 +166,9 @@
 
   function applyEnrichment(dataset) {
     if (!dataset) return dataset;
+    if (!Array.isArray(dataset.broadcasts)) {
+      dataset.broadcasts = [];
+    }
     const map = state.enrichment || {};
     if (Array.isArray(dataset.people)) {
       dataset.people = dataset.people.map((p) => {
@@ -493,12 +514,17 @@
       }
       els.opsBtn.classList.add("ops-unlocked");
       els.opsBtnText.textContent = "Organizer Mode";
+      if (els.broadcastComposerBox) els.broadcastComposerBox.classList.remove("hidden");
+      if (els.broadcastLoginPrompt) els.broadcastLoginPrompt.classList.add("hidden");
     } else {
       state.loggedInEmail = "";
       els.opsBanner.classList.add("hidden");
       els.opsBtn.classList.remove("ops-unlocked");
       els.opsBtnText.textContent = "Organizer Login";
+      if (els.broadcastComposerBox) els.broadcastComposerBox.classList.add("hidden");
+      if (els.broadcastLoginPrompt) els.broadcastLoginPrompt.classList.remove("hidden");
     }
+    renderBroadcastBanner();
   }
 
   function updateSyncStatus() {
@@ -529,10 +555,15 @@
       try {
         const parsed = JSON.parse(opsSession);
         if (parsed && parsed.mode === "ops" && Array.isArray(parsed.people)) {
+          state.sessionPin = sessionStorage.getItem(CACHE_OPS_PIN_KEY) || "";
           state.data = applyEnrichment(parsed);
           state.syncLabel = "Live Ops";
           setModeUI("ops", parsed.logged_in_email || localStorage.getItem(LAST_EMAIL_KEY) || "");
           updateSyncStatus();
+          processIncomingBroadcasts(state.data.broadcasts || []);
+          if (state.sessionPin) {
+            syncOpsData(true);
+          }
           return;
         }
       } catch (_) {}
@@ -547,11 +578,41 @@
           state.syncLabel = "Cached";
           setModeUI("public");
           updateSyncStatus();
+          renderBroadcastBanner();
         }
       } catch (_) {}
     }
 
     await syncPublicData();
+  }
+
+  async function syncOpsData(silent = true) {
+    const appsUrl = getAppsScriptUrl();
+    if (!appsUrl || !state.sessionPin) return;
+    try {
+      const res = await fetch(appsUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          mode: "ops",
+          email: state.loggedInEmail,
+          pin: state.sessionPin,
+          silent: Boolean(silent)
+        })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      if (json && json.ok && json.mode === "ops" && Array.isArray(json.people)) {
+        json.logged_in_email = json.logged_in_email || state.loggedInEmail;
+        state.data = applyEnrichment(json);
+        state.syncLabel = "Live Ops";
+        sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(state.data));
+        setModeUI("ops", json.logged_in_email);
+        updateSyncStatus();
+        processIncomingBroadcasts(state.data.broadcasts || []);
+        render();
+      }
+    } catch (_) {}
   }
 
   async function syncPublicData() {
@@ -569,6 +630,7 @@
           localStorage.setItem(CACHE_PUBLIC_KEY, JSON.stringify(state.data));
           setModeUI("public");
           updateSyncStatus();
+          processIncomingBroadcasts(state.data.broadcasts || []);
           render();
         }
       }
@@ -1324,7 +1386,11 @@
 
     els.refreshBtn.addEventListener("click", async () => {
       els.syncStatus.textContent = "Syncing...";
-      await syncPublicData();
+      if (state.mode === "ops" && state.sessionPin) {
+        await syncOpsData(true);
+      } else {
+        await syncPublicData();
+      }
     });
 
     els.opsBtn.addEventListener("click", () => {
@@ -1349,10 +1415,58 @@
 
     els.lockOpsBtn.addEventListener("click", async () => {
       sessionStorage.removeItem(CACHE_OPS_KEY);
+      sessionStorage.removeItem(CACHE_OPS_PIN_KEY);
+      state.sessionPin = "";
+      if (els.broadcastFeedback) els.broadcastFeedback.classList.add("hidden");
       setModeUI("public", "");
       await syncPublicData();
+      renderBroadcastBanner();
+      renderBroadcastFeed();
       render();
     });
+
+    if (els.openBroadcastBtn) {
+      els.openBroadcastBtn.addEventListener("click", () => {
+        if (els.broadcastFeedback) els.broadcastFeedback.classList.add("hidden");
+        renderAlertsModal();
+        els.alertsModal.classList.remove("hidden");
+        if (els.broadcastTitle) els.broadcastTitle.focus();
+      });
+    }
+
+    if (els.broadcastSignInLink) {
+      els.broadcastSignInLink.addEventListener("click", () => {
+        els.alertsModal.classList.add("hidden");
+        els.opsBtn.click();
+      });
+    }
+
+    if (els.broadcastBanner) {
+      els.broadcastBanner.addEventListener("click", (e) => {
+        const dismissBtn = e.target.closest("[data-dismiss-broadcast]");
+        if (dismissBtn) {
+          dismissBroadcast(dismissBtn.dataset.dismissBroadcast);
+          return;
+        }
+        if (e.target.closest("[data-view-broadcasts]")) {
+          renderAlertsModal();
+          els.alertsModal.classList.remove("hidden");
+        }
+      });
+    }
+
+    if (els.broadcastFeedList) {
+      els.broadcastFeedList.addEventListener("click", (e) => {
+        const hideBtn = e.target.closest("[data-hide-broadcast]");
+        if (hideBtn) {
+          deactivateBroadcast(hideBtn.dataset.hideBroadcast, hideBtn);
+        }
+      });
+    }
+
+    if (els.broadcastForm) {
+      els.broadcastForm.addEventListener("submit", handleBroadcastSubmit);
+    }
 
     els.opsForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1384,12 +1498,15 @@
           throw new Error(json.message || json.error || "Invalid login credentials");
         }
         localStorage.setItem(LAST_EMAIL_KEY, email);
+        state.sessionPin = pin;
+        sessionStorage.setItem(CACHE_OPS_PIN_KEY, pin);
         json.logged_in_email = json.logged_in_email || email;
         state.data = applyEnrichment(json);
         state.syncLabel = "Live Ops";
         sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(state.data));
         setModeUI("ops", json.logged_in_email);
         updateSyncStatus();
+        processIncomingBroadcasts(state.data.broadcasts || []);
         els.opsModal.classList.add("hidden");
         render();
       } catch (err) {
@@ -1613,18 +1730,282 @@
     showToast(added ? "Session added to your 5-minute alerts." : "Removed from selected session alerts.");
   }
 
+  function getVisibleBroadcasts() {
+    const raw = (state.data && Array.isArray(state.data.broadcasts)) ? state.data.broadcasts : [];
+    return raw.filter((b) => state.mode === "ops" || b.audience !== "organizers");
+  }
+
+  function getBroadcastIdSet(key) {
+    try {
+      const arr = JSON.parse(localStorage.getItem(key) || "[]");
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function addBroadcastIdToSet(key, id) {
+    if (!id) return;
+    const list = getBroadcastIdSet(key);
+    if (!list.includes(id)) {
+      list.push(id);
+      localStorage.setItem(key, JSON.stringify(list.slice(-100)));
+    }
+  }
+
+  function formatBroadcastTime(iso) {
+    if (!iso) return "Just now";
+    const ms = Date.parse(iso);
+    if (Number.isNaN(ms)) return String(iso);
+    try {
+      return new Intl.DateTimeFormat("en-IN", {
+        timeZone: "Asia/Kolkata",
+        day: "2-digit",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+      }).format(new Date(ms));
+    } catch (_) {
+      return new Date(ms).toLocaleString();
+    }
+  }
+
+  function dismissBroadcast(id) {
+    addBroadcastIdToSet(DISMISSED_BROADCASTS_KEY, id);
+    renderBroadcastBanner();
+    updateAlertsButtonUI();
+  }
+
+  function processIncomingBroadcasts(list) {
+    const visible = (Array.isArray(list) ? list : []).filter(
+      (b) => state.mode === "ops" || b.audience !== "organizers"
+    );
+    const seen = getBroadcastIdSet(SEEN_BROADCASTS_KEY);
+    const unseen = visible.filter((b) => b.broadcast_id && !seen.includes(b.broadcast_id));
+    if (unseen.length) {
+      unseen.forEach((b) => addBroadcastIdToSet(SEEN_BROADCASTS_KEY, b.broadcast_id));
+      const now = Date.now();
+      const recent = unseen.filter((b) => {
+        const ms = Date.parse(b.timestamp_utc || "");
+        return Number.isNaN(ms) || (now - ms) <= 12 * 60 * 60 * 1000;
+      });
+      if (recent.length) {
+        const newest = recent[0];
+        const audTag = newest.audience === "organizers" ? "Organizers Broadcast" : "Live Announcement";
+        dispatchSessionNotification(
+          `M3PM 2026 | ${audTag}`,
+          `${newest.title}: ${newest.message}`,
+          newest.broadcast_id
+        );
+      }
+    }
+    renderBroadcastBanner();
+    updateAlertsButtonUI();
+    if (els.alertsModal && !els.alertsModal.classList.contains("hidden")) {
+      renderBroadcastFeed();
+    }
+  }
+
+  function renderBroadcastBanner() {
+    if (!els.broadcastBanner) return;
+    const dismissed = getBroadcastIdSet(DISMISSED_BROADCASTS_KEY);
+    const items = getVisibleBroadcasts().filter((b) => !dismissed.includes(b.broadcast_id));
+    if (!items.length) {
+      els.broadcastBanner.classList.add("hidden");
+      els.broadcastBanner.innerHTML = "";
+      return;
+    }
+    const latest = items[0];
+    const isOrg = latest.audience === "organizers";
+    els.broadcastBanner.className = `broadcast-banner ${isOrg ? "audience-organizers" : "audience-all"}`;
+    els.broadcastBanner.innerHTML = `
+      <div class="broadcast-banner-head">
+        <div class="broadcast-banner-meta">
+          <span class="broadcast-pill ${isOrg ? "aud-organizers" : "aud-all"}">${isOrg ? "Organizers Only" : "Live Announcement"}</span>
+          <span class="broadcast-time">${esc(formatBroadcastTime(latest.timestamp_utc))}</span>
+        </div>
+        <div class="broadcast-banner-actions">
+          <button type="button" class="link-btn" data-view-broadcasts="1">All (${items.length})</button>
+          <button type="button" class="icon-btn" data-dismiss-broadcast="${esc(latest.broadcast_id)}" title="Dismiss banner" aria-label="Dismiss announcement" style="min-width:28px;min-height:28px;">
+            <svg viewBox="0 0 24 24" width="15" height="15"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="broadcast-banner-title">${esc(latest.title)}</div>
+      <p class="broadcast-banner-msg">${esc(latest.message)}</p>
+    `;
+  }
+
+  function renderBroadcastFeed() {
+    if (!els.broadcastFeedList) return;
+    if (els.broadcastComposerBox) {
+      els.broadcastComposerBox.classList.toggle("hidden", state.mode !== "ops");
+    }
+    if (els.broadcastLoginPrompt) {
+      els.broadcastLoginPrompt.classList.toggle("hidden", state.mode === "ops");
+    }
+    const items = getVisibleBroadcasts();
+    if (els.broadcastCount) els.broadcastCount.textContent = String(items.length);
+    if (!items.length) {
+      els.broadcastFeedList.innerHTML = `<p class="muted-text" style="margin:0;">No live announcements posted yet.</p>`;
+      return;
+    }
+    els.broadcastFeedList.innerHTML = items.map((b) => {
+      const isOrg = b.audience === "organizers";
+      return `
+        <div class="broadcast-card ${isOrg ? "audience-organizers" : "audience-all"}">
+          <div class="broadcast-card-head">
+            <div class="broadcast-banner-meta">
+              <span class="broadcast-pill ${isOrg ? "aud-organizers" : "aud-all"}">${isOrg ? "Organizers & Volunteers Only" : "Everyone"}</span>
+              <span class="broadcast-time">${esc(formatBroadcastTime(b.timestamp_utc))}</span>
+            </div>
+            ${state.mode === "ops" ? `<button type="button" class="link-btn" data-hide-broadcast="${esc(b.broadcast_id)}">Hide</button>` : ""}
+          </div>
+          <div class="broadcast-card-title">${esc(b.title)}</div>
+          <p class="broadcast-card-msg">${esc(b.message)}</p>
+          ${state.mode === "ops" && b.sender_email ? `<p class="broadcast-card-sender">Sent by ${esc(b.sender_email)}</p>` : ""}
+        </div>
+      `;
+    }).join("");
+  }
+
+  function showBroadcastFeedback(msg, isSuccess) {
+    if (!els.broadcastFeedback) return;
+    els.broadcastFeedback.className = isSuccess ? "form-success" : "form-error";
+    els.broadcastFeedback.textContent = msg;
+    els.broadcastFeedback.classList.remove("hidden");
+  }
+
+  async function handleBroadcastSubmit(e) {
+    e.preventDefault();
+    if (els.broadcastFeedback) els.broadcastFeedback.classList.add("hidden");
+    const appsUrl = getAppsScriptUrl();
+    if (!appsUrl) {
+      showBroadcastFeedback("Apps Script Web App URL is not configured.", false);
+      return;
+    }
+    if (state.mode !== "ops" || !state.loggedInEmail || !state.sessionPin) {
+      showBroadcastFeedback("Please sign out and sign back in via Organizer Login to send a live broadcast.", false);
+      return;
+    }
+
+    const audience = els.broadcastAudience ? els.broadcastAudience.value : "all";
+    const title = els.broadcastTitle ? els.broadcastTitle.value.trim() : "";
+    const message = els.broadcastMessage ? els.broadcastMessage.value.trim() : "";
+    if (!title || !message) {
+      showBroadcastFeedback("Please enter both a title and a message.", false);
+      return;
+    }
+
+    els.broadcastSubmitBtn.disabled = true;
+    els.broadcastSubmitBtn.textContent = "Sending...";
+    try {
+      const res = await fetch(appsUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "broadcast",
+          email: state.loggedInEmail,
+          pin: state.sessionPin,
+          audience,
+          title,
+          message
+        })
+      });
+      const json = await res.json();
+      if (json.action !== "broadcast") {
+        throw new Error("Broadcast backend is not deployed yet. Paste the updated apps_script/Code.gs into Apps Script and deploy a New version (see SETUP_GUIDE.md).");
+      }
+      if (!json.ok) {
+        throw new Error(json.message || json.error || "Unable to send broadcast.");
+      }
+
+      if (json.broadcast && json.broadcast.broadcast_id) {
+        addBroadcastIdToSet(SEEN_BROADCASTS_KEY, json.broadcast.broadcast_id);
+      }
+      if (state.data) {
+        state.data.broadcasts = Array.isArray(json.broadcasts) ? json.broadcasts : [];
+        sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(state.data));
+      }
+      if (els.broadcastTitle) els.broadcastTitle.value = "";
+      if (els.broadcastMessage) els.broadcastMessage.value = "";
+      renderBroadcastBanner();
+      renderBroadcastFeed();
+      updateAlertsButtonUI();
+      showBroadcastFeedback(
+        audience === "organizers"
+          ? "Live broadcast sent to Organizers & Volunteers Only."
+          : "Live broadcast sent to Everyone.",
+        true
+      );
+    } catch (err) {
+      showBroadcastFeedback(err.message || "Failed to send broadcast.", false);
+    } finally {
+      els.broadcastSubmitBtn.disabled = false;
+      els.broadcastSubmitBtn.textContent = "Send Live Broadcast";
+    }
+  }
+
+  async function deactivateBroadcast(broadcastId, btnEl) {
+    const appsUrl = getAppsScriptUrl();
+    if (!appsUrl || state.mode !== "ops" || !state.sessionPin) {
+      showToast("Please sign in via Organizer Login to hide announcements.");
+      return;
+    }
+    if (btnEl) {
+      btnEl.disabled = true;
+      btnEl.textContent = "Hiding...";
+    }
+    try {
+      const res = await fetch(appsUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "deactivate_broadcast",
+          email: state.loggedInEmail,
+          pin: state.sessionPin,
+          broadcast_id: broadcastId
+        })
+      });
+      const json = await res.json();
+      if (!json.ok || json.action !== "deactivate_broadcast") {
+        throw new Error(json.message || "Could not hide announcement.");
+      }
+      if (state.data) {
+        state.data.broadcasts = Array.isArray(json.broadcasts) ? json.broadcasts : [];
+        sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(state.data));
+      }
+      renderBroadcastBanner();
+      renderBroadcastFeed();
+      updateAlertsButtonUI();
+      showToast("Announcement removed.");
+    } catch (err) {
+      if (btnEl) {
+        btnEl.disabled = false;
+        btnEl.textContent = "Hide";
+      }
+      showToast(err.message || "Unable to hide announcement.");
+    }
+  }
+
   function updateAlertsButtonUI() {
     if (!els.alertsBtn) return;
     const prefs = getAlertsPrefs();
     const count = prefs.selectedSlots.length;
+    const dismissed = getBroadcastIdSet(DISMISSED_BROADCASTS_KEY);
+    const activeBroadcasts = getVisibleBroadcasts().filter((b) => !dismissed.includes(b.broadcast_id));
     els.alertsBtn.classList.toggle("is-active", prefs.enabled || count > 0);
+    els.alertsBtn.classList.toggle("has-unread", activeBroadcasts.length > 0);
     const labelSpan = els.alertsBtn.querySelector("span:not(.alerts-dot)");
     if (labelSpan) {
-      labelSpan.textContent = count > 0 ? `Alerts (${count})` : "Alerts";
+      const badgeTotal = count + activeBroadcasts.length;
+      labelSpan.textContent = badgeTotal > 0 ? `Alerts (${badgeTotal})` : "Alerts";
     }
   }
 
   function renderAlertsModal() {
+    renderBroadcastFeed();
     const prefs = getAlertsPrefs();
     if (els.alertEnabledToggle) els.alertEnabledToggle.checked = prefs.enabled;
     if (els.alertAllToggle) els.alertAllToggle.checked = prefs.allSessions;
@@ -1825,15 +2206,32 @@
     }
   }
 
+  function pollLiveUpdates() {
+    if (document.hidden || !getAppsScriptUrl()) return;
+    const now = Date.now();
+    if (now - state.lastPollAt < 20000) return;
+    state.lastPollAt = now;
+    if (state.mode === "ops" && state.sessionPin) {
+      syncOpsData(true);
+    } else {
+      syncPublicData();
+    }
+  }
+
   bindEvents();
   updateAlertsButtonUI();
   loadInitialData().then(() => {
     render();
+    renderBroadcastBanner();
     checkUpcomingAlerts();
   });
   setInterval(checkUpcomingAlerts, 30000);
+  setInterval(pollLiveUpdates, 60000);
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) checkUpcomingAlerts();
+    if (!document.hidden) {
+      checkUpcomingAlerts();
+      pollLiveUpdates();
+    }
   });
   registerServiceWorker();
 })();
