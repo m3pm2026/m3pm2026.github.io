@@ -1,10 +1,10 @@
-const CACHE_NAME = "m3pm-2026-v22";
+const CACHE_NAME = "m3pm-2026-v23";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css",
+  "./styles.css?v=23",
   "./config.js",
-  "./app.js",
+  "./app.js?v=23",
   "./manifest.webmanifest",
   "./data/public_snapshot.json",
   "./data/profiles_enrichment.json",
@@ -39,7 +39,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, event.request.mode === "navigate" ? { cache: "no-cache" } : undefined)
       .then((res) => {
         if (event.request.method === "GET" && res.ok) {
           const clone = res.clone();

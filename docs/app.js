@@ -58,6 +58,7 @@
 
   const state = {
     data: null,
+    initialLoading: true,
     enrichment: {},
     scheduledPapers: {},
     parallelTracks: {},
@@ -77,6 +78,9 @@
     searchInput: document.getElementById("searchInput"),
     clearBtn: document.getElementById("clearBtn"),
     quickPills: document.getElementById("quickPills"),
+    homeBtn: document.getElementById("homeBtn"),
+    mobileSectionPicker: document.getElementById("mobileSectionPicker"),
+    mobileSection: document.getElementById("mobileSection"),
     participantsPill: document.getElementById("participantsPill"),
     alertsBtn: document.getElementById("alertsBtn"),
     alertsStatusDot: document.getElementById("alertsStatusDot"),
@@ -757,11 +761,15 @@
       } catch (_) {}
     }
 
+    if (state.data) render();
+
     const liveUrl = getAppsScriptUrl();
-    const synced = await syncPublicData(liveUrl || SNAPSHOT_URL);
-    if (!synced && !state.data && liveUrl) {
-      await syncPublicData(SNAPSHOT_URL);
+    const liveSync = liveUrl ? syncPublicData(liveUrl) : null;
+    if (!state.data || !liveUrl) {
+      const snapshot = await loadPublicLookup(SNAPSHOT_URL);
+      if (!state.data || !liveUrl) applyPublicPayload(snapshot, false);
     }
+    await liveSync;
   }
 
   async function syncOpsData(silent = true) {
@@ -794,24 +802,26 @@
     return false;
   }
 
+  function applyPublicPayload(payload, saveToCache) {
+    if (state.mode === "ops" || !Array.isArray(payload?.people)) return false;
+
+    state.data = applyEnrichment(payload);
+    if (saveToCache) localStorage.setItem(CACHE_PUBLIC_KEY, JSON.stringify(state.data));
+    setModeUI("public");
+    updateAttendeeCount();
+    processIncomingBroadcasts(state.data.broadcasts || []);
+    render();
+    return true;
+  }
+
   async function syncPublicData(target = getAppsScriptUrl() || SNAPSHOT_URL) {
     try {
       const res = await fetch(target, { cache: "no-store" });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = await res.json();
-      if (json && Array.isArray(json.people)) {
-        if (state.mode !== "ops") {
-          state.data = applyEnrichment(json);
-          localStorage.setItem(CACHE_PUBLIC_KEY, JSON.stringify(state.data));
-          setModeUI("public");
-          updateAttendeeCount();
-          processIncomingBroadcasts(state.data.broadcasts || []);
-          render();
-          return true;
-        }
-      }
-    } catch (_) {}
-    return false;
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return applyPublicPayload(await res.json(), true);
+    } catch (_) {
+      return false;
+    }
   }
 
   function isActiveView() {
@@ -821,6 +831,12 @@
   function updateLayoutState() {
     const active = isActiveView();
     document.body.classList.toggle("landing-mode", !active);
+    document.body.dataset.view = state.activeTab;
+    els.mobileSectionPicker.classList.toggle("hidden", !active);
+    els.mobileSection.value = state.activeTab;
+    if (els.mobileSection.options.length) {
+      els.mobileSection.options[0].textContent = state.query.trim() ? "All results" : "Home";
+    }
     els.resultsContainer.classList.toggle("hidden", !active);
     els.filterBar.classList.toggle("hidden", !active);
     els.clearBtn.classList.toggle("hidden", !state.query && !state.activeFilter && state.activeTab === "all");
@@ -1170,6 +1186,13 @@
     updateLayoutState();
     if (!isActiveView()) {
       els.resultsContainer.innerHTML = "";
+      return;
+    }
+
+    if (!state.data) {
+      els.resultMeta.textContent = "";
+      const message = state.initialLoading ? "Loading the conference directory…" : "The directory is unavailable. Tap Sync to try again.";
+      els.resultsContainer.innerHTML = '<p class="empty-state" role="status">' + message + '</p>';
       return;
     }
 
@@ -1667,7 +1690,34 @@
     els.detailModal.classList.remove("hidden");
   }
 
+  function resetSearch() {
+    state.query = "";
+    state.activeFilter = null;
+    state.activeTab = "all";
+    els.searchInput.value = "";
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function selectSection(section) {
+    state.activeFilter = null;
+    state.activeTab = section;
+    render();
+    window.scrollTo(0, 0);
+  }
+
   function bindEvents() {
+    for (const button of els.filterTabs.querySelectorAll(".tab-btn")) {
+      els.mobileSection.add(new Option(button.textContent, button.dataset.tab));
+    }
+
+    els.homeBtn.addEventListener("click", resetSearch);
+    els.mobileSection.addEventListener("change", () => {
+      const section = els.mobileSection.value;
+      selectSection(section);
+      if (!isActiveView()) els.homeBtn.focus();
+    });
+
     els.searchInput.addEventListener("input", () => {
       state.query = els.searchInput.value;
       if (state.query.trim()) {
@@ -1677,12 +1727,8 @@
     });
 
     els.clearBtn.addEventListener("click", () => {
-      state.query = "";
-      state.activeFilter = null;
-      state.activeTab = "all";
-      els.searchInput.value = "";
+      resetSearch();
       els.searchInput.focus();
-      render();
     });
 
     els.quickPills.addEventListener("click", (e) => {
@@ -1694,21 +1740,20 @@
       els.searchInput.value = "";
 
       if (act === "tab") {
-        state.activeFilter = null;
-        state.activeTab = val;
-      } else {
-        state.activeTab = "all";
-        state.activeFilter = { type: act, value: val };
+        selectSection(val);
+        if (window.matchMedia("(max-width: 660px)").matches) els.mobileSection.focus();
+        return;
       }
+
+      state.activeTab = "schedule";
+      state.activeFilter = { type: act, value: val };
       render();
+      window.scrollTo(0, 0);
     });
 
     els.filterTabs.addEventListener("click", (e) => {
       const btn = e.target.closest(".tab-btn");
-      if (!btn) return;
-      state.activeFilter = null;
-      state.activeTab = btn.dataset.tab;
-      render();
+      if (btn) selectSection(btn.dataset.tab);
     });
 
     els.resultsContainer.addEventListener("click", (e) => {
@@ -2823,7 +2868,8 @@
 
   bindEvents();
   updateAlertsButtonUI();
-  loadInitialData().then(() => {
+  loadInitialData().finally(() => {
+    state.initialLoading = false;
     render();
     renderBroadcastBanner();
     checkUpcomingAlerts();
