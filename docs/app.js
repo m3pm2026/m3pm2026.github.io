@@ -181,7 +181,7 @@
     const map = state.enrichment || {};
     if (Array.isArray(dataset.people)) {
       dataset.people = dataset.people.map((p) => {
-        const enr = map[canonicalNameKey(p.name)] || {};
+        const enr = map[p.person_id] || map[canonicalNameKey(p.name)] || {};
         return {
           ...p,
           photo_url: normalizePhotoUrl(p.photo_url || enr.photo_url || ""),
@@ -292,23 +292,8 @@
       : `<span class="reg-badge reg-pending" title="Registration status not yet updated" aria-label="Registration status not yet updated">R</span>`;
   }
 
-  function buildLinkedInLink(person) {
-    if (person.linkedin_url) return { url: person.linkedin_url, isDirect: true };
-    const q = [person.name, person.institute || person.department_or_affiliation].filter(Boolean).join(" ");
-    return {
-      url: `https://www.linkedin.com/search/results/all/?keywords=${encodeURIComponent(q)}`,
-      isDirect: false
-    };
-  }
-
-  function buildScholarLink(person) {
-    if (person.scholar_url) return { url: person.scholar_url, isDirect: true };
-    const cleanName = String(person.name || "").replace(/^(prof\.?|dr\.?|shri\.?)\s+/i, "").trim();
-    const inst = person.institute ? ` ${person.institute}` : "";
-    return {
-      url: `https://scholar.google.com/scholar?q=${encodeURIComponent(`"${cleanName}"${inst}`)}`,
-      isDirect: false
-    };
+  function isDirectHttpUrl(url) {
+    return /^https?:\/\//i.test(String(url || "").trim());
   }
 
   function renderActionIcons(person, options = {}) {
@@ -319,7 +304,7 @@
 
     if (includeDuties && isMainVolunteer(person)) {
       btns.push(
-        `<button type="button" class="icon-action act-duties" data-open-duties-person="${esc(person.person_id)}" onclick="event.stopPropagation()" title="Roles & Responsibilities" aria-label="View Roles and Responsibilities for ${esc(person.name)}">${SVG.clipboard}</button>`
+        `<button type="button" class="icon-action act-duties" data-open-duties-person="${esc(person.person_id)}" title="Roles & Responsibilities" aria-label="View Roles and Responsibilities for ${esc(person.name)}">${SVG.clipboard}</button>`
       );
     }
 
@@ -344,17 +329,22 @@
       );
     }
 
-    const li = buildLinkedInLink(person);
-    btns.push(
-      `<a class="icon-action act-li${li.isDirect ? "" : " is-fallback"}" href="${esc(li.url)}" target="_blank" rel="noopener" title="${li.isDirect ? "LinkedIn profile" : "Search on LinkedIn"}" aria-label="${li.isDirect ? "LinkedIn profile" : "Search LinkedIn for " + esc(person.name)}">${SVG.linkedin}</a>`
-    );
+    const liUrl = String(person.linkedin_url || "").trim();
+    if (isDirectHttpUrl(liUrl)) {
+      btns.push(
+        `<a class="icon-action act-li" href="${esc(liUrl)}" target="_blank" rel="noopener" title="LinkedIn profile" aria-label="LinkedIn profile of ${esc(person.name)}">${SVG.linkedin}</a>`
+      );
+    }
 
-    const gs = buildScholarLink(person);
-    btns.push(
-      `<a class="icon-action act-gs${gs.isDirect ? "" : " is-fallback"}" href="${esc(gs.url)}" target="_blank" rel="noopener" title="${gs.isDirect ? "Google Scholar profile" : "Search on Google Scholar"}" aria-label="${gs.isDirect ? "Google Scholar profile" : "Search Google Scholar for " + esc(person.name)}">${SVG.scholar}</a>`
-    );
+    const gsUrl = String(person.scholar_url || "").trim();
+    if (isDirectHttpUrl(gsUrl)) {
+      btns.push(
+        `<a class="icon-action act-gs" href="${esc(gsUrl)}" target="_blank" rel="noopener" title="Google Scholar profile" aria-label="Google Scholar profile of ${esc(person.name)}">${SVG.scholar}</a>`
+      );
+    }
 
-    return `<div class="icon-actions" onclick="event.stopPropagation()">${btns.join("")}</div>`;
+    if (!btns.length) return "";
+    return `<div class="icon-actions">${btns.join("")}</div>`;
   }
 
   function levenshteinMax1(a, b) {
@@ -528,7 +518,7 @@
       `;
     }
     return `
-      <button type="button" class="icon-action act-duties" data-open-duties-person="${esc(person.person_id)}" onclick="event.stopPropagation()" title="Roles & Responsibilities" aria-label="View Roles and Responsibilities for ${esc(person.name)}">
+      <button type="button" class="icon-action act-duties" data-open-duties-person="${esc(person.person_id)}" title="Roles & Responsibilities" aria-label="View Roles and Responsibilities for ${esc(person.name)}">
         ${SVG.clipboard}
       </button>
     `;
@@ -794,8 +784,6 @@
   }
 
   function renderScheduleCard(s) {
-    const papers = (s.paper_ids || []).slice(0, 6);
-    const extraCount = Math.max(0, (s.paper_ids || []).length - 6);
     const selected = isSlotAlertSelected(s.slot_id);
     return `
       <article class="card schedule-card ${dayThemeClass(s.day_key)}" data-kind="schedule" data-id="${esc(s.slot_id)}">
@@ -805,24 +793,12 @@
             <p class="card-sub">${esc(s.day_label)} (${esc(s.date)}) | ${esc(s.venue_full)}</p>
           </div>
           <div class="card-top-meta">
-            <button type="button" class="icon-action act-bell${selected ? " is-selected" : ""}" data-toggle-alert="${esc(s.slot_id)}" onclick="event.stopPropagation()" title="${selected ? "Remove 5-min session alert" : "Notify me 5 min before this session"}" aria-label="${selected ? "Remove alert for " + esc(s.session_title) : "Enable alert for " + esc(s.session_title)}">
+            <button type="button" class="icon-action act-bell${selected ? " is-selected" : ""}" data-toggle-alert="${esc(s.slot_id)}" title="${selected ? "Remove 5-min session alert" : "Notify me 5 min before this session"}" aria-label="${selected ? "Remove alert for " + esc(s.session_title) : "Enable alert for " + esc(s.session_title)}">
               ${selected ? SVG.bellFilled : SVG.bell}
             </button>
             <span class="badge cat-time">${esc(s.start_time)}${s.end_time ? " - " + esc(s.end_time) : ""}</span>
           </div>
         </div>
-        <div class="badge-row">
-          <span class="badge">${esc(s.format)}</span>
-          ${(s.linked_speakers || []).map((sp) => `<span class="badge cat-speaker">${esc(sp)}</span>`).join("")}
-          ${(s.linked_volunteer_groups || []).slice(0, 3).map((vg) => `<span class="badge cat-vol">${esc(vg)}</span>`).join("")}
-        </div>
-        ${s.tracks_summary && s.tracks_summary !== s.session_title ? renderTracksSummary(s.tracks_summary, true) : ""}
-        ${papers.length ? `
-          <div class="paper-chips">
-            ${papers.map((pid) => `<span class="paper-chip">${esc(pid)}</span>`).join("")}
-            ${extraCount > 0 ? `<span class="paper-chip">+${extraCount} more</span>` : ""}
-          </div>
-        ` : ""}
       </article>
     `;
   }
@@ -889,27 +865,59 @@
     `;
   }
 
+  function findPersonForGroup(name, groupName) {
+    const target = canonicalNameKey(name);
+    const people = (state.data && state.data.people) || [];
+    return (
+      people.find((p) => {
+        const pn = canonicalNameKey(p.name);
+        return (pn === target || pn.includes(target) || target.includes(pn)) && (p.groups || []).includes(groupName);
+      }) || findPersonByName(name)
+    );
+  }
+
   function renderGroupCard(g) {
     const openBadge = state.mode === "ops" && g.open_slots > 0
       ? `<span class="badge cat-open">${g.open_slots} Open Slot(s)</span>`
       : "";
-    return `
-      <article class="card" data-kind="group" data-id="${esc(g.group_id)}">
-        <div class="card-top">
-          <div>
-            <h3 class="card-title">${esc(g.group_name)}</h3>
-            <p class="card-sub">${esc(g.zone_or_venue)} | ${esc(g.reporting_time)}</p>
+    const topNames = (g.main_volunteers && g.main_volunteers.length) ? g.main_volunteers : (g.co_volunteers || []);
+    const showCoList = Boolean(g.main_volunteers && g.main_volunteers.length && g.co_volunteers && g.co_volunteers.length);
+    const leadRows = topNames.map((nm) => {
+      const person = findPersonForGroup(nm, g.group_name) || { name: nm, primary_category: "Volunteer" };
+      const dept = person.department_or_affiliation ? `<span class="group-lead-dept">${esc(person.department_or_affiliation)}</span>` : "";
+      return `
+        <div class="group-lead-row">
+          ${renderAvatar(person, "avatar-md")}
+          <div class="group-lead-text">
+            <div class="group-lead-name">${esc(person.name || nm)}</div>
+            ${dept}
           </div>
-          <span class="badge cat-vol">${g.filled_count} Assigned</span>
         </div>
-        <div class="badge-row">
-          ${(g.main_volunteers || []).map((m) => `<span class="badge">Lead: ${esc(m)}</span>`).join("")}
-          ${(g.co_volunteers || []).map((c) => `<span class="badge">Co: ${esc(c)}</span>`).join("")}
-          ${openBadge}
+      `;
+    }).join("");
+
+    return `
+      <article class="card group-card" data-kind="group" data-id="${esc(g.group_id)}">
+        <div class="card-top">
+          <div class="group-leads-stack">
+            ${leadRows || `<div class="group-lead-name">Volunteer Slot Open</div>`}
+          </div>
+          <div class="card-top-meta">
+            <span class="badge cat-vol">${g.filled_count} Assigned</span>
+          </div>
         </div>
-        <p class="card-snippet">${esc(g.responsibilities)}</p>
+        <div class="group-role-block">
+          <div class="group-role-title">${esc(g.group_name)}</div>
+          <p class="card-sub">${esc(g.zone_or_venue)} | ${esc(g.reporting_time)}</p>
+        </div>
+        ${(showCoList || openBadge) ? `
+          <div class="badge-row">
+            ${showCoList ? g.co_volunteers.map((c) => `<span class="badge">Co: ${esc(c)}</span>`).join("") : ""}
+            ${openBadge}
+          </div>
+        ` : ""}
         <div class="card-footer-row">
-          <button type="button" class="duties-pill-btn" data-open-duties-group="${esc(g.group_id)}" onclick="event.stopPropagation()">
+          <button type="button" class="duties-pill-btn" data-open-duties-group="${esc(g.group_id)}">
             ${SVG.clipboard}
             <span>Roles & Responsibilities</span>
           </button>
@@ -973,7 +981,7 @@
           </div>
           <div class="card-top-meta">
             ${primaryLink ? `
-              <a class="icon-action act-map" href="${esc(primaryLink.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="${esc(primaryLink.label)} (Google Maps)" aria-label="${esc(v.title)} on Google Maps">
+              <a class="icon-action act-map" href="${esc(primaryLink.url)}" target="_blank" rel="noopener" title="${esc(primaryLink.label)} (Google Maps)" aria-label="${esc(v.title)} on Google Maps">
                 ${SVG.mapPin}
               </a>
             ` : ""}
@@ -1403,6 +1411,7 @@
     });
 
     els.resultsContainer.addEventListener("click", (e) => {
+      if (e.target.closest("a, button")) return;
       const card = e.target.closest(".card");
       if (!card) return;
       const kind = card.dataset.kind;
@@ -1429,6 +1438,7 @@
         }, 1200);
         return;
       }
+      if (e.target.closest("a, button")) return;
       const linkCard = e.target.closest("[data-open-kind]");
       if (!linkCard) return;
       const kind = linkCard.dataset.openKind;

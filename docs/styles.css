@@ -1628,3 +1628,51 @@ body.landing-mode .app-footer {
   font-size: 0.82rem;
   color: var(--muted);
 }
+
+/* Redesigned Volunteer Group Cards (Names & Photos at Top, Role Below) */
+.group-leads-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 210px;
+}
+
+.group-lead-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.group-lead-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.group-lead-name {
+  font-size: 1.03rem;
+  font-weight: 700;
+  color: var(--navy-deep);
+  line-height: 1.28;
+}
+
+.group-lead-dept {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--subtle);
+  margin-top: 1px;
+}
+
+.group-role-block {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(15, 41, 66, 0.06);
+}
+
+.group-role-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--teal);
+  line-height: 1.3;
+}

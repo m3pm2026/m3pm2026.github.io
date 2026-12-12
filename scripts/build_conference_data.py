@@ -1134,7 +1134,9 @@ def write_profiles_enrichment(
     raw_phones: set[str],
     raw_emails: set[str],
 ) -> Path:
+    from collections import Counter
     DATA_DIR.mkdir(parents=True, exist_ok=True)
+    name_counts = Counter(canonical_name_key(p["name"]) for p in people)
     enrichment: dict[str, dict[str, str]] = {}
     for p in people:
         entry = {}
@@ -1145,7 +1147,10 @@ def write_profiles_enrichment(
         if p.get("scholar_url"):
             entry["scholar_url"] = p["scholar_url"]
         if entry:
-            enrichment[canonical_name_key(p["name"])] = entry
+            enrichment[p["person_id"]] = entry
+            ckey = canonical_name_key(p["name"])
+            if name_counts[ckey] == 1:
+                enrichment[ckey] = entry
 
     serialized = json.dumps(enrichment, indent=2, ensure_ascii=False)
     assert_no_privacy_leaks(serialized, "profiles_enrichment.json", raw_phones, raw_emails)
@@ -1153,6 +1158,23 @@ def write_profiles_enrichment(
     out_path = DATA_DIR / "profiles_enrichment.json"
     out_path.write_text(serialized, encoding="utf-8")
     return out_path
+
+
+def merge_verified_profiles(people: list[dict[str, Any]]) -> None:
+    verified_path = ROOT / "scripts" / "verified_profiles.json"
+    if not verified_path.exists():
+        return
+    verified = json.loads(verified_path.read_text(encoding="utf-8"))
+    for p in people:
+        v = verified.get(p["person_id"], {})
+        if v.get("linkedin_url") and not p.get("linkedin_url"):
+            p["linkedin_url"] = v["linkedin_url"]
+        if v.get("scholar_url") and not p.get("scholar_url"):
+            p["scholar_url"] = v["scholar_url"]
+        if v.get("photo_url") and not p.get("raw_photo_url"):
+            p["raw_photo_url"] = v["photo_url"]
+        elif (AVATARS_DIR / f"{p['person_id']}.jpg").exists() and not p.get("photo_url"):
+            p["photo_url"] = f"./avatars/{p['person_id']}.jpg"
 
 
 def generate_pwa_icons() -> None:
@@ -1184,6 +1206,7 @@ def main() -> None:
     parse_speakers_and_committees(registry)
     groups, raw_phones, raw_emails = parse_volunteers(registry)
     people = registry.export()
+    merge_verified_profiles(people)
     avatars_count = download_and_crop_avatars(people)
     schedule = parse_schedule()
     venues = build_venues_info()
