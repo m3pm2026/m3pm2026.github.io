@@ -14,7 +14,7 @@
   const SNAPSHOT_URL = (window.M3PM_CONFIG && window.M3PM_CONFIG.snapshotUrl) || "./data/public_snapshot.json";
   const ORGANIZING_CATS = ["Chief Patron", "Convener", "Co-Convener", "Secretary", "Treasurer"];
   const reminderSchedule = window.M3PM_REMINDER_SCHEDULE;
-  const { TRACK_HALLS, getReminderId, trackReminder, parseSessionWindow } = reminderSchedule;
+  const { TRACK_HALLS, getReminderId, trackReminder, parseSessionWindow, normalizeParallelSessionLabel } = reminderSchedule;
   const getParallelTracks = (slot) => reminderSchedule.getParallelTracks(slot, state.parallelTracks);
   const getSelectedReminders = (slots, ids) => reminderSchedule.getSelectedReminders(slots, ids, state.parallelTracks);
   const upcomingReminderSessions = (slots, prefs) => reminderSchedule.upcomingReminderSessions(slots, prefs, state.parallelTracks);
@@ -313,7 +313,8 @@
       });
     }
     if (Array.isArray(dataset.venues_info)) {
-      dataset.venues_info = dataset.venues_info.flatMap((venue) => {
+      dataset.venues_info = dataset.venues_info.flatMap((entry) => {
+        const venue = { ...entry, details: normalizeParallelSessionLabel(entry.details) };
         if (venue.item_id !== "V005" || !/V3\s*[+/]\s*V4/i.test(venue.location_or_code)) return [venue];
         return ["V3", "V4"].map((code) => ({
           ...venue,
@@ -361,6 +362,7 @@
 
         return {
           ...s,
+          session_title: normalizeParallelSessionLabel(s.session_title),
           linked_volunteer_groups: linkedGroups,
           tracks_summary: tracks,
           public_notes: ansysWorkshop ? removeWorkshopEmail(s.public_notes) : s.public_notes

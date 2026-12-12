@@ -21,6 +21,14 @@
     return ids.size === trackIds.size && [...ids].every((id) => trackIds.has(id)) ? tracks : [];
   }
 
+  function normalizeParallelSessionLabel(text) {
+    const label = "Parallel Contributor Sessions";
+    if (!text) return text;
+    return text
+      .replace(/\bParallel Keynote, Technical(?: & |, and )Contributed Sessions\b/gi, "Parallel Keynotes and " + label)
+      .replace(/\bParallel (?:Technical(?: and Contributed)?|Contributed) Sessions\b/gi, label);
+  }
+
   function getReminderId(session) {
     return session.reminder_id || session.slot_id;
   }
@@ -81,7 +89,7 @@
     return { startMs, endMs };
   }
 
-  const schedule = { DAY_DATE_MAP, TRACK_HALLS, getParallelTracks, getReminderId,
+  const schedule = { DAY_DATE_MAP, TRACK_HALLS, getParallelTracks, getReminderId, normalizeParallelSessionLabel,
     trackReminder, getSelectedReminders, upcomingReminderSessions, parseSessionWindow };
   if (typeof module === "object" && module.exports) module.exports = schedule;
   else window.M3PM_REMINDER_SCHEDULE = schedule;

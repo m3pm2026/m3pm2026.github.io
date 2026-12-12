@@ -83,7 +83,7 @@ function notificationsFor(device, directory, tracks, now) {
       expires: start,
       view: 'reminders',
       title: 'M3PM 2026 | Starts in ' + Math.ceil((start - now) / 60_000) + ' min',
-      body: session.session_title + ' at ' + session.venue_full
+      body: reminderSchedule.normalizeParallelSessionLabel(session.session_title) + ' at ' + session.venue_full
     });
   }
   return items;
