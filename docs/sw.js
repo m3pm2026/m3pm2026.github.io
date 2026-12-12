@@ -1,4 +1,4 @@
-const CACHE_NAME = "m3pm-2026-v14";
+const CACHE_NAME = "m3pm-2026-v22";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -8,6 +8,9 @@ const SHELL_ASSETS = [
   "./manifest.webmanifest",
   "./data/public_snapshot.json",
   "./data/profiles_enrichment.json",
+  "./data/scheduled_papers.json",
+  "./data/parallel_tracks.json",
+  "./data/venue_contacts.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
 ];

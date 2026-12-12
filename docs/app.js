@@ -10,7 +10,7 @@
   const FIRED_ALERTS_KEY = "m3pm_2026_fired_alerts_v1";
   const SEEN_BROADCASTS_KEY = "m3pm_2026_seen_broadcasts_v1";
   const DISMISSED_BROADCASTS_KEY = "m3pm_2026_dismissed_broadcasts_v1";
-  const ENRICHMENT_URL = "./data/profiles_enrichment.json";
+  const SNAPSHOT_URL = (window.M3PM_CONFIG && window.M3PM_CONFIG.snapshotUrl) || "./data/public_snapshot.json";
   const ORGANIZING_CATS = ["Chief Patron", "Convener", "Co-Convener", "Secretary", "Treasurer"];
   const DAY_DATE_MAP = {
     day1: "2026-12-17",
@@ -34,6 +34,14 @@
     clipboard: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="9" y="3" width="6" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><line x1="9" y1="12" x2="15" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="9" y1="16" x2="13" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
   };
 
+  const TRACK_HALLS = {
+    G: { label: "Gargi Auditorium", group: "Session (Keynote + Paper) (Gargi)" },
+    M: { label: "Maitreyi Auditorium", group: "Session (Keynote + Paper) (Maitreyi)" },
+    V3: { label: "V3 Hall", group: "Session (Keynote + Paper) (V3)" },
+    V4: { label: "V4 Hall", group: "Session (Keynote + Paper) (V4)" }
+  };
+  const TECHNICAL_LEAD_GROUP = "Head of Technical Sessions";
+
   const DEFAULT_VENUE_MAPS = {
     V001: [{ label: "Kalidas Auditorium Map", coords: "22.3164, 87.3106", query: "Kalidas Auditorium, IIT Kharagpur" }],
     V002: [{ label: "Kalidas & Foyer Map", coords: "22.3164, 87.3106", query: "Kalidas Auditorium, IIT Kharagpur" }],
@@ -51,6 +59,9 @@
   const state = {
     data: null,
     enrichment: {},
+    scheduledPapers: {},
+    parallelTracks: {},
+    venueContacts: {},
     mode: "public",
     loggedInEmail: "",
     sessionPin: "",
@@ -59,8 +70,7 @@
     toastTimer: null,
     query: "",
     activeTab: "all",
-    activeFilter: null,
-    syncLabel: "Snapshot"
+    activeFilter: null
   };
 
   const els = {
@@ -103,8 +113,8 @@
     filterTabs: document.getElementById("filterTabs"),
     resultMeta: document.getElementById("resultMeta"),
     resultsContainer: document.getElementById("resultsContainer"),
-    syncStatus: document.getElementById("syncStatus"),
     refreshBtn: document.getElementById("refreshBtn"),
+    footerHelpline: document.getElementById("footerHelpline"),
     opsBtn: document.getElementById("opsBtn"),
     opsBtnText: document.getElementById("opsBtnText"),
     opsBanner: document.getElementById("opsBanner"),
@@ -170,6 +180,65 @@
     return u;
   }
 
+  function isRoleForGroup(role, groupName) {
+    return role === groupName || role.startsWith(groupName + " (");
+  }
+
+  function reconcileVolunteerAssignments(people, groups) {
+    if (!groups?.length) return people;
+
+    const byName = new Map();
+    const staffGroups = new Set(groups.map((group) => group.group_name));
+    const assignments = new Map();
+    const leadershipGroups = new Set([
+      "Volunteer Head", "Volunteer Co-Head 1", "Volunteer Co-Head 2",
+      "Volunteer Tech Support", TECHNICAL_LEAD_GROUP
+    ]);
+    for (const person of people) {
+      const name = canonicalNameKey(person.name);
+      if (!byName.has(name)) byName.set(name, []);
+      byName.get(name).push(person);
+    }
+
+    for (const { group_name: group, main_volunteers: leads, co_volunteers: teammates } of groups) {
+      const mainNames = new Set((leads || []).map(canonicalNameKey));
+      for (const name of new Set([...(leads || []), ...(teammates || [])].map(canonicalNameKey))) {
+        const candidates = byName.get(name) || [];
+        const matches = candidates.length > 1
+          ? candidates.filter((person) => (person.groups || []).includes(group))
+          : candidates;
+        if (matches.length !== 1) continue;
+
+        const person = matches[0];
+        const isLead = mainNames.has(name);
+        const role = leadershipGroups.has(group) ? group : group + (isLead ? " (Main Volunteer)" : " (Co-Volunteer)");
+        if (!assignments.has(person)) assignments.set(person, []);
+        assignments.get(person).push({ group, role });
+      }
+    }
+
+    return people.flatMap((person) => {
+      const current = assignments.get(person) || [];
+      const previousGroups = person.groups || [];
+      const managedGroups = new Set([...staffGroups, ...(isVolunteer(person) ? previousGroups : [])]);
+      const categories = (person.all_categories || []).filter((cat) => cat !== "Volunteer" && cat !== "Volunteer Leadership");
+      if (!current.length && isVolunteer(person) && !categories.length) return [];
+
+      for (const assignment of current) {
+        const cat = leadershipGroups.has(assignment.group) ? "Volunteer Leadership" : "Volunteer";
+        if (!categories.includes(cat)) categories.push(cat);
+      }
+      const roles = (person.roles || []).filter((role) => ![...managedGroups].some((group) => isRoleForGroup(role, group)));
+      return [{
+        ...person,
+        primary_category: categories.includes(person.primary_category) ? person.primary_category : categories[0] || person.primary_category,
+        all_categories: categories,
+        groups: [...previousGroups.filter((group) => !managedGroups.has(group)), ...current.map(({ group }) => group)],
+        roles: [...roles, ...current.map(({ role }) => role)]
+      }];
+    });
+  }
+
   function applyEnrichment(dataset) {
     if (!dataset) return dataset;
     if (!Array.isArray(dataset.broadcasts)) {
@@ -180,16 +249,32 @@
     }
     const map = state.enrichment || {};
     if (Array.isArray(dataset.people)) {
-      dataset.people = dataset.people.map((p) => {
+      dataset.people = reconcileVolunteerAssignments(dataset.people, dataset.volunteer_groups).map((p) => {
         const ckey = canonicalNameKey(p.name);
         const deptKey = p.department_or_affiliation ? `${ckey}::${norm(p.department_or_affiliation)}` : "";
         const enr = (deptKey && map[deptKey]) || map[ckey] || {};
+        const name = isOrganizer(p) && !isVolunteer(p)
+          ? "Prof. " + String(p.name || "").replace(/^prof(?:essor)?\.?\s+/i, "")
+          : p.name;
         return {
           ...p,
+          name,
           photo_url: normalizePhotoUrl(p.photo_url || enr.photo_url || ""),
           linkedin_url: String(p.linkedin_url || enr.linkedin_url || "").trim(),
           scholar_url: String(p.scholar_url || enr.scholar_url || "").trim()
         };
+      });
+    }
+    if (Array.isArray(dataset.venues_info)) {
+      dataset.venues_info = dataset.venues_info.flatMap((venue) => {
+        if (venue.item_id !== "V005" || !/V3\s*[+/]\s*V4/i.test(venue.location_or_code)) return [venue];
+        return ["V3", "V4"].map((code) => ({
+          ...venue,
+          item_id: "V005-" + code,
+          title: TRACK_HALLS[code].label,
+          location_or_code: code,
+          linked_volunteer_groups: [TECHNICAL_LEAD_GROUP, TRACK_HALLS[code].group]
+        }));
       });
     }
     if (Array.isArray(dataset.schedule)) {
@@ -198,6 +283,10 @@
         const fmtLower = String(s.format || "").toLowerCase();
         let linkedGroups = Array.isArray(s.linked_volunteer_groups) ? [...s.linked_volunteer_groups] : [];
         let tracks = String(s.tracks_summary || "");
+
+        if (titleLower.includes("ansys fluent multiphysics modeling") && fmtLower.includes("workshop")) {
+          linkedGroups = linkedGroups.filter((group) => !["registration desk", "volunteer tech support"].includes(norm(group)));
+        }
 
         // Keep Inaugural / Plenary / Cultural strictly mapped to the event volunteer teams
         if (titleLower.includes("inaugur") || titleLower.includes("plenary") || titleLower.includes("cultural") || fmtLower.includes("inaugur")) {
@@ -212,6 +301,13 @@
             "- Afternoon Sessions: Two-way FSI simulation of a hyper-elastic beam and dynamic meshing (store separation using overset approach).",
             "- Conducted By: Ansys (part of Synopsys) & infinipoint.ai (Shri. Vivek Kumar, connect@infinipoint.ai)."
           ].join("\n");
+        }
+
+        const sessionTracks = getParallelTracks(s);
+        if (sessionTracks.length) {
+          const listedHalls = new Set(Object.values(TRACK_HALLS).map((hall) => hall.group));
+          const assignedHalls = new Set(sessionTracks.map((track) => TRACK_HALLS[track.venue_code]?.group));
+          linkedGroups = linkedGroups.filter((group) => !listedHalls.has(group) || assignedHalls.has(group));
         }
 
         return {
@@ -294,8 +390,47 @@
       : `<span class="reg-badge reg-pending" title="Registration status not yet updated" aria-label="Registration status not yet updated">R</span>`;
   }
 
-  function isDirectHttpUrl(url) {
-    return /^https?:\/\//i.test(String(url || "").trim());
+  const CONTACT_PATTERN = /[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+|(?<![\w\d])(?:\+91[- ]?\d{10}|\(0\d{4}\)\s*\d{6}|0\d{4}-\d{6}|\d{10})(?!\d)/gi;
+
+  function renderContactIcon(kind, target, label) {
+    const prefix = { call: "tel:", wa: "https://wa.me/", mail: "mailto:" }[kind];
+    const icon = { call: SVG.phone, wa: SVG.whatsapp, mail: SVG.mail }[kind];
+    const external = kind === "wa" ? ' target="_blank" rel="noopener"' : "";
+    return `<a class="icon-action act-${kind}" href="${esc(prefix + target)}" aria-label="${esc(label)}" title="${esc(label)}"${external}>${icon}</a>`;
+  }
+
+  function renderOfficialContact(value, label) {
+    const contacts = [...new Set(String(value || "").match(CONTACT_PATTERN) || [])];
+    const numberOfPhones = contacts.filter((entry) => !entry.includes("@")).length;
+    let phoneIndex = 0;
+    return contacts.map((contact) => {
+      if (contact.includes("@")) return renderContactIcon("mail", contact, "Email " + label);
+      const digits = contact.replace(/\D/g, "");
+      phoneIndex += 1;
+      const suffix = numberOfPhones > 1 ? " (" + phoneIndex + ")" : "";
+      const number = digits.startsWith("0") ? digits : "+" + (digits.length === 10 ? "91" : "") + digits;
+      return renderContactIcon("call", number, "Call " + label + suffix);
+    }).join("");
+  }
+
+  function renderTextWithContactIcons(value) {
+    const text = String(value || "");
+    let content = "";
+    let previousEnd = 0;
+    for (const match of text.matchAll(CONTACT_PATTERN)) {
+      content += esc(text.slice(previousEnd, match.index)) + renderOfficialContact(match[0], "contact");
+      previousEnd = match.index + match[0].length;
+    }
+    return content + esc(text.slice(previousEnd));
+  }
+
+  function renderFooterContacts() {
+    const conference = state.data?.conference || {};
+    const phone = conference.official_phone || "03222-282918";
+    const email = conference.official_email || "orgsecymech@mech.iitkgp.ac.in";
+    els.footerHelpline.innerHTML = `<span>Official Helpline</span>
+      ${renderOfficialContact(phone + " " + email, "the conference helpline")}
+      <a href="https://mmmpm2026.in" target="_blank" rel="noopener">mmmpm2026.in</a>`;
   }
 
   function renderActionIcons(person, options = {}) {
@@ -311,35 +446,30 @@
     }
 
     if (showOps && person.phone) {
-      btns.push(
-        `<a class="icon-action act-call" href="tel:+91${esc(person.phone)}" title="Call ${esc(person.phone)}" aria-label="Call ${esc(person.name)}">${SVG.phone}</a>`
-      );
-      if (showCopy) {
-        btns.push(
-          `<button type="button" class="icon-action act-copy" data-copy="${esc(person.phone)}" title="Copy ${esc(person.phone)}" aria-label="Copy phone number">${SVG.copy}</button>`
-        );
+      const digits = String(person.phone).replace(/\D/g, "");
+      const international = digits.length === 10 ? "91" + digits : digits;
+      if (international) {
+        btns.push(renderContactIcon("call", "+" + international, "Call " + person.name));
+        if (showCopy) {
+          btns.push(`<button type="button" class="icon-action act-copy" data-copy="${esc(person.phone)}" title="Copy phone number" aria-label="Copy phone number">${SVG.copy}</button>`);
+        }
+        btns.push(renderContactIcon("wa", person.whatsapp || international, "WhatsApp " + person.name));
       }
-      const wa = person.whatsapp || (person.phone.length === 10 ? "91" + person.phone : person.phone);
-      btns.push(
-        `<a class="icon-action act-wa" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener" title="WhatsApp ${esc(person.phone)}" aria-label="WhatsApp ${esc(person.name)}">${SVG.whatsapp}</a>`
-      );
     }
 
     if (showOps && person.email) {
-      btns.push(
-        `<a class="icon-action act-mail" href="mailto:${esc(person.email)}" title="Email ${esc(person.email)}" aria-label="Email ${esc(person.name)}">${SVG.mail}</a>`
-      );
+      btns.push(renderContactIcon("mail", person.email, "Email " + person.name));
     }
 
     const liUrl = String(person.linkedin_url || "").trim();
-    if (isDirectHttpUrl(liUrl)) {
+    if (/^https:\/\/(?:[a-z]{2,3}\.)?linkedin\.com\/in\/[a-z0-9_%\-]+\/?$/i.test(liUrl)) {
       btns.push(
         `<a class="icon-action act-li" href="${esc(liUrl)}" target="_blank" rel="noopener" title="LinkedIn profile" aria-label="LinkedIn profile of ${esc(person.name)}">${SVG.linkedin}</a>`
       );
     }
 
     const gsUrl = String(person.scholar_url || "").trim();
-    if (isDirectHttpUrl(gsUrl)) {
+    if (/^https:\/\/scholar\.google\.[a-z.]+\/citations\?user=[\w-]+(?:&[^#\s]*)?$/i.test(gsUrl)) {
       btns.push(
         `<a class="icon-action act-gs" href="${esc(gsUrl)}" target="_blank" rel="noopener" title="Google Scholar profile" aria-label="Google Scholar profile of ${esc(person.name)}">${SVG.scholar}</a>`
       );
@@ -429,6 +559,18 @@
     ].join(" ");
   }
 
+  function scheduledPaperSearchText(id) {
+    const paper = state.scheduledPapers[id];
+    return paper ? [id, paper.title, paper.applicant].join(" ") : id;
+  }
+
+  function getParallelTracks(slot) {
+    const tracks = state.parallelTracks[slot.slot_id] || [];
+    const ids = new Set(slot.paper_ids || []);
+    const trackIds = new Set(tracks.flatMap((track) => track.paper_ids));
+    return ids.size === trackIds.size && [...ids].every((id) => trackIds.has(id)) ? tracks : [];
+  }
+
   function scheduleSearchBlob(s) {
     return [
       s.day_label,
@@ -438,7 +580,8 @@
       s.format,
       s.session_title,
       s.tracks_summary,
-      ...(s.paper_ids || []),
+      ...getParallelTracks(s).map((track) => track.title),
+      ...(s.paper_ids || []).map(scheduledPaperSearchText),
       s.venue_code,
       s.venue_full,
       venueAliases(s.venue_code, s.venue_full),
@@ -543,9 +686,7 @@
     if (mode === "ops") {
       els.opsBanner.classList.remove("hidden");
       if (els.opsBannerText) {
-        els.opsBannerText.textContent = state.loggedInEmail
-          ? `Organizer & Volunteer Mode (${state.loggedInEmail})`
-          : "Organizer & Volunteer Mode Active (Live Contacts Visible)";
+        els.opsBannerText.textContent = "Organizer & Volunteer Mode";
       }
       els.opsBtn.classList.add("ops-unlocked");
       els.opsBtnText.textContent = "Organizer Mode";
@@ -562,28 +703,28 @@
     renderBroadcastBanner();
   }
 
-  function updateSyncStatus() {
-    const ts = state.data && state.data.generated_at ? state.data.generated_at.slice(0, 16).replace("T", " ") : "";
-    const count = state.data ? `${state.data.people.length} records | ${state.data.schedule.length} sessions` : "";
-    els.syncStatus.textContent = `${state.syncLabel} (${count})${ts ? " | " + ts : ""}`;
-
+  function updateAttendeeCount() {
     if (els.participantsPill && state.data && Array.isArray(state.data.people)) {
       const attendeesCount = state.data.people.filter(isAttendee).length;
       els.participantsPill.textContent = attendeesCount > 0 ? `Attendees (${attendeesCount})` : "Attendees";
     }
   }
 
-  async function loadEnrichment() {
+  async function loadPublicLookup(url) {
     try {
-      const res = await fetch(ENRICHMENT_URL, { cache: "no-store" });
-      if (res.ok) {
-        state.enrichment = await res.json();
-      }
+      const res = await fetch(url, { cache: "no-store" });
+      if (res.ok) return await res.json();
     } catch (_) {}
+    return {};
   }
 
   async function loadInitialData() {
-    await loadEnrichment();
+    [state.enrichment, state.scheduledPapers, state.parallelTracks, state.venueContacts] = await Promise.all([
+      loadPublicLookup("./data/profiles_enrichment.json"),
+      loadPublicLookup("./data/scheduled_papers.json"),
+      loadPublicLookup("./data/parallel_tracks.json"),
+      loadPublicLookup("./data/venue_contacts.json")
+    ]);
 
     const opsSession = sessionStorage.getItem(CACHE_OPS_KEY);
     if (opsSession) {
@@ -592,9 +733,8 @@
         if (parsed && parsed.mode === "ops" && Array.isArray(parsed.people)) {
           state.sessionPin = sessionStorage.getItem(CACHE_OPS_PIN_KEY) || "";
           state.data = applyEnrichment(parsed);
-          state.syncLabel = "Live Ops";
           setModeUI("ops", parsed.logged_in_email || localStorage.getItem(LAST_EMAIL_KEY) || "");
-          updateSyncStatus();
+          updateAttendeeCount();
           processIncomingBroadcasts(state.data.broadcasts || []);
           if (state.sessionPin) {
             syncOpsData(true);
@@ -610,20 +750,23 @@
         const parsed = JSON.parse(cachedPublic);
         if (parsed && Array.isArray(parsed.people)) {
           state.data = applyEnrichment(parsed);
-          state.syncLabel = "Cached";
           setModeUI("public");
-          updateSyncStatus();
+          updateAttendeeCount();
           renderBroadcastBanner();
         }
       } catch (_) {}
     }
 
-    await syncPublicData();
+    const liveUrl = getAppsScriptUrl();
+    const synced = await syncPublicData(liveUrl || SNAPSHOT_URL);
+    if (!synced && !state.data && liveUrl) {
+      await syncPublicData(SNAPSHOT_URL);
+    }
   }
 
   async function syncOpsData(silent = true) {
     const appsUrl = getAppsScriptUrl();
-    if (!appsUrl || !state.sessionPin) return;
+    if (!appsUrl || !state.sessionPin) return false;
     try {
       const res = await fetch(appsUrl, {
         method: "POST",
@@ -640,43 +783,35 @@
       if (json && json.ok && json.mode === "ops" && Array.isArray(json.people)) {
         json.logged_in_email = json.logged_in_email || state.loggedInEmail;
         state.data = applyEnrichment(json);
-        state.syncLabel = "Live Ops";
         sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(state.data));
         setModeUI("ops", json.logged_in_email);
-        updateSyncStatus();
+        updateAttendeeCount();
         processIncomingBroadcasts(state.data.broadcasts || []);
         render();
+        return true;
       }
     } catch (_) {}
+    return false;
   }
 
-  async function syncPublicData() {
-    const appsUrl = getAppsScriptUrl();
-    const snapshotUrl = (window.M3PM_CONFIG && window.M3PM_CONFIG.snapshotUrl) || "./data/public_snapshot.json";
+  async function syncPublicData(target = getAppsScriptUrl() || SNAPSHOT_URL) {
     try {
-      const target = appsUrl || snapshotUrl;
       const res = await fetch(target, { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = await res.json();
       if (json && Array.isArray(json.people)) {
         if (state.mode !== "ops") {
           state.data = applyEnrichment(json);
-          state.syncLabel = appsUrl ? "Live Sheet" : "Snapshot";
           localStorage.setItem(CACHE_PUBLIC_KEY, JSON.stringify(state.data));
           setModeUI("public");
-          updateSyncStatus();
+          updateAttendeeCount();
           processIncomingBroadcasts(state.data.broadcasts || []);
           render();
+          return true;
         }
       }
-    } catch (_) {
-      if (!state.data) {
-        els.syncStatus.textContent = "Offline (no cached snapshot)";
-      } else {
-        state.syncLabel = "Offline Cache";
-        updateSyncStatus();
-      }
-    }
+    } catch (_) {}
+    return false;
   }
 
   function isActiveView() {
@@ -717,7 +852,9 @@
     let venues = state.data.venues_info || [];
 
     if (f) {
-      if (f.type === "day") {
+      if (f.type === "venue") {
+        venues = venues.filter((venue) => venue.location_or_code === f.value);
+      } else if (f.type === "day") {
         schedule = schedule.filter((s) => s.day_key === f.value);
         people = [];
         groups = [];
@@ -769,12 +906,12 @@
     const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
     const bulletLines = lines.filter((l) => l.startsWith("- "));
     if (bulletLines.length >= 2) {
-      return `<ul class="bullet-list">${bulletLines.map((l) => `<li>${esc(l.slice(2))}</li>`).join("")}</ul>`;
+      return `<ul class="bullet-list">${bulletLines.map((l) => `<li>${renderTextWithContactIcons(l.slice(2))}</li>`).join("")}</ul>`;
     }
     if (compact) {
       return `<p class="card-snippet">${esc(raw.slice(0, 220))}${raw.length > 220 ? "..." : ""}</p>`;
     }
-    return `<p style="white-space: pre-line; margin:0;">${esc(raw)}</p>`;
+    return `<p style="white-space: pre-line; margin:0;">${renderTextWithContactIcons(raw)}</p>`;
   }
 
   function dayThemeClass(dayKey) {
@@ -839,9 +976,16 @@
     return `<div class="section-heading">Schedule (${slots.length})</div>${blocks.join("")}`;
   }
 
+  function personToneClass(person) {
+    if (isSpeaker(person)) return "tone-blue";
+    if (isOrganizer(person) || isTechnicalCommittee(person)) return "tone-pink";
+    if (isAttendee(person)) return "tone-violet";
+    return isVolunteer(person) ? "tone-green" : "";
+  }
+
   function renderPersonCard(p) {
     return `
-      <article class="card" data-kind="person" data-id="${esc(p.person_id)}">
+      <article class="card ${personToneClass(p)}" data-kind="person" data-id="${esc(p.person_id)}">
         <div class="card-top">
           <div class="person-head">
             ${renderAvatar(p, "avatar-md")}
@@ -867,31 +1011,19 @@
     `;
   }
 
-  function findPersonForGroup(name, groupName) {
-    const target = canonicalNameKey(name);
-    const people = (state.data && state.data.people) || [];
-    return (
-      people.find((p) => {
-        const pn = canonicalNameKey(p.name);
-        return (pn === target || pn.includes(target) || target.includes(pn)) && (p.groups || []).includes(groupName);
-      }) || findPersonByName(name)
-    );
-  }
-
   function renderGroupCard(g) {
     const openBadge = state.mode === "ops" && g.open_slots > 0
       ? `<span class="badge cat-open">${g.open_slots} Open Slot(s)</span>`
       : "";
-    const topNames = (g.main_volunteers && g.main_volunteers.length) ? g.main_volunteers : (g.co_volunteers || []);
-    const showCoList = Boolean(g.main_volunteers && g.main_volunteers.length && g.co_volunteers && g.co_volunteers.length);
-    const leadRows = topNames.map((nm) => {
-      const person = findPersonForGroup(nm, g.group_name) || { name: nm, primary_category: "Volunteer" };
+    const hasLeads = Boolean(g.main_volunteers?.length);
+    const showCoList = Boolean(hasLeads && g.co_volunteers?.length);
+    const leadRows = getVolunteerRoster(g.group_name, !hasLeads).map((person) => {
       const dept = person.department_or_affiliation ? `<span class="group-lead-dept">${esc(person.department_or_affiliation)}</span>` : "";
       return `
         <div class="group-lead-row">
           ${renderAvatar(person, "avatar-md")}
           <div class="group-lead-text">
-            <div class="group-lead-name">${esc(person.name || nm)}</div>
+            <div class="group-lead-name">${esc(person.name)}</div>
             ${dept}
           </div>
         </div>
@@ -899,7 +1031,7 @@
     }).join("");
 
     return `
-      <article class="card group-card" data-kind="group" data-id="${esc(g.group_id)}">
+      <article class="card group-card tone-green" data-kind="group" data-id="${esc(g.group_id)}">
         <div class="card-top">
           <div class="group-leads-stack">
             ${leadRows || `<div class="group-lead-name">Volunteer Slot Open</div>`}
@@ -970,12 +1102,48 @@
     };
   }
 
+  function venueVolunteerGroups(venue) {
+    if (venue.item_id === "V002") return [["Registration Desk", "Registration"]];
+    if (venue.item_id === "V006") {
+      return [
+        ["Male Participant Accommodation", "RK Hall accommodation"],
+        ["Female Participants Accommodation", "SN/IG Hall accommodation"]
+      ];
+    }
+    const hall = TRACK_HALLS[venue.location_or_code];
+    return hall ? [[hall.group, "Hall volunteer"]] : [];
+  }
+
+  function renderVenueContacts(venue) {
+    const groups = venueVolunteerGroups(venue);
+    if (!groups.length) {
+      const official = renderOfficialContact(venue.official_contact, venue.title);
+      return official ? `<div class="venue-contact-line"><strong>Contact</strong> ${official}</div>` : "";
+    }
+
+    return groups.map(([group, label]) => {
+      const roster = getVolunteerRoster(group, false);
+      if (!roster.length) return "";
+      return `<div class="venue-contact-line"><strong>${esc(label)}</strong>
+        ${roster.map((person) => {
+          const listed = state.venueContacts[group]?.[canonicalNameKey(person.name)];
+          const phone = String((state.mode === "ops" && person.phone) || listed || "").replace(/\D/g, "");
+          const international = phone.length === 10 ? "91" + phone : phone;
+          return `<span class="venue-contact-person">${esc(person.name)}
+            ${international && group === "Registration Desk" ? renderContactIcon("call", "+" + international, "Call " + person.name) : ""}
+            ${international ? renderContactIcon("wa", international, "WhatsApp " + person.name) : ""}
+          </span>`;
+        }).join("")}
+      </div>`;
+    }).join("");
+  }
+
   function renderVenueCard(v) {
     const links = getVenueMapLinks(v);
     const primaryLink = links[0];
     const coordsLabel = primaryLink && primaryLink.coords ? primaryLink.coords : "";
     return `
-      <article class="card" data-kind="venue" data-id="${esc(v.item_id)}">
+      <article class="card tone-gold" data-kind="venue" data-id="${esc(v.item_id)}">
         <div class="card-top">
           <div>
             <h3 class="card-title">${esc(v.title)}</h3>
@@ -990,14 +1158,15 @@
             <span class="badge">${esc(v.category)}</span>
           </div>
         </div>
-        <p class="card-snippet">${esc(v.details)}</p>
-        ${v.official_contact ? `<p class="card-sub"><strong>Contact:</strong> ${esc(v.official_contact)}</p>` : ""}
+        ${v.details && v.category !== "Partner Hotel" ? `<p class="card-snippet">${renderTextWithContactIcons(v.details)}</p>` : ""}
+        ${renderVenueContacts(v)}
         ${coordsLabel ? `<div class="badge-row"><span class="coord-chip">${esc(coordsLabel)}</span></div>` : ""}
       </article>
     `;
   }
 
   function render() {
+    renderFooterContacts();
     updateLayoutState();
     if (!isActiveView()) {
       els.resultsContainer.innerHTML = "";
@@ -1108,6 +1277,14 @@
     }
 
     let html = "";
+    if (tab === "venues") {
+      html = `<div class="venue-filters" role="group" aria-label="Choose an auditorium">
+        ${[["", "All venues"], ["V3", "V3 Hall"], ["V4", "V4 Hall"]].map(([code, label]) => `
+          <button type="button" class="pill tone-gold" data-venue-filter="${code}"
+            aria-pressed="${(f?.type === "venue" ? f.value : "") === code}">${label}</button>
+        `).join("")}
+      </div>`;
+    }
     if (showSchedule) {
       html += renderScheduleSection(res.schedule);
     }
@@ -1130,10 +1307,9 @@
 
   function findPersonByName(name) {
     const target = canonicalNameKey(name);
-    return (state.data.people || []).find((p) => {
-      const pn = canonicalNameKey(p.name);
-      return pn === target || pn.includes(target) || target.includes(pn);
-    });
+    if (!target) return undefined;
+    const matches = (state.data.people || []).filter((p) => canonicalNameKey(p.name) === target);
+    return matches.length === 1 ? matches[0] : undefined;
   }
 
   function openPersonDetail(personId) {
@@ -1170,21 +1346,17 @@
         <h4>Quick Actions & Academic Profiles</h4>
         ${renderActionIcons(p, { showCopy: true, includeDuties: false })}
         ${showOps ? `
-          <div class="ops-meta-strip">
-            ${p.roll_id ? `<span><strong>ID:</strong> ${esc(p.roll_id)}</span>` : ""}
-            ${p.phone ? `<span><strong>Phone:</strong> ${esc(p.phone)}</span>` : `<span>Phone not listed yet</span>`}
-            ${p.email ? `<span><strong>Email:</strong> ${esc(p.email)}</span>` : ""}
-          </div>
-          ${p.ops_notes ? `<p class="muted-text" style="margin-top:6px;"><strong>Ops Note:</strong> ${esc(p.ops_notes)}</p>` : ""}
+          ${p.roll_id ? `<div class="ops-meta-strip"><span><strong>ID:</strong> ${esc(p.roll_id)}</span></div>` : ""}
+          ${p.ops_notes ? `<p class="muted-text" style="margin-top:6px;"><strong>Ops Note:</strong> ${renderTextWithContactIcons(p.ops_notes)}</p>` : ""}
         ` : `
-          <p class="muted-text" style="margin-top:8px;">Personal phone numbers and emails are hidden in Public Mode. For general inquiries contact the official helpline (<a href="tel:03222282918">03222-282918</a>), or use <strong>Organizer Login</strong> for team coordination.</p>
+          <p class="muted-text" style="margin-top:8px;">For general inquiries, use the official helpline. Team contact icons are available after <strong>Organizer Login</strong>.</p>
         `}
       </div>
 
       ${p.public_notes ? `
         <div class="detail-block">
           <h4>Notes</h4>
-          <p class="muted-text" style="margin:0;">${esc(p.public_notes)}</p>
+          <p class="muted-text" style="margin:0;">${renderTextWithContactIcons(p.public_notes)}</p>
         </div>
       ` : ""}
 
@@ -1204,16 +1376,16 @@
     els.detailModal.classList.remove("hidden");
   }
 
-  function renderMiniPersonCard(person) {
+  function renderMiniPersonCard(person, { roles = person.roles || [] } = {}) {
     return `
-      <div class="mini-link-card" data-open-kind="person" data-open-id="${esc(person.person_id)}">
+      <div class="mini-link-card ${personToneClass(person)}" data-open-kind="person" data-open-id="${esc(person.person_id)}">
         <div class="mini-person-row">
           <div class="mini-person-top">
             <div class="person-head">
               ${renderAvatar(person, "avatar-sm")}
               <div class="person-head-text">
                 <strong class="mini-person-name">${esc(person.name)}</strong>
-                <div class="muted-text mini-person-sub">${esc((person.roles || []).join(" | "))}${person.department_or_affiliation ? " | " + esc(person.department_or_affiliation) : ""}</div>
+                <div class="muted-text mini-person-sub">${esc(roles.join(" | "))}${person.department_or_affiliation ? " | " + esc(person.department_or_affiliation) : ""}</div>
               </div>
             </div>
             ${renderRegBadge(person, false)}
@@ -1226,18 +1398,148 @@
     `;
   }
 
+  function renderScheduledPapers(paperIds) {
+    if (!paperIds.length) return "";
+
+    const records = [];
+    const idsOnly = [];
+    paperIds.forEach((id) => {
+      const paper = state.scheduledPapers[id];
+      if (!paper) {
+        idsOnly.push(id);
+        return;
+      }
+      records.push(`
+        <li class="scheduled-paper">
+          <span class="paper-chip">${esc(id)}</span>
+          <strong>${esc(paper.title)}</strong>
+          <span class="card-sub">Presenter: ${esc(paper.applicant)}</span>
+        </li>
+      `);
+    });
+
+    return `
+      <div class="detail-block detail-panel tone-violet">
+        <h4>Scheduled papers (${paperIds.length})</h4>
+        ${records.length ? `<ul class="scheduled-paper-list">${records.join("")}</ul>` : ""}
+        ${idsOnly.length ? `
+          <p class="card-sub">Paper IDs without submission details</p>
+          <div class="paper-chips">
+            ${idsOnly.map((id) => `<span class="paper-chip">${esc(id)}</span>`).join("")}
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }
+
+  function renderParallelTracks(slot, tracks) {
+    const keynoteOnly = slot.format === "Parallel Keynotes";
+    const query = state.query.trim();
+    const scores = tracks.map((track) => {
+      return Math.max(0, ...[track.title, ...track.paper_ids.map(scheduledPaperSearchText)]
+        .map((entry) => scoreQueryMatch(entry, query)));
+    });
+    const selectedIndex = scores.indexOf(Math.max(...scores));
+    const time = [slot.start_time, slot.end_time].filter(Boolean).join(" – ");
+    return `
+      <div class="detail-block parallel-tracks">
+        <h4>Parallel tracks</h4>
+        <div class="track-tablist" role="tablist" aria-label="Parallel tracks">
+          ${tracks.map((track, index) => {
+            const hall = TRACK_HALLS[track.venue_code]?.label || "";
+            return `
+              <button type="button" class="track-tab" id="track-tab-${index}" role="tab"
+                aria-controls="track-panel-${index}" aria-selected="${index === selectedIndex}"
+                tabindex="${index === selectedIndex ? 0 : -1}">
+                <span>${esc(keynoteOnly ? hall || track.title : track.title)}</span>
+                <small>${esc(keynoteOnly ? track.title : hall)}</small>
+              </button>
+            `;
+          }).join("")}
+        </div>
+        ${tracks.map((track, index) => {
+          const hall = TRACK_HALLS[track.venue_code];
+          const metadata = [time, hall?.label, track.keynote && !keynoteOnly ? "Includes a keynote" : ""].filter(Boolean);
+          return `
+            <section class="track-panel" id="track-panel-${index}" role="tabpanel"
+              aria-labelledby="track-tab-${index}" ${index === selectedIndex ? "" : "hidden"}>
+              <div class="track-panel-heading">
+                <h3>${esc(track.title)}${keynoteOnly ? " · Keynote" : ""}</h3>
+                <p class="card-sub">${esc(metadata.join(" · "))}</p>
+                ${hall ? `
+                  <div class="map-links-row">
+                    <a class="map-link-pill" href="${esc(googleMapsSearchUrl(hall.label + ", IIT Kharagpur"))}" target="_blank" rel="noopener">
+                      ${SVG.mapPin} <span>Hall map</span>
+                    </a>
+                  </div>
+                ` : ""}
+              </div>
+              ${track.paper_ids.length
+                ? renderScheduledPapers(track.paper_ids)
+                : keynoteOnly ? "" : '<p class="card-sub track-no-papers">The program lists no paper IDs for this track.</p>'}
+              ${hall ? renderTechnicalVolunteers(hall.group, "Volunteers") : ""}
+            </section>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function selectTrackTab(selectedTab) {
+    selectedTab.closest('[role="tablist"]').querySelectorAll('[role="tab"]').forEach((tab) => {
+      const selected = tab === selectedTab;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
+    });
+  }
+
+  function getVolunteerRoster(groupName, includeCoVolunteers) {
+    const group = (state.data.volunteer_groups || []).find((item) => item.group_name === groupName);
+    const names = [...new Set([...(group?.main_volunteers || []), ...(includeCoVolunteers ? group?.co_volunteers || [] : [])])];
+    const people = findPeopleByGroup(groupName);
+    return names.map((name) => {
+      const key = canonicalNameKey(name);
+      const matches = people.filter((person) => canonicalNameKey(person.name) === key);
+      return matches.length === 1 ? matches[0] : { name };
+    });
+  }
+
+  function renderRosterPerson(person, groups) {
+    if (!person.person_id) {
+      return `<div class="mini-link-card"><strong class="mini-person-name">${esc(person.name)}</strong></div>`;
+    }
+    const roles = (person.roles || []).filter((role) => groups.some((group) => isRoleForGroup(role, group)));
+    return renderMiniPersonCard(person, { roles });
+  }
+
+  function renderTechnicalVolunteers(groupName, heading) {
+    const volunteers = getVolunteerRoster(groupName, true);
+    const cards = volunteers.map((person) => renderRosterPerson(person, [groupName]));
+    return `
+      <div class="detail-block detail-panel tone-green technical-volunteers">
+        <h4>${esc(heading)} (${volunteers.length})</h4>
+        ${cards.length ? cards.join("") : '<p class="card-sub">No volunteers listed.</p>'}
+      </div>
+    `;
+  }
+
   function openScheduleDetail(slotId) {
     const s = (state.data.schedule || []).find((x) => x.slot_id === slotId);
     if (!s) return;
 
+    const tracks = getParallelTracks(s);
+    const useHallTabs = tracks.length > 0 && s.format === "Parallel Keynotes";
     const assignedVolunteers = [];
     const seenIds = new Set();
-    (s.linked_volunteer_groups || []).forEach((gName) => {
-      findPeopleByGroup(gName).forEach((p) => {
-        if (!seenIds.has(p.person_id)) {
-          seenIds.add(p.person_id);
-          assignedVolunteers.push(p);
-        }
+    const linkedGroups = s.linked_volunteer_groups || [];
+    const detailGroups = tracks.length ? [] : linkedGroups;
+    detailGroups.forEach((gName) => {
+      getVolunteerRoster(gName, true).forEach((person) => {
+        const key = person.person_id || gName + "::" + canonicalNameKey(person.name);
+        if (seenIds.has(key)) return;
+        seenIds.add(key);
+        assignedVolunteers.push(person);
       });
     });
 
@@ -1247,36 +1549,32 @@
     const schedMap = getScheduleVenueMapLink(s);
     const slotAlertOn = isSlotAlertSelected(s.slot_id);
     els.detailBody.innerHTML = `
-      <div class="detail-block">
-        <h4>Venue & Format</h4>
-        <p style="margin:0;"><strong>${esc(s.venue_full)}</strong> | Format: ${esc(s.format)}</p>
+      <div class="detail-block detail-panel tone-blue">
+        <h4>${useHallTabs ? "Format" : "Venue & Format"}</h4>
+        <p style="margin:0;">${useHallTabs ? esc(s.format) : `<strong>${esc(s.venue_full)}</strong> | Format: ${esc(s.format)}`}</p>
         <div class="map-links-row">
-          <a class="map-link-pill" href="${esc(schedMap.url)}" target="_blank" rel="noopener">
-            ${SVG.mapPin}
-            <span>${esc(schedMap.label)}</span>
-          </a>
+          ${tracks.length ? "" : `
+            <a class="map-link-pill" href="${esc(schedMap.url)}" target="_blank" rel="noopener">
+              ${SVG.mapPin}
+              <span>${esc(schedMap.label)}</span>
+            </a>
+          `}
           <button type="button" class="icon-action act-bell${slotAlertOn ? " is-selected" : ""}" data-toggle-alert="${esc(s.slot_id)}" title="${slotAlertOn ? "Remove 5-min session alert" : "Notify me 5 min before this session"}" aria-label="Toggle 5-minute alert for this session">
             ${slotAlertOn ? SVG.bellFilled : SVG.bell}
           </button>
         </div>
       </div>
 
-      <div class="detail-block">
-        <h4>Tracks & Schedule Details</h4>
-        ${renderTracksSummary(s.tracks_summary, false)}
-      </div>
-
-      ${(s.paper_ids || []).length ? `
-        <div class="detail-block">
-          <h4>Paper IDs (${s.paper_ids.length})</h4>
-          <div class="paper-chips">
-            ${s.paper_ids.map((pid) => `<span class="paper-chip">${esc(pid)}</span>`).join("")}
-          </div>
+      ${tracks.length ? renderParallelTracks(s, tracks) : `
+        <div class="detail-block detail-panel tone-gold">
+          <h4>Tracks & Schedule Details</h4>
+          ${renderTracksSummary(s.tracks_summary, false)}
         </div>
-      ` : ""}
+        ${renderScheduledPapers(s.paper_ids || [])}
+      `}
 
       ${(s.linked_speakers || []).length ? `
-        <div class="detail-block">
+        <div class="detail-block detail-panel tone-pink">
           <h4>Linked Speakers / Dignitaries</h4>
           ${s.linked_speakers.map((spName) => {
             const sp = findPersonByName(spName);
@@ -1285,15 +1583,17 @@
         </div>
       ` : ""}
 
-      <div class="detail-block">
-        <h4>Assigned Volunteers & Leads (${assignedVolunteers.length})</h4>
-        ${assignedVolunteers.length ? assignedVolunteers.map(renderMiniPersonCard).join("") : `<p class="muted-text">No volunteer group mapped yet.</p>`}
-      </div>
+      ${tracks.length && linkedGroups.includes(TECHNICAL_LEAD_GROUP) ? renderTechnicalVolunteers(TECHNICAL_LEAD_GROUP, TECHNICAL_LEAD_GROUP) : !tracks.length ? `
+        <div class="detail-block detail-panel tone-green">
+          <h4>Assigned Volunteers & Leads (${assignedVolunteers.length})</h4>
+          ${assignedVolunteers.length ? assignedVolunteers.map((person) => renderRosterPerson(person, detailGroups)).join("") : '<p class="muted-text">No volunteer group mapped yet.</p>'}
+        </div>
+      ` : ""}
 
       ${state.mode === "ops" && s.ops_notes ? `
-        <div class="detail-block">
+        <div class="detail-block detail-panel tone-blue">
           <h4>Volunteer Ops Note</h4>
-          <p class="muted-text">${esc(s.ops_notes)}</p>
+          <p class="muted-text">${renderTextWithContactIcons(s.ops_notes)}</p>
         </div>
       ` : ""}
     `;
@@ -1303,7 +1603,7 @@
   function openGroupDetail(groupId) {
     const g = (state.data.volunteer_groups || []).find((x) => x.group_id === groupId);
     if (!g) return;
-    const members = findPeopleByGroup(g.group_name);
+    const members = getVolunteerRoster(g.group_name, true);
 
     els.detailEyebrow.textContent = `${g.zone_or_venue} | ${g.reporting_time}`;
     els.detailTitle.textContent = g.group_name;
@@ -1311,7 +1611,7 @@
     els.detailBody.innerHTML = `
       <div class="detail-block">
         <h4>Responsibilities</h4>
-        <p style="margin:0 0 8px;">${esc(g.responsibilities)}</p>
+        <p style="margin:0 0 8px;">${renderTextWithContactIcons(g.responsibilities)}</p>
         ${state.mode === "ops" && g.open_slots > 0 ? `<span class="badge cat-open">${g.open_slots} Open Slot(s) Pending Assignment</span>` : ""}
         <div>
           <button type="button" class="duties-pill-btn" data-open-duties-group="${esc(g.group_id)}">
@@ -1322,7 +1622,7 @@
       </div>
       <div class="detail-block">
         <h4>Team Members (${members.length})</h4>
-        ${members.map(renderMiniPersonCard).join("")}
+        ${members.map((person) => renderRosterPerson(person, [g.group_name])).join("")}
       </div>
     `;
     els.detailModal.classList.remove("hidden");
@@ -1348,14 +1648,13 @@
           ${links[0] && links[0].coords ? `<span class="coord-chip">${esc(links[0].coords)}</span>` : ""}
         </div>
       </div>
-      <div class="detail-block">
-        <h4>Details</h4>
-        <p style="margin:0;">${esc(v.details)}</p>
-      </div>
-      <div class="detail-block">
-        <h4>Official Contact</h4>
-        <p style="margin:0;">${esc(v.official_contact)}</p>
-      </div>
+      ${v.details && v.category !== "Partner Hotel" ? `
+        <div class="detail-block">
+          <h4>Details</h4>
+          <p style="margin:0;">${renderTextWithContactIcons(v.details)}</p>
+        </div>
+      ` : ""}
+      ${renderVenueContacts(v)}
       ${(v.linked_volunteer_groups || []).length ? `
         <div class="detail-block">
           <h4>Supporting Volunteer Teams</h4>
@@ -1413,6 +1712,17 @@
     });
 
     els.resultsContainer.addEventListener("click", (e) => {
+      const venueFilter = e.target.closest("[data-venue-filter]");
+      if (venueFilter) {
+        state.query = "";
+        els.searchInput.value = "";
+        state.activeFilter = venueFilter.dataset.venueFilter
+          ? { type: "venue", value: venueFilter.dataset.venueFilter }
+          : null;
+        render();
+        els.resultsContainer.querySelector('[data-venue-filter][aria-pressed="true"]')?.focus();
+        return;
+      }
       if (e.target.closest("a, button")) return;
       const card = e.target.closest(".card");
       if (!card) return;
@@ -1424,7 +1734,29 @@
       else if (kind === "venue") openVenueDetail(id);
     });
 
+    els.detailBody.addEventListener("keydown", (e) => {
+      const tab = e.target.closest(".track-tab");
+      if (!tab || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+      const tabs = [...tab.closest('[role="tablist"]').querySelectorAll(".track-tab")];
+      const index = tabs.indexOf(tab);
+      const destination = {
+        ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      };
+      e.preventDefault();
+      const next = tabs[destination[e.key]];
+      selectTrackTab(next);
+      next.focus();
+    });
+
     els.detailBody.addEventListener("click", (e) => {
+      const trackTab = e.target.closest(".track-tab");
+      if (trackTab) {
+        selectTrackTab(trackTab);
+        return;
+      }
       const copyBtn = e.target.closest("[data-copy]");
       if (copyBtn) {
         const val = copyBtn.dataset.copy;
@@ -1472,11 +1804,16 @@
     }
 
     els.refreshBtn.addEventListener("click", async () => {
-      els.syncStatus.textContent = "Syncing...";
-      if (state.mode === "ops" && state.sessionPin) {
-        await syncOpsData(true);
-      } else {
-        await syncPublicData();
+      els.refreshBtn.disabled = true;
+      els.refreshBtn.textContent = "Syncing…";
+      try {
+        const synced = state.mode === "ops" && state.sessionPin
+          ? await syncOpsData(true)
+          : await syncPublicData();
+        showToast(synced ? "Directory synced." : "Couldn’t sync the directory. Please try again.");
+      } finally {
+        els.refreshBtn.disabled = false;
+        els.refreshBtn.textContent = "Sync";
       }
     });
 
@@ -1589,10 +1926,9 @@
         sessionStorage.setItem(CACHE_OPS_PIN_KEY, pin);
         json.logged_in_email = json.logged_in_email || email;
         state.data = applyEnrichment(json);
-        state.syncLabel = "Live Ops";
         sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(state.data));
         setModeUI("ops", json.logged_in_email);
-        updateSyncStatus();
+        updateAttendeeCount();
         processIncomingBroadcasts(state.data.broadcasts || []);
         els.opsModal.classList.add("hidden");
         render();
@@ -1812,8 +2148,8 @@
                   ${item.phase ? `<span class="duty-phase-tag">${esc(item.phase)}</span>` : `<span class="duty-phase-tag">General Duty</span>`}
                   ${item.group ? `<span class="badge cat-vol">${esc(item.group)}</span>` : ""}
                 </div>
-                <p class="duty-item-text">${esc(item.responsibility)}</p>
-                ${item.notes ? `<p class="duty-item-note">${esc(item.notes)}</p>` : ""}
+                <p class="duty-item-text">${renderTextWithContactIcons(item.responsibility)}</p>
+                ${item.notes ? `<p class="duty-item-note">${renderTextWithContactIcons(item.notes)}</p>` : ""}
               </li>
             `).join("")}
           </ul>
@@ -1846,6 +2182,7 @@
     if (!p) return;
 
     const pKey = canonicalNameKey(p.name);
+    const uniqueName = (state.data.people || []).filter((person) => canonicalNameKey(person.name) === pKey).length === 1;
     const pGroups = (p.groups || []);
     const allGroups = (state.data && state.data.volunteer_groups) || [];
     const matchingGroups = allGroups.filter((g) => pGroups.includes(g.group_name));
@@ -1856,7 +2193,8 @@
     sheetRows.forEach((row) => {
       const rPersonKey = canonicalNameKey(row.person_name);
       const personMatch = Boolean(
-        rPersonKey && (rPersonKey === pKey || norm(row.person_name) === norm(p.person_id))
+        rPersonKey && (norm(row.person_name) === norm(p.person_id) ||
+          (rPersonKey === pKey && (row.group_name ? pGroups.includes(row.group_name) : uniqueName)))
       );
       const groupLeadMatch = Boolean(!rPersonKey && row.group_name && pGroups.includes(row.group_name));
       if (personMatch || groupLeadMatch) {
@@ -2098,8 +2436,8 @@
           </button>
         </div>
       </div>
-      <div class="broadcast-banner-title">${esc(latest.title)}</div>
-      <p class="broadcast-banner-msg">${esc(latest.message)}</p>
+      <div class="broadcast-banner-title">${renderTextWithContactIcons(latest.title)}</div>
+      <p class="broadcast-banner-msg">${renderTextWithContactIcons(latest.message)}</p>
     `;
   }
 
@@ -2128,9 +2466,8 @@
             </div>
             ${state.mode === "ops" ? `<button type="button" class="link-btn" data-hide-broadcast="${esc(b.broadcast_id)}">Hide</button>` : ""}
           </div>
-          <div class="broadcast-card-title">${esc(b.title)}</div>
-          <p class="broadcast-card-msg">${esc(b.message)}</p>
-          ${state.mode === "ops" && b.sender_email ? `<p class="broadcast-card-sender">Sent by ${esc(b.sender_email)}</p>` : ""}
+          <div class="broadcast-card-title">${renderTextWithContactIcons(b.title)}</div>
+          <p class="broadcast-card-msg">${renderTextWithContactIcons(b.message)}</p>
         </div>
       `;
     }).join("");
@@ -2309,7 +2646,7 @@
 
   function showToast(msg) {
     if (!els.toastBanner || !els.toastText) return;
-    els.toastText.textContent = msg;
+    els.toastText.innerHTML = renderTextWithContactIcons(msg);
     els.toastBanner.classList.remove("hidden");
     if (state.toastTimer) clearTimeout(state.toastTimer);
     state.toastTimer = setTimeout(() => {

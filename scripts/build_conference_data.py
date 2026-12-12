@@ -390,6 +390,8 @@ def parse_speakers_and_committees(registry: PeopleRegistry) -> None:
                 if clean_space(x) and clean_space(x) != cname
             ]
             dept = extra[0] if extra else "Organizing Committee"
+            if leg_text in legend_to_cat:
+                cname = "Prof. " + re.sub(r"^Prof(?:essor)?\.?\s+", "", cname, flags=re.I)
             registry.add(
                 name=cname,
                 category=cat,
@@ -672,7 +674,7 @@ def parse_schedule() -> list[dict[str, Any]]:
             "venue_code": "Workshop Venue",
             "venue_full": "Pre-Conference Workshop Venue (IIT Kharagpur)",
             "linked_speakers": ["Shri. Vivek Kumar"],
-            "linked_volunteer_groups": ["Ansys Workshop", "Registration Desk", "Volunteer Tech Support"],
+            "linked_volunteer_groups": ["Ansys Workshop"],
             "public_notes": "Conducted by Ansys (part of Synopsys) & infinipoint.ai (connect@infinipoint.ai).",
             "ops_notes": "Coordinate lab readiness and participant check-in with Ansys Workshop main volunteers.",
         }
@@ -837,11 +839,7 @@ def build_venues_info() -> list[dict[str, Any]]:
             "location_or_code": "Rupnarayanpur Industrial Area, Kharagpur - 721301",
             "coordinates": "22.342222, 87.316778",
             "map_url": "https://www.google.com/maps/search/?api=1&query=22.342222,87.316778",
-            "details": (
-                "Special M3PM 2026 tariffs (incl. 5% GST): Royal Deluxe Rs. 3,192 (with breakfast) / Rs. 2,993 (without); "
-                "Executive Rs. 4,032 / Rs. 3,780; Four Bed Rs. 4,368 / Rs. 4,095; Executive Suite Rs. 6,720 / Rs. 6,300. "
-                "Check-in 01:00 PM | Check-out 11:00 AM."
-            ),
+            "details": "",
             "official_contact": "Phone: +91-9679078882 / 8371894462 / (03222) 291573 | Email: hotelgreenlandtowers@gmail.com",
             "linked_volunteer_groups": ["Guest Hospitality", "Male Participant Accommodation", "Female Participants Accommodation"],
         },
@@ -852,11 +850,7 @@ def build_venues_info() -> list[dict[str, Any]]:
             "location_or_code": "Rusinda, Near Chowrangee, Kharagpur - 721305",
             "coordinates": "",
             "map_url": "https://www.google.com/maps/search/?api=1&query=Wonder+Country+Club+%26+Resort,+Kharagpur",
-            "details": (
-                "Special M3PM 2026 corporate rates (+5% GST): Double Deluxe EP Rs. 3,200 / CP Rs. 3,500-3,800; "
-                "Super Deluxe EP Rs. 3,600 / CP Rs. 3,800-4,000; Executive EP Rs. 3,800 / CP Rs. 4,000-4,200; "
-                "Luxury Suite EP Rs. 5,600 / CP Rs. 5,999-6,199. Mention M3PM2026 in booking email. Check-in 12:00 PM | Check-out 10:00 AM."
-            ),
+            "details": "",
             "official_contact": "Mrinal Atta (Front Office Manager): +91 7363002061 / 6296902099 | reservation@wondercountryclubandresort.com",
             "linked_volunteer_groups": ["Guest Hospitality", "Male Participant Accommodation", "Female Participants Accommodation"],
         },
@@ -1169,7 +1163,10 @@ def merge_verified_profiles(people: list[dict[str, Any]]) -> None:
         return
     verified = json.loads(verified_path.read_text(encoding="utf-8"))
     for p in people:
-        v = verified.get(p["person_id"], {})
+        key = canonical_name_key(p["name"])
+        dept = clean_space(p["department_or_affiliation"]).lower()
+        v = {**verified.get(p["person_id"], {}), **verified.get(key, {}),
+             **verified.get(f"{key}::{dept}", {})}
         if v.get("linkedin_url") and not p.get("linkedin_url"):
             p["linkedin_url"] = v["linkedin_url"]
         if v.get("scholar_url") and not p.get("scholar_url"):

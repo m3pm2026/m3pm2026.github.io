@@ -121,7 +121,10 @@ def main() -> None:
 
     for p in snap["people"]:
         pid = p["person_id"]
-        v = verified.get(pid, {})
+        key = canonical_name_key(p["name"])
+        dept = re.sub(r"\s+", " ", str(p.get("department_or_affiliation", "")).lower()).strip()
+        v = {**verified.get(pid, {}), **verified.get(key, {}),
+             **verified.get(f"{key}::{dept}", {})}
         li_url = normalize_linkedin_url(v.get("linkedin_url") or p.get("linkedin_url", ""))
         gs_url, scholar_uid = normalize_scholar_url(v.get("scholar_url") or p.get("scholar_url", ""))
 

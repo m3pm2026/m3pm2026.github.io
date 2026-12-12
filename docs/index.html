@@ -56,7 +56,7 @@
           autocomplete="off"
           autocapitalize="off"
           spellcheck="false"
-          placeholder="Search person, role, session, CONF-2026 ID, day, hall, or task..."
+          placeholder="Search names, sessions, or paper IDs"
           aria-label="Search conference directory and schedule"
         >
         <button type="button" id="clearBtn" class="icon-btn hidden" aria-label="Clear search">
@@ -66,17 +66,27 @@
         </button>
       </div>
 
-      <div class="quick-pills" id="quickPills">
-        <button type="button" class="pill" data-action="day" data-value="day1">Day 1 (Dec 17)</button>
-        <button type="button" class="pill" data-action="day" data-value="day2">Day 2 (Dec 18)</button>
-        <button type="button" class="pill" data-action="day" data-value="day3">Day 3 (Dec 19)</button>
-        <button type="button" class="pill" data-action="day" data-value="day4">Day 4 (Dec 20)</button>
-        <button type="button" class="pill" data-action="tab" data-value="groups">Volunteers</button>
-        <button type="button" class="pill" data-action="tab" data-value="speakers">Speakers</button>
-        <button type="button" class="pill" data-action="tab" data-value="organizers">Organizing Committee</button>
-        <button type="button" class="pill" id="participantsPill" data-action="tab" data-value="attendees">Attendees</button>
-        <button type="button" class="pill" data-action="tab" data-value="venues">Venues & Info</button>
-      </div>
+      <nav class="quick-pills" id="quickPills" aria-label="Browse the conference">
+        <div class="quick-section">
+          <h2 class="quick-heading">Schedule by day</h2>
+          <div class="quick-links quick-days">
+            <button type="button" class="pill day-theme-day1" data-action="day" data-value="day1"><span>Day 1</span> <small>Thu, Dec 17</small></button>
+            <button type="button" class="pill day-theme-day2" data-action="day" data-value="day2"><span>Day 2</span> <small>Fri, Dec 18</small></button>
+            <button type="button" class="pill day-theme-day3" data-action="day" data-value="day3"><span>Day 3</span> <small>Sat, Dec 19</small></button>
+            <button type="button" class="pill day-theme-day4" data-action="day" data-value="day4"><span>Day 4</span> <small>Sun, Dec 20</small></button>
+          </div>
+        </div>
+        <div class="quick-section">
+          <h2 class="quick-heading">Conference directory</h2>
+          <div class="quick-links quick-directory">
+            <button type="button" class="pill tone-green" data-action="tab" data-value="groups">Volunteers</button>
+            <button type="button" class="pill tone-blue" data-action="tab" data-value="speakers">Speakers</button>
+            <button type="button" class="pill tone-pink" data-action="tab" data-value="organizers">Organizing Committee</button>
+            <button type="button" class="pill tone-violet" id="participantsPill" data-action="tab" data-value="attendees">Attendees</button>
+            <button type="button" class="pill tone-gold" data-action="tab" data-value="venues">Venues &amp; Info</button>
+          </div>
+        </div>
+      </nav>
 
       <div class="filter-bar hidden" id="filterBar">
         <div class="filter-tabs" id="filterTabs">
@@ -95,16 +105,11 @@
     <main class="results-container hidden" id="resultsContainer" aria-live="polite"></main>
 
     <footer class="app-footer" id="appFooter">
-      <div class="footer-helpline">
-        <span>Official Helpline:</span>
-        <a href="tel:03222282918">03222-282918</a>
-        <span>|</span>
-        <a href="mailto:orgsecymech@mech.iitkgp.ac.in">orgsecymech@mech.iitkgp.ac.in</a>
-        <span>|</span>
+      <div class="footer-helpline" id="footerHelpline">
+        <span>Official Helpline</span>
         <a href="https://mmmpm2026.in" target="_blank" rel="noopener">mmmpm2026.in</a>
       </div>
       <div class="footer-controls">
-        <span class="sync-status" id="syncStatus">Loading...</span>
         <button type="button" class="tool-btn" id="refreshBtn" title="Sync latest data">Sync</button>
         <button type="button" class="tool-btn ops-btn" id="opsBtn" title="Organizer and volunteer sign-in for live contact details">
           <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
@@ -172,7 +177,7 @@
         </p>
         <form id="opsForm" class="ops-form">
           <label class="field-label" for="opsEmailInput">Email Address</label>
-          <input id="opsEmailInput" type="email" autocomplete="email" placeholder="organizer.or.volunteer@gmail.com" required>
+          <input id="opsEmailInput" type="email" autocomplete="email" placeholder="Organizer or volunteer email" required>
 
           <label class="field-label" for="opsPinInput">Common Password</label>
           <input id="opsPinInput" type="password" inputmode="text" autocomplete="current-password" placeholder="Enter common team password" required>

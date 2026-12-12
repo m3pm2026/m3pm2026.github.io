@@ -46,7 +46,7 @@
       "department_or_affiliation": "Director; Director, IIT Kharagpur",
       "institute": "Indian Institute of Technology Kharagpur; IIT Kharagpur",
       "photo_url": "./avatars/P002.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/suman-chakraborty-415ab3236/",
       "scholar_url": "https://scholar.google.com/citations?user=2RQrq70AAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -84,7 +84,7 @@
       "department_or_affiliation": "Department of Mechanical Engineering",
       "institute": "National University of Singapore",
       "photo_url": "./avatars/P004.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/a-senthil-kumar-68a65b24/",
       "scholar_url": "https://scholar.google.com/citations?user=OeScnM8AAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -103,7 +103,7 @@
       "department_or_affiliation": "Department of Chemical and Biomolecular Engineering",
       "institute": "University of Houston",
       "photo_url": "./avatars/P005.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/professor-anil-bhowmick-83956b5b/",
       "scholar_url": "https://scholar.google.com/citations?user=D3ai3e8AAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -122,7 +122,7 @@
       "department_or_affiliation": "Department of Mechanical and Mechatronics Engineering",
       "institute": "University of Waterloo",
       "photo_url": "./avatars/P006.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/sushanta-mitra/",
       "scholar_url": "https://scholar.google.com/citations?user=oH1KgksAAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -179,7 +179,7 @@
       "department_or_affiliation": "Department of Aerospace and Mechanical Engineering",
       "institute": "University of Arizona",
       "photo_url": "./avatars/P009.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/erdogan-madenci-27087049/",
       "scholar_url": "https://scholar.google.com/citations?user=L8lK6qYAAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -255,7 +255,7 @@
       "department_or_affiliation": "Department of Mechanical Engineering",
       "institute": "Indian Institute of Science Bangalore",
       "photo_url": "./avatars/P013.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/pradip-dutta-6562385/",
       "scholar_url": "https://scholar.google.com/citations?user=9Kc9XlkAAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -293,7 +293,7 @@
       "department_or_affiliation": "Department of Aerospace Engineering",
       "institute": "Indian Institute of Technology Kanpur",
       "photo_url": "./avatars/P015.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/sanjay-mittal-1a4b612/",
       "scholar_url": "https://scholar.google.com/citations?user=BmWnCKsAAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -312,7 +312,7 @@
       "department_or_affiliation": "Department of Metallurgical Engineering and Materials Science",
       "institute": "Indian Institute of Technology Bombay",
       "photo_url": "./avatars/P016.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/anirban-patra-20413320/",
       "scholar_url": "https://scholar.google.com/citations?user=kucb4SgAAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -331,7 +331,7 @@
       "department_or_affiliation": "Department of Mechanical Engineering",
       "institute": "Indian Institute of Technology Delhi",
       "photo_url": "./avatars/P017.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/sudipto-mukherjee-53726823/",
       "scholar_url": "https://scholar.google.com/citations?user=rtOucGUAAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -350,7 +350,7 @@
       "department_or_affiliation": "Civil, Structural & Environmental Engineering",
       "institute": "Trinity College Dublin",
       "photo_url": "./avatars/P018.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/biswajit-basu-63888b16/",
       "scholar_url": "https://scholar.google.com/citations?user=Gjeu9sgAAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -390,7 +390,7 @@
       "department_or_affiliation": "Department of Civil Engineering",
       "institute": "Indian Institute of Technology Bombay",
       "photo_url": "./avatars/P020.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/mandar-inamdar-75971b67/",
       "scholar_url": "https://scholar.google.com/citations?user=q1LncqsAAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -466,14 +466,14 @@
       "department_or_affiliation": "Department of Mechanical Engineering",
       "institute": "Jadavpur University",
       "photo_url": "./avatars/P024.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/achintya-mukhopadhyay-b58810394/",
       "scholar_url": "https://scholar.google.com/citations?user=d1dRneMAAAAJ",
       "paper_id": "",
       "public_notes": ""
     },
     {
       "person_id": "P025",
-      "name": "Somnath Roy",
+      "name": "Prof. Somnath Roy",
       "primary_category": "Convener",
       "all_categories": [
         "Convener"
@@ -485,14 +485,14 @@
       "department_or_affiliation": "Organizing Committee",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P025.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/somnath-roy-20599081/",
       "scholar_url": "https://scholar.google.com/citations?user=1ZKCIrQAAAAJ",
       "paper_id": "",
       "public_notes": ""
     },
     {
       "person_id": "P026",
-      "name": "Sanjay Gupta",
+      "name": "Prof. Sanjay Gupta",
       "primary_category": "Co-Convener",
       "all_categories": [
         "Co-Convener"
@@ -511,7 +511,7 @@
     },
     {
       "person_id": "P027",
-      "name": "Puneet Patra",
+      "name": "Prof. Puneet Patra",
       "primary_category": "Co-Convener",
       "all_categories": [
         "Co-Convener"
@@ -523,14 +523,14 @@
       "department_or_affiliation": "Organizing Committee",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P027.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/puneetpatra/",
       "scholar_url": "https://scholar.google.com/citations?user=-4pP10YAAAAJ",
       "paper_id": "",
       "public_notes": ""
     },
     {
       "person_id": "P028",
-      "name": "Sushanta Kumar Panda",
+      "name": "Prof. Sushanta Kumar Panda",
       "primary_category": "Co-Convener",
       "all_categories": [
         "Co-Convener"
@@ -549,7 +549,7 @@
     },
     {
       "person_id": "P029",
-      "name": "Kiran Vijayan",
+      "name": "Prof. Kiran Vijayan",
       "primary_category": "Co-Convener",
       "all_categories": [
         "Co-Convener"
@@ -561,14 +561,14 @@
       "department_or_affiliation": "Organizing Committee",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P029.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/kiran-vijayan-888b696/",
       "scholar_url": "https://scholar.google.com/citations?user=lgJ4GDwAAAAJ",
       "paper_id": "",
       "public_notes": ""
     },
     {
       "person_id": "P030",
-      "name": "Prasun Jana",
+      "name": "Prof. Prasun Jana",
       "primary_category": "Co-Convener",
       "all_categories": [
         "Co-Convener"
@@ -580,14 +580,14 @@
       "department_or_affiliation": "Organizing Committee",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P030.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/prasun-jana-67b4894b/",
       "scholar_url": "https://scholar.google.com/citations?user=xGCi1VcAAAAJ",
       "paper_id": "",
       "public_notes": ""
     },
     {
       "person_id": "P031",
-      "name": "Atul Jain",
+      "name": "Prof. Atul Jain",
       "primary_category": "Secretary",
       "all_categories": [
         "Secretary",
@@ -601,14 +601,14 @@
       "department_or_affiliation": "Organizing Committee; Mechanical Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P031.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/atul-jain-771a827/",
       "scholar_url": "https://scholar.google.com/citations?user=2PQD-JMAAAAJ",
       "paper_id": "",
       "public_notes": ""
     },
     {
       "person_id": "P032",
-      "name": "Sunil Manohar Dash",
+      "name": "Prof. Sunil Manohar Dash",
       "primary_category": "Secretary",
       "all_categories": [
         "Secretary",
@@ -622,14 +622,14 @@
       "department_or_affiliation": "Organizing Committee; Aerospace Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P032.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/sunil-manohar-dash-3b065515/",
       "scholar_url": "https://scholar.google.com/citations?user=dcF6nU4AAAAJ",
       "paper_id": "",
       "public_notes": ""
     },
     {
       "person_id": "P033",
-      "name": "Korak Sarkar",
+      "name": "Prof. Korak Sarkar",
       "primary_category": "Secretary",
       "all_categories": [
         "Secretary",
@@ -643,14 +643,14 @@
       "department_or_affiliation": "Organizing Committee; Mechanical Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P033.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/korak-sarkar/",
       "scholar_url": "https://scholar.google.com/citations?user=VL3QDCoAAAAJ",
       "paper_id": "",
       "public_notes": ""
     },
     {
       "person_id": "P034",
-      "name": "Purbarun Dhar",
+      "name": "Prof. Purbarun Dhar",
       "primary_category": "Treasurer",
       "all_categories": [
         "Treasurer",
@@ -664,14 +664,14 @@
       "department_or_affiliation": "Organizing Committee; Mechanical Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P034.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/prof-purbarun-dhar-30a04933b/",
       "scholar_url": "https://scholar.google.com/citations?user=4NDNHPQAAAAJ",
       "paper_id": "",
       "public_notes": ""
     },
     {
       "person_id": "P035",
-      "name": "Anirban Bhattacharya",
+      "name": "Prof. Anirban Bhattacharya",
       "primary_category": "Treasurer",
       "all_categories": [
         "Treasurer"
@@ -702,7 +702,7 @@
       "department_or_affiliation": "Mechanical Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P036.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/adityabandopadhyay/",
       "scholar_url": "https://scholar.google.com/citations?user=nRyh8bcAAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -721,7 +721,7 @@
       "department_or_affiliation": "Mechanical Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P037.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/aghnamukherjee/",
       "scholar_url": "https://scholar.google.com/citations?user=oHtZlH0AAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -740,7 +740,7 @@
       "department_or_affiliation": "Aerospace Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P038.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/akshay-prakash-58103210/",
       "scholar_url": "",
       "paper_id": "",
       "public_notes": ""
@@ -759,7 +759,7 @@
       "department_or_affiliation": "Aerospace Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P039.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/amardip-ghosh-20865224/",
       "scholar_url": "https://scholar.google.com/citations?user=jR7ooDcAAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -816,7 +816,7 @@
       "department_or_affiliation": "Metallurgical and Materials Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P042.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/amlan-dutta-a108a8148/",
       "scholar_url": "https://scholar.google.com/citations?user=wAxqNz0AAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -854,7 +854,7 @@
       "department_or_affiliation": "Mechanical Engineering",
       "institute": "IIT-ISM Dhanbad",
       "photo_url": "./avatars/P044.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/antarip-poddar-106aa880/",
       "scholar_url": "https://scholar.google.com/citations?user=FvPQ7nMAAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -873,7 +873,7 @@
       "department_or_affiliation": "Mechanical Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P045.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/archana-arbind-17b606207/",
       "scholar_url": "https://scholar.google.com/citations?user=ZD6geGgAAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -968,7 +968,7 @@
       "department_or_affiliation": "Energy Science and Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P050.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/chirodeep-bakli-bbb27312/",
       "scholar_url": "https://scholar.google.com/citations?user=cBwTBoQAAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -1025,7 +1025,7 @@
       "department_or_affiliation": "Mechanical Engineering",
       "institute": "IIT Delhi",
       "photo_url": "./avatars/P053.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/kaushik-mukherjee-ph-d-02800029/",
       "scholar_url": "https://scholar.google.com/citations?user=OZ_rmrgAAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -1063,7 +1063,7 @@
       "department_or_affiliation": "Mechanical Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P055.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/professor-dr-manas-chandra-ray-481a5b1aa/",
       "scholar_url": "https://scholar.google.com/citations?user=5DdMpIUAAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -1101,7 +1101,7 @@
       "department_or_affiliation": "Aerospace Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P057.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/mohammed-rabius-sunny-8b647272/",
       "scholar_url": "https://scholar.google.com/citations?user=2IJ_-kwAAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -1139,7 +1139,7 @@
       "department_or_affiliation": "Aerospace Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P059.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/priyam-chakraborty-10412a86/",
       "scholar_url": "https://scholar.google.com/citations?user=6x96FqIAAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -1158,7 +1158,7 @@
       "department_or_affiliation": "Mechanical Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P060.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/rajaram-lakkaraju-4682534b/",
       "scholar_url": "https://scholar.google.com/citations?user=MlsGaRYAAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -1253,7 +1253,7 @@
       "department_or_affiliation": "Mining Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P065.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/sunita-mishra-06739769/",
       "scholar_url": "https://scholar.google.com/citations?user=iOQkbH8AAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -1272,7 +1272,7 @@
       "department_or_affiliation": "Mechanical Engineering",
       "institute": "IIT Kanpur",
       "photo_url": "./avatars/P066.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/supratik-mukhopadhyay-b2840679/",
       "scholar_url": "https://scholar.google.com/citations?user=rlFhhvsAAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -1348,7 +1348,7 @@
       "department_or_affiliation": "Mechanical Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P070.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/vikranth-racherla-b46b596/",
       "scholar_url": "https://scholar.google.com/citations?user=2jWvEGkAAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -1435,7 +1435,7 @@
       "department_or_affiliation": "Aerospace Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P074.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/harihara-sudhan-m-s-7313a2287/",
       "scholar_url": "",
       "paper_id": "",
       "public_notes": ""
@@ -1456,7 +1456,7 @@
       "department_or_affiliation": "Ocean Engineering and Naval Architecture",
       "institute": "IIT Kharagpur",
       "photo_url": "",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/aswathy-b-asok-4669922a2/",
       "scholar_url": "",
       "paper_id": "",
       "public_notes": ""
@@ -1477,7 +1477,7 @@
       "department_or_affiliation": "Aerospace Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P076.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/karishma-shaikh-826867167/",
       "scholar_url": "",
       "paper_id": "",
       "public_notes": ""
@@ -1500,7 +1500,7 @@
       "department_or_affiliation": "Cryogenic Engineering Centre",
       "institute": "IIT Kharagpur",
       "photo_url": "",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/sauvik-sayan-bandyopadhyay/",
       "scholar_url": "",
       "paper_id": "",
       "public_notes": ""
@@ -1626,7 +1626,7 @@
       "department_or_affiliation": "Aerospace Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P083.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/smruti-ranjan-sahoo-667b39235/",
       "scholar_url": "https://scholar.google.com/citations?user=l_sy4zYAAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -1731,7 +1731,7 @@
       "department_or_affiliation": "Aerospace Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P088.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/atul-kumar-harmukh/",
       "scholar_url": "https://scholar.google.com/citations?user=wLw6-wwAAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -1752,7 +1752,7 @@
       "department_or_affiliation": "Aerospace Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P089.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/mohammad-junaid-siddiqui-35249616a/",
       "scholar_url": "https://scholar.google.com/citations?user=YBZ1E4gAAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -1794,7 +1794,7 @@
       "department_or_affiliation": "Centre for Computational and Data Sciences (CCDS)",
       "institute": "IIT Kharagpur",
       "photo_url": "",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/rinku-027984328/",
       "scholar_url": "",
       "paper_id": "",
       "public_notes": ""
@@ -1815,7 +1815,7 @@
       "department_or_affiliation": "Mechanical Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/jagadish-pedada-b6748a1a4/",
       "scholar_url": "",
       "paper_id": "",
       "public_notes": ""
@@ -1857,7 +1857,7 @@
       "department_or_affiliation": "Chemical Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P094.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/sahavik/",
       "scholar_url": "https://scholar.google.com/citations?user=uaEBQccAAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -1878,7 +1878,7 @@
       "department_or_affiliation": "Aerospace Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "./avatars/P095.jpg",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/f-shahab-iit-kgp/",
       "scholar_url": "https://scholar.google.com/citations?user=_HRZ0wMAAAAJ",
       "paper_id": "",
       "public_notes": ""
@@ -2106,10 +2106,10 @@
       "groups": [
         "Ansys Workshop"
       ],
-      "department_or_affiliation": "",
+      "department_or_affiliation": "Civil Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "",
-      "linkedin_url": "",
+      "linkedin_url": "https://www.linkedin.com/in/raghuramnaiduboni/",
       "scholar_url": "",
       "paper_id": "",
       "public_notes": ""
@@ -2127,7 +2127,7 @@
       "groups": [
         "Ansys Workshop"
       ],
-      "department_or_affiliation": "",
+      "department_or_affiliation": "Civil Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "",
       "linkedin_url": "",
@@ -2137,7 +2137,7 @@
     },
     {
       "person_id": "P108",
-      "name": "Tarun Teja Yadav",
+      "name": "Nalliboina Tarun Teja Yadav",
       "primary_category": "Volunteer",
       "all_categories": [
         "Volunteer"
@@ -2148,7 +2148,7 @@
       "groups": [
         "Food"
       ],
-      "department_or_affiliation": "",
+      "department_or_affiliation": "Centre for Computational and Data Sciences (CCDS)",
       "institute": "IIT Kharagpur",
       "photo_url": "",
       "linkedin_url": "https://www.linkedin.com/in/tarun-teja-yadav-nalliboina-279b8a18a/",
@@ -2196,9 +2196,7 @@
         "Shri. Vivek Kumar"
       ],
       "linked_volunteer_groups": [
-        "Ansys Workshop",
-        "Registration Desk",
-        "Volunteer Tech Support"
+        "Ansys Workshop"
       ],
       "public_notes": "Conducted by Ansys (part of Synopsys) & infinipoint.ai (connect@infinipoint.ai)."
     },
@@ -3013,7 +3011,7 @@
       "group_name": "Food",
       "zone_or_venue": "Dining / Foyer Refreshments",
       "main_volunteers": [
-        "Tarun Teja Yadav",
+        "Nalliboina Tarun Teja Yadav",
         "Ravi Prakash Prajapati"
       ],
       "co_volunteers": [],
@@ -3118,7 +3116,7 @@
       "location_or_code": "Rupnarayanpur Industrial Area, Kharagpur - 721301",
       "coordinates": "22.342222, 87.316778",
       "map_url": "https://www.google.com/maps/search/?api=1&query=22.342222,87.316778",
-      "details": "Special M3PM 2026 tariffs (incl. 5% GST): Royal Deluxe Rs. 3,192 (with breakfast) / Rs. 2,993 (without); Executive Rs. 4,032 / Rs. 3,780; Four Bed Rs. 4,368 / Rs. 4,095; Executive Suite Rs. 6,720 / Rs. 6,300. Check-in 01:00 PM | Check-out 11:00 AM.",
+      "details": "",
       "official_contact": "Phone: +91-9679078882 / 8371894462 / (03222) 291573 | Email: hotelgreenlandtowers@gmail.com",
       "linked_volunteer_groups": [
         "Guest Hospitality",
@@ -3133,7 +3131,7 @@
       "location_or_code": "Rusinda, Near Chowrangee, Kharagpur - 721305",
       "coordinates": "",
       "map_url": "https://www.google.com/maps/search/?api=1&query=Wonder+Country+Club+%26+Resort,+Kharagpur",
-      "details": "Special M3PM 2026 corporate rates (+5% GST): Double Deluxe EP Rs. 3,200 / CP Rs. 3,500-3,800; Super Deluxe EP Rs. 3,600 / CP Rs. 3,800-4,000; Executive EP Rs. 3,800 / CP Rs. 4,000-4,200; Luxury Suite EP Rs. 5,600 / CP Rs. 5,999-6,199. Mention M3PM2026 in booking email. Check-in 12:00 PM | Check-out 10:00 AM.",
+      "details": "",
       "official_contact": "Mrinal Atta (Front Office Manager): +91 7363002061 / 6296902099 | reservation@wondercountryclubandresort.com",
       "linked_volunteer_groups": [
         "Guest Hospitality",

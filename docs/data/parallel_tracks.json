@@ -1,0 +1,469 @@
+{
+  "S004": [
+    {
+      "title": "Track 1",
+      "paper_ids": [],
+      "keynote": true,
+      "venue_code": "G"
+    },
+    {
+      "title": "Track 2",
+      "paper_ids": [],
+      "keynote": true,
+      "venue_code": "M"
+    }
+  ],
+  "S005": [
+    {
+      "title": "Advanced Modeling & Simulation-I",
+      "paper_ids": [
+        "CONF-2026-00262",
+        "CONF-2026-00065",
+        "CONF-2026-00002",
+        "CONF-2026-00093"
+      ],
+      "venue_code": "G"
+    },
+    {
+      "title": "Composites-I",
+      "paper_ids": [
+        "CONF-2026-00039",
+        "CONF-2026-00041",
+        "CONF-2026-00113",
+        "CONF-2026-00117"
+      ],
+      "venue_code": "M"
+    },
+    {
+      "title": "Multiphase & Reacting Flows-I",
+      "paper_ids": [
+        "CONF-2026-00060",
+        "CONF-2026-00015",
+        "CONF-2026-00080",
+        "CONF-2026-00048"
+      ],
+      "venue_code": "V3"
+    },
+    {
+      "title": "Multifunctional Metamaterials-I",
+      "paper_ids": [
+        "CONF-2026-00017",
+        "CONF-2026-00088",
+        "CONF-2026-00004",
+        "CONF-2026-00035"
+      ],
+      "venue_code": "V4"
+    }
+  ],
+  "S007": [
+    {
+      "title": "Advanced Modeling & Simulation-II",
+      "paper_ids": [
+        "CONF-2026-00090",
+        "CONF-2026-00075",
+        "CONF-2026-00085",
+        "CONF-2026-00263"
+      ],
+      "keynote": true,
+      "venue_code": "G"
+    },
+    {
+      "title": "Biomechanics -I",
+      "paper_ids": [
+        "CONF-2026-00272",
+        "CONF-2026-00107",
+        "CONF-2026-00122",
+        "CONF-2026-00149"
+      ],
+      "keynote": true,
+      "venue_code": "M"
+    },
+    {
+      "title": "Energy-I",
+      "paper_ids": [
+        "CONF-2026-00078",
+        "CONF-2026-00134",
+        "CONF-2026-00249"
+      ],
+      "keynote": true,
+      "venue_code": "V3"
+    },
+    {
+      "title": "Multifunctional Metamaterials-II",
+      "paper_ids": [
+        "CONF-2026-00032",
+        "CONF-2026-00137",
+        "CONF-2026-00140"
+      ],
+      "keynote": true,
+      "venue_code": "V4"
+    }
+  ],
+  "S008": [
+    {
+      "title": "Failure & Damage-I",
+      "paper_ids": [
+        "CONF-2026-00028",
+        "CONF-2026-00045",
+        "CONF-2026-00094",
+        "CONF-2026-00008"
+      ],
+      "keynote": true,
+      "venue_code": "G"
+    },
+    {
+      "title": "Fluid-Structure Interaction-I",
+      "paper_ids": [
+        "CONF-2026-00235",
+        "CONF-2026-00084",
+        "CONF-2026-00077",
+        "CONF-2026-00016"
+      ],
+      "keynote": true,
+      "venue_code": "M"
+    },
+    {
+      "title": "Composites-II",
+      "paper_ids": [
+        "CONF-2026-00064",
+        "CONF-2026-00206",
+        "CONF-2026-00178"
+      ],
+      "venue_code": "V3"
+    }
+  ],
+  "S009": [
+    {
+      "title": "Advanced Modeling & Simulation-III",
+      "paper_ids": [
+        "CONF-2026-00121",
+        "CONF-2026-00105",
+        "CONF-2026-00138"
+      ],
+      "keynote": true,
+      "venue_code": "G"
+    },
+    {
+      "title": "Energy-II",
+      "paper_ids": [
+        "CONF-2026-00282",
+        "CONF-2026-00288",
+        "CONF-2026-00181"
+      ],
+      "keynote": true,
+      "venue_code": "M"
+    },
+    {
+      "title": "Biomechanics-II",
+      "paper_ids": [
+        "CONF-2026-00218",
+        "CONF-2026-00212",
+        "CONF-2026-00270"
+      ],
+      "keynote": true,
+      "venue_code": "V3"
+    },
+    {
+      "title": "Microfluidics-I",
+      "paper_ids": [
+        "CONF-2026-00130",
+        "CONF-2026-00195",
+        "CONF-2026-00234"
+      ],
+      "keynote": true,
+      "venue_code": "V4"
+    }
+  ],
+  "S011": [
+    {
+      "title": "Micro & Nano Mechanics-I",
+      "paper_ids": [
+        "CONF-2026-00063",
+        "CONF-2026-00062",
+        "CONF-2026-00095",
+        "CONF-2026-00136"
+      ],
+      "venue_code": "G"
+    },
+    {
+      "title": "Multiphase & Reacting Flows-II",
+      "paper_ids": [
+        "CONF-2026-00110",
+        "CONF-2026-00203",
+        "CONF-2026-00058",
+        "CONF-2026-00066"
+      ],
+      "venue_code": "M"
+    },
+    {
+      "title": "Biomechanics-III",
+      "paper_ids": [
+        "CONF-2026-00271",
+        "CONF-2026-00274",
+        "CONF-2026-00279"
+      ],
+      "venue_code": "V3"
+    },
+    {
+      "title": "Multifunctional Metamaterials-IV",
+      "paper_ids": [
+        "CONF-2026-00202",
+        "CONF-2026-00025",
+        "CONF-2026-00276",
+        "CONF-2026-00259"
+      ],
+      "venue_code": "V4"
+    }
+  ],
+  "S012": [
+    {
+      "title": "Advanced Modeling & Simulation-IV",
+      "paper_ids": [
+        "CONF-2026-00238",
+        "CONF-2026-00047",
+        "CONF-2026-00040",
+        "CONF-2026-00236",
+        "CONF-2026-00281"
+      ],
+      "venue_code": "G"
+    },
+    {
+      "title": "Failure & Damage-II",
+      "paper_ids": [
+        "CONF-2026-00087",
+        "CONF-2026-00089",
+        "CONF-2026-00049"
+      ],
+      "keynote": true,
+      "venue_code": "M"
+    },
+    {
+      "title": "Micro & Nano Mechanics-II",
+      "paper_ids": [
+        "CONF-2026-00180",
+        "CONF-2026-00207",
+        "CONF-2026-00213"
+      ],
+      "keynote": true,
+      "venue_code": "V3"
+    },
+    {
+      "title": "Fluid-Structure Interaction-II",
+      "paper_ids": [
+        "CONF-2026-00152",
+        "CONF-2026-00083",
+        "CONF-2026-00226"
+      ],
+      "keynote": true,
+      "venue_code": "V4"
+    }
+  ],
+  "S013": [
+    {
+      "title": "Advanced Modeling & Simulation-V",
+      "paper_ids": [
+        "CONF-2026-00018",
+        "CONF-2026-00070",
+        "CONF-2026-00098",
+        "CONF-2026-00111",
+        "CONF-2026-00118",
+        "CONF-2026-00127"
+      ],
+      "venue_code": "G"
+    },
+    {
+      "title": "Failure & Damage -III",
+      "paper_ids": [
+        "CONF-2026-00076",
+        "CONF-2026-00177",
+        "CONF-2026-00114"
+      ],
+      "keynote": true,
+      "venue_code": "M"
+    },
+    {
+      "title": "Microfluidics-II",
+      "paper_ids": [
+        "CONF-2026-00197",
+        "CONF-2026-00196",
+        "CONF-2026-00200"
+      ],
+      "keynote": true,
+      "venue_code": "V3"
+    },
+    {
+      "title": "Multifunctional Metamaterials-III",
+      "paper_ids": [
+        "CONF-2026-00183",
+        "CONF-2026-00030",
+        "CONF-2026-00185"
+      ],
+      "keynote": true,
+      "venue_code": "V4"
+    }
+  ],
+  "S014": [
+    {
+      "title": "Advanced Modeling & Simulation-VI",
+      "paper_ids": [
+        "CONF-2026-00179",
+        "CONF-2026-00186",
+        "CONF-2026-00188",
+        "CONF-2026-00264",
+        "CONF-2026-00277"
+      ],
+      "venue_code": "G"
+    },
+    {
+      "title": "Multiphase & Reacting Flows-III",
+      "paper_ids": [
+        "CONF-2026-00091",
+        "CONF-2026-00038",
+        "CONF-2026-00102",
+        "CONF-2026-00106",
+        "CONF-2026-00034"
+      ],
+      "venue_code": "M"
+    },
+    {
+      "title": "Impact & Crash-I",
+      "paper_ids": [
+        "CONF-2026-00022",
+        "CONF-2026-00194",
+        "CONF-2026-00240",
+        "CONF-2026-00081",
+        "CONF-2026-00210"
+      ],
+      "venue_code": "V3"
+    },
+    {
+      "title": "Multifunctional Metamaterials-V",
+      "paper_ids": [
+        "CONF-2026-00100",
+        "CONF-2026-00050",
+        "CONF-2026-00184",
+        "CONF-2026-00290",
+        "CONF-2026-00174"
+      ],
+      "venue_code": "V4"
+    }
+  ],
+  "S016": [
+    {
+      "title": "Composites-III",
+      "paper_ids": [
+        "CONF-2026-00244",
+        "CONF-2026-00222",
+        "CONF-2026-00154"
+      ],
+      "keynote": true,
+      "venue_code": "G"
+    },
+    {
+      "title": "Fluid-Structure Interaction-III",
+      "paper_ids": [
+        "CONF-2026-00229",
+        "CONF-2026-00230",
+        "CONF-2026-00231",
+        "CONF-2026-00248"
+      ],
+      "venue_code": "M"
+    },
+    {
+      "title": "Failure & Damage-IV",
+      "paper_ids": [
+        "CONF-2026-00209",
+        "CONF-2026-00124",
+        "CONF-2026-00225",
+        "CONF-2026-00198"
+      ],
+      "venue_code": "V3"
+    },
+    {
+      "title": "Multiphase & Reacting Flows-IV",
+      "paper_ids": [
+        "CONF-2026-00097",
+        "CONF-2026-00164",
+        "CONF-2026-00167",
+        "CONF-2026-00079"
+      ],
+      "keynote": true,
+      "venue_code": "V4"
+    }
+  ],
+  "S017": [
+    {
+      "title": "Advanced Modeling & Simulation-VII",
+      "paper_ids": [
+        "CONF-2026-00161",
+        "CONF-2026-00278",
+        "CONF-2026-00148",
+        "CONF-2026-00069",
+        "CONF-2026-00103",
+        "CONF-2026-00120",
+        "CONF-2026-00192"
+      ],
+      "venue_code": "G"
+    },
+    {
+      "title": "Composites-IV",
+      "paper_ids": [
+        "CONF-2026-00267",
+        "CONF-2026-00257",
+        "CONF-2026-00251",
+        "CONF-2026-00031",
+        "CONF-2026-00055",
+        "CONF-2026-00123"
+      ],
+      "venue_code": "M"
+    },
+    {
+      "title": "Fluid-Structure Interaction-IV",
+      "paper_ids": [
+        "CONF-2026-00026",
+        "CONF-2026-00255",
+        "CONF-2026-00260",
+        "CONF-2026-00029",
+        "CONF-2026-00132",
+        "CONF-2026-00215"
+      ],
+      "venue_code": "V3"
+    },
+    {
+      "title": "Micro & Nano Mechanics-III",
+      "paper_ids": [
+        "CONF-2026-00219",
+        "CONF-2026-00187",
+        "CONF-2026-00119"
+      ],
+      "venue_code": "V4"
+    }
+  ],
+  "S018": [
+    {
+      "title": "Advanced Modeling & Simulation-VIII",
+      "paper_ids": [],
+      "venue_code": "G"
+    },
+    {
+      "title": "Biomechanics-IV",
+      "paper_ids": [
+        "CONF-2026-00109",
+        "CONF-2026-00006",
+        "CONF-2026-00165",
+        "CONF-2026-00237",
+        "CONF-2026-00056"
+      ],
+      "venue_code": "M"
+    },
+    {
+      "title": "Microfluidics-III",
+      "paper_ids": [
+        "CONF-2026-00227",
+        "CONF-2026-00268",
+        "CONF-2026-00059"
+      ],
+      "venue_code": "V3"
+    }
+  ]
+}
