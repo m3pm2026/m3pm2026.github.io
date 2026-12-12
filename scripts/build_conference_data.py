@@ -1147,10 +1147,13 @@ def write_profiles_enrichment(
         if p.get("scholar_url"):
             entry["scholar_url"] = p["scholar_url"]
         if entry:
-            enrichment[p["person_id"]] = entry
             ckey = canonical_name_key(p["name"])
             if name_counts[ckey] == 1:
                 enrichment[ckey] = entry
+            else:
+                dept = clean_space(p.get("department_or_affiliation", "")).lower()
+                if dept:
+                    enrichment[f"{ckey}::{dept}"] = entry
 
     serialized = json.dumps(enrichment, indent=2, ensure_ascii=False)
     assert_no_privacy_leaks(serialized, "profiles_enrichment.json", raw_phones, raw_emails)

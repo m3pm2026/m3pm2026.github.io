@@ -158,10 +158,13 @@ def main() -> None:
         if p.get("scholar_url"):
             entry["scholar_url"] = p["scholar_url"]
         if entry:
-            enrichment[pid] = entry
             ckey = canonical_name_key(p["name"])
             if name_counts[ckey] == 1:
                 enrichment[ckey] = entry
+            else:
+                dept = re.sub(r"\s+", " ", str(p.get("department_or_affiliation", "")).lower()).strip()
+                if dept:
+                    enrichment[f"{ckey}::{dept}"] = entry
 
     SNAPSHOT_PATH.write_text(json.dumps(snap, indent=2, ensure_ascii=False), encoding="utf-8")
     ENRICH_PATH.write_text(json.dumps(enrichment, indent=2, ensure_ascii=False), encoding="utf-8")

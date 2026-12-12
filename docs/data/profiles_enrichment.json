@@ -1,744 +1,372 @@
 {
-  "P001": {
-    "photo_url": "./avatars/P001.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=hJ9np5kAAAAJ"
-  },
   "ajay kumar sood": {
     "photo_url": "./avatars/P001.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=hJ9np5kAAAAJ"
-  },
-  "P002": {
-    "photo_url": "./avatars/P002.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=2RQrq70AAAAJ"
   },
   "suman chakraborty": {
     "photo_url": "./avatars/P002.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=2RQrq70AAAAJ"
   },
-  "P003": {
-    "photo_url": "./avatars/P003.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=SJJ0GDAAAAAJ"
-  },
   "poh seng lee": {
     "photo_url": "./avatars/P003.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=SJJ0GDAAAAAJ"
-  },
-  "P004": {
-    "photo_url": "./avatars/P004.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=OeScnM8AAAAJ"
   },
   "a senthil kumar": {
     "photo_url": "./avatars/P004.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=OeScnM8AAAAJ"
   },
-  "P005": {
-    "photo_url": "./avatars/P005.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=D3ai3e8AAAAJ"
-  },
   "anil k bhowmick": {
     "photo_url": "./avatars/P005.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=D3ai3e8AAAAJ"
-  },
-  "P006": {
-    "photo_url": "./avatars/P006.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=oH1KgksAAAAJ"
   },
   "sushanta mitra": {
     "photo_url": "./avatars/P006.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=oH1KgksAAAAJ"
   },
-  "P007": {
-    "photo_url": "./avatars/P007.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=f0wfMeIAAAAJ"
-  },
   "manish k tiwari": {
     "photo_url": "./avatars/P007.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=f0wfMeIAAAAJ"
-  },
-  "P008": {
-    "photo_url": "./avatars/P008.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=eyhn4OQAAAAJ"
   },
   "karl p travis": {
     "photo_url": "./avatars/P008.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=eyhn4OQAAAAJ"
   },
-  "P009": {
-    "photo_url": "./avatars/P009.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=L8lK6qYAAAAJ"
-  },
   "erdogan madenci": {
     "photo_url": "./avatars/P009.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=L8lK6qYAAAAJ"
-  },
-  "P010": {
-    "photo_url": "./avatars/P010.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=SkL5OvoAAAAJ"
   },
   "bidyut baran saha": {
     "photo_url": "./avatars/P010.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=SkL5OvoAAAAJ"
   },
-  "P011": {
-    "photo_url": "./avatars/P011.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=NBXgSaIAAAAJ"
-  },
   "jaywant h arakeri": {
     "photo_url": "./avatars/P011.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=NBXgSaIAAAAJ"
-  },
-  "P012": {
-    "photo_url": "./avatars/P012.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=dfvFBBMAAAAJ"
   },
   "gautam biswas": {
     "photo_url": "./avatars/P012.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=dfvFBBMAAAAJ"
   },
-  "P013": {
-    "photo_url": "./avatars/P013.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=9Kc9XlkAAAAJ"
-  },
   "pradip dutta": {
     "photo_url": "./avatars/P013.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=9Kc9XlkAAAAJ"
-  },
-  "P014": {
-    "photo_url": "./avatars/P014.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=mZSOousAAAAJ"
   },
   "amit agrawal": {
     "photo_url": "./avatars/P014.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=mZSOousAAAAJ"
   },
-  "P015": {
-    "photo_url": "./avatars/P015.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=BmWnCKsAAAAJ"
-  },
   "sanjay mittal": {
     "photo_url": "./avatars/P015.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=BmWnCKsAAAAJ"
-  },
-  "P016": {
-    "photo_url": "./avatars/P016.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=kucb4SgAAAAJ"
   },
   "anirban patra": {
     "photo_url": "./avatars/P016.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=kucb4SgAAAAJ"
   },
-  "P017": {
-    "photo_url": "./avatars/P017.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=rtOucGUAAAAJ"
-  },
   "sudipto mukherjee": {
     "photo_url": "./avatars/P017.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=rtOucGUAAAAJ"
-  },
-  "P018": {
-    "photo_url": "./avatars/P018.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=Gjeu9sgAAAAJ"
   },
   "biswajit basu": {
     "photo_url": "./avatars/P018.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=Gjeu9sgAAAAJ"
   },
-  "P019": {
-    "photo_url": "./avatars/P019.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=9EKv4ZAAAAAJ"
-  },
   "ashoke de": {
     "photo_url": "./avatars/P019.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=9EKv4ZAAAAAJ"
-  },
-  "P020": {
-    "photo_url": "./avatars/P020.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=q1LncqsAAAAJ"
   },
   "mandar inamdar": {
     "photo_url": "./avatars/P020.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=q1LncqsAAAAJ"
   },
-  "P021": {
-    "photo_url": "./avatars/P021.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=mXV_xXUAAAAJ"
-  },
   "debraj ghosh": {
     "photo_url": "./avatars/P021.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=mXV_xXUAAAAJ"
-  },
-  "P022": {
-    "photo_url": "./avatars/P022.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=mKQFR2MAAAAJ"
   },
   "sudib kumar mishra": {
     "photo_url": "./avatars/P022.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=mKQFR2MAAAAJ"
   },
-  "P023": {
-    "photo_url": "./avatars/P023.jpg"
-  },
   "vivek kumar": {
     "photo_url": "./avatars/P023.jpg"
-  },
-  "P024": {
-    "photo_url": "./avatars/P024.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=d1dRneMAAAAJ"
   },
   "achintya mukhopadhyay": {
     "photo_url": "./avatars/P024.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=d1dRneMAAAAJ"
   },
-  "P025": {
-    "photo_url": "./avatars/P025.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=1ZKCIrQAAAAJ"
-  },
   "somnath roy": {
     "photo_url": "./avatars/P025.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=1ZKCIrQAAAAJ"
-  },
-  "P026": {
-    "photo_url": "./avatars/P026.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=VVhgpt4AAAAJ"
   },
   "sanjay gupta": {
     "photo_url": "./avatars/P026.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=VVhgpt4AAAAJ"
   },
-  "P027": {
-    "photo_url": "./avatars/P027.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=-4pP10YAAAAJ"
-  },
   "puneet patra": {
     "photo_url": "./avatars/P027.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=-4pP10YAAAAJ"
-  },
-  "P028": {
-    "photo_url": "./avatars/P028.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=UzqsYNcAAAAJ"
   },
   "sushanta kumar panda": {
     "photo_url": "./avatars/P028.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=UzqsYNcAAAAJ"
   },
-  "P029": {
-    "photo_url": "./avatars/P029.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=lgJ4GDwAAAAJ"
-  },
   "kiran vijayan": {
     "photo_url": "./avatars/P029.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=lgJ4GDwAAAAJ"
-  },
-  "P030": {
-    "photo_url": "./avatars/P030.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=xGCi1VcAAAAJ"
   },
   "prasun jana": {
     "photo_url": "./avatars/P030.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=xGCi1VcAAAAJ"
   },
-  "P031": {
-    "photo_url": "./avatars/P031.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=2PQD-JMAAAAJ"
-  },
   "atul jain": {
     "photo_url": "./avatars/P031.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=2PQD-JMAAAAJ"
-  },
-  "P032": {
-    "photo_url": "./avatars/P032.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=dcF6nU4AAAAJ"
   },
   "sunil manohar dash": {
     "photo_url": "./avatars/P032.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=dcF6nU4AAAAJ"
   },
-  "P033": {
-    "photo_url": "./avatars/P033.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=VL3QDCoAAAAJ"
-  },
   "korak sarkar": {
     "photo_url": "./avatars/P033.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=VL3QDCoAAAAJ"
-  },
-  "P034": {
-    "photo_url": "./avatars/P034.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=4NDNHPQAAAAJ"
   },
   "purbarun dhar": {
     "photo_url": "./avatars/P034.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=4NDNHPQAAAAJ"
   },
-  "P035": {
-    "photo_url": "./avatars/P035.jpg"
-  },
   "anirban bhattacharya": {
     "photo_url": "./avatars/P035.jpg"
-  },
-  "P036": {
-    "photo_url": "./avatars/P036.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=nRyh8bcAAAAJ"
   },
   "aditya bandopadhyay": {
     "photo_url": "./avatars/P036.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=nRyh8bcAAAAJ"
   },
-  "P037": {
-    "photo_url": "./avatars/P037.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=oHtZlH0AAAAJ"
-  },
   "aghna mukherjee": {
     "photo_url": "./avatars/P037.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=oHtZlH0AAAAJ"
   },
-  "P038": {
-    "photo_url": "./avatars/P038.jpg"
-  },
   "akshay prakash": {
     "photo_url": "./avatars/P038.jpg"
-  },
-  "P039": {
-    "photo_url": "./avatars/P039.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=jR7ooDcAAAAJ"
   },
   "amardip ghosh": {
     "photo_url": "./avatars/P039.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=jR7ooDcAAAAJ"
   },
-  "P040": {
-    "photo_url": "./avatars/P040.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=3J-CqMMAAAAJ"
-  },
   "ambatipudi a mani kalyani": {
     "photo_url": "./avatars/P040.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=3J-CqMMAAAAJ"
-  },
-  "P041": {
-    "photo_url": "./avatars/P041.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=DzPuAZgAAAAJ"
   },
   "amit shaw": {
     "photo_url": "./avatars/P041.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=DzPuAZgAAAAJ"
   },
-  "P042": {
-    "photo_url": "./avatars/P042.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=wAxqNz0AAAAJ"
-  },
   "amlan dutta": {
     "photo_url": "./avatars/P042.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=wAxqNz0AAAAJ"
-  },
-  "P043": {
-    "photo_url": "./avatars/P043.jpg",
-    "linkedin_url": "https://www.linkedin.com/in/anirban-bhattacharyya-549bb051/",
-    "scholar_url": "https://scholar.google.com/citations?user=c0tTHWAAAAAJ"
   },
   "anirban bhattacharyya": {
     "photo_url": "./avatars/P043.jpg",
     "linkedin_url": "https://www.linkedin.com/in/anirban-bhattacharyya-549bb051/",
     "scholar_url": "https://scholar.google.com/citations?user=c0tTHWAAAAAJ"
   },
-  "P044": {
-    "photo_url": "./avatars/P044.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=FvPQ7nMAAAAJ"
-  },
   "antarip poddar": {
     "photo_url": "./avatars/P044.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=FvPQ7nMAAAAJ"
   },
-  "P045": {
-    "photo_url": "./avatars/P045.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=ZD6geGgAAAAJ"
-  },
   "archana arbind": {
     "photo_url": "./avatars/P045.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=ZD6geGgAAAAJ"
-  },
-  "P047": {
-    "photo_url": "./avatars/P047.jpg",
-    "linkedin_url": "https://www.linkedin.com/in/bidyut-pal-86a5b32b/",
-    "scholar_url": "https://scholar.google.com/citations?user=p0jwGssAAAAJ"
   },
   "bidyut pal": {
     "photo_url": "./avatars/P047.jpg",
     "linkedin_url": "https://www.linkedin.com/in/bidyut-pal-86a5b32b/",
     "scholar_url": "https://scholar.google.com/citations?user=p0jwGssAAAAJ"
   },
-  "P048": {
-    "photo_url": "./avatars/P048.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=1MNRJGQAAAAJ"
-  },
   "biswanath banerjee": {
     "photo_url": "./avatars/P048.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=1MNRJGQAAAAJ"
-  },
-  "P049": {
-    "photo_url": "./avatars/P049.jpg",
-    "linkedin_url": "https://www.linkedin.com/in/chetan-mistry-phd-4875291b/",
-    "scholar_url": "https://scholar.google.com/citations?user=3uI9AmoAAAAJ"
   },
   "chetan mistry": {
     "photo_url": "./avatars/P049.jpg",
     "linkedin_url": "https://www.linkedin.com/in/chetan-mistry-phd-4875291b/",
     "scholar_url": "https://scholar.google.com/citations?user=3uI9AmoAAAAJ"
   },
-  "P050": {
-    "photo_url": "./avatars/P050.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=cBwTBoQAAAAJ"
-  },
   "chirodeep bakli": {
     "photo_url": "./avatars/P050.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=cBwTBoQAAAAJ"
-  },
-  "P051": {
-    "photo_url": "./avatars/P051.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=8LtPTNkAAAAJ"
   },
   "dipak kumar maiti": {
     "photo_url": "./avatars/P051.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=8LtPTNkAAAAJ"
   },
-  "P052": {
-    "photo_url": "./avatars/P052.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=0jKAB2sAAAAJ"
-  },
   "hari v warrior": {
     "photo_url": "./avatars/P052.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=0jKAB2sAAAAJ"
-  },
-  "P053": {
-    "photo_url": "./avatars/P053.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=OZ_rmrgAAAAJ"
   },
   "kaushik mukherjee": {
     "photo_url": "./avatars/P053.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=OZ_rmrgAAAAJ"
   },
-  "P054": {
-    "photo_url": "./avatars/P054.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=5c2ZG5EAAAAJ"
-  },
   "manab kumar das": {
     "photo_url": "./avatars/P054.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=5c2ZG5EAAAAJ"
-  },
-  "P055": {
-    "photo_url": "./avatars/P055.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=5DdMpIUAAAAJ"
   },
   "manas chandra ray": {
     "photo_url": "./avatars/P055.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=5DdMpIUAAAAJ"
   },
-  "P056": {
-    "photo_url": "./avatars/P056.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=yJJGvygAAAAJ"
-  },
   "md rushdie ibne islam": {
     "photo_url": "./avatars/P056.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=yJJGvygAAAAJ"
-  },
-  "P057": {
-    "photo_url": "./avatars/P057.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=2IJ_-kwAAAAJ"
   },
   "mohammed rabius sunny": {
     "photo_url": "./avatars/P057.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=2IJ_-kwAAAAJ"
   },
-  "P058": {
-    "photo_url": "./avatars/P058.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=Jlo4SnQAAAAJ"
-  },
   "prashant kumar": {
     "photo_url": "./avatars/P058.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=Jlo4SnQAAAAJ"
-  },
-  "P059": {
-    "photo_url": "./avatars/P059.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=6x96FqIAAAAJ"
   },
   "priyam chakraborty": {
     "photo_url": "./avatars/P059.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=6x96FqIAAAAJ"
   },
-  "P060": {
-    "photo_url": "./avatars/P060.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=MlsGaRYAAAAJ"
-  },
   "rajaram lakkaraju": {
     "photo_url": "./avatars/P060.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=MlsGaRYAAAAJ"
-  },
-  "P061": {
-    "photo_url": "./avatars/P061.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=2L6Xum4AAAAJ"
   },
   "ritwik ghoshal": {
     "photo_url": "./avatars/P061.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=2L6Xum4AAAAJ"
   },
-  "P062": {
-    "photo_url": "./avatars/P062.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=AJLGjNAAAAAJ"
-  },
   "sai siddhardh": {
     "photo_url": "./avatars/P062.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=AJLGjNAAAAAJ"
-  },
-  "P063": {
-    "photo_url": "./avatars/P063.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=kgVQd3sAAAAJ"
   },
   "sandip sarkar": {
     "photo_url": "./avatars/P063.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=kgVQd3sAAAAJ"
   },
-  "P064": {
-    "photo_url": "./avatars/P064.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=HlAUSzgAAAAJ"
-  },
   "sukanta chakraborty": {
     "photo_url": "./avatars/P064.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=HlAUSzgAAAAJ"
-  },
-  "P065": {
-    "photo_url": "./avatars/P065.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=iOQkbH8AAAAJ"
   },
   "sunita mishra": {
     "photo_url": "./avatars/P065.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=iOQkbH8AAAAJ"
   },
-  "P066": {
-    "photo_url": "./avatars/P066.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=rlFhhvsAAAAJ"
-  },
   "supratik mukhopadhyay": {
     "photo_url": "./avatars/P066.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=rlFhhvsAAAAJ"
   },
-  "P067": {
-    "scholar_url": "https://scholar.google.com/citations?user=Lno5vU8AAAAJ"
-  },
   "sushanta chakraborty": {
     "scholar_url": "https://scholar.google.com/citations?user=Lno5vU8AAAAJ"
-  },
-  "P068": {
-    "photo_url": "./avatars/P068.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=1l34rMIAAAAJ"
   },
   "swapnadip de chowdhury": {
     "photo_url": "./avatars/P068.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=1l34rMIAAAAJ"
   },
-  "P069": {
-    "photo_url": "./avatars/P069.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=lXGrvLoAAAAJ"
-  },
   "vatsalya sharma": {
     "photo_url": "./avatars/P069.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=lXGrvLoAAAAJ"
-  },
-  "P070": {
-    "photo_url": "./avatars/P070.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=2jWvEGkAAAAJ"
   },
   "vikranth racherla": {
     "photo_url": "./avatars/P070.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=2jWvEGkAAAAJ"
   },
-  "P071": {
-    "photo_url": "./avatars/P071.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=kQN3RigAAAAJ"
-  },
   "prabir sikdar": {
     "photo_url": "./avatars/P071.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=kQN3RigAAAAJ"
-  },
-  "P072": {
-    "photo_url": "./avatars/P072.jpg",
-    "linkedin_url": "https://www.linkedin.com/in/gangadharvenkataramana/",
-    "scholar_url": "https://scholar.google.com/citations?user=XUBMMSYAAAAJ"
   },
   "gangadhar": {
     "photo_url": "./avatars/P072.jpg",
     "linkedin_url": "https://www.linkedin.com/in/gangadharvenkataramana/",
     "scholar_url": "https://scholar.google.com/citations?user=XUBMMSYAAAAJ"
   },
-  "P074": {
-    "photo_url": "./avatars/P074.jpg"
-  },
   "m s harihara sudhan": {
     "photo_url": "./avatars/P074.jpg"
-  },
-  "P076": {
-    "photo_url": "./avatars/P076.jpg"
   },
   "karishma shaikh": {
     "photo_url": "./avatars/P076.jpg"
   },
-  "P078": {
-    "photo_url": "./avatars/P078.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=n3NTUXgAAAAJ"
-  },
   "rohan kundu": {
     "photo_url": "./avatars/P078.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=n3NTUXgAAAAJ"
-  },
-  "P079": {
-    "photo_url": "./avatars/P079.jpg",
-    "linkedin_url": "https://www.linkedin.com/in/arjun-garva/",
-    "scholar_url": "https://scholar.google.com/citations?user=OzpQDdEAAAAJ"
   },
   "arjun garva": {
     "photo_url": "./avatars/P079.jpg",
     "linkedin_url": "https://www.linkedin.com/in/arjun-garva/",
     "scholar_url": "https://scholar.google.com/citations?user=OzpQDdEAAAAJ"
   },
-  "P080": {
-    "photo_url": "./avatars/P080.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=bI0cS3cAAAAJ"
-  },
   "abhishek kumar jaiswal": {
     "photo_url": "./avatars/P080.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=bI0cS3cAAAAJ"
-  },
-  "P081": {
-    "photo_url": "./avatars/P081.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=H0ox60AAAAAJ"
   },
   "biswajit tripathy": {
     "photo_url": "./avatars/P081.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=H0ox60AAAAAJ"
   },
-  "P083": {
-    "photo_url": "./avatars/P083.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=l_sy4zYAAAAJ"
-  },
   "smruti ranjan sahoo": {
     "photo_url": "./avatars/P083.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=l_sy4zYAAAAJ"
-  },
-  "P086": {
-    "photo_url": "./avatars/P086.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=-fdI_gwAAAAJ"
   },
   "randeep ravesh": {
     "photo_url": "./avatars/P086.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=-fdI_gwAAAAJ"
   },
-  "P088": {
-    "photo_url": "./avatars/P088.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=wLw6-wwAAAAJ"
-  },
   "atul harmukh": {
     "photo_url": "./avatars/P088.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=wLw6-wwAAAAJ"
-  },
-  "P089": {
-    "photo_url": "./avatars/P089.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=YBZ1E4gAAAAJ"
   },
   "mohammad junaid siddiqui": {
     "photo_url": "./avatars/P089.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=YBZ1E4gAAAAJ"
   },
-  "P094": {
-    "photo_url": "./avatars/P094.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=uaEBQccAAAAJ"
-  },
   "avik saha": {
     "photo_url": "./avatars/P094.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=uaEBQccAAAAJ"
   },
-  "P095": {
-    "photo_url": "./avatars/P095.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=_HRZ0wMAAAAJ"
-  },
   "md faisal shahab": {
     "photo_url": "./avatars/P095.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=_HRZ0wMAAAAJ"
-  },
-  "P097": {
-    "photo_url": "./avatars/P097.jpg",
-    "linkedin_url": "https://www.linkedin.com/in/shivji-yadav-918435331/",
-    "scholar_url": "https://scholar.google.com/citations?user=rI2jbGkAAAAJ"
   },
   "shivji prasad yadav": {
     "photo_url": "./avatars/P097.jpg",
     "linkedin_url": "https://www.linkedin.com/in/shivji-yadav-918435331/",
     "scholar_url": "https://scholar.google.com/citations?user=rI2jbGkAAAAJ"
   },
-  "P099": {
-    "photo_url": "./avatars/P099.jpg",
-    "scholar_url": "https://scholar.google.com/citations?user=yY4bCKgAAAAJ"
-  },
   "pranay katke": {
     "photo_url": "./avatars/P099.jpg",
     "scholar_url": "https://scholar.google.com/citations?user=yY4bCKgAAAAJ"
-  },
-  "P100": {
-    "photo_url": "./avatars/P100.jpg",
-    "linkedin_url": "https://www.linkedin.com/in/saptarshi-das-2977131a7/",
-    "scholar_url": "https://scholar.google.com/citations?user=sF6g4HQAAAAJ"
   },
   "saptarshi das": {
     "photo_url": "./avatars/P100.jpg",
     "linkedin_url": "https://www.linkedin.com/in/saptarshi-das-2977131a7/",
     "scholar_url": "https://scholar.google.com/citations?user=sF6g4HQAAAAJ"
   },
-  "P101": {
-    "photo_url": "./avatars/P101.jpg",
-    "linkedin_url": "https://www.linkedin.com/in/siddharth-sharma-b1367a19a/",
-    "scholar_url": "https://scholar.google.com/citations?user=X3wSqHcAAAAJ"
-  },
   "siddharth sharma": {
     "photo_url": "./avatars/P101.jpg",
     "linkedin_url": "https://www.linkedin.com/in/siddharth-sharma-b1367a19a/",
     "scholar_url": "https://scholar.google.com/citations?user=X3wSqHcAAAAJ"
   },
-  "P102": {
-    "linkedin_url": "https://www.linkedin.com/in/sahin-reja-6301b2178/"
-  },
   "sahin reja": {
     "linkedin_url": "https://www.linkedin.com/in/sahin-reja-6301b2178/"
   },
-  "P103": {
-    "linkedin_url": "https://www.linkedin.com/in/souvik-guha-148a49235/"
-  },
   "souvik guha": {
     "linkedin_url": "https://www.linkedin.com/in/souvik-guha-148a49235/"
-  },
-  "P104": {
-    "photo_url": "./avatars/P104.jpg",
-    "linkedin_url": "https://www.linkedin.com/in/abhilashhn/",
-    "scholar_url": "https://scholar.google.com/citations?user=FjkQXrcAAAAJ"
   },
   "abhilash hn": {
     "photo_url": "./avatars/P104.jpg",
     "linkedin_url": "https://www.linkedin.com/in/abhilashhn/",
     "scholar_url": "https://scholar.google.com/citations?user=FjkQXrcAAAAJ"
   },
-  "P105": {
-    "photo_url": "./avatars/P105.jpg",
-    "linkedin_url": "https://www.linkedin.com/in/prosanjit-das-4790a8270/",
-    "scholar_url": "https://scholar.google.com/citations?user=b5o69BUAAAAJ"
-  },
   "prosanjit das": {
     "photo_url": "./avatars/P105.jpg",
     "linkedin_url": "https://www.linkedin.com/in/prosanjit-das-4790a8270/",
     "scholar_url": "https://scholar.google.com/citations?user=b5o69BUAAAAJ"
   },
-  "P108": {
-    "linkedin_url": "https://www.linkedin.com/in/tarun-teja-yadav-nalliboina-279b8a18a/"
-  },
   "tarun teja yadav": {
     "linkedin_url": "https://www.linkedin.com/in/tarun-teja-yadav-nalliboina-279b8a18a/"
-  },
-  "P109": {
-    "linkedin_url": "https://www.linkedin.com/in/ravi-prakash-prajapati-741880131/"
   },
   "ravi prakash prajapati": {
     "linkedin_url": "https://www.linkedin.com/in/ravi-prakash-prajapati-741880131/"

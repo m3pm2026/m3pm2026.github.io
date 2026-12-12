@@ -181,7 +181,9 @@
     const map = state.enrichment || {};
     if (Array.isArray(dataset.people)) {
       dataset.people = dataset.people.map((p) => {
-        const enr = map[p.person_id] || map[canonicalNameKey(p.name)] || {};
+        const ckey = canonicalNameKey(p.name);
+        const deptKey = p.department_or_affiliation ? `${ckey}::${norm(p.department_or_affiliation)}` : "";
+        const enr = (deptKey && map[deptKey]) || map[ckey] || {};
         return {
           ...p,
           photo_url: normalizePhotoUrl(p.photo_url || enr.photo_url || ""),
