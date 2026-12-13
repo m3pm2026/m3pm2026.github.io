@@ -144,6 +144,7 @@
     opsBtn: document.getElementById("opsBtn"),
     opsBtnText: document.getElementById("opsBtnText"),
     opsBanner: document.getElementById("opsBanner"),
+    openProgrammeOpsBtn: document.getElementById("openProgrammeOpsBtn"),
     opsBannerText: document.getElementById("opsBannerText"),
     lockOpsBtn: document.getElementById("lockOpsBtn"),
     detailModal: document.getElementById("detailModal"),
@@ -282,6 +283,7 @@
     }
     if (!includeOps) {
       delete dataset.roles_responsibilities;
+      delete dataset.programme_operations;
       for (const group of dataset.volunteer_groups || []) {
         delete group.responsibilities;
       }
@@ -1545,6 +1547,27 @@
     </div>`;
   }
 
+  function openProgrammeOperations() {
+    if (state.mode !== "ops") return;
+    const grouped = new Map();
+    for (const row of state.data?.programme_operations || []) {
+      if (!grouped.has(row.section)) grouped.set(row.section, []);
+      grouped.get(row.section).push(row);
+    }
+    els.detailEyebrow.textContent = "Organizer & Volunteer Mode";
+    els.detailTitle.textContent = "Programme operations";
+    els.detailBody.innerHTML = [...grouped].map(([section, rows]) => `
+      <div class="detail-block detail-panel tone-blue">
+        <h4>${esc(section)}</h4>
+        ${rows.map((row) => `<div class="mini-link-card">
+          <strong>${esc(row.subject)}</strong>
+          <div class="card-sub">${esc([row.assignment, row.status].filter(Boolean).join(" · "))}</div>
+          ${row.details ? `<p class="card-sub">${esc(row.details)}</p>` : ""}
+        </div>`).join("")}
+      </div>`).join("") || '<p class="card-sub">Programme operations are not available yet.</p>';
+    els.detailModal.classList.remove("hidden");
+  }
+
   function openPersonDetail(personId) {
     const p = (state.data.people || []).find((x) => x.person_id === personId);
     if (!p) return;
@@ -2298,6 +2321,7 @@
         if (button) selectAlertsPanel(button);
       });
     }
+    els.openProgrammeOpsBtn.addEventListener("click", openProgrammeOperations);
     els.browserNotifyBtn.addEventListener("click", toggleBrowserNotifications);
     els.phoneTestCodeBtn.addEventListener("click", async () => {
       els.phoneTestCodeBtn.disabled = true;

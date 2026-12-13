@@ -787,6 +787,15 @@ function buildDirectoryPayload_(includeOps) {
   };
   if (includeOps) {
     payload.roles_responsibilities = readRolesResponsibilities_(ss.getSheetByName("Roles_Responsibilities"));
+    payload.programme_operations = readObjects_(ss.getSheetByName("Programme_Operations")).map(function (row) {
+      return {
+        section: str_(row.section),
+        subject: str_(row.subject),
+        assignment: str_(row.assignment),
+        status: str_(row.status),
+        details: str_(row.details)
+      };
+    }).filter(function (row) { return row.section && row.subject; });
   }
   return payload;
 }
