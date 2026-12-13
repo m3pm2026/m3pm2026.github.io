@@ -63,6 +63,7 @@
     initialLoading: true,
     enrichment: {},
     scheduledPapers: {},
+    posterPresentations: {},
     parallelTracks: {},
     venueContacts: {},
     keynoteTalks: [],
@@ -667,6 +668,7 @@
       s.tracks_summary,
       ...getParallelTracks(s).map((track) => track.title),
       ...(s.paper_ids || []).map(scheduledPaperSearchText),
+      ...postersForSession(s).map(posterSearchText),
       s.venue_code,
       s.venue_full,
       venueAliases(s.venue_code, s.venue_full),
@@ -849,12 +851,13 @@
   }
 
   async function loadInitialData() {
-    [state.enrichment, state.scheduledPapers, state.parallelTracks, state.venueContacts, state.keynoteTalks] = await Promise.all([
+    [state.enrichment, state.scheduledPapers, state.parallelTracks, state.venueContacts, state.keynoteTalks, state.posterPresentations] = await Promise.all([
       loadPublicLookup("./data/profiles_enrichment.json"),
       loadPublicLookup("./data/scheduled_papers.json"),
       loadPublicLookup("./data/parallel_tracks.json"),
       loadPublicLookup("./data/venue_contacts.json"),
-      loadPublicLookup("./data/keynote_talks.json")
+      loadPublicLookup("./data/keynote_talks.json"),
+      loadPublicLookup("./data/poster_presentations.json")
     ]);
 
     const opsSession = sessionStorage.getItem(CACHE_OPS_KEY);
@@ -1679,6 +1682,57 @@
     `;
   }
 
+  function isPosterSession(slot) {
+    return /^poster session\b/i.test(slot.format);
+  }
+
+  function postersForSession(slot) {
+    const posters = state.posterPresentations[slot.slot_id];
+    return Array.isArray(posters) && isPosterSession(slot) ? posters : [];
+  }
+
+  function posterSearchText(poster) {
+    return [poster.paper_id, poster.title, poster.presenter, poster.board_number].filter(Boolean).join(" ");
+  }
+
+  function renderPosterList(posters, query = "") {
+    if (!posters.length) return '<p class="card-sub">The poster roster for this session is awaiting confirmation.</p>';
+    const matches = query ? posters.filter((poster) => scoreQueryMatch(posterSearchText(poster), query)) : posters;
+    if (!matches.length) return '<p class="card-sub">No matching posters in this session.</p>';
+    return `<ul class="scheduled-paper-list">
+      ${matches.map((poster) => `<li class="scheduled-paper">
+        <span class="paper-chip">${esc(poster.paper_id)}</span>
+        <strong>${esc(poster.title)}</strong>
+        <span class="card-sub">Presenter: ${esc(poster.presenter)}</span>
+        ${poster.board_number ? `<span class="card-sub">Board ${esc(poster.board_number)}</span>` : ""}
+      </li>`).join("")}
+    </ul>`;
+  }
+
+  function openPosterFinder() {
+    const sessions = (state.data?.schedule || []).filter(isPosterSession);
+    const hasPosters = sessions.some((slot) => postersForSession(slot).length);
+    els.detailEyebrow.textContent = "Conference schedule";
+    els.detailTitle.textContent = "Poster finder";
+    els.detailBody.innerHTML = `
+      ${hasPosters ? `<div class="detail-block ops-form">
+        <label class="field-label" for="posterSearch">Find a poster</label>
+        <input id="posterSearch" type="search" placeholder="Paper ID, title, or presenter">
+      </div>` : ""}
+      ${sessions.map((slot) => `<div class="detail-block detail-panel tone-violet">
+        <h4>${esc(slot.format)}</h4>
+        <p class="card-sub">${esc(slot.date)} &middot; ${esc(slot.start_time)}&ndash;${esc(slot.end_time)} IST</p>
+        <p class="card-sub">${esc(slot.venue_full)}</p>
+        <div class="map-links-row">
+          <button type="button" class="pill tone-violet" data-poster-session="${esc(slot.slot_id)}" aria-label="Open ${esc(slot.format)}">Session details</button>
+        </div>
+        <div data-poster-list="${esc(slot.slot_id)}" aria-live="polite">${renderPosterList(postersForSession(slot))}</div>
+      </div>`).join("") || '<p class="card-sub">The poster schedule is currently unavailable.</p>'}
+    `;
+    els.detailModal.classList.remove("hidden");
+    (els.detailBody.querySelector("#posterSearch") || els.closeDetailBtn).focus();
+  }
+
   function renderScheduledPapers(paperIds) {
     if (!paperIds.length) return "";
 
@@ -1863,7 +1917,10 @@
           ${renderTracksSummary(s.tracks_summary, false)}
         </div>
         ${renderProgrammeSpeakers(s)}
-        ${renderScheduledPapers(s.paper_ids || [])}
+        ${isPosterSession(s) ? `<div class="detail-block detail-panel tone-violet">
+          <h4>Posters</h4>
+          ${renderPosterList(postersForSession(s))}
+        </div>` : renderScheduledPapers(s.paper_ids || [])}
       `}
 
       ${(s.linked_speakers || []).length ? `
@@ -2017,6 +2074,10 @@
       if (!btn) return;
       const act = btn.dataset.action;
       const val = btn.dataset.value;
+      if (act === "posters") {
+        openPosterFinder();
+        return;
+      }
       state.query = "";
       els.searchInput.value = "";
 
@@ -2082,7 +2143,23 @@
       next.focus();
     });
 
+    els.detailBody.addEventListener("input", (e) => {
+      if (e.target.id !== "posterSearch") return;
+      const query = e.target.value.trim();
+      const sessions = state.data?.schedule || [];
+      els.detailBody.querySelectorAll("[data-poster-list]").forEach((list) => {
+        const slot = sessions.find((session) => session.slot_id === list.dataset.posterList);
+        if (slot) list.innerHTML = renderPosterList(postersForSession(slot), query);
+      });
+    });
+
     els.detailBody.addEventListener("click", (e) => {
+      const posterSession = e.target.closest("[data-poster-session]");
+      if (posterSession) {
+        openScheduleDetail(posterSession.dataset.posterSession);
+        els.closeDetailBtn.focus();
+        return;
+      }
       const trackTab = e.target.closest(".track-tab");
       if (trackTab) {
         selectTrackTab(trackTab);
