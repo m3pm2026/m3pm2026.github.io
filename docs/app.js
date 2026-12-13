@@ -11,6 +11,9 @@
   const SEEN_BROADCASTS_KEY = "m3pm_2026_seen_broadcasts_v1";
   const DISMISSED_BROADCASTS_KEY = "m3pm_2026_dismissed_broadcasts_v1";
   const REMOVED_BROADCASTS_KEY = "m3pm_2026_removed_broadcasts_v1";
+  const RETIRED_TEST_BROADCASTS = new Set([
+    "B-1797071581398", "B-1797071673687", "B-1797072924049", "B-1797073041527", "B-1797073058514"
+  ]);
   const SNAPSHOT_URL = (window.M3PM_CONFIG && window.M3PM_CONFIG.snapshotUrl) || "./data/public_snapshot.json";
   const ORGANIZING_CATS = ["Chief Patron", "Convener", "Co-Convener", "Secretary", "Treasurer"];
   const reminderSchedule = window.M3PM_REMINDER_SCHEDULE;
@@ -278,17 +281,32 @@
 
   function applyEnrichment(dataset, includeOps) {
     if (!dataset) return dataset;
-    if (!Array.isArray(dataset.broadcasts)) {
-      dataset.broadcasts = [];
-    }
+    dataset.broadcasts = Array.isArray(dataset.broadcasts)
+      ? dataset.broadcasts.filter((broadcast) => !RETIRED_TEST_BROADCASTS.has(broadcast.broadcast_id))
+      : [];
     if (!includeOps) {
       delete dataset.roles_responsibilities;
       delete dataset.programme_operations;
       for (const group of dataset.volunteer_groups || []) {
         delete group.responsibilities;
       }
+      if (Array.isArray(dataset.people)) {
+        dataset.people = dataset.people.flatMap((person) => {
+          const allCategories = person.all_categories || [];
+          const allPublic = allCategories.filter((category) => !/^(attendee|participant)$/i.test(category));
+          const attendeePrimary = /^(attendee|participant)$/i.test(person.primary_category);
+          if (!allPublic.length && (allCategories.length || attendeePrimary)) return [];
+          return [{
+            ...person,
+            primary_category: attendeePrimary ? allPublic[0] : person.primary_category,
+            all_categories: allPublic,
+            roles: (person.roles || []).filter((role) => !/^(attendee|participant)(?:$|\s+\()/i.test(role))
+          }];
+        });
+      }
       for (const person of dataset.people || []) {
         delete person.responsibilities;
+        delete person.registration_status;
         if (isVolunteer(person)) {
           person.roles = (person.roles || []).filter((role) =>
             !(person.groups || []).some((group) => isRoleForGroup(role, group))
@@ -1378,6 +1396,11 @@
     }
 
     if (tab === "attendees") {
+      if (state.mode !== "ops") {
+        els.resultMeta.textContent = "";
+        els.resultsContainer.innerHTML = '<div class="empty-state">The attendee roster is available after <strong>Organizer Login</strong>.</div>';
+        return;
+      }
       const list = res.people.filter(isAttendee);
       els.resultMeta.textContent = `${list.length} attendee(s)`;
       els.resultsContainer.innerHTML = list.length

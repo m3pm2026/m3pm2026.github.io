@@ -654,7 +654,7 @@ function buildDirectoryPayload_(includeOps) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var config = readConfigMap_(ss.getSheetByName("Config"));
   var people = readObjects_(ss.getSheetByName("People"));
-  var participantRows = readObjects_(ss.getSheetByName("Attendees") || ss.getSheetByName("Participants"));
+  var participantRows = includeOps ? readObjects_(ss.getSheetByName("Attendees") || ss.getSheetByName("Participants")) : [];
   var schedule = readObjects_(ss.getSheetByName("Schedule"));
   var groups = readObjects_(ss.getSheetByName("Volunteer_Groups"));
   var venues = readObjects_(ss.getSheetByName("Venues_Info"));
@@ -672,10 +672,18 @@ function buildDirectoryPayload_(includeOps) {
     people = mergeParticipants_(people, participantRows);
   }
 
-  var cleanPeople = people.map(function (p) {
+  var cleanPeople = people.flatMap(function (p) {
     var categories = splitPipe_(p.all_categories);
     var roles = splitPipe_(p.roles);
     var personGroups = splitPipe_(p.groups);
+    var primary = str_(p.primary_category);
+    if (!includeOps) {
+      var publicCategories = categories.filter(function (category) { return !isAttendeeCategory_(category); });
+      if (!publicCategories.length && (categories.some(isAttendeeCategory_) || isAttendeeCategory_(primary))) return [];
+      categories = publicCategories;
+      if (isAttendeeCategory_(primary)) primary = categories[0] || "";
+      roles = roles.filter(function (role) { return !/^(attendee|participant)(?:$|\s+\()/i.test(role); });
+    }
     if (!includeOps && (categories.indexOf("Volunteer") !== -1 || categories.indexOf("Volunteer Leadership") !== -1)) {
       roles = roles.filter(function (role) {
         return !personGroups.some(function (group) {
@@ -686,7 +694,7 @@ function buildDirectoryPayload_(includeOps) {
     var item = {
       person_id: str_(p.person_id),
       name: str_(p.name),
-      primary_category: str_(p.primary_category),
+      primary_category: primary,
       all_categories: categories,
       roles: roles,
       groups: personGroups,
@@ -696,10 +704,10 @@ function buildDirectoryPayload_(includeOps) {
       linkedin_url: str_(p.linkedin_url),
       scholar_url: str_(p.scholar_url),
       paper_id: str_(p.paper_id),
-      registration_status: readRegStatus_(p),
       public_notes: str_(p.public_notes)
     };
     if (includeOps) {
+      item.registration_status = readRegStatus_(p);
       item.responsibilities = splitLinesOrPipe_(p.responsibilities);
       item.phone = cleanPhone_(p.phone);
       item.whatsapp = str_(p.whatsapp) || (item.phone.length === 10 ? "91" + item.phone : item.phone);
@@ -707,7 +715,7 @@ function buildDirectoryPayload_(includeOps) {
       item.roll_id = str_(p.roll_id);
       item.ops_notes = str_(p.ops_notes);
     }
-    return item;
+    return [item];
   });
 
   var cleanSchedule = schedule.map(function (s) {
@@ -1040,6 +1048,10 @@ function mergeLiveVolunteers_(basePeople, baseGroups, mirrorRows) {
   });
 
   return { people: mergedPeople, groups: mergedGroups };
+}
+
+function isAttendeeCategory_(category) {
+  return /^(attendee|participant)$/i.test(category);
 }
 
 function mergeParticipants_(basePeople, participantRows) {
