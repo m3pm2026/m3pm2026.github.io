@@ -1713,6 +1713,15 @@
     `;
   }
 
+  function renderChairs({ session_chair, track_chair }) {
+    if (!session_chair && !track_chair) return "";
+    return `<div class="detail-block detail-panel tone-blue">
+      <h4>Chairs</h4>
+      ${session_chair ? `<p class="card-sub"><strong>Session chair</strong> &middot; ${esc(session_chair)}</p>` : ""}
+      ${track_chair ? `<p class="card-sub"><strong>Track chair</strong> &middot; ${esc(track_chair)}</p>` : ""}
+    </div>`;
+  }
+
   function renderParallelTracks(slot, tracks, reminderId) {
     const keynoteOnly = slot.format === "Parallel Keynotes";
     const query = state.query.trim();
@@ -1758,6 +1767,7 @@
                   ${renderReminderBell(trackReminder(slot, track))}
                 </div>
               </div>
+              ${renderChairs(track)}
               ${renderProgrammeSpeakers(slot, track)}
               ${track.paper_ids.length
                 ? renderScheduledPapers(track.paper_ids)
