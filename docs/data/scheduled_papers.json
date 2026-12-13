@@ -531,6 +531,14 @@
     "applicant": "Mr. Tumu sai teja",
     "title": "Influence of geometric parameters on flow transport and homogenization in a three-blade planetary mixer using particle-based simulation"
   },
+  "CONF-2026-00236": {
+    "applicant": "Atri Nath",
+    "title": "An inverse approach to estimate material parameters of heat-affected zone in welds under tensile loads"
+  },
+  "CONF-2026-00237": {
+    "applicant": "Siddharth Durgaprasad Sharma",
+    "title": "Exercise hemodynamics of bileaflet mechanical heart valves with streamlined  cross-section"
+  },
   "CONF-2026-00238": {
     "applicant": "Mr. Yuvanesh J",
     "title": "Area Scaling of 6T FinFET SRAM Bitcells via Layout-Level Fin Pitch and Contacted Poly Pitch Optimization in SEMulator3D"
@@ -551,8 +559,84 @@
     "applicant": "Mr. Himanshu Katwal",
     "title": "Finite Element Modelling and Analysis of Piezoelectric Bimorph Structures for Actuation"
   },
+  "CONF-2026-00251": {
+    "applicant": "Nancy Patel",
+    "title": "Numerical Analysis of Fatigue-induced degradation in Open-Hole CFRP Laminates Using Finite Element Modelling"
+  },
   "CONF-2026-00255": {
     "applicant": "Mr. Aquib Ahmad Siddiqui",
     "title": "Immersed Boundary Simulation of Fluid-Structure Interaction in a Starling Resistor with Hyperelastic Membranes"
+  },
+  "CONF-2026-00257": {
+    "applicant": "ASWIN",
+    "title": "Effect of Joint Geometry on Progressive Damage Behaviour of CFRP Bolted Joints: A Finite Element Study"
+  },
+  "CONF-2026-00259": {
+    "applicant": "Sourav Goswami",
+    "title": "Geometric Non-linear vibration characteristics of Rotating Blades made of Graphene Origami Auxetic Metamaterials"
+  },
+  "CONF-2026-00262": {
+    "applicant": "Sudhakar Karunamurthy",
+    "title": "Tyre Fatigue Life Prediction Using Endurica: A Physics-Based Durability Assessment Methodology"
+  },
+  "CONF-2026-00263": {
+    "applicant": "Augustine Charly",
+    "title": "Tyre Wear Simulation Methodology"
+  },
+  "CONF-2026-00264": {
+    "applicant": "Ashimjyoti Chutia",
+    "title": "Finite element modelling of induction heating-based wire-feed direct energy deposition"
+  },
+  "CONF-2026-00267": {
+    "applicant": "KIMUDU KUSUMA SAI SRI",
+    "title": "Experimental studies on the effect of Carbon Nanotubes on Tribology of Hybrid Nanocomposites"
+  },
+  "CONF-2026-00268": {
+    "applicant": "Sujoy Halder",
+    "title": "Rheometry-on-paper: Viscosity determination using Smartphone-integrated Paper Microfluidics"
+  },
+  "CONF-2026-00270": {
+    "applicant": "Hima Vamsi, K. A.",
+    "title": "Numerical Analysis of TPMS PLA Scaffold Degradation and Bone Formation using Localization Method"
+  },
+  "CONF-2026-00271": {
+    "applicant": "AMIT KUMAR SINGH",
+    "title": "Investigation of facet contact pressure under physiological lateral bending loading condition: A finite element study"
+  },
+  "CONF-2026-00272": {
+    "applicant": "Arnab Roy",
+    "title": "Finite Element Method Based Biomechanical Evaluation of 2D and 3D Auxetic-Structured Artificial Intervertebral Discs"
+  },
+  "CONF-2026-00274": {
+    "applicant": "ANJAN CHOUDHURY",
+    "title": "Prediction of Mechanical Properties of Magnesium Alloys Using Hybrid FT-Transformer"
+  },
+  "CONF-2026-00276": {
+    "applicant": "UMANG TIWARI",
+    "title": "Geometry-Dependent Acoustic Dispersion Characteristics of Circular and Semicircular Periodic Unit Cells: A Comparative Numerical Study"
+  },
+  "CONF-2026-00277": {
+    "applicant": "Yuvanesh J",
+    "title": "Layout-Driven Area Scaling of a 6T FinFET SRAM Bit Cell"
+  },
+  "CONF-2026-00279": {
+    "applicant": "Arun Narayanan A.",
+    "title": "Arteries with residual stress: constitutive relations, boundary value problems, and numerical simulations"
+  },
+  "CONF-2026-00281": {
+    "applicant": "Sudhir Kumar",
+    "title": "Impact of vibration support during TIG welding for enhanced mechanical properties and microstructural refinement of AA5052 aluminum alloy"
+  },
+  "CONF-2026-00282": {
+    "applicant": "Anirban Das",
+    "title": "Thermal Performance Enhancement of PCM Storage Using Metal Foam: A CFD Study"
+  },
+  "CONF-2026-00288": {
+    "applicant": "Kethavath Naveen Naik",
+    "title": "Effect of Wind Farm Orientation Behind a Rough-to-Smooth Surface Roughness Transition on Wake Losses: An LES Study"
+  },
+  "CONF-2026-00290": {
+    "applicant": "KAUSHAL",
+    "title": "Geometric Optimization of Re-Entrant Auxetic Structures Using Finite Element Analysis and Machine Learning"
   }
 }

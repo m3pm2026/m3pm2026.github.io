@@ -50,8 +50,17 @@
     };
   }
 
+  function resolveReminderId(id, trackTable) {
+    const [previousSlot, title] = id.split("::", 2);
+    if (!title) return id;
+    const replacement = Object.entries(trackTable).find(([, tracks]) =>
+      tracks.some((track) => track.previous_slot_id === previousSlot && track.title === title)
+    );
+    return replacement ? replacement[0] + "::" + title : id;
+  }
+
   function getSelectedReminders(slots, ids, trackTable) {
-    const selectedIds = new Set(ids);
+    const selectedIds = new Set(ids.map((id) => resolveReminderId(id, trackTable)));
     return slots.flatMap((slot) => {
       const tracks = getParallelTracks(slot, trackTable).map((track) => trackReminder(slot, track));
       return [slot, ...tracks].filter((session) => selectedIds.has(getReminderId(session)));
@@ -89,7 +98,7 @@
     return { startMs, endMs };
   }
 
-  const schedule = { DAY_DATE_MAP, TRACK_HALLS, getParallelTracks, getReminderId, normalizeParallelSessionLabel,
+  const schedule = { DAY_DATE_MAP, TRACK_HALLS, getParallelTracks, getReminderId, normalizeParallelSessionLabel, resolveReminderId,
     trackReminder, getSelectedReminders, upcomingReminderSessions, parseSessionWindow };
   if (typeof module === "object" && module.exports) module.exports = schedule;
   else window.M3PM_REMINDER_SCHEDULE = schedule;

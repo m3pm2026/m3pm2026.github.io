@@ -134,16 +134,6 @@
   ],
   "S009": [
     {
-      "title": "Advanced Modeling & Simulation-III",
-      "paper_ids": [
-        "CONF-2026-00121",
-        "CONF-2026-00105",
-        "CONF-2026-00138"
-      ],
-      "keynote": true,
-      "venue_code": "G"
-    },
-    {
       "title": "Energy-II",
       "paper_ids": [
         "CONF-2026-00282",
@@ -151,27 +141,42 @@
         "CONF-2026-00181"
       ],
       "keynote": true,
-      "venue_code": "M"
+      "venue_code": "G"
     },
     {
-      "title": "Biomechanics-II",
+      "title": "Composites-III",
       "paper_ids": [
-        "CONF-2026-00218",
-        "CONF-2026-00212",
-        "CONF-2026-00270"
+        "CONF-2026-00244",
+        "CONF-2026-00222",
+        "CONF-2026-00154"
+      ],
+      "keynote": true,
+      "venue_code": "M",
+      "previous_slot_id": "S016",
+      "tentative": true
+    },
+    {
+      "title": "Advanced Modeling & Simulation-III",
+      "paper_ids": [
+        "CONF-2026-00121",
+        "CONF-2026-00105",
+        "CONF-2026-00138"
       ],
       "keynote": true,
       "venue_code": "V3"
     },
     {
-      "title": "Microfluidics-I",
+      "title": "Multiphase & Reacting Flows-IV",
       "paper_ids": [
-        "CONF-2026-00130",
-        "CONF-2026-00195",
-        "CONF-2026-00234"
+        "CONF-2026-00097",
+        "CONF-2026-00164",
+        "CONF-2026-00167",
+        "CONF-2026-00079"
       ],
       "keynote": true,
-      "venue_code": "V4"
+      "venue_code": "V4",
+      "previous_slot_id": "S016",
+      "tentative": true
     }
   ],
   "S011": [
@@ -217,25 +222,14 @@
   ],
   "S012": [
     {
-      "title": "Advanced Modeling & Simulation-IV",
+      "title": "Fluid-Structure Interaction-II",
       "paper_ids": [
-        "CONF-2026-00238",
-        "CONF-2026-00047",
-        "CONF-2026-00040",
-        "CONF-2026-00236",
-        "CONF-2026-00281"
-      ],
-      "venue_code": "G"
-    },
-    {
-      "title": "Failure & Damage-II",
-      "paper_ids": [
-        "CONF-2026-00087",
-        "CONF-2026-00089",
-        "CONF-2026-00049"
+        "CONF-2026-00152",
+        "CONF-2026-00083",
+        "CONF-2026-00226"
       ],
       "keynote": true,
-      "venue_code": "M"
+      "venue_code": "G"
     },
     {
       "title": "Micro & Nano Mechanics-II",
@@ -245,20 +239,61 @@
         "CONF-2026-00213"
       ],
       "keynote": true,
+      "venue_code": "M"
+    },
+    {
+      "title": "Failure & Damage-II",
+      "paper_ids": [
+        "CONF-2026-00087",
+        "CONF-2026-00089",
+        "CONF-2026-00049"
+      ],
+      "keynote": true,
       "venue_code": "V3"
     },
     {
-      "title": "Fluid-Structure Interaction-II",
+      "title": "Advanced Modeling & Simulation-IV",
       "paper_ids": [
-        "CONF-2026-00152",
-        "CONF-2026-00083",
-        "CONF-2026-00226"
+        "CONF-2026-00238",
+        "CONF-2026-00047",
+        "CONF-2026-00040",
+        "CONF-2026-00236",
+        "CONF-2026-00281"
       ],
-      "keynote": true,
       "venue_code": "V4"
     }
   ],
   "S013": [
+    {
+      "title": "Microfluidics-II",
+      "paper_ids": [
+        "CONF-2026-00197",
+        "CONF-2026-00196",
+        "CONF-2026-00200"
+      ],
+      "keynote": true,
+      "venue_code": "G"
+    },
+    {
+      "title": "Multifunctional Metamaterials-III",
+      "paper_ids": [
+        "CONF-2026-00183",
+        "CONF-2026-00030",
+        "CONF-2026-00185"
+      ],
+      "keynote": true,
+      "venue_code": "M"
+    },
+    {
+      "title": "Failure & Damage -III",
+      "paper_ids": [
+        "CONF-2026-00076",
+        "CONF-2026-00177",
+        "CONF-2026-00114"
+      ],
+      "keynote": true,
+      "venue_code": "V3"
+    },
     {
       "title": "Advanced Modeling & Simulation-V",
       "paper_ids": [
@@ -269,36 +304,6 @@
         "CONF-2026-00118",
         "CONF-2026-00127"
       ],
-      "venue_code": "G"
-    },
-    {
-      "title": "Failure & Damage -III",
-      "paper_ids": [
-        "CONF-2026-00076",
-        "CONF-2026-00177",
-        "CONF-2026-00114"
-      ],
-      "keynote": true,
-      "venue_code": "M"
-    },
-    {
-      "title": "Microfluidics-II",
-      "paper_ids": [
-        "CONF-2026-00197",
-        "CONF-2026-00196",
-        "CONF-2026-00200"
-      ],
-      "keynote": true,
-      "venue_code": "V3"
-    },
-    {
-      "title": "Multifunctional Metamaterials-III",
-      "paper_ids": [
-        "CONF-2026-00183",
-        "CONF-2026-00030",
-        "CONF-2026-00185"
-      ],
-      "keynote": true,
       "venue_code": "V4"
     }
   ],
@@ -309,7 +314,7 @@
         "CONF-2026-00179",
         "CONF-2026-00186",
         "CONF-2026-00188",
-        "CONF-2026-00264",
+        "CONF-2026-00069",
         "CONF-2026-00277"
       ],
       "venue_code": "G"
@@ -350,14 +355,28 @@
   ],
   "S016": [
     {
-      "title": "Composites-III",
+      "title": "Biomechanics-II",
       "paper_ids": [
-        "CONF-2026-00244",
-        "CONF-2026-00222",
-        "CONF-2026-00154"
+        "CONF-2026-00218",
+        "CONF-2026-00212",
+        "CONF-2026-00270"
       ],
       "keynote": true,
-      "venue_code": "G"
+      "venue_code": "G",
+      "previous_slot_id": "S009",
+      "tentative": true
+    },
+    {
+      "title": "Microfluidics-I",
+      "paper_ids": [
+        "CONF-2026-00130",
+        "CONF-2026-00195",
+        "CONF-2026-00234"
+      ],
+      "keynote": true,
+      "venue_code": "M",
+      "previous_slot_id": "S009",
+      "tentative": true
     },
     {
       "title": "Fluid-Structure Interaction-III",
@@ -367,7 +386,7 @@
         "CONF-2026-00231",
         "CONF-2026-00248"
       ],
-      "venue_code": "M"
+      "venue_code": "V3"
     },
     {
       "title": "Failure & Damage-IV",
@@ -377,17 +396,6 @@
         "CONF-2026-00225",
         "CONF-2026-00198"
       ],
-      "venue_code": "V3"
-    },
-    {
-      "title": "Multiphase & Reacting Flows-IV",
-      "paper_ids": [
-        "CONF-2026-00097",
-        "CONF-2026-00164",
-        "CONF-2026-00167",
-        "CONF-2026-00079"
-      ],
-      "keynote": true,
       "venue_code": "V4"
     }
   ],
@@ -398,7 +406,7 @@
         "CONF-2026-00161",
         "CONF-2026-00278",
         "CONF-2026-00148",
-        "CONF-2026-00069",
+        "CONF-2026-00264",
         "CONF-2026-00103",
         "CONF-2026-00120",
         "CONF-2026-00192"
@@ -463,6 +471,7 @@
         "CONF-2026-00268",
         "CONF-2026-00059"
       ],
+      "keynote": true,
       "venue_code": "V3"
     }
   ]

@@ -14,7 +14,7 @@
   const SNAPSHOT_URL = (window.M3PM_CONFIG && window.M3PM_CONFIG.snapshotUrl) || "./data/public_snapshot.json";
   const ORGANIZING_CATS = ["Chief Patron", "Convener", "Co-Convener", "Secretary", "Treasurer"];
   const reminderSchedule = window.M3PM_REMINDER_SCHEDULE;
-  const { TRACK_HALLS, getReminderId, trackReminder, parseSessionWindow, normalizeParallelSessionLabel } = reminderSchedule;
+  const { TRACK_HALLS, getReminderId, trackReminder, parseSessionWindow, normalizeParallelSessionLabel, resolveReminderId } = reminderSchedule;
   const getParallelTracks = (slot) => reminderSchedule.getParallelTracks(slot, state.parallelTracks);
   const getSelectedReminders = (slots, ids) => reminderSchedule.getSelectedReminders(slots, ids, state.parallelTracks);
   const upcomingReminderSessions = (slots, prefs) => reminderSchedule.upcomingReminderSessions(slots, prefs, state.parallelTracks);
@@ -311,6 +311,22 @@
           scholar_url: String(p.scholar_url || enr.scholar_url || "").trim()
         };
       });
+    }
+    if (Array.isArray(dataset.people)) {
+      const names = new Set(dataset.people.map((person) => canonicalNameKey(person.name)));
+      for (const talk of programmeTalks()) {
+        const key = canonicalNameKey(talk.speaker);
+        if (!talk.directory_affiliation || names.has(key)) continue;
+        names.add(key);
+        dataset.people.push({
+          person_id: "programme-" + key.replace(/[^a-z0-9]+/g, "-"),
+          name: talk.speaker,
+          primary_category: "Speaker",
+          all_categories: ["Speaker"],
+          roles: ["Invited / Keynote Speaker"],
+          department_or_affiliation: talk.directory_affiliation
+        });
+      }
     }
     if (Array.isArray(dataset.venues_info)) {
       dataset.venues_info = dataset.venues_info.flatMap((entry) => {
@@ -1468,31 +1484,61 @@
     return matches.length === 1 ? matches[0] : undefined;
   }
 
+  function programmeTalks() {
+    return Array.isArray(state.keynoteTalks) ? state.keynoteTalks : [];
+  }
+
+  function programmeTalkTime(talk, slot) {
+    const range = (start, end) => [start, end].filter(Boolean).join(" – ");
+    const block = range(slot?.start_time, slot?.end_time);
+    const individual = range(talk.start_time, talk.end_time);
+    if (talk.tentative && individual) {
+      return [slot?.day_label, block, "Tentative talk time " + individual].filter(Boolean).join(" · ");
+    }
+    return [slot?.day_label, individual || (block && (talk.kind === "Keynote" ? "Session block " + block : block))].filter(Boolean).join(" · ");
+  }
+
+  function renderProgrammeSpeakers(slot, track) {
+    const talks = programmeTalks().filter((talk) =>
+      talk.slot_id === slot.slot_id && (talk.venue_code || "") === (track?.venue_code || "")
+    );
+    if (!talks.length) return "";
+    return `<div class="detail-block detail-panel tone-pink">
+      <h4>${esc(talks[0].kind)} ${talks.length === 1 ? "speaker" : "speakers"}</h4>
+      ${talks.map((talk) => {
+        const speaker = findPersonByName(talk.speaker);
+        return `<div class="mini-link-card" ${speaker ? `data-open-kind="person" data-open-id="${esc(speaker.person_id)}"` : ""}>
+          <strong>${esc(talk.speaker)}</strong>
+          ${talk.title ? `<div class="card-sub">${esc(talk.title)}</div>` : ""}
+          ${talk.tentative ? `<div class="card-sub">${esc(programmeTalkTime(talk, slot))}</div>` : ""}
+        </div>`;
+      }).join("")}
+    </div>`;
+  }
+
   function renderKeynoteTalkDetails(person) {
     const isKeynote = (person.roles || []).some((role) => /keynote/i.test(role));
-    if (!isKeynote) return "";
-
     const name = canonicalNameKey(person.name);
-    const talks = (Array.isArray(state.keynoteTalks) ? state.keynoteTalks : []).filter((talk) =>
-      (talk.title || talk.venue || talk.venue_id) && canonicalNameKey(talk.speaker) === name
-    );
+    const talks = programmeTalks().filter((talk) => canonicalNameKey(talk.speaker) === name);
     if (!talks.length) {
+      if (!isKeynote) return "";
       return '<div class="detail-block"><h4>Keynote / Invited Talk</h4><p class="muted-text">Talk title and venue to be announced.</p></div>';
     }
 
     const schedule = state.data.schedule || [];
     const venueInfo = state.data.venues_info || [];
     return `<div class="detail-block">
-      <h4>Keynote Talk</h4>
+      <h4>${talks.every((talk) => talk.kind === "Plenary") ? "Plenary Lecture" : "Keynote Talk"}</h4>
       ${talks.map((talk) => {
         const slot = schedule.find((session) => session.slot_id === talk.slot_id);
         const venue = talk.venue_id && venueInfo.find((item) => item.item_id === talk.venue_id);
         const venueName = venue?.title || talk.venue || "Venue to be announced";
         const mapLink = venue && getVenueMapLinks(venue)[0];
-        const time = [slot?.day_label, slot?.start_time].filter(Boolean).join(" · ");
+        const time = programmeTalkTime(talk, slot);
         return `<div class="mini-link-card">
           <strong>${esc(talk.title || "Talk title to be announced")}</strong>
           <div class="muted-text">${esc([time, venueName].filter(Boolean).join(" · "))}</div>
+          ${talk.track_title ? `<div class="card-sub">${esc(talk.track_title)}</div>` : ""}
           ${mapLink ? `<a class="map-link-pill" href="${esc(mapLink.url)}" target="_blank" rel="noopener">${SVG.mapPin}Venue map</a>` : ""}
         </div>`;
       }).join("")}
@@ -1649,7 +1695,8 @@
         </div>
         ${tracks.map((track, index) => {
           const hall = TRACK_HALLS[track.venue_code];
-          const metadata = [time, hall?.label, track.keynote && !keynoteOnly ? "Includes a keynote" : ""].filter(Boolean);
+          const metadata = [time, hall?.label, track.keynote && !keynoteOnly ? "Includes a keynote" : "",
+            track.tentative ? "Tentative track placement" : ""].filter(Boolean);
           return `
             <section class="track-panel" id="track-panel-${index}" role="tabpanel"
               aria-labelledby="track-tab-${index}" ${index === selectedIndex ? "" : "hidden"}>
@@ -1665,6 +1712,7 @@
                   ${renderReminderBell(trackReminder(slot, track))}
                 </div>
               </div>
+              ${renderProgrammeSpeakers(slot, track)}
               ${track.paper_ids.length
                 ? renderScheduledPapers(track.paper_ids)
                 : keynoteOnly ? "" : '<p class="card-sub track-no-papers">The program lists no paper IDs for this track.</p>'}
@@ -1758,6 +1806,7 @@
           <h4>Tracks & Schedule Details</h4>
           ${renderTracksSummary(s.tracks_summary, false)}
         </div>
+        ${renderProgrammeSpeakers(s)}
         ${renderScheduledPapers(s.paper_ids || [])}
       `}
 
@@ -2510,7 +2559,10 @@
       return {
         enabled: Boolean(parsed.enabled),
         allSessions: parsed.allSessions !== undefined ? Boolean(parsed.allSessions) : true,
-        selectedSlots: Array.isArray(parsed.selectedSlots) ? parsed.selectedSlots : []
+        selectedSlots: Array.isArray(parsed.selectedSlots)
+          ? [...new Set(parsed.selectedSlots.filter((id) => typeof id === "string")
+            .map((id) => resolveReminderId(id, state.parallelTracks)))]
+          : []
       };
     } catch (_) {
       return { enabled: false, allSessions: true, selectedSlots: [] };
