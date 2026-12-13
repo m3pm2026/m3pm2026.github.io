@@ -833,6 +833,16 @@ function buildDirectoryPayload_(includeOps) {
       item.roll_id = str_(p.roll_id);
       item.ops_notes = str_(p.ops_notes);
     }
+    if (!includeOps) {
+      var email = cleanEmail_(p.email);
+      var volunteer = categories.indexOf("Volunteer") !== -1 || categories.indexOf("Volunteer Leadership") !== -1;
+      var organizer = [primary].concat(categories).some(function (category) {
+        return ["Chief Patron", "Convener", "Co-Convener", "Secretary", "Treasurer"].indexOf(category) !== -1;
+      });
+      if (isDirectoryEmail_(email) && (volunteer || (organizer && /@(?:[a-z0-9-]+\.)*iitkgp\.ac\.in$/i.test(email)))) {
+        item.public_email = email;
+      }
+    }
     return [item];
   });
 
@@ -840,13 +850,14 @@ function buildDirectoryPayload_(includeOps) {
     participantRows.forEach(function (row, index) {
       var name = str_(row.name);
       if (!name) return;
+      var email = cleanEmail_(row.email);
       cleanPeople.push({
         person_id: "attendee-" + (index + 1),
         name: name,
         primary_category: "Attendee",
         all_categories: ["Attendee"],
         linkedin_url: str_(row.linkedin_url),
-        public_email: /^[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(cleanEmail_(row.email)) ? cleanEmail_(row.email) : ""
+        public_email: isDirectoryEmail_(email) ? email : ""
       });
     });
   }
@@ -1408,6 +1419,10 @@ function cleanPhone_(raw) {
   if (digits.length === 12 && digits.indexOf("91") === 0) digits = digits.slice(2);
   if (digits.length === 11 && digits.indexOf("0") === 0) digits = digits.slice(1);
   return digits;
+}
+
+function isDirectoryEmail_(value) {
+  return /^[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(value);
 }
 
 function cleanEmail_(raw) {

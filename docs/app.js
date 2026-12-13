@@ -64,6 +64,7 @@
     presenceId: "",
     lastPresenceAt: 0,
     enrichment: {},
+    verifiedProfiles: {},
     scheduledPapers: {},
     posterPresentations: {},
     parallelTracks: {},
@@ -285,6 +286,17 @@
     return String(text || "").replace(", " + email, "").replace(" (" + email + ")", "");
   }
 
+  function verifiedDirectoryProfile(person, attendeeCounts) {
+    const nameKey = canonicalNameKey(person.name);
+    const team = state.verifiedProfiles.people?.[person.person_id];
+    if (team?.name_key === nameKey) return team;
+    if (isAttendee(person)) {
+      const attendeeKey = canonicalNameKey(person.registration_name || person.name);
+      if (attendeeCounts.get(attendeeKey) === 1) return state.verifiedProfiles.attendees?.[attendeeKey] || {};
+    }
+    return {};
+  }
+
   function applyEnrichment(dataset, includeOps) {
     if (!dataset) return dataset;
     dataset.broadcasts = Array.isArray(dataset.broadcasts)
@@ -333,11 +345,22 @@
     }
     const map = state.enrichment || {};
     if (Array.isArray(dataset.people)) {
-      dataset.people = reconcileVolunteerAssignments(dataset.people, dataset.volunteer_groups, includeOps).map((p) => {
+      const people = reconcileVolunteerAssignments(dataset.people, dataset.volunteer_groups, includeOps);
+      const attendeeCounts = new Map();
+      for (const person of people.filter(isAttendee)) {
+        const key = canonicalNameKey(person.registration_name || person.name);
+        attendeeCounts.set(key, (attendeeCounts.get(key) || 0) + 1);
+      }
+      dataset.people = people.map((p) => {
         const ckey = canonicalNameKey(p.name);
         const deptKey = p.department_or_affiliation ? `${ckey}::${norm(p.department_or_affiliation)}` : "";
         const enr = !includeOps && p.person_id?.startsWith("attendee-")
           ? {} : (deptKey && map[deptKey]) || map[ckey] || {};
+        const reviewed = isAttendee(p) || isOrganizer(p) || isVolunteer(p) || isTechnicalCommittee(p);
+        const profiles = reviewed ? verifiedDirectoryProfile(p, attendeeCounts) : {
+          linkedin_url: p.linkedin_url || enr.linkedin_url,
+          scholar_url: p.scholar_url || enr.scholar_url
+        };
         const name = isOrganizer(p) && !isVolunteer(p)
           ? "Prof. " + String(p.name || "").replace(/^prof(?:essor)?\.?\s+/i, "")
           : p.name;
@@ -345,8 +368,8 @@
           ...p,
           name,
           photo_url: normalizePhotoUrl(p.photo_url || enr.photo_url || ""),
-          linkedin_url: String(p.linkedin_url || enr.linkedin_url || "").trim(),
-          scholar_url: String(p.scholar_url || enr.scholar_url || "").trim()
+          linkedin_url: profiles.linkedin_url || "",
+          scholar_url: profiles.scholar_url || ""
         };
       });
     }
@@ -559,7 +582,9 @@
         if (showCopy) {
           btns.push(`<button type="button" class="icon-action act-copy" data-copy="${esc(person.phone)}" title="Copy phone number" aria-label="Copy phone number">${SVG.copy}</button>`);
         }
-        btns.push(renderContactIcon("wa", person.whatsapp || international, "WhatsApp " + person.name));
+        if (!isAttendee(person) || isVolunteer(person)) {
+          btns.push(renderContactIcon("wa", person.whatsapp || international, "WhatsApp " + person.name));
+        }
       }
     }
 
@@ -567,7 +592,7 @@
     if (workshopEmail) {
       btns.push(renderContactIcon("mail", workshopEmail, "Email the ANSYS workshop team"));
     }
-    const email = showOps ? person.email : person.public_email;
+    const email = (showOps && person.email) || person.public_email;
     if (/^[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(email || "") && norm(email) !== norm(workshopEmail)) {
       btns.push(renderContactIcon("mail", email, "Email " + person.name));
     }
@@ -580,7 +605,7 @@
     }
 
     const gsUrl = String(person.scholar_url || "").trim();
-    if (/^https:\/\/scholar\.google\.[a-z.]+\/citations\?user=[\w-]+(?:&[^#\s]*)?$/i.test(gsUrl)) {
+    if (/^https:\/\/scholar\.google\.(?:com|(?:co\.|com\.)?[a-z]{2})\/citations\?(?:[^#\s&]+&)*user=[\w-]+(?:&[^#\s]*)?$/i.test(gsUrl)) {
       btns.push(
         `<a class="icon-action act-gs" href="${esc(gsUrl)}" target="_blank" rel="noopener" title="Google Scholar profile" aria-label="Google Scholar profile of ${esc(person.name)}">${SVG.scholar}</a>`
       );
@@ -871,8 +896,9 @@
   }
 
   async function loadInitialData() {
-    [state.enrichment, state.scheduledPapers, state.parallelTracks, state.venueContacts, state.keynoteTalks, state.posterPresentations] = await Promise.all([
+    [state.enrichment, state.verifiedProfiles, state.scheduledPapers, state.parallelTracks, state.venueContacts, state.keynoteTalks, state.posterPresentations] = await Promise.all([
       loadPublicLookup("./data/profiles_enrichment.json"),
+      loadPublicLookup("./data/verified_directory_profiles.json"),
       loadPublicLookup("./data/scheduled_papers.json"),
       loadPublicLookup("./data/parallel_tracks.json"),
       loadPublicLookup("./data/venue_contacts.json"),
@@ -1235,6 +1261,7 @@
           ${renderAvatar(person, "avatar-md")}
           <div class="group-lead-text">
             <div class="group-lead-name">${esc(person.name)}</div>
+            ${renderActionIcons(person, { includeDuties: false })}
           </div>
         </div>
       `;
@@ -1728,7 +1755,7 @@
           ${p.roll_id ? `<div class="ops-meta-strip"><span><strong>ID:</strong> ${esc(p.roll_id)}</span></div>` : ""}
           ${p.ops_notes ? `<p class="muted-text" style="margin-top:6px;"><strong>Ops Note:</strong> ${renderTextWithContactIcons(p.ops_notes)}</p>` : ""}
         ` : `
-          <p class="muted-text" style="margin-top:8px;">For general inquiries, use the official helpline. Team contact icons are available after <strong>Organizer Login</strong>.</p>
+          <p class="muted-text" style="margin-top:8px;">Phone and WhatsApp on directory cards require Organizer Login.</p>
         `}
       </div>
 

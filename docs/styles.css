@@ -2381,6 +2381,10 @@ body:has(.modal-backdrop:not(.hidden)) {
   min-width: 0;
 }
 
+.group-lead-text .icon-actions {
+  margin-top: 6px;
+}
+
 .group-lead-text {
   min-width: 0;
   flex: 1;

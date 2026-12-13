@@ -1,0 +1,370 @@
+{
+  "attendees": {
+    "akula deepchander": {
+      "linkedin_url": "https://in.linkedin.com/in/akula-deepchander-19470123a"
+    },
+    "amritanshu pandey": {
+      "linkedin_url": "https://in.linkedin.com/in/amritanshu-pandey-b81388240"
+    },
+    "arnov paul": {
+      "linkedin_url": "https://in.linkedin.com/in/arnov-paul-77a50419a",
+      "scholar_url": "https://scholar.google.com/citations?user=FVNax4sAAAAJ"
+    },
+    "devendra sahu": {
+      "linkedin_url": "https://in.linkedin.com/in/dr-devendra-sahu-6a50a3119"
+    },
+    "divyansh kumar singh": {
+      "linkedin_url": "https://in.linkedin.com/in/divyansh-kumar-singh-92bb621b6"
+    },
+    "gaurav kumar mishra": {
+      "linkedin_url": "https://in.linkedin.com/in/gaurav-kumar-mishra-a8474480"
+    },
+    "jadav chandra mandal": {
+      "linkedin_url": "https://in.linkedin.com/in/jadav-chandra-mandal-60ab6118"
+    },
+    "kartick manna": {
+      "linkedin_url": "https://in.linkedin.com/in/kartick-manna-8728858a"
+    },
+    "md nisar ahmed": {
+      "linkedin_url": "https://in.linkedin.com/in/md-nisar-ahmed-1010051b7"
+    },
+    "miss aditi choudhury": {
+      "linkedin_url": "https://in.linkedin.com/in/aditi-choudhury-898636427"
+    },
+    "miss monisha reddi": {
+      "linkedin_url": "https://in.linkedin.com/in/monisha-reddi-aa0973327"
+    },
+    "mohammad talha": {
+      "linkedin_url": "https://in.linkedin.com/in/mdtalha"
+    },
+    "nagappa siddgonde": {
+      "linkedin_url": "https://in.linkedin.com/in/nagappa-siddgonde-phd-442442a2"
+    },
+    "nitin kumar aman": {
+      "linkedin_url": "https://in.linkedin.com/in/nitin-kumar-aman",
+      "scholar_url": "https://scholar.google.com/citations?user=PDnSt7UAAAAJ"
+    },
+    "prashant kumar gautam": {
+      "linkedin_url": "https://in.linkedin.com/in/prashant-kumar-gautam-3a746b18a"
+    },
+    "purusottam nanda": {
+      "linkedin_url": "https://in.linkedin.com/in/purusottam-nanda"
+    },
+    "ritwik maiti": {
+      "linkedin_url": "https://in.linkedin.com/in/ritwik-maiti-ph-d-0aa34129"
+    },
+    "simhachala rao chikkala": {
+      "linkedin_url": "https://in.linkedin.com/in/simhachala-rao-chikkala-b3340aa6"
+    },
+    "somnath santra": {
+      "linkedin_url": "https://in.linkedin.com/in/somnath-santra-02687679",
+      "scholar_url": "https://scholar.google.com/citations?user=NiKlLaUAAAAJ"
+    },
+    "sourav rakshit": {
+      "linkedin_url": "https://in.linkedin.com/in/sourav-rakshit-74089336"
+    },
+    "sunil manohar maharana": {
+      "linkedin_url": "https://in.linkedin.com/in/dr-sunil-manohar-maharana-29541721b"
+    },
+    "supratik mukhopadhyay": {
+      "linkedin_url": "https://in.linkedin.com/in/supratik-mukhopadhyay-b2840679",
+      "scholar_url": "https://scholar.google.com/citations?user=rlFhhvsAAAAJ"
+    },
+    "swarup bag": {
+      "scholar_url": "https://scholar.google.com/citations?user=xMEW5_0AAAAJ"
+    },
+    "umang tiwari": {
+      "linkedin_url": "https://in.linkedin.com/in/ut25"
+    },
+    "ushasi roy": {
+      "linkedin_url": "https://in.linkedin.com/in/ushasi-roy-6b086a108"
+    },
+    "vishabjeet singh": {
+      "linkedin_url": "https://in.linkedin.com/in/vishabjeet-singh-148235223",
+      "scholar_url": "https://scholar.google.com/citations?user=kxF9kTQAAAAJ"
+    }
+  },
+  "people": {
+    "P002": {
+      "name_key": "suman chakraborty",
+      "scholar_url": "https://scholar.google.com/citations?user=2RQrq70AAAAJ"
+    },
+    "P025": {
+      "linkedin_url": "https://in.linkedin.com/in/somnath-roy-20599081",
+      "name_key": "somnath roy",
+      "scholar_url": "https://scholar.google.com/citations?user=1ZKCIrQAAAAJ"
+    },
+    "P026": {
+      "name_key": "sanjay gupta",
+      "scholar_url": "https://scholar.google.com/citations?user=VVhgpt4AAAAJ"
+    },
+    "P027": {
+      "linkedin_url": "https://in.linkedin.com/in/puneetpatra",
+      "name_key": "puneet patra",
+      "scholar_url": "https://scholar.google.com/citations?user=-4pP10YAAAAJ"
+    },
+    "P028": {
+      "name_key": "sushanta kumar panda",
+      "scholar_url": "https://scholar.google.com/citations?user=UzqsYNcAAAAJ"
+    },
+    "P029": {
+      "linkedin_url": "https://in.linkedin.com/in/kiran-vijayan-888b696",
+      "name_key": "kiran vijayan",
+      "scholar_url": "https://scholar.google.com/citations?user=lgJ4GDwAAAAJ"
+    },
+    "P030": {
+      "linkedin_url": "https://in.linkedin.com/in/prasun-jana-67b4894b",
+      "name_key": "prasun jana",
+      "scholar_url": "https://scholar.google.com/citations?user=xGCi1VcAAAAJ"
+    },
+    "P031": {
+      "linkedin_url": "https://in.linkedin.com/in/atul-jain-771a827",
+      "name_key": "atul jain",
+      "scholar_url": "https://scholar.google.com/citations?user=2PQD-JMAAAAJ"
+    },
+    "P032": {
+      "linkedin_url": "https://in.linkedin.com/in/sunil-manohar-dash-3b065515",
+      "name_key": "sunil manohar dash",
+      "scholar_url": "https://scholar.google.com/citations?user=dcF6nU4AAAAJ"
+    },
+    "P033": {
+      "linkedin_url": "https://in.linkedin.com/in/korak-sarkar",
+      "name_key": "korak sarkar",
+      "scholar_url": "https://scholar.google.com/citations?user=VL3QDCoAAAAJ"
+    },
+    "P034": {
+      "linkedin_url": "https://in.linkedin.com/in/prof-purbarun-dhar-30a04933b",
+      "name_key": "purbarun dhar",
+      "scholar_url": "https://scholar.google.com/citations?user=4NDNHPQAAAAJ"
+    },
+    "P035": {
+      "linkedin_url": "https://in.linkedin.com/in/anirban-bhattacharyya-549bb051",
+      "name_key": "anirban bhattacharya",
+      "scholar_url": "https://scholar.google.com/citations?user=c0tTHWAAAAAJ"
+    },
+    "P036": {
+      "linkedin_url": "https://in.linkedin.com/in/adityabandopadhyay",
+      "name_key": "aditya bandopadhyay"
+    },
+    "P037": {
+      "linkedin_url": "https://in.linkedin.com/in/aghnamukherjee",
+      "name_key": "aghna mukherjee",
+      "scholar_url": "https://scholar.google.com/citations?user=oHtZlH0AAAAJ"
+    },
+    "P039": {
+      "linkedin_url": "https://in.linkedin.com/in/amardip-ghosh-20865224",
+      "name_key": "amardip ghosh",
+      "scholar_url": "https://scholar.google.com/citations?user=jR7ooDcAAAAJ"
+    },
+    "P040": {
+      "name_key": "ambatipudi a mani kalyani",
+      "scholar_url": "https://scholar.google.com/citations?user=3J-CqMMAAAAJ"
+    },
+    "P041": {
+      "name_key": "amit shaw",
+      "scholar_url": "https://scholar.google.com/citations?user=DzPuAZgAAAAJ"
+    },
+    "P042": {
+      "linkedin_url": "https://in.linkedin.com/in/amlan-dutta-a108a8148",
+      "name_key": "amlan dutta",
+      "scholar_url": "https://scholar.google.com/citations?user=wAxqNz0AAAAJ"
+    },
+    "P043": {
+      "linkedin_url": "https://in.linkedin.com/in/anirban-bhattacharyya-549bb051",
+      "name_key": "anirban bhattacharyya",
+      "scholar_url": "https://scholar.google.com/citations?user=c0tTHWAAAAAJ"
+    },
+    "P044": {
+      "linkedin_url": "https://in.linkedin.com/in/antarip-poddar-106aa880",
+      "name_key": "antarip poddar",
+      "scholar_url": "https://scholar.google.com/citations?user=FvPQ7nMAAAAJ"
+    },
+    "P045": {
+      "linkedin_url": "https://in.linkedin.com/in/archana-arbind-17b606207",
+      "name_key": "archana arbind",
+      "scholar_url": "https://scholar.google.com/citations?user=ZD6geGgAAAAJ"
+    },
+    "P046": {
+      "linkedin_url": "https://in.linkedin.com/in/arghya-deb-9243041a",
+      "name_key": "arghya deb"
+    },
+    "P047": {
+      "name_key": "bidyut pal",
+      "scholar_url": "https://scholar.google.com/citations?user=p0jwGssAAAAJ"
+    },
+    "P049": {
+      "name_key": "chetan mistry",
+      "scholar_url": "https://scholar.google.com/citations?user=3uI9AmoAAAAJ"
+    },
+    "P050": {
+      "linkedin_url": "https://in.linkedin.com/in/chirodeep-bakli-bbb27312",
+      "name_key": "chirodeep bakli",
+      "scholar_url": "https://scholar.google.com/citations?user=cBwTBoQAAAAJ"
+    },
+    "P051": {
+      "name_key": "dipak kumar maiti",
+      "scholar_url": "https://scholar.google.com/citations?user=8LtPTNkAAAAJ"
+    },
+    "P053": {
+      "linkedin_url": "https://in.linkedin.com/in/kaushik-mukherjee-ph-d-02800029",
+      "name_key": "kaushik mukherjee",
+      "scholar_url": "https://scholar.google.com/citations?user=OZ_rmrgAAAAJ"
+    },
+    "P057": {
+      "linkedin_url": "https://in.linkedin.com/in/mohammed-rabius-sunny-8b647272",
+      "name_key": "mohammed rabius sunny",
+      "scholar_url": "https://scholar.google.com/citations?user=2IJ_-kwAAAAJ"
+    },
+    "P058": {
+      "name_key": "prashant kumar",
+      "scholar_url": "https://scholar.google.com/citations?user=Jlo4SnQAAAAJ"
+    },
+    "P059": {
+      "linkedin_url": "https://in.linkedin.com/in/priyam-chakraborty-10412a86",
+      "name_key": "priyam chakraborty",
+      "scholar_url": "https://scholar.google.com/citations?user=6x96FqIAAAAJ"
+    },
+    "P060": {
+      "linkedin_url": "https://in.linkedin.com/in/rajaram-lakkaraju-4682534b",
+      "name_key": "rajaram lakkaraju",
+      "scholar_url": "https://scholar.google.com/citations?user=MlsGaRYAAAAJ"
+    },
+    "P061": {
+      "linkedin_url": "https://in.linkedin.com/in/ritwik-ghoshal-58b2b815",
+      "name_key": "ritwik ghoshal",
+      "scholar_url": "https://scholar.google.com/citations?user=2L6Xum4AAAAJ"
+    },
+    "P062": {
+      "linkedin_url": "https://in.linkedin.com/in/sai-sidhardh-b40961189",
+      "name_key": "sai siddhardh",
+      "scholar_url": "https://scholar.google.com/citations?user=AJLGjNAAAAAJ"
+    },
+    "P063": {
+      "linkedin_url": "https://in.linkedin.com/in/sandip-sarkar-497a7914",
+      "name_key": "sandip sarkar"
+    },
+    "P065": {
+      "linkedin_url": "https://in.linkedin.com/in/sunita-mishra-06739769",
+      "name_key": "sunita mishra",
+      "scholar_url": "https://scholar.google.com/citations?user=iOQkbH8AAAAJ"
+    },
+    "P066": {
+      "linkedin_url": "https://in.linkedin.com/in/supratik-mukhopadhyay-b2840679",
+      "name_key": "supratik mukhopadhyay",
+      "scholar_url": "https://scholar.google.com/citations?user=rlFhhvsAAAAJ"
+    },
+    "P070": {
+      "linkedin_url": "https://in.linkedin.com/in/vikranth-racherla-b46b596",
+      "name_key": "vikranth racherla",
+      "scholar_url": "https://scholar.google.com/citations?user=2jWvEGkAAAAJ"
+    },
+    "P071": {
+      "linkedin_url": "https://in.linkedin.com/in/dr-prabir-sikdar-873b97147",
+      "name_key": "prabir sikdar",
+      "scholar_url": "https://scholar.google.com/citations?user=kQN3RigAAAAJ"
+    },
+    "P072": {
+      "linkedin_url": "https://in.linkedin.com/in/gangadharvenkataramana",
+      "name_key": "gangadhar",
+      "scholar_url": "https://scholar.google.com/citations?user=XUBMMSYAAAAJ"
+    },
+    "P074": {
+      "linkedin_url": "https://in.linkedin.com/in/harihara-sudhan-m-s-7313a2287",
+      "name_key": "m s harihara sudhan"
+    },
+    "P075": {
+      "linkedin_url": "https://in.linkedin.com/in/aswathy-b-asok-4669922a2",
+      "name_key": "aswathy b asok"
+    },
+    "P076": {
+      "linkedin_url": "https://in.linkedin.com/in/karishma-shaikh-826867167",
+      "name_key": "karishma shaikh"
+    },
+    "P077": {
+      "linkedin_url": "https://in.linkedin.com/in/sauvik-sayan-bandyopadhyay",
+      "name_key": "sauvik sayan"
+    },
+    "P079": {
+      "linkedin_url": "https://in.linkedin.com/in/arjun-garva",
+      "name_key": "arjun garva",
+      "scholar_url": "https://scholar.google.com/citations?user=OzpQDdEAAAAJ"
+    },
+    "P080": {
+      "name_key": "abhishek kumar jaiswal",
+      "scholar_url": "https://scholar.google.com/citations?user=bI0cS3cAAAAJ"
+    },
+    "P081": {
+      "linkedin_url": "https://in.linkedin.com/in/biswajit-tripathy-260381379",
+      "name_key": "biswajit tripathy",
+      "scholar_url": "https://scholar.google.com/citations?user=H0ox60AAAAAJ"
+    },
+    "P083": {
+      "name_key": "smruti ranjan sahoo",
+      "scholar_url": "https://scholar.google.com/citations?user=l_sy4zYAAAAJ"
+    },
+    "P084": {
+      "linkedin_url": "https://in.linkedin.com/in/atul-kumar-harmukh",
+      "name_key": "atul harmukh",
+      "scholar_url": "https://scholar.google.com/citations?user=wLw6-wwAAAAJ"
+    },
+    "P085": {
+      "linkedin_url": "https://in.linkedin.com/in/mohammad-junaid-siddiqui-35249616a",
+      "name_key": "mohammad junaid siddiqui",
+      "scholar_url": "https://scholar.google.com/citations?user=YBZ1E4gAAAAJ"
+    },
+    "P088": {
+      "linkedin_url": "https://in.linkedin.com/in/jagadish-pedada-b6748a1a4",
+      "name_key": "pedada jagadish"
+    },
+    "P090": {
+      "linkedin_url": "https://in.linkedin.com/in/sahavik",
+      "name_key": "avik saha",
+      "scholar_url": "https://scholar.google.com/citations?user=uaEBQccAAAAJ"
+    },
+    "P091": {
+      "linkedin_url": "https://in.linkedin.com/in/f-shahab-iit-kgp",
+      "name_key": "md faisal shahab",
+      "scholar_url": "https://scholar.google.com/citations?user=_HRZ0wMAAAAJ"
+    },
+    "P093": {
+      "name_key": "shivji prasad yadav",
+      "scholar_url": "https://scholar.google.com/citations?user=rI2jbGkAAAAJ"
+    },
+    "P097": {
+      "linkedin_url": "https://in.linkedin.com/in/souvik-guha-148a49235",
+      "name_key": "souvik guha"
+    },
+    "P099": {
+      "name_key": "prosanjit das",
+      "scholar_url": "https://scholar.google.com/citations?user=b5o69BUAAAAJ"
+    },
+    "P100": {
+      "linkedin_url": "https://in.linkedin.com/in/raghuramnaiduboni",
+      "name_key": "boni raghuram naidu"
+    },
+    "P102": {
+      "linkedin_url": "https://in.linkedin.com/in/tarun-teja-yadav-nalliboina-279b8a18a",
+      "name_key": "tarun teja yadav"
+    },
+    "P106": {
+      "name_key": "randeep ravesh",
+      "scholar_url": "https://scholar.google.com/citations?user=-fdI_gwAAAAJ"
+    },
+    "P108": {
+      "name_key": "pranay katke",
+      "scholar_url": "https://scholar.google.com/citations?user=yY4bCKgAAAAJ"
+    },
+    "P111": {
+      "name_key": "abhilash hn",
+      "scholar_url": "https://scholar.google.com/citations?user=FjkQXrcAAAAJ"
+    },
+    "P112": {
+      "linkedin_url": "https://in.linkedin.com/in/tarun-teja-yadav-nalliboina-279b8a18a",
+      "name_key": "nalliboina tarun teja yadav"
+    },
+    "P113": {
+      "linkedin_url": "https://in.linkedin.com/in/ravi-prakash-prajapati-741880131",
+      "name_key": "ravi prakash prajapati"
+    }
+  }
+}
