@@ -174,6 +174,10 @@ function doPost(e) {
     return jsonResponse_(handleWebPush_(action, body));
   }
 
+  if (action === "presence") {
+    return jsonResponse_(updatePresence_(body.session_id));
+  }
+
   if (action === "registration_update") {
     return jsonResponse_(updateRegistrationStatus_(body));
   }
@@ -251,6 +255,31 @@ function doPost(e) {
     payload.remember_until = saveOpsRememberedSession_(body.remember_device, auth.email);
   }
   return jsonResponse_(payload);
+}
+
+function updatePresence_(sessionId) {
+  if (typeof sessionId !== "string" || !/^[a-f0-9]{32}$/.test(sessionId)) {
+    return { ok: false, error: "INVALID_SESSION" };
+  }
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(500)) return { ok: false, error: "TRY_AGAIN" };
+  try {
+    var cache = CacheService.getScriptCache();
+    var key = "conference_presence_v1";
+    var recent = JSON.parse(cache.get(key) || "{}");
+    var now = Date.now();
+    Object.keys(recent).forEach(function (id) {
+      if (recent[id] <= now - 120000) delete recent[id];
+    });
+    var count = Object.keys(recent).length;
+    if (!recent[sessionId] && count >= 1000) return { ok: true, count: count, at_least: true };
+    if (!recent[sessionId]) count++;
+    recent[sessionId] = now;
+    cache.put(key, JSON.stringify(recent), 120);
+    return { ok: true, count: count };
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function registrationDeskPin_() {

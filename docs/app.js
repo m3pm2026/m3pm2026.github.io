@@ -61,6 +61,8 @@
   const state = {
     data: null,
     initialLoading: true,
+    presenceId: "",
+    lastPresenceAt: 0,
     enrichment: {},
     scheduledPapers: {},
     posterPresentations: {},
@@ -147,6 +149,7 @@
     resultsContainer: document.getElementById("resultsContainer"),
     refreshBtn: document.getElementById("refreshBtn"),
     footerHelpline: document.getElementById("footerHelpline"),
+    activeNow: document.getElementById("activeNow"),
     opsBtn: document.getElementById("opsBtn"),
     opsBtnText: document.getElementById("opsBtnText"),
     opsBanner: document.getElementById("opsBanner"),
@@ -1793,7 +1796,7 @@
     if (!matches.length) return '<p class="card-sub">No matching posters in this session.</p>';
     return `<ul class="scheduled-paper-list">
       ${matches.map((poster) => `<li class="scheduled-paper">
-        <span class="paper-chip">${esc(poster.paper_id)}</span>
+        ${poster.paper_id ? `<span class="paper-chip">${esc(poster.paper_id)}</span>` : ""}
         <strong>${esc(poster.title)}</strong>
         <span class="card-sub">Presenter: ${esc(poster.presenter)}</span>
         ${poster.board_number ? `<span class="card-sub">Board ${esc(poster.board_number)}</span>` : ""}
@@ -1803,7 +1806,8 @@
 
   function openPosterFinder() {
     const sessions = (state.data?.schedule || []).filter(isPosterSession);
-    const hasPosters = sessions.some((slot) => postersForSession(slot).length);
+    const unassigned = Array.isArray(state.posterPresentations.unassigned) ? state.posterPresentations.unassigned : [];
+    const hasPosters = unassigned.length || sessions.some((slot) => postersForSession(slot).length);
     els.detailEyebrow.textContent = "Conference schedule";
     els.detailTitle.textContent = "Poster finder";
     els.detailBody.innerHTML = `
@@ -1820,6 +1824,10 @@
         </div>
         <div data-poster-list="${esc(slot.slot_id)}" aria-live="polite">${renderPosterList(postersForSession(slot))}</div>
       </div>`).join("") || '<p class="card-sub">The poster schedule is currently unavailable.</p>'}
+      ${unassigned.length ? `<div class="detail-block detail-panel tone-blue">
+        <h4>Session to be confirmed</h4>
+        <div data-poster-list="unassigned" aria-live="polite">${renderPosterList(unassigned)}</div>
+      </div>` : ""}
     `;
     els.detailModal.classList.remove("hidden");
     (els.detailBody.querySelector("#posterSearch") || els.closeDetailBtn).focus();
@@ -2260,7 +2268,11 @@
       const sessions = state.data?.schedule || [];
       els.detailBody.querySelectorAll("[data-poster-list]").forEach((list) => {
         const slot = sessions.find((session) => session.slot_id === list.dataset.posterList);
-        if (slot) list.innerHTML = renderPosterList(postersForSession(slot), query);
+        if (list.dataset.posterList === "unassigned") {
+          list.innerHTML = renderPosterList(state.posterPresentations.unassigned, query);
+        } else if (slot) {
+          list.innerHTML = renderPosterList(postersForSession(slot), query);
+        }
       });
     });
 
@@ -3514,6 +3526,36 @@
     }
   }
 
+  async function updateActiveNow() {
+    const url = window.M3PM_CONFIG?.appsScriptUrl;
+    const now = Date.now();
+    if (!url || document.hidden || !window.crypto?.randomUUID || now - state.lastPresenceAt < 30_000) return;
+    state.lastPresenceAt = now;
+    if (!state.presenceId) {
+      const key = "m3pm_presence_session";
+      state.presenceId = crypto.randomUUID().replaceAll("-", "");
+      try {
+        const saved = sessionStorage.getItem(key);
+        if (/^[a-f0-9]{32}$/.test(saved || "")) state.presenceId = saved;
+        sessionStorage.setItem(key, state.presenceId);
+      } catch (_) {}
+    }
+    try {
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        credentials: "omit",
+        body: JSON.stringify({ action: "presence", session_id: state.presenceId })
+      });
+      const data = await response.json();
+      if (!data.ok || !Number.isInteger(data.count) || data.count < 1) throw new Error("Presence unavailable");
+      els.activeNow.textContent = `${data.count}${data.at_least ? "+" : ""} active now`;
+      els.activeNow.classList.remove("hidden");
+    } catch (_) {
+      els.activeNow.classList.add("hidden");
+    }
+  }
+
   function pollLiveUpdates() {
     if (!getAppsScriptUrl() || (document.hidden && !browserNotificationsEnabled())) return;
     const now = Date.now();
@@ -3537,10 +3579,13 @@
     checkUpcomingAlerts();
   });
   setInterval(checkUpcomingAlerts, 30000);
+  updateActiveNow();
+  setInterval(updateActiveNow, 60000);
   setInterval(pollLiveUpdates, 60000);
   if (backgroundPush.supported) setInterval(() => backgroundPush.sync(), 120_000);
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) {
+      updateActiveNow();
       backgroundPush.sync();
       updateAlertsButtonUI();
       if (!els.alertsModal.classList.contains("hidden")) renderAlertsModal();

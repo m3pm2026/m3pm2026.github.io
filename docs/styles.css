@@ -1422,6 +1422,17 @@ body:has(.modal-backdrop:not(.hidden)) {
   }
 }
 
+.presence-bar {
+  padding: 4px 9px;
+  border: 1px solid #a7dfc4;
+  border-radius: 999px;
+  background: #e2f5ea;
+  color: #155740;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .ops-form {
   display: flex;
   flex-direction: column;
