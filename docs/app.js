@@ -69,6 +69,8 @@
     keynoteTalks: [],
     mode: "public",
     loggedInEmail: "",
+    deskPin: "",
+    registrationFilter: "",
     sessionPin: "",
     rememberedOps: null,
     lastPollAt: 0,
@@ -288,11 +290,22 @@
     if (!includeOps) {
       delete dataset.roles_responsibilities;
       delete dataset.programme_operations;
+      delete dataset.can_edit_registration;
       for (const group of dataset.volunteer_groups || []) {
         delete group.responsibilities;
       }
       if (Array.isArray(dataset.people)) {
         dataset.people = dataset.people.flatMap((person) => {
+          if (person.person_id?.startsWith("attendee-") && person.primary_category === "Attendee") {
+            return [{
+              person_id: person.person_id,
+              name: person.name,
+              primary_category: "Attendee",
+              all_categories: ["Attendee"],
+              linkedin_url: person.linkedin_url,
+              public_email: person.public_email
+            }];
+          }
           const allCategories = person.all_categories || [];
           const allPublic = allCategories.filter((category) => !/^(attendee|participant)$/i.test(category));
           const attendeePrimary = /^(attendee|participant)$/i.test(person.primary_category);
@@ -320,7 +333,8 @@
       dataset.people = reconcileVolunteerAssignments(dataset.people, dataset.volunteer_groups, includeOps).map((p) => {
         const ckey = canonicalNameKey(p.name);
         const deptKey = p.department_or_affiliation ? `${ckey}::${norm(p.department_or_affiliation)}` : "";
-        const enr = (deptKey && map[deptKey]) || map[ckey] || {};
+        const enr = !includeOps && p.person_id?.startsWith("attendee-")
+          ? {} : (deptKey && map[deptKey]) || map[ckey] || {};
         const name = isOrganizer(p) && !isVolunteer(p)
           ? "Prof. " + String(p.name || "").replace(/^prof(?:essor)?\.?\s+/i, "")
           : p.name;
@@ -462,7 +476,7 @@
   }
 
   function renderRegBadge(person, showLabel) {
-    if (!isAttendee(person)) return "";
+    if (state.mode !== "ops" || !isAttendee(person)) return "";
     const status = normalizeRegStatus(person.registration_status);
     if (status === "registered") {
       return showLabel
@@ -550,8 +564,9 @@
     if (workshopEmail) {
       btns.push(renderContactIcon("mail", workshopEmail, "Email the ANSYS workshop team"));
     }
-    if (showOps && person.email && norm(person.email) !== norm(workshopEmail)) {
-      btns.push(renderContactIcon("mail", person.email, "Email " + person.name));
+    const email = showOps ? person.email : person.public_email;
+    if (/^[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(email || "") && norm(email) !== norm(workshopEmail)) {
+      btns.push(renderContactIcon("mail", email, "Email " + person.name));
     }
 
     const liUrl = String(person.linkedin_url || "").trim();
@@ -773,6 +788,8 @@
     if (email !== undefined) state.loggedInEmail = email;
     if (sessionChanged) {
       organizerPushGrant = undefined;
+      state.deskPin = "";
+      state.registrationFilter = "";
       backgroundPush.sync();
     }
     if (mode === "ops") {
@@ -1195,6 +1212,8 @@
             ${(p.roles || []).map((r) => `<span class="badge">${esc(r)}</span>`).join("")}
             ${p.paper_id ? `<span class="paper-chip">${esc(p.paper_id)}</span>` : ""}
           </div>
+          ${state.mode === "ops" && state.data?.can_edit_registration && p.registration_name
+            ? `<button type="button" class="pill tone-violet" data-edit-registration="${esc(p.person_id)}">Edit status</button>` : ""}
           ${renderActionIcons(p, { includeDuties: true })}
         </div>
       </article>
@@ -1399,16 +1418,18 @@
     }
 
     if (tab === "attendees") {
-      if (state.mode !== "ops") {
-        els.resultMeta.textContent = "";
-        els.resultsContainer.innerHTML = '<div class="empty-state">The attendee roster is available after <strong>Organizer Login</strong>.</div>';
-        return;
-      }
-      const list = res.people.filter(isAttendee);
+      const registrationFilter = state.mode === "ops" ? state.registrationFilter : "";
+      const list = res.people.filter((p) => isAttendee(p) &&
+        (!registrationFilter || normalizeRegStatus(p.registration_status) === registrationFilter));
+      const filters = state.mode === "ops" ? `<div class="venue-filters" role="group" aria-label="Registration status">
+        ${[["", "All"], ["registered", "Registered"], ["unregistered", "Unregistered"], ["pending", "Pending"]].map(([status, label]) =>
+          `<button type="button" class="pill tone-violet" data-registration-filter="${status}" aria-pressed="${status === registrationFilter}">${label}</button>`
+        ).join("")}
+      </div>` : "";
       els.resultMeta.textContent = `${list.length} attendee(s)`;
-      els.resultsContainer.innerHTML = list.length
+      els.resultsContainer.innerHTML = filters + (list.length
         ? `<div class="section-heading">Attendees & Presenters (${list.length})</div><div class="cards-grid">${list.map(renderPersonCard).join("")}</div>`
-        : `<div class="empty-state">No attendees uploaded yet. Add rows to the <strong>Attendees</strong> (or <strong>Participants</strong>) tab in the Master Google Sheet and tap <strong>Sync</strong>.</div>`;
+        : `<div class="empty-state">No attendees match your current search.</div>`);
       return;
     }
 
@@ -1594,6 +1615,76 @@
     els.detailModal.classList.remove("hidden");
   }
 
+  function renderRegistrationEditor(person) {
+    if (state.mode !== "ops" || !state.data?.can_edit_registration || !person.registration_name) return "";
+    const status = normalizeRegStatus(person.registration_status);
+    return `<div class="detail-block detail-panel tone-violet">
+      <h4>Registration desk</h4>
+      <form class="ops-form" id="registrationForm" data-person-id="${esc(person.person_id)}">
+        <label class="field-label" for="registrationStatus">Registration status</label>
+        <select id="registrationStatus" name="status" required>
+          ${status === "pending" ? '<option value="" selected disabled>Choose a status</option>' : ""}
+          <option value="registered" ${status === "registered" ? "selected" : ""}>Registered</option>
+          <option value="unregistered" ${status === "unregistered" ? "selected" : ""}>Unregistered</option>
+        </select>
+        ${state.deskPin ? "" : `<label class="field-label" for="registrationDeskPin">Registration desk PIN</label>
+          <input id="registrationDeskPin" name="desk_pin" type="password" autocomplete="off" maxlength="128" required>`}
+        <button type="submit" class="pill tone-violet">Save registration status</button>
+        <p class="card-sub" role="status" data-registration-message></p>
+      </form>
+    </div>`;
+  }
+
+  async function saveRegistration(form) {
+    const person = state.data?.people.find((p) => p.person_id === form.dataset.personId);
+    if (state.mode !== "ops" || !state.data?.can_edit_registration || !person?.registration_name || !hasOpsCredentials()) return;
+    const status = form.elements.status.value;
+    const pin = state.deskPin || form.elements.desk_pin?.value;
+    const button = form.querySelector('button[type="submit"]');
+    const message = form.querySelector("[data-registration-message]");
+    const sessionEmail = state.loggedInEmail;
+    button.disabled = true;
+    message.textContent = "Saving…";
+
+    try {
+      const response = await fetch(getAppsScriptUrl(), {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          ...getOpsCredentials(), action: "registration_update", desk_pin: pin,
+          attendee_name: person.registration_name, registration_status: status,
+          expected_status: normalizeRegStatus(person.registration_status)
+        })
+      });
+      const result = await response.json();
+      if (state.mode !== "ops" || state.loggedInEmail !== sessionEmail) return;
+      if (!result.ok || result.registration_status !== status) {
+        if (result.error === "INVALID_DESK_PIN" && state.deskPin) {
+          state.deskPin = "";
+          if (form.isConnected) openPersonDetail(person.person_id);
+        }
+        throw new Error(result.message || "Could not save the registration status.");
+      }
+      state.deskPin = pin;
+      for (const row of state.data.people) {
+        if (row.registration_name === person.registration_name) row.registration_status = status;
+      }
+      render();
+      if (form.isConnected) {
+        openPersonDetail(person.person_id);
+        els.detailBody.querySelector("#registrationStatus")?.focus();
+      }
+      showToast("Registration status saved.");
+    } catch (error) {
+      const currentMessage = els.detailBody.querySelector("#registrationForm [data-registration-message]");
+      if (currentMessage && currentMessage.closest("form").dataset.personId === person.person_id) {
+        currentMessage.textContent = error.message;
+      }
+    } finally {
+      button.disabled = false;
+    }
+  }
+
   function openPersonDetail(personId) {
     const p = (state.data.people || []).find((x) => x.person_id === personId);
     if (!p) return;
@@ -1614,7 +1705,7 @@
       <div class="modal-person-hero">
         ${renderAvatar(p, "avatar-lg")}
         <div>
-          <p style="margin:0 0 6px;">${esc([p.department_or_affiliation, p.institute].filter(Boolean).join(", ") || "M3PM 2026 Team")}</p>
+          <p style="margin:0 0 6px;">${esc([p.department_or_affiliation, p.institute].filter(Boolean).join(", ") || (isAttendee(p) ? "M3PM 2026 Attendee" : "M3PM 2026 Team"))}</p>
           <div class="badge-row" style="margin-top:0;">
             ${renderRegBadge(p, true)}
             ${(p.roles || []).map((r) => `<span class="badge">${esc(r)}</span>`).join("")}
@@ -1624,6 +1715,7 @@
         </div>
       </div>
 
+      ${renderRegistrationEditor(p)}
       ${renderKeynoteTalkDetails(p)}
 
       <div class="detail-block">
@@ -2104,6 +2196,19 @@
         openScheduleDetail(trackAlert.dataset.chooseTrackAlert);
         return;
       }
+      const editRegistration = e.target.closest("[data-edit-registration]");
+      if (editRegistration && state.mode === "ops" && state.data?.can_edit_registration) {
+        openPersonDetail(editRegistration.dataset.editRegistration);
+        els.detailBody.querySelector("#registrationStatus")?.focus();
+        return;
+      }
+      const registrationFilter = e.target.closest("[data-registration-filter]");
+      if (registrationFilter && state.mode === "ops") {
+        state.registrationFilter = registrationFilter.dataset.registrationFilter;
+        render();
+        els.resultsContainer.querySelector('[data-registration-filter][aria-pressed="true"]')?.focus();
+        return;
+      }
       const venueFilter = e.target.closest("[data-venue-filter]");
       if (venueFilter) {
         state.query = "";
@@ -2141,6 +2246,12 @@
       const next = tabs[destination[e.key]];
       selectTrackTab(next);
       next.focus();
+    });
+
+    els.detailBody.addEventListener("submit", (e) => {
+      if (e.target.id !== "registrationForm") return;
+      e.preventDefault();
+      saveRegistration(e.target);
     });
 
     els.detailBody.addEventListener("input", (e) => {

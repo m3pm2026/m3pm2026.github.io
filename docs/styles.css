@@ -1434,7 +1434,8 @@ body:has(.modal-backdrop:not(.hidden)) {
   color: var(--navy);
 }
 
-.ops-form input:not([type="checkbox"]) {
+.ops-form input:not([type="checkbox"]),
+.ops-form select {
   width: 100%;
   padding: 10px 12px;
   border: 1px solid var(--border-strong);

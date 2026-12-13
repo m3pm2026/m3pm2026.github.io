@@ -157,6 +157,8 @@ function doGet(e) {
   return jsonResponse_(payload);
 }
 
+var REGISTRATION_DESK_EMAIL_ = "registrations@m3pm.iitkgp.ac.in";
+
 function doPost(e) {
   var body = {};
   try {
@@ -170,6 +172,10 @@ function doPost(e) {
   var action = str_(body.action).toLowerCase();
   if (["web_push_grant", "web_push_feed", "web_push_subscribe", "web_push_unsubscribe", "web_push_prune"].indexOf(action) !== -1) {
     return jsonResponse_(handleWebPush_(action, body));
+  }
+
+  if (action === "registration_update") {
+    return jsonResponse_(updateRegistrationStatus_(body));
   }
 
   if (action === "forget_ops_session") {
@@ -240,10 +246,88 @@ function doPost(e) {
   var payload = buildDirectoryPayload_(true);
   payload.ok = true;
   payload.logged_in_email = auth.email;
+  payload.can_edit_registration = auth.email === REGISTRATION_DESK_EMAIL_ && Boolean(registrationDeskPin_());
   if (auth.email && !body.remember_token && isOpsRememberToken_(body.remember_device)) {
     payload.remember_until = saveOpsRememberedSession_(body.remember_device, auth.email);
   }
   return jsonResponse_(payload);
+}
+
+function registrationDeskPin_() {
+  var props = PropertiesService.getScriptProperties();
+  var pin = props.getProperty("REGISTRATION_DESK_PIN") || "";
+  var shared = props.getProperty("TEAM_LOGIN_PASSWORD") || props.getProperty("VOLUNTEER_OPS_PIN") || "";
+  return pin.length >= 10 && pin.length <= 128 && pin.trim() !== shared.trim() ? pin : "";
+}
+
+function updateRegistrationStatus_(body) {
+  var auth = verifyOpsAuth_(body, true);
+  if (!auth.ok) return auth;
+  if (auth.email !== REGISTRATION_DESK_EMAIL_) {
+    return { ok: false, error: "REGISTRATION_DESK_ONLY", message: "Only the registration desk can change this status." };
+  }
+
+  var desired = body.registration_status;
+  var expected = body.expected_status;
+  var name = str_(body.attendee_name);
+  if (!name || ["registered", "unregistered"].indexOf(desired) === -1 ||
+      ["registered", "unregistered", "pending"].indexOf(expected) === -1) {
+    return { ok: false, error: "INVALID_REGISTRATION_UPDATE", message: "Select an attendee and a valid registration status." };
+  }
+
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(3000)) {
+    return { ok: false, error: "TRY_AGAIN", message: "The sheet is busy. Try again shortly." };
+  }
+  try {
+    var pin = registrationDeskPin_();
+    if (!pin) return { ok: false, error: "DESK_PIN_NOT_CONFIGURED", message: "The registration desk PIN is not configured." };
+    var cache = CacheService.getScriptCache();
+    var attemptKey = "registration-desk-pin-attempts";
+    var attempts = Number(cache.get(attemptKey) || 0);
+    if (attempts >= 8) {
+      return { ok: false, error: "DESK_PIN_THROTTLED", message: "Too many attempts. Wait two minutes before trying again." };
+    }
+    var supplied = typeof body.desk_pin === "string" && body.desk_pin.length <= 128 ? body.desk_pin : "";
+    var digest = Utilities.DigestAlgorithm.SHA_256;
+    var suppliedHash = Utilities.computeDigest(digest, supplied, Utilities.Charset.UTF_8);
+    var pinHash = Utilities.computeDigest(digest, pin, Utilities.Charset.UTF_8);
+    var difference = 0;
+    for (var i = 0; i < pinHash.length; i++) difference |= suppliedHash[i] ^ pinHash[i];
+    if (difference) {
+      cache.put(attemptKey, String(attempts + 1), 120);
+      return { ok: false, error: "INVALID_DESK_PIN", message: "Incorrect registration desk PIN." };
+    }
+    cache.remove(attemptKey);
+
+    var sheet = getAttendeesSheet_(SpreadsheetApp.getActiveSpreadsheet());
+    var rows = sheet ? sheet.getDataRange().getValues() : [];
+    var headers = rows.length ? rows[0].map(str_) : [];
+    var nameColumn = headers.indexOf("name");
+    var statusColumn = headers.indexOf("registration_status");
+    if (nameColumn === -1 || statusColumn === -1) {
+      return { ok: false, error: "MISSING_REGISTRATION_COLUMNS", message: "The attendee sheet needs name and registration_status columns." };
+    }
+
+    var matches = [];
+    for (var row = 1; row < rows.length; row++) {
+      if (canonicalName_(rows[row][nameColumn]) === canonicalName_(name)) matches.push(row);
+    }
+    if (matches.length !== 1 || str_(rows[matches[0]][nameColumn]) !== name) {
+      return { ok: false, error: "ATTENDEE_NOT_UNIQUE", message: "The attendee could not be uniquely matched in the master sheet. Sync and check the row." };
+    }
+    var target = matches[0];
+    var current = readRegStatus_({ registration_status: rows[target][statusColumn] }) || "pending";
+    if (current === desired) return { ok: true, registration_status: current };
+    if (current !== expected) {
+      return { ok: false, error: "REGISTRATION_STATUS_CHANGED", message: "The status changed in the master sheet. Sync and try again." };
+    }
+    sheet.getRange(target + 1, statusColumn + 1).setValue(desired === "registered" ? "Registered" : "Unregistered");
+    SpreadsheetApp.flush();
+    return { ok: true, registration_status: desired };
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function handleWebPush_(action, body) {
@@ -650,11 +734,15 @@ function jsonResponse_(obj) {
     .setMimeType(ContentService.MimeType.JSON);
 }
 
+function getAttendeesSheet_(ss) {
+  return ss.getSheetByName("Attendees") || ss.getSheetByName("Participants");
+}
+
 function buildDirectoryPayload_(includeOps) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var config = readConfigMap_(ss.getSheetByName("Config"));
   var people = readObjects_(ss.getSheetByName("People"));
-  var participantRows = includeOps ? readObjects_(ss.getSheetByName("Attendees") || ss.getSheetByName("Participants")) : [];
+  var participantRows = readObjects_(getAttendeesSheet_(ss));
   var schedule = readObjects_(ss.getSheetByName("Schedule"));
   var groups = readObjects_(ss.getSheetByName("Volunteer_Groups"));
   var venues = readObjects_(ss.getSheetByName("Venues_Info"));
@@ -668,7 +756,7 @@ function buildDirectoryPayload_(includeOps) {
     groups = merged.groups;
   }
 
-  if (participantRows.length > 0) {
+  if (includeOps && participantRows.length > 0) {
     people = mergeParticipants_(people, participantRows);
   }
 
@@ -707,7 +795,8 @@ function buildDirectoryPayload_(includeOps) {
       public_notes: str_(p.public_notes)
     };
     if (includeOps) {
-      item.registration_status = readRegStatus_(p);
+      item.registration_status = p.registration_name ? str_(p.registration_status) : readRegStatus_(p);
+      if (p.registration_name) item.registration_name = p.registration_name;
       item.responsibilities = splitLinesOrPipe_(p.responsibilities);
       item.phone = cleanPhone_(p.phone);
       item.whatsapp = str_(p.whatsapp) || (item.phone.length === 10 ? "91" + item.phone : item.phone);
@@ -717,6 +806,21 @@ function buildDirectoryPayload_(includeOps) {
     }
     return [item];
   });
+
+  if (!includeOps) {
+    participantRows.forEach(function (row, index) {
+      var name = str_(row.name);
+      if (!name) return;
+      cleanPeople.push({
+        person_id: "attendee-" + (index + 1),
+        name: name,
+        primary_category: "Attendee",
+        all_categories: ["Attendee"],
+        linkedin_url: str_(row.linkedin_url),
+        public_email: /^[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(cleanEmail_(row.email)) ? cleanEmail_(row.email) : ""
+      });
+    });
+  }
 
   var cleanSchedule = schedule.map(function (s) {
     var item = {
@@ -1130,6 +1234,7 @@ function mergeParticipants_(basePeople, participantRows) {
         scholar_url: scholar,
         paper_id: paperId,
         registration_status: regStatus,
+        registration_name: name,
         responsibilities: "",
         public_notes: noteCombined,
         ops_notes: opsNote
@@ -1139,7 +1244,10 @@ function mergeParticipants_(basePeople, participantRows) {
       if (existing.all_categories.indexOf("Attendee") === -1) existing.all_categories.push("Attendee");
       if (existing.roles.indexOf(roleLabel) === -1) existing.roles.push(roleLabel);
       if (paperId && !existing.paper_id) existing.paper_id = paperId;
-      if (regStatus && !existing.registration_status) existing.registration_status = regStatus;
+      if (!existing.registration_name) {
+        existing.registration_name = name;
+        existing.registration_status = regStatus;
+      }
       if (photo && !existing.photo_url) existing.photo_url = photo;
       if (linkedin && !existing.linkedin_url) existing.linkedin_url = linkedin;
       if (scholar && !existing.scholar_url) existing.scholar_url = scholar;
@@ -1174,6 +1282,7 @@ function mergeParticipants_(basePeople, participantRows) {
       scholar_url: rec.scholar_url,
       paper_id: rec.paper_id,
       registration_status: rec.registration_status,
+      registration_name: rec.registration_name,
       responsibilities: rec.responsibilities,
       public_notes: rec.public_notes,
       ops_notes: rec.ops_notes
