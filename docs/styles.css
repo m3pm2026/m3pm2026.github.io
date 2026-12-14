@@ -1484,17 +1484,6 @@ body:has(.modal-backdrop:not(.hidden)) {
   font-size: 0.95rem;
 }
 
-.advanced-box {
-  margin-top: 4px;
-  font-size: 0.82rem;
-  color: var(--muted);
-}
-
-.advanced-box summary {
-  cursor: pointer;
-  margin-bottom: 8px;
-}
-
 .form-error {
   background: #fef2f2;
   color: var(--danger);

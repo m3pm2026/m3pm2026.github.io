@@ -4,7 +4,6 @@
   const CACHE_PUBLIC_KEY = "m3pm_2026_public_cache_v3";
   const CACHE_OPS_KEY = "m3pm_2026_ops_session_v3";
   const CACHE_OPS_PIN_KEY = "m3pm_2026_ops_pin_v1";
-  const CUSTOM_URL_KEY = "m3pm_2026_apps_url_override";
   const LAST_EMAIL_KEY = "m3pm_2026_last_login_email";
   const ALERTS_PREFS_KEY = "m3pm_2026_alerts_prefs_v1";
   const FIRED_ALERTS_KEY = "m3pm_2026_fired_alerts_v1";
@@ -172,16 +171,13 @@
     opsEmailInput: document.getElementById("opsEmailInput"),
     opsPinInput: document.getElementById("opsPinInput"),
     rememberOpsInput: document.getElementById("rememberOpsInput"),
-    appsUrlInput: document.getElementById("appsUrlInput"),
     opsError: document.getElementById("opsError"),
     opsSubmitBtn: document.getElementById("opsSubmitBtn"),
     closeOpsBtn: document.getElementById("closeOpsBtn")
   };
 
   function getAppsScriptUrl() {
-    const override = localStorage.getItem(CUSTOM_URL_KEY) || "";
-    const configured = (window.M3PM_CONFIG && window.M3PM_CONFIG.appsScriptUrl) || "";
-    return (override || configured).trim();
+    return String(window.M3PM_CONFIG?.appsScriptUrl || "").trim();
   }
 
   function esc(str) {
@@ -964,7 +960,10 @@
     els.dutiesBody.replaceChildren();
     els.detailModal.classList.add("hidden");
     els.detailBody.replaceChildren();
+    hideNavigationPanels();
+    navigationPanel = null;
     setModeUI("public", "");
+    recordNavigation(true);
     if (!restorePublicCache()) render();
     renderBroadcastBanner();
     renderBroadcastFeed();
@@ -1642,7 +1641,7 @@
           ${row.details ? `<p class="card-sub">${esc(row.details)}</p>` : ""}
         </div>`).join("")}
       </div>`).join("") || '<p class="card-sub">Programme operations are not available yet.</p>';
-    els.detailModal.classList.remove("hidden");
+    showNavigationPanel(els.detailModal, { kind: "programme" });
   }
 
   function renderRegistrationEditor(person) {
@@ -1779,7 +1778,7 @@
         </div>
       ` : ""}
     `;
-    els.detailModal.classList.remove("hidden");
+    showNavigationPanel(els.detailModal, { kind: "person", id: personId });
   }
 
   function renderMiniPersonCard(person, { roles = person.roles || [], workshopEmail, showAffiliation = true } = {}) {
@@ -1856,8 +1855,8 @@
         <div data-poster-list="unassigned" aria-live="polite">${renderPosterList(unassigned)}</div>
       </div>` : ""}
     `;
-    els.detailModal.classList.remove("hidden");
-    (els.detailBody.querySelector("#posterSearch") || els.closeDetailBtn).focus();
+    showNavigationPanel(els.detailModal, { kind: "posters" });
+    if (!restoringNavigation) (els.detailBody.querySelector("#posterSearch") || els.closeDetailBtn).focus();
   }
 
   function renderScheduledPapers(paperIds) {
@@ -1921,6 +1920,7 @@
             const hall = TRACK_HALLS[track.venue_code]?.label || "";
             return `
               <button type="button" class="track-tab" id="track-tab-${index}" role="tab"
+                data-track="${esc(trackReminder(slot, track).reminder_id)}"
                 aria-controls="track-panel-${index}" aria-selected="${index === selectedIndex}"
                 tabindex="${index === selectedIndex ? 0 : -1}">
                 <span>${esc(keynoteOnly ? hall || track.title : track.title)}</span>
@@ -1962,6 +1962,9 @@
   }
 
   function selectTrackTab(selectedTab) {
+    if (navigationPanel?.kind === "schedule") {
+      changePanelTab("track", selectedTab.dataset.track);
+    }
     selectedTab.closest('[role="tablist"]').querySelectorAll('[role="tab"]').forEach((tab) => {
       const selected = tab === selectedTab;
       tab.setAttribute("aria-selected", String(selected));
@@ -2083,7 +2086,8 @@
         </div>
       ` : ""}
     `;
-    els.detailModal.classList.remove("hidden");
+    const selectedTrack = els.detailBody.querySelector('.track-tab[aria-selected="true"]')?.dataset.track;
+    showNavigationPanel(els.detailModal, { kind: "schedule", id: slotId, track: selectedTrack || "" });
   }
 
   function openGroupDetail(groupId) {
@@ -2113,7 +2117,7 @@
         ${members.map((person) => renderRosterPerson(person, [g.group_name], false)).join("")}
       </div>
     `;
-    els.detailModal.classList.remove("hidden");
+    showNavigationPanel(els.detailModal, { kind: "group", id: groupId });
   }
 
   function openVenueDetail(itemId) {
@@ -2152,7 +2156,107 @@
         </div>
       ` : ""}
     `;
-    els.detailModal.classList.remove("hidden");
+    showNavigationPanel(els.detailModal, { kind: "venue", id: itemId });
+  }
+
+  let navigationPanel = null;
+  let restoringNavigation = false;
+  let searchHistoryEntry = false;
+
+  function navigationEntry() {
+    return {
+      tab: state.activeTab,
+      filter: state.activeFilter,
+      query: state.query,
+      registration: state.registrationFilter,
+      panel: navigationPanel,
+      scroll: window.scrollY
+    };
+  }
+
+  function recordNavigation(replace = false) {
+    if (restoringNavigation) return;
+    const next = navigationEntry();
+    const previous = history.state?.conferenceNavigation;
+    const { scroll, ...view } = next;
+    if (previous) {
+      const { scroll: previousScroll, ...previousView } = previous;
+      if (JSON.stringify(previousView) === JSON.stringify(view)) return;
+      if (!replace) {
+        history.replaceState({ ...history.state, conferenceNavigation: { ...previous, scroll } }, "");
+      }
+    }
+    if (replace || !previous) {
+      history.replaceState({ ...history.state, conferenceNavigation: next }, "");
+    } else {
+      history.pushState({ conferenceNavigation: next }, "");
+    }
+  }
+
+  function hideNavigationPanels() {
+    [els.detailModal, els.dutiesModal, els.opsModal, els.installModal, els.alertsModal]
+      .forEach((modal) => modal?.classList.add("hidden"));
+    els.opsPinInput.value = "";
+  }
+
+  function showNavigationPanel(modal, panel) {
+    hideNavigationPanels();
+    modal.classList.remove("hidden");
+    navigationPanel = panel;
+    searchHistoryEntry = false;
+    recordNavigation();
+  }
+
+  function changePanelTab(key, value) {
+    if (navigationPanel[key] === value) return;
+    navigationPanel = { ...navigationPanel, [key]: value, steps: (navigationPanel.steps || 0) + 1 };
+    recordNavigation();
+  }
+
+  function closeNavigationPanel(kind = navigationPanel?.kind) {
+    if (kind && navigationPanel?.kind === kind) history.go(-1 - (navigationPanel.steps || 0));
+  }
+
+  function renderNavigation(entry) {
+    restoringNavigation = true;
+    try {
+      navigationPanel = null;
+      searchHistoryEntry = false;
+      hideNavigationPanels();
+      state.activeTab = entry.tab;
+      state.activeFilter = entry.filter;
+      state.query = entry.query;
+      state.registrationFilter = state.mode === "ops" ? entry.registration : "";
+      els.searchInput.value = entry.query;
+      render();
+
+      const panel = entry.panel;
+      switch (panel?.kind) {
+        case "person": if (state.data) openPersonDetail(panel.id); break;
+        case "schedule": if (state.data) openScheduleDetail(panel.id, panel.track); break;
+        case "group": if (state.data) openGroupDetail(panel.id); break;
+        case "venue": if (state.data) openVenueDetail(panel.id); break;
+        case "posters": openPosterFinder(); break;
+        case "programme": openProgrammeOperations(); break;
+        case "duties-person": openDutiesForPerson(panel.id); break;
+        case "duties-group": openDutiesForGroup(panel.id); break;
+        case "login": openOrganizerLogin(); break;
+        case "install": showNavigationPanel(els.installModal, panel); break;
+        case "alerts": openAlertsModal(panel.view, panel.step); break;
+      }
+      if (navigationPanel) navigationPanel = panel;
+      window.scrollTo(0, entry.scroll || 0);
+    } finally {
+      restoringNavigation = false;
+    }
+  }
+
+  function openOrganizerLogin() {
+    els.opsError.classList.add("hidden");
+    els.opsEmailInput.value = localStorage.getItem(LAST_EMAIL_KEY) || "";
+    els.rememberOpsInput.checked = false;
+    showNavigationPanel(els.opsModal, { kind: "login" });
+    if (!restoringNavigation) (els.opsEmailInput.value ? els.opsPinInput : els.opsEmailInput).focus();
   }
 
   function resetSearch() {
@@ -2160,6 +2264,8 @@
     state.activeFilter = null;
     state.activeTab = "all";
     els.searchInput.value = "";
+    searchHistoryEntry = false;
+    recordNavigation();
     render();
     window.scrollTo(0, 0);
   }
@@ -2167,6 +2273,8 @@
   function selectSection(section) {
     state.activeFilter = null;
     state.activeTab = section;
+    searchHistoryEntry = false;
+    recordNavigation();
     render();
     window.scrollTo(0, 0);
   }
@@ -2185,11 +2293,12 @@
 
     els.searchInput.addEventListener("input", () => {
       state.query = els.searchInput.value;
-      if (state.query.trim()) {
-        state.activeFilter = null;
-      }
+      if (state.query.trim()) state.activeFilter = null;
+      recordNavigation(searchHistoryEntry);
+      searchHistoryEntry = true;
       render();
     });
+    els.searchInput.addEventListener("blur", () => { searchHistoryEntry = false; });
 
     els.clearBtn.addEventListener("click", () => {
       resetSearch();
@@ -2216,6 +2325,8 @@
 
       state.activeTab = "schedule";
       state.activeFilter = { type: act, value: val };
+      searchHistoryEntry = false;
+      recordNavigation();
       render();
       window.scrollTo(0, 0);
     });
@@ -2240,6 +2351,7 @@
       const registrationFilter = e.target.closest("[data-registration-filter]");
       if (registrationFilter && state.mode === "ops") {
         state.registrationFilter = registrationFilter.dataset.registrationFilter;
+        recordNavigation();
         render();
         els.resultsContainer.querySelector('[data-registration-filter][aria-pressed="true"]')?.focus();
         return;
@@ -2251,6 +2363,7 @@
         state.activeFilter = venueFilter.dataset.venueFilter
           ? { type: "venue", value: venueFilter.dataset.venueFilter }
           : null;
+        recordNavigation();
         render();
         els.resultsContainer.querySelector('[data-venue-filter][aria-pressed="true"]')?.focus();
         return;
@@ -2339,24 +2452,23 @@
       else if (kind === "schedule") openScheduleDetail(id);
     });
 
-    els.closeDetailBtn.addEventListener("click", () => els.detailModal.classList.add("hidden"));
+    els.closeDetailBtn.addEventListener("click", () => closeNavigationPanel());
     els.detailModal.addEventListener("click", (e) => {
-      if (e.target === els.detailModal) els.detailModal.classList.add("hidden");
+      if (e.target === els.detailModal) closeNavigationPanel();
     });
 
     if (els.closeDutiesBtn) {
-      els.closeDutiesBtn.addEventListener("click", () => els.dutiesModal.classList.add("hidden"));
+      els.closeDutiesBtn.addEventListener("click", () => closeNavigationPanel());
     }
     if (els.dutiesModal) {
       els.dutiesModal.addEventListener("click", (e) => {
-        if (e.target === els.dutiesModal) els.dutiesModal.classList.add("hidden");
+        if (e.target === els.dutiesModal) closeNavigationPanel();
       });
     }
     if (els.dutiesBody) {
       els.dutiesBody.addEventListener("click", (e) => {
         const linkCard = e.target.closest("[data-open-kind=\"schedule\"]");
         if (!linkCard) return;
-        els.dutiesModal.classList.add("hidden");
         openScheduleDetail(linkCard.dataset.openId);
       });
     }
@@ -2375,25 +2487,11 @@
       }
     });
 
-    els.opsBtn.addEventListener("click", () => {
-      els.opsError.classList.add("hidden");
-      els.appsUrlInput.value = getAppsScriptUrl();
-      if (els.opsEmailInput) {
-        els.opsEmailInput.value = localStorage.getItem(LAST_EMAIL_KEY) || "";
-      }
-      els.opsPinInput.value = "";
-      els.rememberOpsInput.checked = false;
-      els.opsModal.classList.remove("hidden");
-      if (els.opsEmailInput && !els.opsEmailInput.value) {
-        els.opsEmailInput.focus();
-      } else {
-        els.opsPinInput.focus();
-      }
-    });
+    els.opsBtn.addEventListener("click", openOrganizerLogin);
 
-    els.closeOpsBtn.addEventListener("click", () => els.opsModal.classList.add("hidden"));
+    els.closeOpsBtn.addEventListener("click", () => closeNavigationPanel("login"));
     els.opsModal.addEventListener("click", (e) => {
-      if (e.target === els.opsModal) els.opsModal.classList.add("hidden");
+      if (e.target === els.opsModal) closeNavigationPanel("login");
     });
 
     els.lockOpsBtn.addEventListener("click", signOutOfOps);
@@ -2408,8 +2506,7 @@
 
     if (els.broadcastSignInLink) {
       els.broadcastSignInLink.addEventListener("click", () => {
-        els.alertsModal.classList.add("hidden");
-        els.opsBtn.click();
+        openOrganizerLogin();
       });
     }
 
@@ -2451,13 +2548,9 @@
     els.opsForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       els.opsError.classList.add("hidden");
-      const customUrl = els.appsUrlInput.value.trim();
-      if (customUrl) {
-        localStorage.setItem(CUSTOM_URL_KEY, customUrl);
-      }
       const appsUrl = getAppsScriptUrl();
       if (!appsUrl) {
-        els.opsError.textContent = "Apps Script Web App URL is not configured yet. Follow SETUP_GUIDE.md to connect your Master Google Sheet.";
+        els.opsError.textContent = "Organizer Login is unavailable because the conference backend is not configured.";
         els.opsError.classList.remove("hidden");
         return;
       }
@@ -2504,7 +2597,7 @@
         setModeUI("ops", json.logged_in_email);
         updateAttendeeCount();
         processIncomingBroadcasts(state.data.broadcasts || []);
-        els.opsModal.classList.add("hidden");
+        closeNavigationPanel("login");
         render();
       } catch (err) {
         els.opsError.textContent = err.message || "Unable to sign in.";
@@ -2532,7 +2625,7 @@
     window.addEventListener("appinstalled", () => {
       state.deferredInstallPrompt = null;
       if (els.installAppBtn) els.installAppBtn.classList.add("hidden");
-      if (els.installModal) els.installModal.classList.add("hidden");
+      closeNavigationPanel("install");
     });
 
     if (els.installAppBtn) {
@@ -2544,17 +2637,17 @@
           } catch (_) {}
           state.deferredInstallPrompt = null;
         } else if (els.installModal) {
-          els.installModal.classList.remove("hidden");
+          showNavigationPanel(els.installModal, { kind: "install" });
         }
       });
     }
 
     if (els.closeInstallBtn) {
-      els.closeInstallBtn.addEventListener("click", () => els.installModal.classList.add("hidden"));
+      els.closeInstallBtn.addEventListener("click", () => closeNavigationPanel("install"));
     }
     if (els.installModal) {
       els.installModal.addEventListener("click", (e) => {
-        if (e.target === els.installModal) els.installModal.classList.add("hidden");
+        if (e.target === els.installModal) closeNavigationPanel("install");
       });
     }
 
@@ -2572,13 +2665,17 @@
       els.alertSessionPicker.focus();
     });
     if (els.closeAlertsBtn) {
-      els.closeAlertsBtn.addEventListener("click", () => els.alertsModal.classList.add("hidden"));
+      els.closeAlertsBtn.addEventListener("click", () => closeNavigationPanel("alerts"));
     }
     if (els.alertsModal) {
       els.alertsModal.addEventListener("click", (e) => {
-        if (e.target === els.alertsModal) els.alertsModal.classList.add("hidden");
+        if (e.target === els.alertsModal) closeNavigationPanel("alerts");
         const button = e.target.closest("[data-alert-view], [data-alert-step]");
-        if (button) selectAlertsPanel(button);
+        if (button) {
+          selectAlertsPanel(button);
+          if (button.dataset.alertView) changePanelTab("view", button.dataset.alertView);
+          else changePanelTab("step", button.dataset.alertStep);
+        }
       });
     }
     els.openProgrammeOpsBtn.addEventListener("click", openProgrammeOperations);
@@ -2628,7 +2725,6 @@
         if (e.target.closest("[data-toggle-alert]")) return;
         const card = e.target.closest("[data-open-slot]");
         if (card) {
-          els.alertsModal.classList.add("hidden");
           openScheduleDetail(card.dataset.openSlot, card.dataset.openReminder);
         }
       });
@@ -2657,20 +2753,14 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        if (els.dutiesModal && !els.dutiesModal.classList.contains("hidden")) {
-          els.dutiesModal.classList.add("hidden");
-          return;
-        }
-        els.detailModal.classList.add("hidden");
-        els.opsModal.classList.add("hidden");
-        if (els.installModal) els.installModal.classList.add("hidden");
-        if (els.alertsModal) els.alertsModal.classList.add("hidden");
+      if (e.key === "Escape" && navigationPanel) {
+        e.preventDefault();
+        closeNavigationPanel();
       }
     });
   }
 
-  function renderDutiesModalContent(eyebrow, title, summaryBadges, customItems, groupOverviews, linkedSlots) {
+  function renderDutiesModalContent(panel, eyebrow, title, summaryBadges, customItems, groupOverviews, linkedSlots) {
     if (!els.dutiesModal) return;
     els.dutiesEyebrow.textContent = eyebrow;
     els.dutiesTitle.textContent = title;
@@ -2722,7 +2812,7 @@
         </div>
       ` : ""}
     `;
-    els.dutiesModal.classList.remove("hidden");
+    showNavigationPanel(els.dutiesModal, panel);
   }
 
   function openDutiesForPerson(personId) {
@@ -2784,6 +2874,7 @@
     ];
 
     renderDutiesModalContent(
+      { kind: "duties-person", id: personId },
       "Main Volunteer | Roles & Responsibilities",
       p.name,
       summaryBadges,
@@ -2828,6 +2919,7 @@
     ];
 
     renderDutiesModalContent(
+      { kind: "duties-group", id: groupId },
       "Team Roles & Responsibilities",
       g.group_name,
       summaryBadges,
@@ -3314,11 +3406,12 @@
     });
   }
 
-  function openAlertsModal(view) {
+  function openAlertsModal(view, step = "sessions") {
     els.calendarDownloadStatus.classList.add("hidden");
     selectAlertsPanel(els.alertsModal.querySelector(`[data-alert-view="${view}"]`));
+    selectAlertsPanel(els.alertsModal.querySelector(`[data-alert-step="${step}"]`));
     renderAlertsModal();
-    els.alertsModal.classList.remove("hidden");
+    showNavigationPanel(els.alertsModal, { kind: "alerts", view, step });
   }
 
   function renderAlertSessionPicker(slots, selectedIds) {
@@ -3597,11 +3690,22 @@
 
   bindEvents();
   updateAlertsButtonUI();
-  const linkedAlertView = new URLSearchParams(window.location.search).get("alert");
-  if (linkedAlertView === "announcements" || linkedAlertView === "reminders") openAlertsModal(linkedAlertView);
+  history.scrollRestoration = "manual";
+  if (!history.state?.conferenceNavigation) {
+    recordNavigation();
+    const linkedAlertView = new URLSearchParams(window.location.search).get("alert");
+    if (linkedAlertView === "announcements" || linkedAlertView === "reminders") openAlertsModal(linkedAlertView);
+  } else {
+    renderNavigation(history.state.conferenceNavigation);
+  }
+  window.addEventListener("popstate", ({ state: entry }) => {
+    if (entry?.conferenceNavigation) renderNavigation(entry.conferenceNavigation);
+  });
   loadInitialData().finally(() => {
     state.initialLoading = false;
-    render();
+    const entry = history.state.conferenceNavigation;
+    if (entry.panel && !navigationPanel) renderNavigation(entry);
+    else render();
     renderBroadcastBanner();
     checkUpcomingAlerts();
   });
