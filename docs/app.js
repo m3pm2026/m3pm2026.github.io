@@ -284,7 +284,8 @@
 
   function verifiedDirectoryProfile(person, attendeeCounts) {
     const nameKey = canonicalNameKey(person.name);
-    const team = state.verifiedProfiles.people?.[person.person_id];
+    const directory = state.verifiedProfiles.people;
+    const team = directory?.[`${person.person_id}::${nameKey}`] || directory?.[person.person_id];
     if (team?.name_key === nameKey) return team;
     if (isAttendee(person)) {
       const attendeeKey = canonicalNameKey(person.registration_name || person.name);
@@ -558,6 +559,39 @@
       <a href="https://mmmpm2026.in" target="_blank" rel="noopener">mmmpm2026.in</a>`;
   }
 
+  function profileActionIcons(person) {
+    const btns = [];
+    const liUrl = String(person.linkedin_url || "").trim();
+    if (/^https:\/\/(?:[a-z]{2,3}\.)?linkedin\.com\/in\/[a-z0-9_%\-]+\/?$/i.test(liUrl)) {
+      btns.push(
+        `<a class="icon-action act-li" href="${esc(liUrl)}" target="_blank" rel="noopener" title="LinkedIn profile" aria-label="LinkedIn profile of ${esc(person.name)}">${SVG.linkedin}</a>`
+      );
+    }
+
+    const gsUrl = String(person.scholar_url || "").trim();
+    if (/^https:\/\/scholar\.google\.(?:com|(?:co\.|com\.)?[a-z]{2})\/citations\?(?:[^#\s&]+&)*user=[\w-]+(?:&[^#\s]*)?$/i.test(gsUrl)) {
+      btns.push(
+        `<a class="icon-action act-gs" href="${esc(gsUrl)}" target="_blank" rel="noopener" title="Google Scholar profile" aria-label="Google Scholar profile of ${esc(person.name)}">${SVG.scholar}</a>`
+      );
+    }
+    return btns;
+  }
+
+  function renderProgrammeProfiles(names) {
+    const icons = names.flatMap((name) => {
+      const key = canonicalNameKey(name);
+      const people = (state.data.people || []).filter((person) => canonicalNameKey(person.name) === key);
+      if (!people.length) return [];
+      const profile = { name };
+      for (const field of ["linkedin_url", "scholar_url"]) {
+        const urls = people.map((person) => person[field]).filter(Boolean);
+        if (urls.length === people.length && new Set(urls).size === 1) profile[field] = urls[0];
+      }
+      return profileActionIcons(profile);
+    });
+    return icons.length ? `<div class="icon-actions">${icons.join("")}</div>` : "";
+  }
+
   function renderActionIcons(person, options = {}) {
     const showCopy = Boolean(options.showCopy);
     const includeDuties = options.includeDuties !== false;
@@ -594,19 +628,7 @@
       btns.push(renderContactIcon("mail", email, "Email " + person.name));
     }
 
-    const liUrl = String(person.linkedin_url || "").trim();
-    if (/^https:\/\/(?:[a-z]{2,3}\.)?linkedin\.com\/in\/[a-z0-9_%\-]+\/?$/i.test(liUrl)) {
-      btns.push(
-        `<a class="icon-action act-li" href="${esc(liUrl)}" target="_blank" rel="noopener" title="LinkedIn profile" aria-label="LinkedIn profile of ${esc(person.name)}">${SVG.linkedin}</a>`
-      );
-    }
-
-    const gsUrl = String(person.scholar_url || "").trim();
-    if (/^https:\/\/scholar\.google\.(?:com|(?:co\.|com\.)?[a-z]{2})\/citations\?(?:[^#\s&]+&)*user=[\w-]+(?:&[^#\s]*)?$/i.test(gsUrl)) {
-      btns.push(
-        `<a class="icon-action act-gs" href="${esc(gsUrl)}" target="_blank" rel="noopener" title="Google Scholar profile" aria-label="Google Scholar profile of ${esc(person.name)}">${SVG.scholar}</a>`
-      );
-    }
+    btns.push(...profileActionIcons(person));
 
     if (!btns.length) return "";
     return `<div class="icon-actions">${btns.join("")}</div>`;
@@ -1370,6 +1392,7 @@
           return `<span class="venue-contact-person">${esc(person.name)}
             ${international ? renderContactIcon("call", "+" + international, "Call " + person.name) : ""}
             ${international ? renderContactIcon("wa", international, "WhatsApp " + person.name) : ""}
+            ${profileActionIcons(person).join("")}
           </span>`;
         }).join("")}
       </div>`;
@@ -1590,6 +1613,7 @@
           <strong>${esc(talk.speaker)}</strong>
           ${talk.title ? `<div class="card-sub">${esc(talk.title)}</div>` : ""}
           ${talk.tentative ? `<div class="card-sub">${esc(programmeTalkTime(talk, slot))}</div>` : ""}
+          ${renderProgrammeProfiles([talk.speaker])}
         </div>`;
       }).join("")}
     </div>`;
@@ -1826,6 +1850,7 @@
         ${poster.paper_id ? `<span class="paper-chip">${esc(poster.paper_id)}</span>` : ""}
         <strong>${esc(poster.title)}</strong>
         <span class="card-sub">Presenter: ${esc(poster.presenter)}</span>
+        ${renderProgrammeProfiles(String(poster.presenter || "").split(/\s+and\s+/i))}
         ${poster.board_number ? `<span class="card-sub">Board ${esc(poster.board_number)}</span>` : ""}
       </li>`).join("")}
     </ul>`;
@@ -1876,6 +1901,7 @@
           <span class="paper-chip">${esc(id)}</span>
           <strong>${esc(paper.title)}</strong>
           <span class="card-sub">Presenter: ${esc(paper.applicant)}</span>
+          ${renderProgrammeProfiles([paper.applicant])}
         </li>
       `);
     });
@@ -1898,8 +1924,8 @@
     if (!session_chair && !track_chair) return "";
     return `<div class="detail-block detail-panel tone-blue">
       <h4>Chairs</h4>
-      ${session_chair ? `<p class="card-sub"><strong>Session chair</strong> &middot; ${esc(session_chair)}</p>` : ""}
-      ${track_chair ? `<p class="card-sub"><strong>Track chair</strong> &middot; ${esc(track_chair)}</p>` : ""}
+      ${session_chair ? `<div><p class="card-sub"><strong>Session chair</strong> &middot; ${esc(session_chair)}</p>${renderProgrammeProfiles([session_chair])}</div>` : ""}
+      ${track_chair ? `<div><p class="card-sub"><strong>Track chair</strong> &middot; ${esc(track_chair)}</p>${renderProgrammeProfiles([track_chair])}</div>` : ""}
     </div>`;
   }
 
@@ -2009,7 +2035,6 @@
     if (!s) return;
 
     const tracks = getParallelTracks(s);
-    const useHallTabs = tracks.length > 0 && s.format === "Parallel Keynotes";
     const assignedVolunteers = [];
     const seenIds = new Set();
     const linkedGroups = s.linked_volunteer_groups || [];
@@ -2029,8 +2054,8 @@
     const schedMap = getScheduleVenueMapLink(s);
     els.detailBody.innerHTML = `
       <div class="detail-block detail-panel tone-blue">
-        <h4>${useHallTabs ? "Format" : "Venue & Format"}</h4>
-        <p style="margin:0;">${useHallTabs ? esc(s.format) : `<strong>${esc(s.venue_full)}</strong> | Format: ${esc(s.format)}`}</p>
+        <h4>Venue</h4>
+        <p style="margin:0;"><strong>${esc(s.venue_full)}</strong></p>
         ${tracks.length ? "" : `
           <div class="map-links-row">
             <a class="map-link-pill" href="${esc(schedMap.url)}" target="_blank" rel="noopener">
