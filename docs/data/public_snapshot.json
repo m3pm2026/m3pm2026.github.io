@@ -3040,6 +3040,17 @@
         "Male Participant Accommodation",
         "Female Participants Accommodation"
       ]
+    },
+    {
+      "item_id": "V009",
+      "category": "Guest House",
+      "title": "Technology Guest House (TGH)",
+      "location_or_code": "IIT Kharagpur campus, West Bengal",
+      "coordinates": "",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=Technology+Guest+House,+IIT+Kharagpur",
+      "details": "Institute guest house on the IIT Kharagpur campus.",
+      "official_contact": "",
+      "linked_volunteer_groups": []
     }
   ],
   "broadcasts": []

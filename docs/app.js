@@ -80,6 +80,7 @@
     toastTimer: null,
     query: "",
     activeTab: "all",
+    accommodationSection: "tgh",
     activeFilter: null
   };
 
@@ -154,7 +155,6 @@
     opsBtnText: document.getElementById("opsBtnText"),
     opsBanner: document.getElementById("opsBanner"),
     openProgrammeOpsBtn: document.getElementById("openProgrammeOpsBtn"),
-    openAccommodationBtn: document.getElementById("openAccommodationBtn"),
     opsBannerText: document.getElementById("opsBannerText"),
     lockOpsBtn: document.getElementById("lockOpsBtn"),
     detailModal: document.getElementById("detailModal"),
@@ -1030,6 +1030,12 @@
     els.detailBody.replaceChildren();
     hideNavigationPanels();
     navigationPanel = null;
+    if (state.activeTab === "accommodation") {
+      state.activeTab = "attendees";
+      state.accommodationSection = "tgh";
+      state.query = "";
+      els.searchInput.value = "";
+    }
     setModeUI("public", "");
     recordNavigation(true);
     if (!restorePublicCache()) render();
@@ -1116,6 +1122,15 @@
 
   function updateLayoutState() {
     const active = isActiveView();
+    const showAccommodation = state.mode === "ops";
+    document.querySelectorAll("[data-ops-section]").forEach((button) =>
+      button.classList.toggle("hidden", !showAccommodation));
+    const accommodationOption = els.mobileSection.querySelector('option[value="accommodation"]');
+    if (showAccommodation && !accommodationOption) {
+      els.mobileSection.querySelector('option[value="attendees"]').after(new Option("Accommodation", "accommodation"));
+    } else if (!showAccommodation) {
+      accommodationOption?.remove();
+    }
     document.body.classList.toggle("landing-mode", !active);
     document.body.dataset.view = state.activeTab;
     els.mobileSectionPicker.classList.toggle("hidden", !active);
@@ -1473,6 +1488,11 @@
   }
 
   function render() {
+    if (state.activeTab === "accommodation" && state.mode !== "ops" && !state.initialLoading) {
+      state.activeTab = "attendees";
+      state.query = "";
+      els.searchInput.value = "";
+    }
     renderFooterContacts();
     if (!els.alertsModal.classList.contains("hidden")) renderAlertsModal();
     updateLayoutState();
@@ -1485,6 +1505,13 @@
       els.resultMeta.textContent = "";
       const message = state.initialLoading ? "Loading the conference directory…" : "The directory is unavailable. Tap Sync to try again.";
       els.resultsContainer.innerHTML = '<p class="empty-state" role="status">' + message + '</p>';
+      return;
+    }
+
+    if (state.activeTab === "accommodation") {
+      els.resultMeta.textContent = "";
+      if (state.mode === "ops") renderAccommodation(state.accommodationSection);
+      else els.resultsContainer.replaceChildren();
       return;
     }
 
@@ -1709,10 +1736,12 @@
         }
       }
     }
-    const ordered = [...entries.values()].sort((a, b) => a.subject.localeCompare(b.subject));
-    els.detailEyebrow.textContent = "Organizer & Volunteer Mode";
-    els.detailTitle.textContent = "Accommodation";
-    els.detailBody.innerHTML = `
+    const query = state.query.trim();
+    const ordered = [...entries.values()]
+      .filter((row) => !query || scoreQueryMatch([row.subject, row.assignment, row.details].join(" "), query))
+      .sort((a, b) => a.subject.localeCompare(b.subject));
+    els.resultMeta.textContent = `${ordered.length} record(s)`;
+    els.resultsContainer.innerHTML = `
       <div class="track-tablist" role="tablist" aria-label="Accommodation lists">
         ${sections.map(([key, label]) => `
           <button type="button" class="track-tab" id="accommodation-tab-${key}" role="tab"
@@ -1736,25 +1765,21 @@
                     ? `<span class="badge">${esc(row.status)}</span>`
                     : renderFeeStatus(row.status, "Accommodation fee")}
                 </div>
-              `).join("") || '<p class="card-sub">No accommodation records available.</p>'}
+              `).join("") || (query ? '<p class="card-sub">No accommodation records match your search.</p>'
+                : '<p class="card-sub">No accommodation records available.</p>')}
             </div>` : ""}
         </section>
       `).join("")}
     `;
   }
 
-  function openAccommodation(section = "tgh") {
-    if (state.mode !== "ops") return;
-    renderAccommodation(section);
-    showNavigationPanel(els.detailModal, { kind: "accommodation", section });
-  }
-
   function selectAccommodationTab(tab) {
-    if (state.mode !== "ops" || navigationPanel?.kind !== "accommodation") return;
-    const section = tab.dataset.accommodationTab;
-    changePanelTab("section", section);
-    renderAccommodation(section);
-    els.detailBody.querySelector('[data-accommodation-tab][aria-selected="true"]')?.focus();
+    if (state.mode !== "ops" || state.activeTab !== "accommodation") return;
+    state.accommodationSection = tab.dataset.accommodationTab;
+    searchHistoryEntry = false;
+    recordNavigation();
+    renderAccommodation(state.accommodationSection);
+    els.resultsContainer.querySelector('[data-accommodation-tab][aria-selected="true"]')?.focus();
   }
 
   function openProgrammeOperations() {
@@ -2304,8 +2329,9 @@
     return {
       tab: state.activeTab,
       filter: state.activeFilter,
-      query: state.query,
+      query: state.activeTab === "accommodation" ? "" : state.query,
       registration: state.registrationFilter,
+      ...(state.activeTab === "accommodation" ? { accommodationSection: state.accommodationSection } : {}),
       panel: navigationPanel,
       scroll: window.scrollY
     };
@@ -2360,7 +2386,10 @@
       navigationPanel = null;
       searchHistoryEntry = false;
       hideNavigationPanels();
-      state.activeTab = entry.tab;
+      const oldAccommodation = entry.panel?.kind === "accommodation";
+      state.activeTab = oldAccommodation ? "accommodation" : entry.tab;
+      const section = oldAccommodation ? entry.panel.section : entry.accommodationSection;
+      state.accommodationSection = Object.hasOwn(ACCOMMODATION_SECTIONS, section) ? section : "tgh";
       state.activeFilter = entry.filter;
       state.query = entry.query;
       state.registrationFilter = state.mode === "ops" ? entry.registration : "";
@@ -2375,7 +2404,6 @@
         case "venue": if (state.data) openVenueDetail(panel.id); break;
         case "posters": openPosterFinder(); break;
         case "programme": openProgrammeOperations(); break;
-        case "accommodation": openAccommodation(panel.section); break;
         case "duties-person": openDutiesForPerson(panel.id); break;
         case "duties-group": openDutiesForGroup(panel.id); break;
         case "login": openOrganizerLogin(); break;
@@ -2409,6 +2437,11 @@
   }
 
   function selectSection(section) {
+    if (section === "accommodation" && state.mode !== "ops") return;
+    if ((state.activeTab === "accommodation") !== (section === "accommodation")) {
+      state.query = "";
+      els.searchInput.value = "";
+    }
     state.activeFilter = null;
     state.activeTab = section;
     searchHistoryEntry = false;
@@ -2418,7 +2451,7 @@
   }
 
   function bindEvents() {
-    for (const button of els.filterTabs.querySelectorAll(".tab-btn")) {
+    for (const button of els.filterTabs.querySelectorAll(".tab-btn:not([data-ops-section])")) {
       els.mobileSection.add(new Option(button.textContent, button.dataset.tab));
     }
 
@@ -2475,6 +2508,11 @@
     });
 
     els.resultsContainer.addEventListener("click", (e) => {
+      const accommodationTab = e.target.closest("[data-accommodation-tab]");
+      if (accommodationTab) {
+        selectAccommodationTab(accommodationTab);
+        return;
+      }
       const trackAlert = e.target.closest("[data-choose-track-alert]");
       if (trackAlert) {
         openScheduleDetail(trackAlert.dataset.chooseTrackAlert);
@@ -2517,7 +2555,7 @@
       else if (kind === "venue") openVenueDetail(id);
     });
 
-    els.detailBody.addEventListener("keydown", (e) => {
+    function handleTrackTabKey(e) {
       const tab = e.target.closest(".track-tab");
       if (!tab || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
       const tabs = [...tab.closest('[role="tablist"]').querySelectorAll(".track-tab")];
@@ -2535,7 +2573,9 @@
         selectTrackTab(next);
         next.focus();
       }
-    });
+    }
+    els.detailBody.addEventListener("keydown", handleTrackTabKey);
+    els.resultsContainer.addEventListener("keydown", handleTrackTabKey);
 
     els.detailBody.addEventListener("submit", (e) => {
       if (e.target.id !== "registrationForm") return;
@@ -2558,11 +2598,6 @@
     });
 
     els.detailBody.addEventListener("click", (e) => {
-      const accommodationTab = e.target.closest("[data-accommodation-tab]");
-      if (accommodationTab) {
-        selectAccommodationTab(accommodationTab);
-        return;
-      }
       const posterSession = e.target.closest("[data-poster-session]");
       if (posterSession) {
         openScheduleDetail(posterSession.dataset.posterSession);
@@ -2825,7 +2860,6 @@
       });
     }
     els.openProgrammeOpsBtn.addEventListener("click", openProgrammeOperations);
-    els.openAccommodationBtn.addEventListener("click", () => openAccommodation());
     els.browserNotifyBtn.addEventListener("click", toggleBrowserNotifications);
     els.phoneTestCodeBtn.addEventListener("click", async () => {
       els.phoneTestCodeBtn.disabled = true;

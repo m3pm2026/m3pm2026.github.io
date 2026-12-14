@@ -53,7 +53,6 @@
         <span id="opsBannerText">Organizer & Volunteer Mode Active (Live Contacts Visible)</span>
         <div class="ops-banner-actions">
           <button type="button" class="ops-broadcast-btn" id="openProgrammeOpsBtn">Programme operations</button>
-          <button type="button" class="ops-broadcast-btn" id="openAccommodationBtn">Accommodation</button>
           <button type="button" class="ops-broadcast-btn" id="openBroadcastBtn">Broadcast</button>
           <button type="button" class="link-btn" id="lockOpsBtn">Sign Out</button>
         </div>
@@ -102,6 +101,7 @@
             <button type="button" class="pill tone-blue" data-action="tab" data-value="speakers">Speakers</button>
             <button type="button" class="pill tone-pink" data-action="tab" data-value="organizers">Organizing Committee</button>
             <button type="button" class="pill tone-violet" id="participantsPill" data-action="tab" data-value="attendees">Attendees</button>
+            <button type="button" class="pill tone-green hidden" data-ops-section data-action="tab" data-value="accommodation">Accommodation</button>
             <button type="button" class="pill tone-gold" data-action="tab" data-value="venues">Venues &amp; Info</button>
             <button type="button" class="pill tone-violet" data-action="posters">Poster Finder</button>
           </div>
@@ -115,6 +115,7 @@
           <button type="button" class="tab-btn" data-tab="speakers">Speakers</button>
           <button type="button" class="tab-btn" data-tab="organizers">Organizing Committee</button>
           <button type="button" class="tab-btn" data-tab="attendees">Attendees</button>
+          <button type="button" class="tab-btn hidden" data-ops-section data-tab="accommodation">Accommodation</button>
           <button type="button" class="tab-btn" data-tab="groups">Volunteer Groups</button>
           <button type="button" class="tab-btn" data-tab="venues">Venues</button>
         </div>
@@ -373,6 +374,6 @@
   <script src="./config.js?v=32"></script>
   <script src="./reminder-schedule.js?v=35"></script>
   <script src="./web-push.js?v=33"></script>
-  <script src="./app.js?v=49"></script>
+  <script src="./app.js?v=50"></script>
 </body>
 </html>
