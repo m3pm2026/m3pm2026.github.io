@@ -80,7 +80,8 @@
       "linkedin_url": "https://in.linkedin.com/in/sourav-kumar-b45631254"
     },
     "sourav rakshit": {
-      "linkedin_url": "https://in.linkedin.com/in/sourav-rakshit-74089336"
+      "linkedin_url": "https://in.linkedin.com/in/sourav-rakshit-74089336",
+      "photo_url": "./avatars/sourav-rakshit.jpg"
     },
     "sunil manohar maharana": {
       "linkedin_url": "https://in.linkedin.com/in/dr-sunil-manohar-maharana-29541721b"
@@ -299,7 +300,8 @@
     },
     "P075": {
       "linkedin_url": "https://in.linkedin.com/in/aswathy-b-asok-4669922a2",
-      "name_key": "aswathy b asok"
+      "name_key": "aswathy b asok",
+      "photo_url": "./avatars/aswathy-b-asok.jpg"
     },
     "P076": {
       "linkedin_url": "https://in.linkedin.com/in/karishma-shaikh-826867167",
@@ -307,7 +309,8 @@
     },
     "P077": {
       "linkedin_url": "https://in.linkedin.com/in/sauvik-sayan-bandyopadhyay",
-      "name_key": "sauvik sayan"
+      "name_key": "sauvik sayan",
+      "photo_url": "./avatars/sauvik-sayan.jpg"
     },
     "P079": {
       "linkedin_url": "https://in.linkedin.com/in/arjun-garva",
@@ -339,7 +342,8 @@
     },
     "P088": {
       "linkedin_url": "https://in.linkedin.com/in/jagadish-pedada-b6748a1a4",
-      "name_key": "pedada jagadish"
+      "name_key": "pedada jagadish",
+      "photo_url": "./avatars/pedada-jagadish.jpg"
     },
     "P090": {
       "linkedin_url": "https://in.linkedin.com/in/sahavik",

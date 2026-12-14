@@ -363,7 +363,7 @@
         return {
           ...p,
           name,
-          photo_url: normalizePhotoUrl(p.photo_url || enr.photo_url || ""),
+          photo_url: normalizePhotoUrl(profiles.photo_url || p.photo_url || enr.photo_url || ""),
           linkedin_url: profiles.linkedin_url || "",
           scholar_url: profiles.scholar_url || ""
         };
@@ -588,7 +588,8 @@
     if (workshopEmail) {
       btns.push(renderContactIcon("mail", workshopEmail, "Email the ANSYS workshop team"));
     }
-    const email = (showOps && person.email) || person.public_email;
+    const email = person.person_id === "P002" && canonicalNameKey(person.name) === "suman chakraborty"
+      ? "" : (showOps && person.email) || person.public_email;
     if (/^[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(email || "") && norm(email) !== norm(workshopEmail)) {
       btns.push(renderContactIcon("mail", email, "Email " + person.name));
     }
