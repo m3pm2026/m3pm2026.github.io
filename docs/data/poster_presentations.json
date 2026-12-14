@@ -3,8 +3,60 @@
   "S015": [],
   "unassigned": [
     {
+      "title": "SPH Formulation for Mitigating the Spurious Energy Dissipation due to Artificial Viscosity",
+      "presenter": "Abdulrehaman Asif Bagwan"
+    },
+    {
+      "paper_id": "CONF-2026-00003",
+      "title": "Development and Validation of a Wake Oscillator Model Using OpenFOAM-Calculix Fluid Structure Interaction Simulations Through preCICE",
+      "presenter": "Arijit Biswas"
+    },
+    {
+      "title": "Performance Sensitivity to Tip Clearance in Contra-Rotating Axial-Centrifugal Compressors",
+      "presenter": "Ashutosh Sunil Acharya"
+    },
+    {
+      "title": "Generation of Polycrystalline Structure for Charged Particles and Validating the Elastic Constants with Voigt – Reuss – Hill Approximation",
+      "presenter": "Boni Raghuram Naidu"
+    },
+    {
+      "paper_id": "CONF-2026-00304",
+      "title": "Aerothermal Assessment of Combined Leading Edge and Suction Surface Film Cooling Using Sweeping Jets",
+      "presenter": "Brajesh Kumar Ahirwar"
+    },
+    {
+      "title": "Flow-Induced Hydrodynamic Characteristics and Stability of Autonomous Underwater Vehicles",
+      "presenter": "Debashis Mohanty"
+    },
+    {
+      "paper_id": "CONF-2026-00299",
+      "title": "Thermal Management of a Rotating Detonation Engine using Internal Coolant Passages",
+      "presenter": "Jay Shankar Prasad"
+    },
+    {
+      "paper_id": "CONF-2026-00296",
+      "title": "Predicting Tomorrow’s Thrombosis from Today’s Flow in Type B Aortic Dissection",
+      "presenter": "Manideep Roy"
+    },
+    {
+      "title": "Low-Velocity Impact Performance of Sandwich Plates with Auxetic Cores",
+      "presenter": "Md Faisal Shahab"
+    },
+    {
       "title": "CFD Investigation of Surface Roughness Effects on Golf Ball and Butterfly-Inspired Flapping-Wing Aerodynamics",
       "presenter": "Pranay Katke and Ashmak Patil"
+    },
+    {
+      "title": "GPU-Accelerated CFD Investigation of Arterial Hemodynamics in Different Vascular Geometries with Aneurysm and Atherosclerosis",
+      "presenter": "Saptarshi Das"
+    },
+    {
+      "title": "Seakeeping experiments of DTMB 5415 vessel in presence of slamming loads",
+      "presenter": "Sayed Abul Hossain"
+    },
+    {
+      "title": "Numerical and Experimental Investigation of Sloshing-Induced Impact Forces on the Walls of a Shipboard Tank",
+      "presenter": "Shubhojit Kumar Ghosh"
     }
   ]
 }
