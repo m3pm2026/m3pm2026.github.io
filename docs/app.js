@@ -154,6 +154,7 @@
     opsBtnText: document.getElementById("opsBtnText"),
     opsBanner: document.getElementById("opsBanner"),
     openProgrammeOpsBtn: document.getElementById("openProgrammeOpsBtn"),
+    openAccommodationBtn: document.getElementById("openAccommodationBtn"),
     opsBannerText: document.getElementById("opsBannerText"),
     lockOpsBtn: document.getElementById("lockOpsBtn"),
     detailModal: document.getElementById("detailModal"),
@@ -343,6 +344,15 @@
     const map = state.enrichment || {};
     if (Array.isArray(dataset.people)) {
       const people = reconcileVolunteerAssignments(dataset.people, dataset.volunteer_groups, includeOps);
+      const feeStatuses = new Map();
+      if (includeOps) {
+        for (const row of dataset.programme_operations || []) {
+          if (row.section !== REGISTRATION_FEE_SECTION) continue;
+          const key = paymentNameKey(row.subject);
+          if (feeStatuses.has(key) && feeStatuses.get(key) !== row.status) feeStatuses.set(key, "");
+          else feeStatuses.set(key, row.status);
+        }
+      }
       const attendeeCounts = new Map();
       for (const person of people.filter(isAttendee)) {
         const key = canonicalNameKey(person.registration_name || person.name);
@@ -364,6 +374,7 @@
         return {
           ...p,
           name,
+          registration_fee_status: includeOps ? feeStatuses.get(paymentNameKey(p.registration_name || p.name)) : undefined,
           photo_url: normalizePhotoUrl(profiles.photo_url || p.photo_url || enr.photo_url || ""),
           linkedin_url: profiles.linkedin_url || "",
           scholar_url: profiles.scholar_url || ""
@@ -496,6 +507,33 @@
       return "unregistered";
     }
     return "pending";
+  }
+
+  const ACCOMMODATION_SECTIONS = {
+    tgh: "TGH Accommodation",
+    male: "Male Accommodation",
+    female: "Female Accommodation"
+  };
+  const REGISTRATION_FEE_SECTION = "Registration fee payments";
+
+  function paymentNameKey(name) {
+    return canonicalNameKey(name).replace(/^miss\s+/, "").replace(/[^\p{L}\p{N}]/gu, "");
+  }
+
+  function renderFeeStatus(status, label, iconOnly = false) {
+    const paid = status === "Paid";
+    const unpaid = status === "Unpaid";
+    const text = label + (paid ? " paid" : unpaid ? " unpaid" : " payment not yet confirmed");
+    const tone = paid ? "reg-yes" : unpaid ? "reg-no" : "reg-pending";
+    const icon = paid ? SVG.checkCircle : unpaid ? SVG.xCircle : "?";
+    return iconOnly
+      ? `<span class="reg-badge fee-status-icon ${tone}" role="img" aria-label="${esc(text)}" title="${esc(text)}"><span aria-hidden="true">₹</span>${icon}</span>`
+      : `<span class="reg-pill ${tone}">${esc(text)}</span>`;
+  }
+
+  function renderRegistrationFee(person, iconOnly) {
+    if (state.mode !== "ops" || !isAttendee(person)) return "";
+    return renderFeeStatus(person.registration_fee_status, "Registration fee", iconOnly);
   }
 
   function renderRegBadge(person, showLabel) {
@@ -1254,6 +1292,7 @@
           </div>
           <div class="card-top-meta">
             ${renderRegBadge(p, false)}
+            ${renderRegistrationFee(p, true)}
             <span class="badge ${categoryBadgeClass(p.primary_category)}">${esc(p.primary_category)}</span>
           </div>
         </div>
@@ -1648,10 +1687,71 @@
     </div>`;
   }
 
+  function renderAccommodation(section) {
+    const sections = Object.entries(ACCOMMODATION_SECTIONS);
+    const rows = state.data?.programme_operations || [];
+    const entries = new Map(rows.filter((row) => row.section === ACCOMMODATION_SECTIONS[section])
+      .map((row) => [paymentNameKey(row.subject), row]));
+    if (section === "tgh") {
+      for (const row of rows) {
+        if (row.section === "Guest arrival and accommodation" && row.assignment === "Technology Guest House") {
+          entries.set(paymentNameKey(row.subject), row);
+        }
+      }
+    }
+    const ordered = [...entries.values()].sort((a, b) => a.subject.localeCompare(b.subject));
+    els.detailEyebrow.textContent = "Organizer & Volunteer Mode";
+    els.detailTitle.textContent = "Accommodation";
+    els.detailBody.innerHTML = `
+      <div class="track-tablist" role="tablist" aria-label="Accommodation lists">
+        ${sections.map(([key, label]) => `
+          <button type="button" class="track-tab" id="accommodation-tab-${key}" role="tab"
+            data-accommodation-tab="${key}" aria-selected="${key === section}"
+            aria-controls="accommodation-panel-${key}" tabindex="${key === section ? 0 : -1}">${esc(label)}</button>
+        `).join("")}
+      </div>
+      ${sections.map(([key, label]) => `
+        <section class="detail-block detail-panel tone-blue" id="accommodation-panel-${key}" role="tabpanel"
+          aria-labelledby="accommodation-tab-${key}" ${key === section ? "" : "hidden"}>
+          ${key === section ? `
+            <h4>${esc(label)} (${ordered.length})</h4>
+            <div class="accommodation-list">
+              ${ordered.map((row) => `
+                <div class="mini-link-card accommodation-entry">
+                  <div>
+                    <strong>${esc(row.subject)}</strong>
+                    <div class="card-sub">${esc([row.assignment, row.details].filter(Boolean).join(" · "))}</div>
+                  </div>
+                  ${section === "tgh"
+                    ? `<span class="badge">${esc(row.status)}</span>`
+                    : renderFeeStatus(row.status, "Accommodation fee")}
+                </div>
+              `).join("") || '<p class="card-sub">No accommodation records available.</p>'}
+            </div>` : ""}
+        </section>
+      `).join("")}
+    `;
+  }
+
+  function openAccommodation(section = "tgh") {
+    if (state.mode !== "ops") return;
+    renderAccommodation(section);
+    showNavigationPanel(els.detailModal, { kind: "accommodation", section });
+  }
+
+  function selectAccommodationTab(tab) {
+    if (state.mode !== "ops" || navigationPanel?.kind !== "accommodation") return;
+    const section = tab.dataset.accommodationTab;
+    changePanelTab("section", section);
+    renderAccommodation(section);
+    els.detailBody.querySelector('[data-accommodation-tab][aria-selected="true"]')?.focus();
+  }
+
   function openProgrammeOperations() {
     if (state.mode !== "ops") return;
     const grouped = new Map();
     for (const row of state.data?.programme_operations || []) {
+      if ([REGISTRATION_FEE_SECTION, ...Object.values(ACCOMMODATION_SECTIONS)].includes(row.section)) continue;
       if (!grouped.has(row.section)) grouped.set(row.section, []);
       grouped.get(row.section).push(row);
     }
@@ -1762,6 +1862,7 @@
           <p style="margin:0 0 6px;">${esc([p.department_or_affiliation, p.institute].filter(Boolean).join(", ") || (isAttendee(p) ? "M3PM 2026 Attendee" : "M3PM 2026 Team"))}</p>
           <div class="badge-row" style="margin-top:0;">
             ${renderRegBadge(p, true)}
+            ${renderRegistrationFee(p, false)}
             ${(p.roles || []).map((r) => `<span class="badge">${esc(r)}</span>`).join("")}
             ${p.paper_id ? `<span class="paper-chip">${esc(p.paper_id)}</span>` : ""}
           </div>
@@ -2264,6 +2365,7 @@
         case "venue": if (state.data) openVenueDetail(panel.id); break;
         case "posters": openPosterFinder(); break;
         case "programme": openProgrammeOperations(); break;
+        case "accommodation": openAccommodation(panel.section); break;
         case "duties-person": openDutiesForPerson(panel.id); break;
         case "duties-group": openDutiesForGroup(panel.id); break;
         case "login": openOrganizerLogin(); break;
@@ -2418,8 +2520,11 @@
       };
       e.preventDefault();
       const next = tabs[destination[e.key]];
-      selectTrackTab(next);
-      next.focus();
+      if (next.hasAttribute("data-accommodation-tab")) selectAccommodationTab(next);
+      else {
+        selectTrackTab(next);
+        next.focus();
+      }
     });
 
     els.detailBody.addEventListener("submit", (e) => {
@@ -2443,6 +2548,11 @@
     });
 
     els.detailBody.addEventListener("click", (e) => {
+      const accommodationTab = e.target.closest("[data-accommodation-tab]");
+      if (accommodationTab) {
+        selectAccommodationTab(accommodationTab);
+        return;
+      }
       const posterSession = e.target.closest("[data-poster-session]");
       if (posterSession) {
         openScheduleDetail(posterSession.dataset.posterSession);
@@ -2705,6 +2815,7 @@
       });
     }
     els.openProgrammeOpsBtn.addEventListener("click", openProgrammeOperations);
+    els.openAccommodationBtn.addEventListener("click", () => openAccommodation());
     els.browserNotifyBtn.addEventListener("click", toggleBrowserNotifications);
     els.phoneTestCodeBtn.addEventListener("click", async () => {
       els.phoneTestCodeBtn.disabled = true;
