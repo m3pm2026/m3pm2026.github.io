@@ -1,8 +1,8 @@
-const CACHE_NAME = "m3pm-2026-v43";
+const CACHE_NAME = "m3pm-2026-v44";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=42",
+  "./styles.css?v=44",
   "./config.js?v=32",
   "./reminder-schedule.js?v=35",
   "./web-push.js?v=33",
@@ -16,6 +16,8 @@ const SHELL_ASSETS = [
   "./data/parallel_tracks.json",
   "./data/keynote_talks.json",
   "./data/venue_contacts.json",
+  "./icons/iitkgp-platinum-jubilee.png",
+  "./icons/m3pm-2026-logo.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
 ];
