@@ -205,6 +205,13 @@
       .trim();
   }
 
+  const attendeeNameOrder = new Intl.Collator("en", { sensitivity: "base", numeric: true });
+
+  function compareAttendeeNames(a, b) {
+    const sortableName = (person) => canonicalNameKey(person.name).replace(/^miss\s+/, "");
+    return attendeeNameOrder.compare(sortableName(a), sortableName(b));
+  }
+
   function normalizePhotoUrl(raw) {
     const u = String(raw || "").trim();
     if (!u) return "";
@@ -1512,7 +1519,8 @@
     if (tab === "attendees") {
       const registrationFilter = state.mode === "ops" ? state.registrationFilter : "";
       const list = res.people.filter((p) => isAttendee(p) &&
-        (!registrationFilter || normalizeRegStatus(p.registration_status) === registrationFilter));
+        (!registrationFilter || normalizeRegStatus(p.registration_status) === registrationFilter))
+        .sort(compareAttendeeNames);
       const filters = state.mode === "ops" ? `<div class="venue-filters" role="group" aria-label="Registration status">
         ${[["", "All"], ["registered", "Registered"], ["unregistered", "Unregistered"], ["pending", "Pending"]].map(([status, label]) =>
           `<button type="button" class="pill tone-violet" data-registration-filter="${status}" aria-pressed="${status === registrationFilter}">${label}</button>`
@@ -1542,8 +1550,10 @@
           "Attendee": "Attendees"
         };
         const title = titleMap[f.value] || f.value;
-        peopleCount = res.people.length;
-        peopleHtml = `<div class="section-heading">${esc(title)} (${peopleCount})</div><div class="cards-grid">${res.people.map(renderPersonCard).join("")}</div>`;
+        const people = f.value === "Attendee" || f.value === "Participant"
+          ? [...res.people].sort(compareAttendeeNames) : res.people;
+        peopleCount = people.length;
+        peopleHtml = `<div class="section-heading">${esc(title)} (${peopleCount})</div><div class="cards-grid">${people.map(renderPersonCard).join("")}</div>`;
       } else {
         const speakers = [];
         const organizers = [];
@@ -1561,7 +1571,7 @@
         const buckets = [
           ["Speakers & Chief Guest", speakers],
           ["Organizing Committee", organizers],
-          ["Attendees", attendees],
+          ["Attendees", attendees.sort(compareAttendeeNames)],
           ["Technical Committee", techComm],
           ["Volunteers", volunteers]
         ];

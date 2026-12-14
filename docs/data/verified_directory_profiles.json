@@ -28,6 +28,9 @@
     "kartick manna": {
       "linkedin_url": "https://in.linkedin.com/in/kartick-manna-8728858a"
     },
+    "m s harihara sudhan": {
+      "linkedin_url": "https://in.linkedin.com/in/harihara-sudhan-m-s-7313a2287"
+    },
     "md nisar ahmed": {
       "linkedin_url": "https://in.linkedin.com/in/md-nisar-ahmed-1010051b7"
     },
@@ -36,6 +39,10 @@
     },
     "miss monisha reddi": {
       "linkedin_url": "https://in.linkedin.com/in/monisha-reddi-aa0973327"
+    },
+    "mohammad junaid siddiqui": {
+      "linkedin_url": "https://in.linkedin.com/in/mohammad-junaid-siddiqui-35249616a",
+      "scholar_url": "https://scholar.google.com/citations?user=YBZ1E4gAAAAJ"
     },
     "mohammad talha": {
       "linkedin_url": "https://in.linkedin.com/in/mdtalha"
@@ -380,7 +387,16 @@
       "linkedin_url": "https://in.linkedin.com/in/tarun-teja-yadav-nalliboina-279b8a18a",
       "name_key": "tarun teja yadav"
     },
+    "P103::gangadhar v r pinapatruni": {
+      "linkedin_url": "https://in.linkedin.com/in/gangadharvenkataramana",
+      "name_key": "gangadhar v r pinapatruni",
+      "scholar_url": "https://scholar.google.com/citations?user=XUBMMSYAAAAJ"
+    },
     "P106": {
+      "name_key": "randeep ravesh",
+      "scholar_url": "https://scholar.google.com/citations?user=-fdI_gwAAAAJ"
+    },
+    "P107::randeep ravesh": {
       "name_key": "randeep ravesh",
       "scholar_url": "https://scholar.google.com/citations?user=-fdI_gwAAAAJ"
     },
@@ -410,6 +426,18 @@
       "linkedin_url": "https://www.linkedin.com/in/siddharth-sharma-b1367a19a/"
     },
     "P113": {
+      "linkedin_url": "https://in.linkedin.com/in/ravi-prakash-prajapati-741880131",
+      "name_key": "ravi prakash prajapati"
+    },
+    "P113::abhilash hn": {
+      "name_key": "abhilash hn",
+      "scholar_url": "https://scholar.google.com/citations?user=FjkQXrcAAAAJ"
+    },
+    "P114::nalliboina tarun teja yadav": {
+      "linkedin_url": "https://in.linkedin.com/in/tarun-teja-yadav-nalliboina-279b8a18a",
+      "name_key": "nalliboina tarun teja yadav"
+    },
+    "P115::ravi prakash prajapati": {
       "linkedin_url": "https://in.linkedin.com/in/ravi-prakash-prajapati-741880131",
       "name_key": "ravi prakash prajapati"
     }
