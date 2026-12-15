@@ -545,7 +545,7 @@
   }
 
   function renderRegistrationFee(person, iconOnly) {
-    if (isScheduledKeynote(person)) return '<span class="badge">Registration fee exempt</span>';
+    if (isScheduledKeynote(person)) return "";
     if (state.mode !== "ops" || !isAttendee(person)) return "";
     return renderFeeStatus(person.registration_fee_status, "Registration fee", iconOnly);
   }
