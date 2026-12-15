@@ -1930,6 +1930,7 @@
     els.detailTitle.textContent = p.name;
 
     const showOps = state.mode === "ops";
+    const actionIcons = renderActionIcons(p, { showCopy: true, includeDuties: false });
     els.detailBody.innerHTML = `
       <div class="modal-person-hero">
         ${renderAvatar(p, "avatar-lg")}
@@ -1948,16 +1949,14 @@
       ${renderRegistrationEditor(p)}
       ${renderKeynoteTalkDetails(p)}
 
+      ${actionIcons || (showOps && (p.roll_id || p.ops_notes)) ? `
       <div class="detail-block">
         <h4>Quick Actions & Academic Profiles</h4>
-        ${renderActionIcons(p, { showCopy: true, includeDuties: false })}
-        ${showOps ? `
-          ${p.roll_id ? `<div class="ops-meta-strip"><span><strong>ID:</strong> ${esc(p.roll_id)}</span></div>` : ""}
-          ${p.ops_notes ? `<p class="muted-text" style="margin-top:6px;"><strong>Ops Note:</strong> ${renderTextWithContactIcons(p.ops_notes)}</p>` : ""}
-        ` : `
-          <p class="muted-text" style="margin-top:8px;">Phone and WhatsApp on directory cards require Organizer Login.</p>
-        `}
+        ${actionIcons}
+        ${showOps && p.roll_id ? `<div class="ops-meta-strip"><span><strong>ID:</strong> ${esc(p.roll_id)}</span></div>` : ""}
+        ${showOps && p.ops_notes ? `<p class="muted-text" style="margin-top:6px;"><strong>Ops Note:</strong> ${renderTextWithContactIcons(p.ops_notes)}</p>` : ""}
       </div>
+      ` : ""}
 
       ${p.public_notes ? `
         <div class="detail-block">
