@@ -751,6 +751,10 @@ body:not(.landing-mode) .quick-days small::before {
   margin-top: 0;
 }
 
+.attendee-section + .attendee-section {
+  margin-top: 24px;
+}
+
 .cards-grid {
   display: grid;
   grid-template-columns: 1fr;

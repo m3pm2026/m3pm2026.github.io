@@ -551,6 +551,7 @@
   }
 
   function renderRegistrationFee(person, iconOnly) {
+    if (isScheduledKeynote(person)) return '<span class="badge">Registration fee exempt</span>';
     if (state.mode !== "ops" || !isAttendee(person)) return "";
     return renderFeeStatus(person.registration_fee_status, "Registration fee", iconOnly);
   }
@@ -918,7 +919,7 @@
 
   function updateAttendeeCount() {
     if (els.participantsPill && state.data && Array.isArray(state.data.people)) {
-      const attendeesCount = state.data.people.filter(isAttendee).length;
+      const attendeesCount = state.data.people.filter((person) => isAttendee(person) || isScheduledKeynote(person)).length;
       els.participantsPill.textContent = attendeesCount > 0 ? `Attendees (${attendeesCount})` : "Attendees";
     }
   }
@@ -1575,18 +1576,43 @@
 
     if (tab === "attendees") {
       const registrationFilter = state.mode === "ops" ? state.registrationFilter : "";
-      const list = res.people.filter((p) => isAttendee(p) &&
-        (!registrationFilter || normalizeRegStatus(p.registration_status) === registrationFilter))
-        .sort(compareAttendeeNames);
+      const paperIds = new Set((state.data.schedule || []).flatMap((slot) => slot.paper_ids || []));
+      const presenterKeys = new Set([...paperIds]
+        .map((id) => paymentNameKey(state.scheduledPapers[id]?.applicant))
+        .filter(Boolean));
+      const contributed = [];
+      const keynotes = [];
+      const otherAttendees = [];
+      for (const person of res.people) {
+        if (isScheduledKeynote(person)) {
+          if (!registrationFilter) keynotes.push(person);
+        } else if (isAttendee(person) &&
+            (!registrationFilter || normalizeRegStatus(person.registration_status) === registrationFilter)) {
+          const isPresenter = paperIds.has(person.paper_id) ||
+            presenterKeys.has(paymentNameKey(person.registration_name || person.name));
+          (isPresenter ? contributed : otherAttendees).push(person);
+        }
+      }
       const filters = state.mode === "ops" ? `<div class="venue-filters" role="group" aria-label="Registration status">
         ${[["", "All"], ["registered", "Registered"], ["unregistered", "Unregistered"], ["pending", "Pending"]].map(([status, label]) =>
           `<button type="button" class="pill tone-violet" data-registration-filter="${status}" aria-pressed="${status === registrationFilter}">${label}</button>`
         ).join("")}
       </div>` : "";
-      els.resultMeta.textContent = `${list.length} attendee(s)`;
-      els.resultsContainer.innerHTML = filters + (list.length
-        ? `<div class="section-heading">Attendees & Presenters (${list.length})</div><div class="cards-grid">${list.map(renderPersonCard).join("")}</div>`
-        : `<div class="empty-state">No attendees match your current search.</div>`);
+      const groups = [
+        ["Contributed talk presenters", contributed],
+        ["Invited keynote speakers", keynotes],
+        ["Other attendees", otherAttendees]
+      ];
+      const count = contributed.length + keynotes.length + otherAttendees.length;
+      els.resultMeta.textContent = `${count} ${count === 1 ? "person" : "people"}`;
+      els.resultsContainer.innerHTML = filters + (count
+        ? groups.filter(([, people]) => people.length).map(([heading, people]) =>
+          `<section class="attendee-section" aria-label="${heading}">
+            <h2 class="section-heading">${heading} (${people.length})</h2>
+            <div class="cards-grid">${people.sort(compareAttendeeNames).map(renderPersonCard).join("")}</div>
+          </section>`
+        ).join("")
+        : `<div class="empty-state">No attendees or keynote speakers match your current search.</div>`);
       return;
     }
 
@@ -1691,6 +1717,12 @@
 
   function programmeTalks() {
     return Array.isArray(state.keynoteTalks) ? state.keynoteTalks : [];
+  }
+
+  function isScheduledKeynote(person) {
+    if (!isSpeaker(person)) return false;
+    const name = canonicalNameKey(person.name);
+    return programmeTalks().some((talk) => talk.kind === "Keynote" && canonicalNameKey(talk.speaker) === name);
   }
 
   function programmeTalkTime(talk, slot) {
