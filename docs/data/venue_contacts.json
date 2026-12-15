@@ -1,4 +1,24 @@
 {
+  "venues": {
+    "V009": {
+      "contact_label": "M3PM Guest Hospitality lead",
+      "contact_name": "Abhishek Kumar Jaiswal",
+      "official_contact": "+919630946406 | akjaiswal.stem@gmail.com"
+    },
+    "V017": {
+      "official_contact": "+919333411101"
+    },
+    "V019": {
+      "official_contact": "+919933420817 | +917003097634"
+    },
+    "V020": {
+      "category": "Restaurant",
+      "title": "Dreamland Restaurant",
+      "location_or_code": "1BR-19, IIT Kharagpur campus",
+      "details": "North Indian, Chinese and South Indian dishes.",
+      "official_contact": "+919434369113 | +913222201549"
+    }
+  },
   "Female Participants Accommodation": {
     "aswathy b asok": "917510925951"
   },

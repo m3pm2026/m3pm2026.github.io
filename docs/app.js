@@ -431,7 +431,13 @@
       }
     }
     if (Array.isArray(dataset.venues_info)) {
-      dataset.venues_info = dataset.venues_info.flatMap((entry) => {
+      const venues = new Map(dataset.venues_info.map((venue) => [venue.item_id, venue]));
+      for (const [id, update] of Object.entries(state.venueContacts.venues || {})) {
+        if (venues.has(id) || (update.title && update.category)) {
+          venues.set(id, { ...venues.get(id), ...update, item_id: id });
+        }
+      }
+      dataset.venues_info = [...venues.values()].flatMap((entry) => {
         const venue = { ...entry, details: normalizeParallelSessionLabel(entry.details) };
         if (venue.item_id !== "V005" || !/V3\s*[+/]\s*V4/i.test(venue.location_or_code)) return [venue];
         return ["V3", "V4"].map((code) => ({
@@ -644,17 +650,21 @@
     return `<a class="icon-action act-${kind}" href="${esc(prefix + target)}" aria-label="${esc(label)}" title="${esc(label)}"${external}>${icon}</a>`;
   }
 
-  function renderOfficialContact(value, label) {
+  function renderOfficialContact(value, label, showValues = false) {
     const contacts = [...new Set(String(value || "").match(CONTACT_PATTERN) || [])];
     const numberOfPhones = contacts.filter((entry) => !entry.includes("@")).length;
     let phoneIndex = 0;
     return contacts.map((contact) => {
-      if (contact.includes("@")) return renderContactIcon("mail", contact, "Email " + label);
+      if (contact.includes("@")) {
+        return showValues ? `<a href="mailto:${esc(contact)}">${esc(contact)}</a>`
+          : renderContactIcon("mail", contact, "Email " + label);
+      }
       const digits = contact.replace(/\D/g, "");
       phoneIndex += 1;
       const suffix = numberOfPhones > 1 ? " (" + phoneIndex + ")" : "";
       const number = digits.startsWith("0") ? digits : "+" + (digits.length === 10 ? "91" : "") + digits;
-      return renderContactIcon("call", number, "Call " + label + suffix);
+      return showValues ? `<a href="tel:${esc(number)}">${esc(contact.replace(/^\+91(?=\d)/, "+91 "))}</a>`
+        : renderContactIcon("call", number, "Call " + label + suffix);
     }).join("");
   }
 
@@ -1506,9 +1516,11 @@
   function renderVenueContacts(venue) {
     const groups = venueVolunteerGroups(venue);
     if (!groups.length) {
-      const official = renderOfficialContact(venue.official_contact, venue.title);
-      const label = venue.category === "Health" ? "Emergency desk" : "Contact";
-      return official ? `<div class="venue-contact-line"><strong>${label}</strong> ${official}</div>` : "";
+      const showValues = Boolean(state.venueContacts.venues?.[venue.item_id]?.official_contact);
+      const label = venue.contact_label || (venue.category === "Health" ? "Emergency desk" : "Contact");
+      const official = renderOfficialContact(venue.official_contact, venue.contact_name || venue.title, showValues);
+      return official ? `<div class="venue-contact-line"><strong>${esc(label)}</strong>
+        ${venue.contact_name ? `<span>${esc(venue.contact_name)}</span>` : ""} ${official}</div>` : "";
     }
 
     return groups.map(([group, label]) => {
