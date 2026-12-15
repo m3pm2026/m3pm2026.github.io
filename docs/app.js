@@ -1325,7 +1325,7 @@
     return isVolunteer(person) ? "tone-green" : "";
   }
 
-  function renderPersonCard(p, { programme = "" } = {}) {
+  function renderPersonCard(p) {
     return `
       <article class="card ${personToneClass(p)}" data-kind="person" data-id="${esc(p.person_id)}">
         <div class="card-top">
@@ -1342,7 +1342,6 @@
             <span class="badge ${categoryBadgeClass(p.primary_category)}">${esc(p.primary_category)}</span>
           </div>
         </div>
-        ${programme}
         <div class="card-footer-row">
           <div class="badge-row" style="margin-top:0;">
             ${renderRegBadge(p, true)}
@@ -1690,6 +1689,28 @@
     return byAttendee;
   }
 
+  function contributedTalksFor(person, slots) {
+    const key = paymentNameKey(person.registration_name || person.name);
+    return (state.attendeePresentations.get(key) || []).flatMap((entry) => {
+      const slot = slots.get(entry.slot_id);
+      const track = slot && getParallelTracks(slot).find((item) =>
+        item.venue_code === entry.venue_code && item.paper_ids.includes(entry.paperId));
+      if (!track || slot.day_key !== entry.day_key ||
+          entry.start_time < slot.start_time || entry.end_time > slot.end_time) return [];
+      return [{
+        paperId: entry.paperId,
+        inContributedDirectory: entry.contributed_directory !== false,
+        title: state.scheduledPapers[entry.paperId]?.title,
+        day: slot.day_key,
+        date: slot.date,
+        time: entry.start_time,
+        end: entry.end_time,
+        venue: TRACK_HALLS[entry.venue_code]?.label,
+        session: track.title
+      }];
+    }).sort((a, b) => a.day.localeCompare(b.day) || a.time.localeCompare(b.time));
+  }
+
   function renderAttendeeProgramme(talks) {
     if (!talks.length) return "";
     return `<ul class="attendee-programme">
@@ -1710,42 +1731,16 @@
     for (const person of people) {
       if (isScheduledKeynote(person)) {
         const name = canonicalNameKey(person.name);
-        const talks = programmeTalks().filter((talk) =>
-          talk.kind === "Keynote" && canonicalNameKey(talk.speaker) === name)
-          .map((talk) => {
-            const slot = slots.get(talk.slot_id);
-            return {
-              title: talk.title || "Talk title to be announced",
-              day: slot?.day_key || "",
-              date: slot?.date,
-              time: talk.start_time,
-              end: talk.end_time,
-              venue: TRACK_HALLS[talk.venue_code]?.label || talk.venue,
-              session: talk.track_title || slot?.session_title
-            };
-          });
-        groups.keynotes.push({ person, talks });
+        const keynote = programmeTalks().find((talk) =>
+          talk.kind === "Keynote" && canonicalNameKey(talk.speaker) === name);
+        groups.keynotes.push({ person, talks: [{
+          day: slots.get(keynote.slot_id)?.day_key || "",
+          time: keynote.start_time
+        }] });
       } else if (isAttendee(person) &&
           (!registrationFilter || normalizeRegStatus(person.registration_status) === registrationFilter)) {
-        const key = paymentNameKey(person.registration_name || person.name);
-        const talks = (state.attendeePresentations.get(key) || []).flatMap((entry) => {
-          const slot = slots.get(entry.slot_id);
-          const track = slot && getParallelTracks(slot).find((item) =>
-            item.venue_code === entry.venue_code && item.paper_ids.includes(entry.paperId));
-          if (!track || slot.day_key !== entry.day_key ||
-              entry.start_time < slot.start_time || entry.end_time > slot.end_time) return [];
-          return [{
-            paperId: entry.paperId,
-            title: state.scheduledPapers[entry.paperId]?.title,
-            day: slot.day_key,
-            date: slot.date,
-            time: entry.start_time,
-            end: entry.end_time,
-            venue: TRACK_HALLS[entry.venue_code]?.label,
-            session: track.title
-          }];
-        }).sort((a, b) => a.day.localeCompare(b.day) || a.time.localeCompare(b.time));
-        (talks.length ? groups.contributed : groups.other).push({ person, talks });
+        const talks = contributedTalksFor(person, slots);
+        (talks.some((talk) => talk.inContributedDirectory) ? groups.contributed : groups.other).push({ person, talks });
       }
     }
     const selected = state.attendeeGroup;
@@ -1771,13 +1766,8 @@
       ${filters}
       ${entries.map(([group, label]) => `
         <section id="attendee-panel-${group}" role="tabpanel" tabindex="0" aria-labelledby="attendee-tab-${group}" ${group === selected ? "" : "hidden"}>
-          ${group === selected && list.length
-            ? `<p class="muted-text attendee-programme-note">${group === "other"
-              ? "Attendees whose contributed-presenter details are still unconfirmed."
-              : "Individual talk times are provisional and shown in IST."}</p>` : ""}
           ${group !== selected ? "" : list.length
-            ? `<div class="cards-grid">${list.map(({ person, talks }) =>
-              renderPersonCard(person, { programme: renderAttendeeProgramme(talks) })).join("")}</div>`
+            ? `<div class="cards-grid">${list.map(({ person }) => renderPersonCard(person)).join("")}</div>`
             : `<p class="empty-state">No matching people in ${label.toLowerCase()}.</p>`}
         </section>`).join("")}
     `;
@@ -1861,9 +1851,10 @@
         const venueName = venue?.title || talk.venue || "Venue to be announced";
         const mapLink = venue && getVenueMapLinks(venue)[0];
         const time = programmeTalkTime(talk, slot);
+        const date = slot?.date && slot.date !== slot.day_label ? slot.date : "";
         return `<div class="mini-link-card">
           <strong>${esc(talk.title || "Talk title to be announced")}</strong>
-          <div class="muted-text">${esc([time, venueName].filter(Boolean).join(" · "))}</div>
+          <div class="muted-text">${esc([date, time && time + " IST", venueName].filter(Boolean).join(" · "))}</div>
           ${talk.track_title ? `<div class="card-sub">${esc(talk.track_title)}</div>` : ""}
           ${mapLink ? `<a class="map-link-pill" href="${esc(mapLink.url)}" target="_blank" rel="noopener">${SVG.mapPin}Venue map</a>` : ""}
         </div>`;
@@ -2076,6 +2067,8 @@
     els.detailTitle.textContent = p.name;
 
     const showOps = state.mode === "ops";
+    const slots = new Map((state.data.schedule || []).map((slot) => [slot.slot_id, slot]));
+    const contributedTalks = isAttendee(p) ? contributedTalksFor(p, slots) : [];
     const actionIcons = renderActionIcons(p, { showCopy: true, includeDuties: false });
     els.detailBody.innerHTML = `
       <div class="modal-person-hero">
@@ -2094,6 +2087,13 @@
 
       ${renderRegistrationEditor(p)}
       ${renderKeynoteTalkDetails(p)}
+      ${contributedTalks.length ? `
+        <div class="detail-block">
+          <h4>Contributed talk schedule</h4>
+          <p class="muted-text attendee-programme-note">Individual talk times are provisional and shown in IST.</p>
+          ${renderAttendeeProgramme(contributedTalks)}
+        </div>` : isAttendee(p) && !isScheduledKeynote(p)
+          ? '<div class="detail-block"><h4>Talk schedule</h4><p class="muted-text">No talk assignment confirmed in the programme.</p></div>' : ""}
 
       ${actionIcons || (showOps && (p.roll_id || p.ops_notes)) ? `
       <div class="detail-block">
