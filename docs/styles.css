@@ -751,10 +751,6 @@ body:not(.landing-mode) .quick-days small::before {
   margin-top: 0;
 }
 
-.attendee-section + .attendee-section {
-  margin-top: 24px;
-}
-
 .cards-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -994,6 +990,10 @@ body:not(.landing-mode) .quick-days small::before {
   border: 1px solid var(--track-edge, #bbcef5);
   border-radius: 10px;
   cursor: pointer;
+}
+
+.attendee-tabs .track-tab {
+  flex-basis: 96px;
 }
 
 .track-tab span, .track-tab small {

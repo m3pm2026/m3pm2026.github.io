@@ -65,6 +65,12 @@
     return VENUE_FILTERS.find(({ categories }) => categories.includes(venue.category));
   }
 
+  const ATTENDEE_GROUP_LABELS = {
+    contributed: "Contributed talk presenters",
+    keynotes: "Invited keynote speakers",
+    other: "Other attendees"
+  };
+
   const state = {
     data: null,
     initialLoading: true,
@@ -81,6 +87,7 @@
     loggedInEmail: "",
     deskPin: "",
     registrationFilter: "",
+    attendeeGroup: "contributed",
     sessionPin: "",
     rememberedOps: null,
     lastPollAt: 0,
@@ -1575,44 +1582,7 @@
     }
 
     if (tab === "attendees") {
-      const registrationFilter = state.mode === "ops" ? state.registrationFilter : "";
-      const paperIds = new Set((state.data.schedule || []).flatMap((slot) => slot.paper_ids || []));
-      const presenterKeys = new Set([...paperIds]
-        .map((id) => paymentNameKey(state.scheduledPapers[id]?.applicant))
-        .filter(Boolean));
-      const contributed = [];
-      const keynotes = [];
-      const otherAttendees = [];
-      for (const person of res.people) {
-        if (isScheduledKeynote(person)) {
-          if (!registrationFilter) keynotes.push(person);
-        } else if (isAttendee(person) &&
-            (!registrationFilter || normalizeRegStatus(person.registration_status) === registrationFilter)) {
-          const isPresenter = paperIds.has(person.paper_id) ||
-            presenterKeys.has(paymentNameKey(person.registration_name || person.name));
-          (isPresenter ? contributed : otherAttendees).push(person);
-        }
-      }
-      const filters = state.mode === "ops" ? `<div class="venue-filters" role="group" aria-label="Registration status">
-        ${[["", "All"], ["registered", "Registered"], ["unregistered", "Unregistered"], ["pending", "Pending"]].map(([status, label]) =>
-          `<button type="button" class="pill tone-violet" data-registration-filter="${status}" aria-pressed="${status === registrationFilter}">${label}</button>`
-        ).join("")}
-      </div>` : "";
-      const groups = [
-        ["Contributed talk presenters", contributed],
-        ["Invited keynote speakers", keynotes],
-        ["Other attendees", otherAttendees]
-      ];
-      const count = contributed.length + keynotes.length + otherAttendees.length;
-      els.resultMeta.textContent = `${count} ${count === 1 ? "person" : "people"}`;
-      els.resultsContainer.innerHTML = filters + (count
-        ? groups.filter(([, people]) => people.length).map(([heading, people]) =>
-          `<section class="attendee-section" aria-label="${heading}">
-            <h2 class="section-heading">${heading} (${people.length})</h2>
-            <div class="cards-grid">${people.sort(compareAttendeeNames).map(renderPersonCard).join("")}</div>
-          </section>`
-        ).join("")
-        : `<div class="empty-state">No attendees or keynote speakers match your current search.</div>`);
+      renderAttendeeGroups(res.people);
       return;
     }
 
@@ -1702,6 +1672,59 @@
     }
 
     els.resultsContainer.innerHTML = html;
+  }
+
+  function renderAttendeeGroups(people) {
+    const registrationFilter = state.mode === "ops" ? state.registrationFilter : "";
+    const paperIds = new Set((state.data.schedule || []).flatMap((slot) => slot.paper_ids || []));
+    const presenterKeys = new Set([...paperIds]
+      .map((id) => paymentNameKey(state.scheduledPapers[id]?.applicant))
+      .filter(Boolean));
+    const groups = { contributed: [], keynotes: [], other: [] };
+    for (const person of people) {
+      if (isScheduledKeynote(person)) {
+        groups.keynotes.push(person);
+      } else if (isAttendee(person) &&
+          (!registrationFilter || normalizeRegStatus(person.registration_status) === registrationFilter)) {
+        const isPresenter = paperIds.has(person.paper_id) ||
+          presenterKeys.has(paymentNameKey(person.registration_name || person.name));
+        (isPresenter ? groups.contributed : groups.other).push(person);
+      }
+    }
+    const selected = state.attendeeGroup;
+    const list = groups[selected].sort(compareAttendeeNames);
+    const filters = state.mode === "ops" && selected !== "keynotes" ? `<div class="venue-filters" role="group" aria-label="Registration status">
+      ${[["", "All"], ["registered", "Registered"], ["unregistered", "Unregistered"], ["pending", "Pending"]].map(([status, label]) =>
+        `<button type="button" class="pill tone-violet" data-registration-filter="${status}" aria-pressed="${status === registrationFilter}">${label}</button>`
+      ).join("")}
+    </div>` : "";
+    const entries = Object.entries(ATTENDEE_GROUP_LABELS);
+    els.resultMeta.textContent = `${list.length} ${list.length === 1 ? "person" : "people"}`;
+    els.resultsContainer.innerHTML = `
+      <div class="track-tablist attendee-tabs" role="tablist" aria-label="Attendee groups">
+        ${entries.map(([group, label]) => `
+          <button type="button" class="track-tab" id="attendee-tab-${group}" role="tab"
+            data-attendee-tab="${group}" aria-selected="${group === selected}"
+            aria-controls="attendee-panel-${group}" tabindex="${group === selected ? 0 : -1}">${label} (${groups[group].length})</button>
+        `).join("")}
+      </div>
+      ${filters}
+      ${entries.map(([group, label]) => `
+        <section id="attendee-panel-${group}" role="tabpanel" tabindex="0" aria-labelledby="attendee-tab-${group}" ${group === selected ? "" : "hidden"}>
+          ${group !== selected ? "" : list.length
+            ? `<div class="cards-grid">${list.map(renderPersonCard).join("")}</div>`
+            : `<p class="empty-state">No matching people in ${label.toLowerCase()}.</p>`}
+        </section>`).join("")}
+    `;
+  }
+
+  function selectAttendeeTab(tab) {
+    if (state.activeTab !== "attendees") return;
+    state.attendeeGroup = tab.dataset.attendeeTab;
+    searchHistoryEntry = false;
+    recordNavigation();
+    render();
+    els.resultsContainer.querySelector('[data-attendee-tab][aria-selected="true"]')?.focus();
   }
 
   function findPeopleByGroup(groupName) {
@@ -2433,6 +2456,7 @@
       filter: state.activeFilter,
       query: state.activeTab === "accommodation" ? "" : state.query,
       registration: state.registrationFilter,
+      ...(state.activeTab === "attendees" ? { attendeeGroup: state.attendeeGroup } : {}),
       ...(state.activeTab === "accommodation" ? { accommodationSection: state.accommodationSection } : {}),
       panel: navigationPanel,
       scroll: window.scrollY
@@ -2495,6 +2519,7 @@
       state.activeFilter = entry.filter;
       state.query = entry.query;
       state.registrationFilter = state.mode === "ops" ? entry.registration : "";
+      state.attendeeGroup = Object.hasOwn(ATTENDEE_GROUP_LABELS, entry.attendeeGroup) ? entry.attendeeGroup : "contributed";
       els.searchInput.value = entry.query;
       render();
 
@@ -2610,6 +2635,11 @@
     });
 
     els.resultsContainer.addEventListener("click", (e) => {
+      const attendeeTab = e.target.closest("[data-attendee-tab]");
+      if (attendeeTab) {
+        selectAttendeeTab(attendeeTab);
+        return;
+      }
       const accommodationTab = e.target.closest("[data-accommodation-tab]");
       if (accommodationTab) {
         selectAccommodationTab(accommodationTab);
@@ -2674,7 +2704,8 @@
       };
       e.preventDefault();
       const next = tabs[destination[e.key]];
-      if (next.hasAttribute("data-accommodation-tab")) selectAccommodationTab(next);
+      if (next.hasAttribute("data-attendee-tab")) selectAttendeeTab(next);
+      else if (next.hasAttribute("data-accommodation-tab")) selectAccommodationTab(next);
       else {
         selectTrackTab(next);
         next.focus();
