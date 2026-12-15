@@ -35,7 +35,8 @@
         "CONF-2026-00117"
       ],
       "venue_code": "M",
-      "track_chair": "Aswani Kumar Singh"
+      "track_chair": "Aswani Kumar Singh",
+      "session_chair": "Mangal Roy"
     },
     {
       "title": "Multiphase & Reacting Flows-I",
@@ -72,7 +73,8 @@
       ],
       "keynote": true,
       "venue_code": "G",
-      "track_chair": "Sundaram Vinod Kumar Anicode"
+      "track_chair": "Sundaram Vinod Kumar Anicode",
+      "session_chair": "Sandip Sarkar"
     },
     {
       "title": "Biomechanics -I",
@@ -104,7 +106,8 @@
       "paper_ids": [
         "CONF-2026-00032",
         "CONF-2026-00137",
-        "CONF-2026-00140"
+        "CONF-2026-00140",
+        "CONF-2026-00297"
       ],
       "keynote": true,
       "venue_code": "V4",
@@ -153,15 +156,17 @@
   ],
   "S009": [
     {
-      "title": "Advanced Modeling & Simulation-III",
+      "title": "Energy-II",
       "paper_ids": [
-        "CONF-2026-00121",
-        "CONF-2026-00105",
-        "CONF-2026-00138"
+        "CONF-2026-00282",
+        "CONF-2026-00288",
+        "CONF-2026-00181"
       ],
       "keynote": true,
       "venue_code": "G",
-      "track_chair": "Priyam Chakraborty"
+      "session_chair": "Chetankumar Sureshbhai Mistry",
+      "track_chair": "Ambatipudi Mani Kalyani",
+      "previous_slot_id": "S013"
     },
     {
       "title": "Microfluidics-I",
@@ -173,7 +178,20 @@
       "keynote": true,
       "venue_code": "M",
       "previous_slot_id": "S016",
-      "track_chair": "Shyam Kumar M"
+      "track_chair": "Shyam Kumar M",
+      "session_chair": "Somnath Santra"
+    },
+    {
+      "title": "Advanced Modeling & Simulation-III",
+      "paper_ids": [
+        "CONF-2026-00121",
+        "CONF-2026-00105",
+        "CONF-2026-00138"
+      ],
+      "keynote": true,
+      "venue_code": "V3",
+      "track_chair": "Priyam Chakraborty",
+      "session_chair": "Sudhakar K"
     },
     {
       "title": "Biomechanics-II",
@@ -183,21 +201,9 @@
         "CONF-2026-00270"
       ],
       "keynote": true,
-      "venue_code": "V3",
+      "venue_code": "V4",
       "previous_slot_id": "S016",
       "track_chair": "Saikat Mukherjee"
-    },
-    {
-      "title": "Multifunctional Metamaterials-III",
-      "paper_ids": [
-        "CONF-2026-00183",
-        "CONF-2026-00030",
-        "CONF-2026-00185"
-      ],
-      "keynote": true,
-      "venue_code": "V4",
-      "track_chair": "Anubhav Roy",
-      "previous_slot_id": "S013"
     }
   ],
   "S011": [
@@ -231,7 +237,9 @@
         "CONF-2026-00274",
         "CONF-2026-00279"
       ],
-      "venue_code": "V3"
+      "venue_code": "V3",
+      "session_chair": "Ranadev Datta",
+      "track_chair": "Ananth S M / Saikat Mukherjee"
     },
     {
       "title": "Multifunctional Metamaterials-IV",
@@ -280,7 +288,8 @@
       ],
       "keynote": true,
       "venue_code": "V3",
-      "session_chair": "R Ganesh Narayanan"
+      "session_chair": "R GANESH NARAYANAN",
+      "track_chair": "Sundaram Vinod Kumar Anicode"
     },
     {
       "title": "Advanced Modeling & Simulation-IV",
@@ -309,17 +318,17 @@
       "track_chair": "Shyam Kumar M"
     },
     {
-      "title": "Energy-II",
+      "title": "Multifunctional Metamaterials-III",
       "paper_ids": [
-        "CONF-2026-00282",
-        "CONF-2026-00288",
-        "CONF-2026-00181"
+        "CONF-2026-00183",
+        "CONF-2026-00030",
+        "CONF-2026-00185",
+        "CONF-2026-00306"
       ],
-      "keynote": true,
       "venue_code": "M",
-      "session_chair": "Chetankumar Sureshbhai Mistry",
-      "track_chair": "Ambatipudi Mani Kalyani",
-      "previous_slot_id": "S009"
+      "track_chair": "Anubhav Roy",
+      "previous_slot_id": "S009",
+      "session_chair": "Anirvan Dasgupta"
     },
     {
       "title": "Failure & Damage -III",
@@ -359,7 +368,8 @@
         "CONF-2026-00277"
       ],
       "venue_code": "G",
-      "track_chair": "Anubhav Roy"
+      "track_chair": "Anubhav Roy",
+      "session_chair": "Jadav Chandra Mandal"
     },
     {
       "title": "Multiphase & Reacting Flows-III",
@@ -371,7 +381,7 @@
         "CONF-2026-00034"
       ],
       "venue_code": "M",
-      "session_chair": "Simhachala Rao Chikkala",
+      "session_chair": "Simhachala Rao chikkala",
       "track_chair": "Arpit Mishra"
     },
     {
@@ -397,7 +407,8 @@
         "CONF-2026-00174"
       ],
       "venue_code": "V4",
-      "track_chair": "Aghna Mukherjee"
+      "track_chair": "Aghna Mukherjee",
+      "session_chair": "Soumyadip Choudhury"
     }
   ],
   "S016": [
@@ -412,19 +423,8 @@
       "keynote": true,
       "venue_code": "G",
       "previous_slot_id": "S009",
-      "track_chair": "Saikat Mukherjee"
-    },
-    {
-      "title": "Fluid-Structure Interaction-III",
-      "paper_ids": [
-        "CONF-2026-00229",
-        "CONF-2026-00230",
-        "CONF-2026-00231",
-        "CONF-2026-00248"
-      ],
-      "venue_code": "M",
-      "session_chair": "Anirban Bhattacharyya",
-      "track_chair": "Mainak Chakraborty"
+      "track_chair": "Saikat Mukherjee",
+      "session_chair": "Arnov Paul"
     },
     {
       "title": "Failure & Damage-IV",
@@ -434,8 +434,20 @@
         "CONF-2026-00225",
         "CONF-2026-00198"
       ],
-      "venue_code": "V3",
+      "venue_code": "M",
       "track_chair": "Sundaram Vinod Kumar Anicode"
+    },
+    {
+      "title": "Fluid-Structure Interaction-III",
+      "paper_ids": [
+        "CONF-2026-00229",
+        "CONF-2026-00230",
+        "CONF-2026-00231",
+        "CONF-2026-00248"
+      ],
+      "venue_code": "V3",
+      "session_chair": "Anirban Bhattacharyya",
+      "track_chair": "Mainak Chakraborty"
     },
     {
       "title": "Composites-III",
@@ -444,7 +456,6 @@
         "CONF-2026-00222",
         "CONF-2026-00154"
       ],
-      "keynote": true,
       "venue_code": "V4",
       "previous_slot_id": "S009",
       "track_chair": "Aswani Kumar Singh"
@@ -490,14 +501,16 @@
         "CONF-2026-00215"
       ],
       "venue_code": "V3",
-      "track_chair": "Suman Dutta"
+      "track_chair": "Suman Dutta",
+      "session_chair": "Mohammed Rabius Sunny"
     },
     {
       "title": "Micro & Nano Mechanics-III",
       "paper_ids": [
         "CONF-2026-00219",
         "CONF-2026-00187",
-        "CONF-2026-00119"
+        "CONF-2026-00119",
+        "CONF-2026-00307"
       ],
       "venue_code": "V4",
       "session_chair": "Nagappa Siddgonde",
@@ -527,11 +540,6 @@
       ],
       "venue_code": "M",
       "track_chair": "Ananth S M"
-    },
-    {
-      "title": "Advanced Modeling & Simulation-VIII",
-      "paper_ids": [],
-      "venue_code": "V3"
     }
   ]
 }

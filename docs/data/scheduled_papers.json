@@ -638,5 +638,17 @@
   "CONF-2026-00290": {
     "applicant": "KAUSHAL",
     "title": "Geometric Optimization of Re-Entrant Auxetic Structures Using Finite Element Analysis and Machine Learning"
+  },
+  "CONF-2026-00297": {
+    "applicant": "Rugveda Rajendra Petare",
+    "title": "Analytical Study of Impedance Contrast and Interfacial Stiffness Effects on Stress-Wave Energy Partition"
+  },
+  "CONF-2026-00306": {
+    "applicant": "Iqbal Ahmed",
+    "title": "Attenuation Band Tuneability Study in Asymmetric Periodic Beam with Periodic Elastic Support under Biaxial Flexural Vibration"
+  },
+  "CONF-2026-00307": {
+    "applicant": "Md Zia Khurshid",
+    "title": "Predictive Assessment of Multilayer AlN Piezoelectric Microcantilevers in Air and Water"
   }
 }

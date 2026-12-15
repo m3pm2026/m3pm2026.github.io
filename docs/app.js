@@ -459,7 +459,10 @@
           tracks_summary: tracks,
           public_notes: ansysWorkshop ? removeWorkshopEmail(s.public_notes) : s.public_notes
         };
-      });
+      }).sort((a, b) =>
+        String(a.day_key || "").localeCompare(String(b.day_key || "")) ||
+        String(a.start_time || "").localeCompare(String(b.start_time || ""))
+      );
     }
     return dataset;
   }
