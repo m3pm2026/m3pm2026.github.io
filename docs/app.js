@@ -86,8 +86,6 @@
     keynoteTalks: [],
     mode: "public",
     loggedInEmail: "",
-    deskPin: "",
-    registrationFilter: "",
     attendeeGroup: "keynotes",
     sessionPin: "",
     rememberedOps: null,
@@ -523,18 +521,6 @@
     `;
   }
 
-  function normalizeRegStatus(raw) {
-    const v = String(raw || "").trim().toLowerCase();
-    if (!v) return "pending";
-    if (["registered", "yes", "y", "true", "1", "r", "checked in", "paid", "confirmed"].includes(v)) {
-      return "registered";
-    }
-    if (["unregistered", "not registered", "no", "n", "false", "0", "nr", "unpaid"].includes(v)) {
-      return "unregistered";
-    }
-    return "pending";
-  }
-
   const ACCOMMODATION_SECTIONS = {
     tgh: "TGH Accommodation",
     male: "Male Accommodation",
@@ -562,24 +548,6 @@
     if (isScheduledKeynote(person)) return '<span class="badge">Registration fee exempt</span>';
     if (state.mode !== "ops" || !isAttendee(person)) return "";
     return renderFeeStatus(person.registration_fee_status, "Registration fee", iconOnly);
-  }
-
-  function renderRegBadge(person, showLabel) {
-    if (state.mode !== "ops" || !isAttendee(person)) return "";
-    const status = normalizeRegStatus(person.registration_status);
-    if (status === "registered") {
-      return showLabel
-        ? `<span class="reg-pill reg-yes" title="Registered">${SVG.checkCircle}<span>Registered</span></span>`
-        : `<span class="reg-badge reg-yes" title="Registered" aria-label="Registered">${SVG.checkCircle}</span>`;
-    }
-    if (status === "unregistered") {
-      return showLabel
-        ? `<span class="reg-pill reg-no" title="Unregistered">${SVG.xCircle}<span>Unregistered</span></span>`
-        : `<span class="reg-badge reg-no" title="Unregistered" aria-label="Unregistered">${SVG.xCircle}</span>`;
-    }
-    return showLabel
-      ? `<span class="reg-pill reg-pending" title="Registration status not yet updated"><span>R</span><span>Registration Pending</span></span>`
-      : `<span class="reg-badge reg-pending" title="Registration status not yet updated" aria-label="Registration status not yet updated">R</span>`;
   }
 
   const CONTACT_PATTERN = /[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+|(?<![\w\d])(?:\+91[- ]?\d{10}|\(0\d{4}\)\s*\d{6}|0\d{4}-\d{6}|\d{10})(?!\d)/gi;
@@ -762,7 +730,6 @@
   }
 
   function personSearchBlob(p) {
-    const regSt = normalizeRegStatus(p.registration_status);
     return [
       p.name,
       p.primary_category,
@@ -774,7 +741,6 @@
       p.paper_id || "",
       ...(isAttendee(p) ? state.attendeePresentations.get(paymentNameKey(p.registration_name || p.name)) || [] : [])
         .map((entry) => scheduledPaperSearchText(entry.paperId)),
-      regSt === "pending" ? "" : regSt,
       p.public_notes,
       p.phone || "",
       p.email || "",
@@ -903,8 +869,6 @@
     if (email !== undefined) state.loggedInEmail = email;
     if (sessionChanged) {
       organizerPushGrant = undefined;
-      state.deskPin = "";
-      state.registrationFilter = "";
       backgroundPush.sync();
     }
     if (mode === "ops") {
@@ -1337,19 +1301,15 @@
             </div>
           </div>
           <div class="card-top-meta">
-            ${renderRegBadge(p, false)}
             ${renderRegistrationFee(p, true)}
             <span class="badge ${categoryBadgeClass(p.primary_category)}">${esc(p.primary_category)}</span>
           </div>
         </div>
         <div class="card-footer-row">
           <div class="badge-row" style="margin-top:0;">
-            ${renderRegBadge(p, true)}
             ${(p.roles || []).map((r) => `<span class="badge">${esc(r)}</span>`).join("")}
             ${p.paper_id ? `<span class="paper-chip">${esc(p.paper_id)}</span>` : ""}
           </div>
-          ${state.mode === "ops" && state.data?.can_edit_registration && p.registration_name
-            ? `<button type="button" class="pill tone-violet" data-edit-registration="${esc(p.person_id)}">Edit status</button>` : ""}
           ${renderActionIcons(p, { includeDuties: true })}
         </div>
       </article>
@@ -1725,7 +1685,6 @@
   }
 
   function renderAttendeeGroups(people) {
-    const registrationFilter = state.mode === "ops" ? state.registrationFilter : "";
     const slots = new Map((state.data.schedule || []).map((slot) => [slot.slot_id, slot]));
     const groups = { keynotes: [], contributed: [], other: [] };
     for (const person of people) {
@@ -1737,8 +1696,7 @@
           day: slots.get(keynote.slot_id)?.day_key || "",
           time: keynote.start_time
         }] });
-      } else if (isAttendee(person) &&
-          (!registrationFilter || normalizeRegStatus(person.registration_status) === registrationFilter)) {
+      } else if (isAttendee(person)) {
         const talks = contributedTalksFor(person, slots);
         (talks.some((talk) => talk.inContributedDirectory) ? groups.contributed : groups.other).push({ person, talks });
       }
@@ -1748,11 +1706,6 @@
       (a.talks[0]?.day || "").localeCompare(b.talks[0]?.day || "") ||
       (a.talks[0]?.time || "").localeCompare(b.talks[0]?.time || "") ||
       compareAttendeeNames(a.person, b.person));
-    const filters = state.mode === "ops" && selected !== "keynotes" ? `<div class="venue-filters" role="group" aria-label="Registration status">
-      ${[["", "All"], ["registered", "Registered"], ["unregistered", "Unregistered"], ["pending", "Pending"]].map(([status, label]) =>
-        `<button type="button" class="pill tone-violet" data-registration-filter="${status}" aria-pressed="${status === registrationFilter}">${label}</button>`
-      ).join("")}
-    </div>` : "";
     const entries = Object.entries(ATTENDEE_GROUP_LABELS);
     els.resultMeta.textContent = `${list.length} ${list.length === 1 ? "person" : "people"}`;
     els.resultsContainer.innerHTML = `
@@ -1763,7 +1716,6 @@
             aria-controls="attendee-panel-${group}" tabindex="${group === selected ? 0 : -1}">${label} (${groups[group].length})</button>
         `).join("")}
       </div>
-      ${filters}
       ${entries.map(([group, label]) => `
         <section id="attendee-panel-${group}" role="tabpanel" tabindex="0" aria-labelledby="attendee-tab-${group}" ${group === selected ? "" : "hidden"}>
           ${group !== selected ? "" : list.length
@@ -1981,76 +1933,6 @@
     showNavigationPanel(els.detailModal, { kind: "programme" });
   }
 
-  function renderRegistrationEditor(person) {
-    if (state.mode !== "ops" || !state.data?.can_edit_registration || !person.registration_name) return "";
-    const status = normalizeRegStatus(person.registration_status);
-    return `<div class="detail-block detail-panel tone-violet">
-      <h4>Registration desk</h4>
-      <form class="ops-form" id="registrationForm" data-person-id="${esc(person.person_id)}">
-        <label class="field-label" for="registrationStatus">Registration status</label>
-        <select id="registrationStatus" name="status" required>
-          ${status === "pending" ? '<option value="" selected disabled>Choose a status</option>' : ""}
-          <option value="registered" ${status === "registered" ? "selected" : ""}>Registered</option>
-          <option value="unregistered" ${status === "unregistered" ? "selected" : ""}>Unregistered</option>
-        </select>
-        ${state.deskPin ? "" : `<label class="field-label" for="registrationDeskPin">Registration desk PIN</label>
-          <input id="registrationDeskPin" name="desk_pin" type="password" autocomplete="off" maxlength="128" required>`}
-        <button type="submit" class="pill tone-violet">Save registration status</button>
-        <p class="card-sub" role="status" data-registration-message></p>
-      </form>
-    </div>`;
-  }
-
-  async function saveRegistration(form) {
-    const person = state.data?.people.find((p) => p.person_id === form.dataset.personId);
-    if (state.mode !== "ops" || !state.data?.can_edit_registration || !person?.registration_name || !hasOpsCredentials()) return;
-    const status = form.elements.status.value;
-    const pin = state.deskPin || form.elements.desk_pin?.value;
-    const button = form.querySelector('button[type="submit"]');
-    const message = form.querySelector("[data-registration-message]");
-    const sessionEmail = state.loggedInEmail;
-    button.disabled = true;
-    message.textContent = "Saving…";
-
-    try {
-      const response = await fetch(getAppsScriptUrl(), {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          ...getOpsCredentials(), action: "registration_update", desk_pin: pin,
-          attendee_name: person.registration_name, registration_status: status,
-          expected_status: normalizeRegStatus(person.registration_status)
-        })
-      });
-      const result = await response.json();
-      if (state.mode !== "ops" || state.loggedInEmail !== sessionEmail) return;
-      if (!result.ok || result.registration_status !== status) {
-        if (result.error === "INVALID_DESK_PIN" && state.deskPin) {
-          state.deskPin = "";
-          if (form.isConnected) openPersonDetail(person.person_id);
-        }
-        throw new Error(result.message || "Could not save the registration status.");
-      }
-      state.deskPin = pin;
-      for (const row of state.data.people) {
-        if (row.registration_name === person.registration_name) row.registration_status = status;
-      }
-      render();
-      if (form.isConnected) {
-        openPersonDetail(person.person_id);
-        els.detailBody.querySelector("#registrationStatus")?.focus();
-      }
-      showToast("Registration status saved.");
-    } catch (error) {
-      const currentMessage = els.detailBody.querySelector("#registrationForm [data-registration-message]");
-      if (currentMessage && currentMessage.closest("form").dataset.personId === person.person_id) {
-        currentMessage.textContent = error.message;
-      }
-    } finally {
-      button.disabled = false;
-    }
-  }
-
   function openPersonDetail(personId) {
     const p = (state.data.people || []).find((x) => x.person_id === personId);
     if (!p) return;
@@ -2076,7 +1958,6 @@
         <div>
           <p style="margin:0 0 6px;">${esc([p.department_or_affiliation, p.institute].filter(Boolean).join(", ") || (isAttendee(p) ? "M3PM 2026 Attendee" : "M3PM 2026 Team"))}</p>
           <div class="badge-row" style="margin-top:0;">
-            ${renderRegBadge(p, true)}
             ${renderRegistrationFee(p, false)}
             ${(p.roles || []).map((r) => `<span class="badge">${esc(r)}</span>`).join("")}
             ${p.paper_id ? `<span class="paper-chip">${esc(p.paper_id)}</span>` : ""}
@@ -2085,7 +1966,6 @@
         </div>
       </div>
 
-      ${renderRegistrationEditor(p)}
       ${renderKeynoteTalkDetails(p)}
       ${contributedTalks.length ? `
         <div class="detail-block">
@@ -2139,7 +2019,6 @@
                 <div class="muted-text mini-person-sub">${esc([...roles, showAffiliation && person.department_or_affiliation].filter(Boolean).join(" | "))}</div>
               </div>
             </div>
-            ${renderRegBadge(person, false)}
           </div>
           <div class="mini-person-actions">
             ${renderActionIcons(person, { includeDuties: true, workshopEmail })}
@@ -2520,7 +2399,6 @@
       tab: state.activeTab,
       filter: state.activeFilter,
       query: state.activeTab === "accommodation" ? "" : state.query,
-      registration: state.registrationFilter,
       ...(state.activeTab === "attendees" ? { attendeeGroup: state.attendeeGroup } : {}),
       ...(state.activeTab === "accommodation" ? { accommodationSection: state.accommodationSection } : {}),
       panel: navigationPanel,
@@ -2583,7 +2461,6 @@
       state.accommodationSection = Object.hasOwn(ACCOMMODATION_SECTIONS, section) ? section : "tgh";
       state.activeFilter = entry.filter;
       state.query = entry.query;
-      state.registrationFilter = state.mode === "ops" ? entry.registration : "";
       state.attendeeGroup = Object.hasOwn(ATTENDEE_GROUP_LABELS, entry.attendeeGroup) ? entry.attendeeGroup : "keynotes";
       els.searchInput.value = entry.query;
       render();
@@ -2715,20 +2592,6 @@
         openScheduleDetail(trackAlert.dataset.chooseTrackAlert);
         return;
       }
-      const editRegistration = e.target.closest("[data-edit-registration]");
-      if (editRegistration && state.mode === "ops" && state.data?.can_edit_registration) {
-        openPersonDetail(editRegistration.dataset.editRegistration);
-        els.detailBody.querySelector("#registrationStatus")?.focus();
-        return;
-      }
-      const registrationFilter = e.target.closest("[data-registration-filter]");
-      if (registrationFilter && state.mode === "ops") {
-        state.registrationFilter = registrationFilter.dataset.registrationFilter;
-        recordNavigation();
-        render();
-        els.resultsContainer.querySelector('[data-registration-filter][aria-pressed="true"]')?.focus();
-        return;
-      }
       const venueFilter = e.target.closest("[data-venue-filter]");
       if (venueFilter) {
         state.activeFilter = venueFilter.dataset.venueFilter
@@ -2778,12 +2641,6 @@
     }
     els.detailBody.addEventListener("keydown", handleTrackTabKey);
     els.resultsContainer.addEventListener("keydown", handleTrackTabKey);
-
-    els.detailBody.addEventListener("submit", (e) => {
-      if (e.target.id !== "registrationForm") return;
-      e.preventDefault();
-      saveRegistration(e.target);
-    });
 
     els.detailBody.addEventListener("input", (e) => {
       if (e.target.id !== "posterSearch") return;
