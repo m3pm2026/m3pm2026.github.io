@@ -1749,6 +1749,7 @@
         paperId: entry.paperId,
         inContributedDirectory: entry.contributed_directory !== false,
         scheduledPresenter: entry.scheduled_presenter,
+        duplicateOf: entry.duplicate_of,
         samePaperPaymentUnconfirmed: entry.same_paper_payment_unconfirmed,
         title: state.scheduledPapers[entry.paperId]?.title,
         day: slot.day_key,
@@ -1770,6 +1771,7 @@
           ${talk.title ? `<strong>${esc(talk.title)}</strong>` : ""}
           <span>${esc([talk.date, talk.time && ([talk.time, talk.end].filter(Boolean).join("–") + " IST")].filter(Boolean).join(" · "))}</span>
           <span>${esc([talk.venue, talk.session].filter(Boolean).join(" · "))}</span>
+          ${talk.duplicateOf ? `<span>Duplicate of paper ${esc(talk.duplicateOf)}.</span>` : ""}
           ${talk.scheduledPresenter ? `
             <span><strong>Scheduled presenter:</strong> ${esc(talk.scheduledPresenter)}.
               The co-author's payment is confirmed for this paper. No separate payment is recorded for the scheduled presenter under this paper ID.</span>`
@@ -1786,33 +1788,23 @@
       .map((entry) => paymentNameKey(entry.scheduled_presenter)));
     for (const person of people) {
       for (const { group } of CHAIR_ROLES) {
-        const assignments = person.chairAssignments?.[group];
-        if (assignments) groups[group].push({ person, talks: assignments });
+        if (person.chairAssignments?.[group]) groups[group].push(person);
       }
       if (isScheduledKeynote(person)) {
-        const name = canonicalNameKey(person.name);
-        const keynote = programmeTalks().find((talk) =>
-          talk.kind === "Keynote" && canonicalNameKey(talk.speaker) === name);
-        groups.keynotes.push({ person, talks: [{
-          day: slots.get(keynote.slot_id)?.day_key || "",
-          time: keynote.start_time
-        }] });
+        groups.keynotes.push(person);
       } else if (isAttendee(person) || person.programmePresenter) {
         const talks = contributedTalksFor(person, slots);
         const confirmed = talks.filter((talk) => talk.inContributedDirectory);
         const otherTalks = talks.filter((talk) => !talk.inContributedDirectory);
         const covered = coveredPresenters.has(paymentNameKey(person.registration_name || person.name));
-        if (confirmed.length) groups.contributed.push({ person, talks: confirmed });
+        if (confirmed.length) groups.contributed.push(person);
         if (otherTalks.length || (!confirmed.length && !person.chairAssignments && !covered)) {
-          groups.other.push({ person, talks: otherTalks });
+          groups.other.push(person);
         }
       }
     }
     const selected = state.attendeeGroup;
-    const list = groups[selected].sort((a, b) =>
-      (a.talks[0]?.day || "").localeCompare(b.talks[0]?.day || "") ||
-      (a.talks[0]?.time || "").localeCompare(b.talks[0]?.time || "") ||
-      compareAttendeeNames(a.person, b.person));
+    const list = groups[selected].sort(compareAttendeeNames);
     const entries = Object.entries(ATTENDEE_GROUP_LABELS);
     els.resultMeta.textContent = `${list.length} ${list.length === 1 ? "person" : "people"}`;
     els.resultsContainer.innerHTML = `
@@ -1826,7 +1818,7 @@
       ${entries.map(([group, label]) => `
         <section id="attendee-panel-${group}" role="tabpanel" tabindex="0" aria-labelledby="attendee-tab-${group}" ${group === selected ? "" : "hidden"}>
           ${group !== selected ? "" : list.length
-            ? `<div class="cards-grid">${list.map(({ person }) => renderPersonCard(person)).join("")}</div>`
+            ? `<div class="cards-grid">${list.map(renderPersonCard).join("")}</div>`
             : `<p class="empty-state">No matching people in ${label.toLowerCase()}.</p>`}
         </section>`).join("")}
     `;

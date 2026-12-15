@@ -60,6 +60,7 @@
   },
   "CONF-2026-00018": {
     "attendee": "Sudhir Kumar",
+    "duplicate_of": "CONF-2026-00281",
     "slot_id": "S013",
     "day_key": "day3",
     "venue_code": "V4",
