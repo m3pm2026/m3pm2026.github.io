@@ -1,7 +1,7 @@
 {
   "S003": [],
   "S015": [],
-  "unassigned": [
+  "shared": [
     {
       "title": "SPH Formulation for Mitigating the Spurious Energy Dissipation due to Artificial Viscosity",
       "presenter": "Abdulrehaman Asif Bagwan"

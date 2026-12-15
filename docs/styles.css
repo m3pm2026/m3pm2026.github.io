@@ -2511,6 +2511,56 @@ body:has(.modal-backdrop:not(.hidden)) {
   gap: 6px 10px;
 }
 
+.venue-explorer {
+  background: linear-gradient(120deg, #e8f0ff, #f5efff 60%, #e7f6ef);
+  border: 1px solid #cbdaf0;
+  border-radius: 16px;
+  padding: clamp(12px, 2.5vw, 22px);
+  margin-bottom: 18px;
+}
+
+.venue-explorer-heading,
+.venue-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.venue-explorer-heading {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.venue-explorer-heading h2 {
+  margin: 0;
+  font-size: clamp(1.1rem, 3vw, 1.45rem);
+}
+
+.venue-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
+
+.venue-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.venue-card .card-top .badge {
+  flex-shrink: 0;
+}
+
+.venue-card-actions {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.venue-explorer .pill,
+.venue-card-actions .pill,
+.venue-card-actions .map-link-pill {
+  min-height: 42px;
+}
+
 .venue-filters .pill[aria-pressed="true"] {
   background: var(--pill-accent);
   color: #ffffff;

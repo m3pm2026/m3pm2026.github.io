@@ -49,13 +49,21 @@
     V003: [{ label: "Gargi Auditorium Map", coords: "22.3164, 87.3106", query: "Gargi Auditorium, IIT Kharagpur" }],
     V004: [{ label: "Maitreyi Auditorium Map", coords: "22.3164, 87.3106", query: "Maitreyi Auditorium, IIT Kharagpur" }],
     V005: [{ label: "Vikramshila (V3/V4) Map", coords: "22.3164, 87.3106", query: "Vikramshila, IIT Kharagpur" }],
-    V006: [
-      { label: "RK Hall Map", query: "Radhakrishnan Hall of Residence, IIT Kharagpur" },
-      { label: "SN/IG Hall Map", coords: "22.318354, 87.307487", query: "22.318354, 87.307487" }
-    ],
     V007: [{ label: "Hotel Greenland Map", coords: "22.342222, 87.316778", query: "22.342222, 87.316778" }],
     V008: [{ label: "Wonder Country Club Map", query: "Wonder Country Club & Resort, Kharagpur" }]
   };
+
+  const VENUE_FILTERS = [
+    { id: "conference", label: "Conference halls", tone: "blue", categories: ["Venue Hall", "Conference Helpline"] },
+    { id: "stay", label: "Accommodation", tone: "violet", categories: ["Student Accommodation", "Guest House", "Partner Hotel"] },
+    { id: "health", label: "Health", tone: "pink", categories: ["Health"] },
+    { id: "markets", label: "Markets", tone: "green", categories: ["Market"] },
+    { id: "food", label: "Food", tone: "gold", categories: ["Restaurant"] }
+  ];
+
+  function venueCategory(venue) {
+    return VENUE_FILTERS.find(({ categories }) => categories.includes(venue.category));
+  }
 
   const state = {
     data: null,
@@ -1151,7 +1159,7 @@
       const val = btn.dataset.value;
       const isMatch =
         (state.activeFilter && state.activeFilter.type === act && state.activeFilter.value === val) ||
-        (!state.activeFilter && act === "tab" && state.activeTab === val);
+        ((!state.activeFilter || state.activeFilter.type === "venue") && act === "tab" && state.activeTab === val);
       btn.classList.toggle("active", Boolean(isMatch));
     });
 
@@ -1174,7 +1182,7 @@
 
     if (f) {
       if (f.type === "venue") {
-        venues = venues.filter((venue) => venue.location_or_code === f.value);
+        venues = venues.filter((venue) => venueCategory(venue)?.id === f.value);
       } else if (f.type === "day") {
         schedule = schedule.filter((s) => s.day_key === f.value);
         people = [];
@@ -1429,12 +1437,8 @@
 
   function venueVolunteerGroups(venue) {
     if (venue.item_id === "V002") return [["Registration Desk", "Registration"]];
-    if (venue.item_id === "V006") {
-      return [
-        ["Male Participant Accommodation", "RK Hall accommodation"],
-        ["Female Participants Accommodation", "SN/IG Hall accommodation"]
-      ];
-    }
+    if (venue.item_id === "V006") return [["Male Participant Accommodation", "RK Hall accommodation"]];
+    if (venue.item_id === "V010") return [["Female Participants Accommodation", "SNIG Hall accommodation"]];
     const hall = TRACK_HALLS[venue.location_or_code];
     return hall ? [[hall.group, "Hall volunteer"]] : [];
   }
@@ -1443,7 +1447,8 @@
     const groups = venueVolunteerGroups(venue);
     if (!groups.length) {
       const official = renderOfficialContact(venue.official_contact, venue.title);
-      return official ? `<div class="venue-contact-line"><strong>Contact</strong> ${official}</div>` : "";
+      const label = venue.category === "Health" ? "Emergency desk" : "Contact";
+      return official ? `<div class="venue-contact-line"><strong>${label}</strong> ${official}</div>` : "";
     }
 
     return groups.map(([group, label]) => {
@@ -1464,29 +1469,50 @@
     }).join("");
   }
 
-  function renderVenueCard(v) {
-    const links = getVenueMapLinks(v);
-    const primaryLink = links[0];
-    const coordsLabel = primaryLink && primaryLink.coords ? primaryLink.coords : "";
+  function renderVenueExplorer(activeFilter) {
+    const selected = activeFilter?.type === "venue" ? activeFilter.value : "";
+    const options = [{ id: "", label: "All places", tone: "blue" }, ...VENUE_FILTERS];
     return `
-      <article class="card tone-gold" data-kind="venue" data-id="${esc(v.item_id)}">
+      <section class="venue-explorer" aria-labelledby="venueExplorerHeading">
+        <div class="venue-explorer-heading">
+          <h2 id="venueExplorerHeading">Venues &amp; Info</h2>
+          <a class="map-link-pill" href="https://student.iitkgp.ac.in/docs/UGAdmManual2024.pdf#page=6"
+            target="_blank" rel="noopener">${SVG.mapPin} Campus map</a>
+        </div>
+        <div class="venue-filters" role="group" aria-label="Filter places by category">
+          ${options.map(({ id, label, tone }) => `
+            <button type="button" class="pill tone-${tone}" data-venue-filter="${id}"
+              aria-pressed="${id === selected}">${label}</button>
+          `).join("")}
+        </div>
+      </section>
+    `;
+  }
+
+  function renderVenueCard(v) {
+    const map = getVenueMapLinks(v)[0];
+    const destination = map.coords || new URL(map.url).searchParams.get("query");
+    const directions = destination
+      ? "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(destination)
+      : map.url;
+    const tone = venueCategory(v)?.tone || "gold";
+    return `
+      <article class="card venue-card tone-${tone}" data-kind="venue" data-id="${esc(v.item_id)}">
         <div class="card-top">
           <div>
             <h3 class="card-title">${esc(v.title)}</h3>
             <p class="card-sub">${esc(v.location_or_code)}</p>
           </div>
-          <div class="card-top-meta">
-            ${primaryLink ? `
-              <a class="icon-action act-map" href="${esc(primaryLink.url)}" target="_blank" rel="noopener" title="${esc(primaryLink.label)} (Google Maps)" aria-label="${esc(v.title)} on Google Maps">
-                ${SVG.mapPin}
-              </a>
-            ` : ""}
-            <span class="badge">${esc(v.category)}</span>
-          </div>
+          <span class="badge">${esc(v.category)}</span>
         </div>
         ${v.details && v.category !== "Partner Hotel" ? `<p class="card-snippet">${renderTextWithContactIcons(v.details)}</p>` : ""}
         ${renderVenueContacts(v)}
-        ${coordsLabel ? `<div class="badge-row"><span class="coord-chip">${esc(coordsLabel)}</span></div>` : ""}
+        <div class="venue-card-actions">
+          <a class="map-link-pill" href="${esc(directions)}" target="_blank" rel="noopener"
+            aria-label="Directions to ${esc(v.title)}">${SVG.mapPin} Directions</a>
+          <button class="pill tone-${tone}" type="button" data-venue-detail="${esc(v.item_id)}"
+            aria-label="Details for ${esc(v.title)}">Details</button>
+        </div>
       </article>
     `;
   }
@@ -1623,22 +1649,19 @@
 
     els.resultMeta.textContent = `${totalShown} result(s)`;
 
+    const venueExplorer = tab === "venues" ? renderVenueExplorer(f) : "";
     if (totalShown === 0) {
-      els.resultsContainer.innerHTML = `
+      els.resultsContainer.innerHTML = venueExplorer + (tab === "venues"
+        ? '<p class="empty-state" role="status">No places match your search and category.</p>'
+        : `
         <div class="empty-state">
           No matches found. Try searching a speaker name, volunteer name, <code>CONF-2026</code> paper ID, hall (<code>Gargi</code>, <code>Maitreyi</code>, <code>Kalidas</code>), or clear filters.
         </div>
-      `;
+      `);
       return;
     }
 
-    let html = "";
-    if (tab === "venues") {
-      html = `<div class="venue-filters" role="group" aria-label="Choose an auditorium">
-        <button type="button" class="pill tone-gold" data-venue-filter=""
-          aria-pressed="${f?.type !== "venue"}">All venues</button>
-      </div>`;
-    }
+    let html = venueExplorer;
     if (showSchedule) {
       html += renderScheduleSection(res.schedule);
     }
@@ -1649,7 +1672,7 @@
       html += `<div class="section-heading">Volunteer Groups (${res.groups.length})</div><div class="cards-grid">${res.groups.map(renderGroupCard).join("")}</div>`;
     }
     if (showVenues) {
-      html += `<div class="section-heading">Venues, Hotels & Helpline (${res.venues.length})</div><div class="cards-grid">${res.venues.map(renderVenueCard).join("")}</div>`;
+      html += `<div class="section-heading">${tab === "venues" ? "Places" : "Venues &amp; Info"} (${res.venues.length})</div><div class="cards-grid venue-grid">${res.venues.map(renderVenueCard).join("")}</div>`;
     }
 
     els.resultsContainer.innerHTML = html;
@@ -2015,14 +2038,19 @@
     return Array.isArray(posters) && isPosterSession(slot) ? posters : [];
   }
 
+  function sharedPosters() {
+    const posters = state.posterPresentations.shared || state.posterPresentations.unassigned;
+    return Array.isArray(posters) ? posters : [];
+  }
+
   function posterSearchText(poster) {
     return [poster.paper_id, poster.title, poster.presenter, poster.board_number].filter(Boolean).join(" ");
   }
 
   function renderPosterList(posters, query = "") {
-    if (!posters.length) return '<p class="card-sub">The poster roster for this session is awaiting confirmation.</p>';
+    if (!posters.length) return '<p class="card-sub">No posters are listed yet.</p>';
     const matches = query ? posters.filter((poster) => scoreQueryMatch(posterSearchText(poster), query)) : posters;
-    if (!matches.length) return '<p class="card-sub">No matching posters in this session.</p>';
+    if (!matches.length) return '<p class="card-sub">No matching posters.</p>';
     return `<ul class="scheduled-paper-list">
       ${matches.map((poster) => `<li class="scheduled-paper">
         ${poster.paper_id ? `<span class="paper-chip">${esc(poster.paper_id)}</span>` : ""}
@@ -2036,8 +2064,8 @@
 
   function openPosterFinder() {
     const sessions = (state.data?.schedule || []).filter(isPosterSession);
-    const unassigned = Array.isArray(state.posterPresentations.unassigned) ? state.posterPresentations.unassigned : [];
-    const hasPosters = unassigned.length || sessions.some((slot) => postersForSession(slot).length);
+    const shared = sharedPosters();
+    const hasPosters = shared.length || sessions.some((slot) => postersForSession(slot).length);
     els.detailEyebrow.textContent = "Conference schedule";
     els.detailTitle.textContent = "Poster finder";
     els.detailBody.innerHTML = `
@@ -2052,11 +2080,11 @@
         <div class="map-links-row">
           <button type="button" class="pill tone-violet" data-poster-session="${esc(slot.slot_id)}" aria-label="Open ${esc(slot.format)}">Session details</button>
         </div>
-        <div data-poster-list="${esc(slot.slot_id)}" aria-live="polite">${renderPosterList(postersForSession(slot))}</div>
+        ${postersForSession(slot).length ? `<div data-poster-list="${esc(slot.slot_id)}" aria-live="polite">${renderPosterList(postersForSession(slot))}</div>` : ""}
       </div>`).join("") || '<p class="card-sub">The poster schedule is currently unavailable.</p>'}
-      ${unassigned.length ? `<div class="detail-block detail-panel tone-blue">
-        <h4>Session to be confirmed</h4>
-        <div data-poster-list="unassigned" aria-live="polite">${renderPosterList(unassigned)}</div>
+      ${shared.length ? `<div class="detail-block detail-panel tone-blue">
+        <h4>Posters on display (${shared.length})</h4>
+        <div data-poster-list="shared" aria-live="polite">${renderPosterList(shared)}</div>
       </div>` : ""}
     `;
     showNavigationPanel(els.detailModal, { kind: "posters" });
@@ -2253,7 +2281,7 @@
         ${renderProgrammeSpeakers(s)}
         ${isPosterSession(s) ? `<div class="detail-block detail-panel tone-violet">
           <h4>Posters</h4>
-          ${renderPosterList(postersForSession(s))}
+          ${renderPosterList([...postersForSession(s), ...sharedPosters()])}
         </div>` : renderScheduledPapers(s.paper_ids || [])}
       `}
 
@@ -2506,7 +2534,7 @@
 
     els.searchInput.addEventListener("input", () => {
       state.query = els.searchInput.value;
-      if (state.query.trim()) state.activeFilter = null;
+      if (state.query.trim() && state.activeFilter?.type !== "venue") state.activeFilter = null;
       recordNavigation(searchHistoryEntry);
       searchHistoryEntry = true;
       render();
@@ -2576,14 +2604,18 @@
       }
       const venueFilter = e.target.closest("[data-venue-filter]");
       if (venueFilter) {
-        state.query = "";
-        els.searchInput.value = "";
         state.activeFilter = venueFilter.dataset.venueFilter
           ? { type: "venue", value: venueFilter.dataset.venueFilter }
           : null;
         recordNavigation();
         render();
         els.resultsContainer.querySelector('[data-venue-filter][aria-pressed="true"]')?.focus();
+        return;
+      }
+      const venueDetail = e.target.closest("[data-venue-detail]");
+      if (venueDetail) {
+        openVenueDetail(venueDetail.dataset.venueDetail);
+        els.closeDetailBtn.focus();
         return;
       }
       if (e.target.closest("a, button")) return;
@@ -2631,8 +2663,8 @@
       const sessions = state.data?.schedule || [];
       els.detailBody.querySelectorAll("[data-poster-list]").forEach((list) => {
         const slot = sessions.find((session) => session.slot_id === list.dataset.posterList);
-        if (list.dataset.posterList === "unassigned") {
-          list.innerHTML = renderPosterList(state.posterPresentations.unassigned, query);
+        if (list.dataset.posterList === "shared") {
+          list.innerHTML = renderPosterList(sharedPosters(), query);
         } else if (slot) {
           list.innerHTML = renderPosterList(postersForSession(slot), query);
         }

@@ -3003,15 +3003,14 @@
     {
       "item_id": "V006",
       "category": "Student Accommodation",
-      "title": "IIT Kharagpur Student Hostels (RK Hall & SN/IG Hall)",
-      "location_or_code": "RK Hall (Male) | SN/IG Hall (Female)",
-      "coordinates": "22.318354, 87.307487",
-      "map_url": "",
-      "details": "On-campus hostel accommodation arranged on payment basis for registered student participants.",
+      "title": "Radha Krishnan Hall of Residence (RK Hall)",
+      "location_or_code": "IIT Kharagpur campus",
+      "coordinates": "",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=Radhakrishnan+Hall+of+Residence%2C+IIT+Kharagpur",
+      "details": "Conference student accommodation for men.",
       "official_contact": "orgsecymech@mech.iitkgp.ac.in",
       "linked_volunteer_groups": [
-        "Male Participant Accommodation",
-        "Female Participants Accommodation"
+        "Male Participant Accommodation"
       ]
     },
     {
@@ -3052,6 +3051,85 @@
       "coordinates": "",
       "map_url": "https://www.google.com/maps/search/?api=1&query=Technology+Guest+House,+IIT+Kharagpur",
       "details": "Institute guest house on the IIT Kharagpur campus.",
+      "official_contact": "",
+      "linked_volunteer_groups": []
+    },
+    {
+      "item_id": "V010",
+      "category": "Student Accommodation",
+      "title": "Sarojini Naidu–Indira Gandhi Hall of Residence (SNIG Hall)",
+      "location_or_code": "IIT Kharagpur campus",
+      "coordinates": "",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=Sarojini+Naidu+Indira+Gandhi+Hall+of+Residence%2C+IIT+Kharagpur",
+      "details": "Conference student accommodation for women.",
+      "official_contact": "orgsecymech@mech.iitkgp.ac.in",
+      "linked_volunteer_groups": [
+        "Female Participants Accommodation"
+      ]
+    },
+    {
+      "item_id": "V011",
+      "category": "Health",
+      "title": "B. C. Roy Technology Hospital",
+      "location_or_code": "Scholars Avenue, opposite the swimming pool",
+      "coordinates": "22.31668, 87.30044",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=22.31668%2C+87.30044",
+      "details": "Campus hospital and pharmacy.",
+      "official_contact": "03222-282632",
+      "linked_volunteer_groups": []
+    },
+    {
+      "item_id": "V012",
+      "category": "Market",
+      "title": "Tech Market",
+      "location_or_code": "IIT Kharagpur campus",
+      "coordinates": "22.3146, 87.30028",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=22.3146%2C+87.30028",
+      "details": "Campus shops for groceries, snacks, sweets and everyday essentials.",
+      "official_contact": "",
+      "linked_volunteer_groups": []
+    },
+    {
+      "item_id": "V013",
+      "category": "Market",
+      "title": "Gole Bazar",
+      "location_or_code": "Kharagpur town",
+      "coordinates": "",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=Gole+Bazar%2C+Kharagpur",
+      "details": "Off-campus market in Kharagpur.",
+      "official_contact": "",
+      "linked_volunteer_groups": []
+    },
+    {
+      "item_id": "V014",
+      "category": "Restaurant",
+      "title": "Billoo’s Restaurant",
+      "location_or_code": "IIT Kharagpur campus",
+      "coordinates": "",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=Billoos+Restaurant%2C+IIT+Kharagpur",
+      "details": "Punjabi food.",
+      "official_contact": "",
+      "linked_volunteer_groups": []
+    },
+    {
+      "item_id": "V015",
+      "category": "Restaurant",
+      "title": "Heritage Restaurant",
+      "location_or_code": "IIT Kharagpur campus",
+      "coordinates": "",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=Heritage+Restaurant%2C+IIT+Kharagpur",
+      "details": "Campus restaurant near the Hall Management Centre.",
+      "official_contact": "",
+      "linked_volunteer_groups": []
+    },
+    {
+      "item_id": "V016",
+      "category": "Restaurant",
+      "title": "Chedi’s",
+      "location_or_code": "Puri Gate, IIT Kharagpur",
+      "coordinates": "",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=Chedis%2C+Puri+Gate%2C+IIT+Kharagpur",
+      "details": "Dhaba by Puri Gate.",
       "official_contact": "",
       "linked_volunteer_groups": []
     }
