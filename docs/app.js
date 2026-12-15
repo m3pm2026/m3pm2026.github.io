@@ -522,6 +522,7 @@
     female: "Female Accommodation"
   };
   const REGISTRATION_FEE_SECTION = "Registration fee payments";
+  const ACCOMMODATION_CONTACT_SECTION = "Accommodation contacts";
 
   function paymentNameKey(name) {
     return canonicalNameKey(name).replace(/^miss\s+/, "").replace(/[^\p{L}\p{N}]/gu, "");
@@ -1724,9 +1725,38 @@
     </div>`;
   }
 
+  function accommodationContactIcons(name, people, supplemental) {
+    const phoneNumber = (value) => {
+      const raw = String(value || "").trim();
+      if (!/^\+?[\d() .-]+$/.test(raw)) return "";
+      const digits = raw.replace(/\D/g, "");
+      if (raw.startsWith("+") && /^\d{8,15}$/.test(digits)) return "+" + digits;
+      if (/^0\d{10}$/.test(digits)) return digits;
+      if (/^\d{10}$/.test(digits)) return "+91" + digits;
+      return /^91\d{10}$/.test(digits) ? "+" + digits : "";
+    };
+    const emailAddress = (value) => {
+      const email = String(value || "").trim().toLowerCase();
+      return /^[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(email) ? email : "";
+    };
+    const uniqueContact = (values) => {
+      const candidates = new Set(values.filter(Boolean));
+      return candidates.size === 1 ? candidates.values().next().value : "";
+    };
+    const phone = uniqueContact(people.map((person) => phoneNumber(person.phone)))
+      || uniqueContact(supplemental.map((row) => phoneNumber(row.details)));
+    const email = uniqueContact(people.map((person) => emailAddress(person.email)))
+      || uniqueContact(supplemental.map((row) => emailAddress(row.assignment)));
+    return (phone ? renderContactIcon("call", phone, "Call " + name) : "")
+      + (email ? renderContactIcon("mail", email, "Email " + name) : "");
+  }
+
   function renderAccommodation(section) {
+    if (state.mode !== "ops") return;
     const sections = Object.entries(ACCOMMODATION_SECTIONS);
     const rows = state.data?.programme_operations || [];
+    const contactRows = rows.filter((row) => row.section === ACCOMMODATION_CONTACT_SECTION);
+    const people = state.data?.people || [];
     const entries = new Map(rows.filter((row) => row.section === ACCOMMODATION_SECTIONS[section])
       .map((row) => [paymentNameKey(row.subject), row]));
     if (section === "tgh") {
@@ -1755,17 +1785,27 @@
           ${key === section ? `
             <h4>${esc(label)} (${ordered.length})</h4>
             <div class="accommodation-list">
-              ${ordered.map((row) => `
+              ${ordered.map((row) => {
+                const key = paymentNameKey(row.subject);
+                const icons = accommodationContactIcons(row.subject, people.filter((person) =>
+                  paymentNameKey(person.registration_name || person.name) === key ||
+                  paymentNameKey(person.name) === key),
+                  contactRows.filter((contact) => paymentNameKey(contact.subject) === key));
+                return `
                 <div class="mini-link-card accommodation-entry">
                   <div>
                     <strong>${esc(row.subject)}</strong>
                     <div class="card-sub">${esc([row.assignment, row.details].filter(Boolean).join(" · "))}</div>
                   </div>
-                  ${section === "tgh"
-                    ? `<span class="badge">${esc(row.status)}</span>`
-                    : renderFeeStatus(row.status, "Accommodation fee")}
+                  <div class="icon-actions">
+                    ${section === "tgh"
+                      ? `<span class="badge">${esc(row.status)}</span>`
+                      : renderFeeStatus(row.status, "Accommodation fee")}
+                    ${icons}
+                  </div>
                 </div>
-              `).join("") || (query ? '<p class="card-sub">No accommodation records match your search.</p>'
+              `;
+              }).join("") || (query ? '<p class="card-sub">No accommodation records match your search.</p>'
                 : '<p class="card-sub">No accommodation records available.</p>')}
             </div>` : ""}
         </section>
@@ -1786,7 +1826,7 @@
     if (state.mode !== "ops") return;
     const grouped = new Map();
     for (const row of state.data?.programme_operations || []) {
-      if ([REGISTRATION_FEE_SECTION, ...Object.values(ACCOMMODATION_SECTIONS)].includes(row.section)) continue;
+      if ([REGISTRATION_FEE_SECTION, ACCOMMODATION_CONTACT_SECTION, ...Object.values(ACCOMMODATION_SECTIONS)].includes(row.section)) continue;
       if (!grouped.has(row.section)) grouped.set(row.section, []);
       grouped.get(row.section).push(row);
     }
