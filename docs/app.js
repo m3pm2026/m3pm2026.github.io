@@ -97,6 +97,7 @@
     parallelTracks: {},
     venueContacts: {},
     keynoteTalks: [],
+    speakerBios: {},
     mode: "public",
     loggedInEmail: "",
     attendeeGroup: "keynotes",
@@ -1075,7 +1076,7 @@
   }
 
   async function loadInitialData() {
-    [state.enrichment, state.verifiedProfiles, state.scheduledPapers, state.parallelTracks, state.venueContacts, state.keynoteTalks, state.posterPresentations, state.attendeePresentations, state.talkAbstracts] = await Promise.all([
+    [state.enrichment, state.verifiedProfiles, state.scheduledPapers, state.parallelTracks, state.venueContacts, state.keynoteTalks, state.posterPresentations, state.attendeePresentations, state.talkAbstracts, state.speakerBios] = await Promise.all([
       loadPublicLookup("./data/profiles_enrichment.json"),
       loadPublicLookup("./data/verified_directory_profiles.json"),
       loadPublicLookup("./data/scheduled_papers.json"),
@@ -1084,7 +1085,8 @@
       loadPublicLookup("./data/keynote_talks.json"),
       loadPublicLookup("./data/poster_presentations.json"),
       loadPublicLookup("./data/attendee_presentations.json").then(indexAttendeePresentations),
-      loadPublicLookup("./data/talk_abstracts.json")
+      loadPublicLookup("./data/talk_abstracts.json"),
+      loadPublicLookup("./data/speaker_bios.json")
     ]);
 
     const opsSession = sessionStorage.getItem(CACHE_OPS_KEY);
@@ -1961,6 +1963,17 @@
     </div>`;
   }
 
+  function renderSpeakerBio(person) {
+    if (!isSpeaker(person)) return "";
+    const bio = state.speakerBios[canonicalNameKey(person.name)];
+    if (typeof bio !== "string" || !bio) return "";
+
+    return `<div class="detail-block">
+      <h4>Biography</h4>
+      <p class="talk-abstract-text">${esc(bio)}</p>
+    </div>`;
+  }
+
   function renderKeynoteTalkDetails(person) {
     const isKeynote = (person.roles || []).some((role) => /keynote/i.test(role));
     const name = canonicalNameKey(person.name);
@@ -2150,6 +2163,7 @@
         </div>
       </div>
 
+      ${renderSpeakerBio(p)}
       ${renderKeynoteTalkDetails(p)}
       ${CHAIR_ROLES.filter(({ group }) => p.chairAssignments?.[group]).map(({ group, label }) => `
         <div class="detail-block">
