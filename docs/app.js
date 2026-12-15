@@ -492,7 +492,7 @@
     }
     if (Array.isArray(dataset.people)) {
       attachProgrammeChairs(dataset);
-      attachUnconfirmedPresenters(dataset);
+      attachProgrammePresenters(dataset);
     }
     return dataset;
   }
@@ -541,17 +541,17 @@
     }
   }
 
-  function attachUnconfirmedPresenters(dataset) {
+  function attachProgrammePresenters(dataset) {
     const slots = new Map((dataset.schedule || []).map((slot) => [slot.slot_id, slot]));
     for (const [key, entries] of state.attendeePresentations) {
-      const entry = entries.find((item) => item.same_paper_payment_unconfirmed);
-      if (!entry) continue;
-      const name = entry.attendee;
+      const name = entries[0].attendee;
       const candidate = { name, person_id: "programme-presenter-" + key, primary_category: "Programme",
         all_categories: ["Programme"], programmePresenter: true };
-      if (!contributedTalksFor(candidate, slots).some((talk) => talk.paperId === entry.paperId)) continue;
+      if (!contributedTalksFor(candidate, slots).length) continue;
       const matches = dataset.people.filter((person) => paymentNameKey(person.registration_name || person.name) === key);
-      if (matches.length === 1) matches[0].programmePresenter = true;
+      const attendeeMatches = matches.filter(isAttendee);
+      const person = matches.length === 1 ? matches[0] : attendeeMatches.length === 1 ? attendeeMatches[0] : null;
+      if (person) person.programmePresenter = true;
       else if (!matches.length) dataset.people.push(candidate);
     }
   }
@@ -1772,7 +1772,7 @@
           <span>${esc([talk.venue, talk.session].filter(Boolean).join(" · "))}</span>
           ${talk.scheduledPresenter ? `
             <span><strong>Scheduled presenter:</strong> ${esc(talk.scheduledPresenter)}.
-              The workbook confirms the co-author's payment for this paper. The presenter has no payment recorded under this paper ID.</span>`
+              The co-author's payment is confirmed for this paper. No separate payment is recorded for the scheduled presenter under this paper ID.</span>`
             : talk.samePaperPaymentUnconfirmed ? '<span>Payment for this paper ID was not confirmed in the workbook.</span>' : ""}
         </li>`).join("")}
     </ul>`;
