@@ -17,7 +17,8 @@
       "scholar_url": "https://scholar.google.com/citations?user=UW3Grg0AAAAJ"
     },
     "amritanshu pandey": {
-      "linkedin_url": "https://in.linkedin.com/in/amritanshu-pandey-b81388240"
+      "linkedin_url": "https://in.linkedin.com/in/amritanshu-pandey-b81388240",
+      "photo_url": "./avatars/linkedin-amritanshu-pandey.jpg"
     },
     "anjan choudhury": {
       "scholar_url": "https://scholar.google.com/citations?user=zE4fKeEAAAAJ"
@@ -38,15 +39,18 @@
       "photo_url": "./avatars/linkedin-ashish-p-u.jpg"
     },
     "ashutosh kumar": {
-      "linkedin_url": "https://www.linkedin.com/in/ashutosh-kumar-7950971ab/"
+      "linkedin_url": "https://www.linkedin.com/in/ashutosh-kumar-7950971ab/",
+      "photo_url": "./avatars/linkedin-ashutosh-kumar.jpg"
     },
     "atri nath": {
       "linkedin_url": "https://in.linkedin.com/in/atri-nath-95959342",
-      "scholar_url": "https://scholar.google.com/citations?user=S1AXlR8AAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=S1AXlR8AAAAJ",
+      "photo_url": "./avatars/linkedin-atri-nath.jpg"
     },
     "boda ramalingaiah": {
       "linkedin_url": "https://www.linkedin.com/in/dr-boda-ramalingaiah/",
-      "scholar_url": "https://scholar.google.com/citations?user=6IO32VkAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=6IO32VkAAAAJ",
+      "photo_url": "./avatars/linkedin-boda-ramalingaiah.jpg"
     },
     "d s kushan": {
       "linkedin_url": "https://www.linkedin.com/in/kushan-d-s-333b281b/",
@@ -55,10 +59,12 @@
     },
     "devendra sahu": {
       "linkedin_url": "https://in.linkedin.com/in/dr-devendra-sahu-6a50a3119",
-      "scholar_url": "https://scholar.google.com/citations?user=lyD8yMoAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=lyD8yMoAAAAJ",
+      "photo_url": "./avatars/linkedin-devendra-sahu.jpg"
     },
     "divyansh kumar singh": {
-      "linkedin_url": "https://in.linkedin.com/in/divyansh-kumar-singh-92bb621b6"
+      "linkedin_url": "https://in.linkedin.com/in/divyansh-kumar-singh-92bb621b6",
+      "photo_url": "./avatars/linkedin-divyansh-kumar-singh.jpg"
     },
     "gaurav kumar mishra": {
       "linkedin_url": "https://in.linkedin.com/in/gaurav-kumar-mishra-a8474480"
@@ -75,7 +81,8 @@
       "scholar_url": "https://scholar.google.com/citations?user=kKqeVB4AAAAJ"
     },
     "jugabrat saikia": {
-      "linkedin_url": "https://www.linkedin.com/in/jugabrat-saikia-1ba5a236b/"
+      "linkedin_url": "https://www.linkedin.com/in/jugabrat-saikia-1ba5a236b/",
+      "photo_url": "./avatars/linkedin-jugabrat-saikia.jpg"
     },
     "k t balaram padal": {
       "scholar_url": "https://scholar.google.com/citations?user=HORBtC4AAAAJ"
@@ -90,7 +97,8 @@
       "linkedin_url": "https://in.linkedin.com/in/harihara-sudhan-m-s-7313a2287"
     },
     "md nisar ahmed": {
-      "linkedin_url": "https://in.linkedin.com/in/md-nisar-ahmed-1010051b7"
+      "linkedin_url": "https://in.linkedin.com/in/md-nisar-ahmed-1010051b7",
+      "photo_url": "./avatars/linkedin-md-nisar-ahmed.jpg"
     },
     "md zia khurshid": {
       "linkedin_url": "https://www.linkedin.com/in/ziakhurshid/"
@@ -100,7 +108,8 @@
     },
     "miss aditi choudhury": {
       "linkedin_url": "https://in.linkedin.com/in/aditi-choudhury-898636427",
-      "scholar_url": "https://scholar.google.com/citations?user=ROCpdS8AAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=ROCpdS8AAAAJ",
+      "photo_url": "./avatars/linkedin-miss-aditi-choudhury.jpg"
     },
     "miss asmita rahatgaonkar": {
       "linkedin_url": "https://www.linkedin.com/in/asmita-rahatgaonkar/",
@@ -118,7 +127,8 @@
       "scholar_url": "https://scholar.google.com/citations?user=0MnWbsAAAAAJ"
     },
     "miss monisha reddi": {
-      "linkedin_url": "https://in.linkedin.com/in/monisha-reddi-aa0973327"
+      "linkedin_url": "https://in.linkedin.com/in/monisha-reddi-aa0973327",
+      "photo_url": "./avatars/linkedin-miss-monisha-reddi.jpg"
     },
     "mohammad junaid siddiqui": {
       "linkedin_url": "https://in.linkedin.com/in/mohammad-junaid-siddiqui-35249616a",
@@ -126,43 +136,52 @@
     },
     "mohammad talha": {
       "linkedin_url": "https://in.linkedin.com/in/mdtalha",
-      "scholar_url": "https://scholar.google.com/citations?user=xTpfK_AAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=xTpfK_AAAAAJ",
+      "photo_url": "./avatars/linkedin-mohammad-talha.jpg"
     },
     "nagappa siddgonde": {
       "linkedin_url": "https://in.linkedin.com/in/nagappa-siddgonde-phd-442442a2",
-      "scholar_url": "https://scholar.google.com/citations?user=iaasYOwAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=iaasYOwAAAAJ",
+      "photo_url": "./avatars/linkedin-nagappa-siddgonde.jpg"
     },
     "neeraj kumar sharma": {
       "linkedin_url": "https://in.linkedin.com/in/neeraj-kumar-sharma-9a041346",
-      "scholar_url": "https://scholar.google.com/citations?user=soyBKREAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=soyBKREAAAAJ",
+      "photo_url": "./avatars/linkedin-neeraj-kumar-sharma.jpg"
     },
     "nitin kumar aman": {
       "linkedin_url": "https://in.linkedin.com/in/nitin-kumar-aman",
-      "scholar_url": "https://scholar.google.com/citations?user=PDnSt7UAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=PDnSt7UAAAAJ",
+      "photo_url": "./avatars/linkedin-nitin-kumar-aman.jpg"
     },
     "paritosh mahata": {
       "scholar_url": "https://scholar.google.com/citations?user=CehmpB0AAAAJ"
     },
     "prabhu prasad pathy": {
-      "linkedin_url": "https://www.linkedin.com/in/prabhu-prasad-pathy-228940214/"
+      "linkedin_url": "https://www.linkedin.com/in/prabhu-prasad-pathy-228940214/",
+      "photo_url": "./avatars/linkedin-prabhu-prasad-pathy.jpg"
     },
     "prashant kumar gautam": {
-      "linkedin_url": "https://in.linkedin.com/in/prashant-kumar-gautam-3a746b18a"
+      "linkedin_url": "https://in.linkedin.com/in/prashant-kumar-gautam-3a746b18a",
+      "photo_url": "./avatars/linkedin-prashant-kumar-gautam.jpg"
     },
     "purusottam nanda": {
       "linkedin_url": "https://in.linkedin.com/in/purusottam-nanda",
-      "scholar_url": "https://scholar.google.com/citations?user=KmRqwP0AAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=KmRqwP0AAAAJ",
+      "photo_url": "./avatars/linkedin-purusottam-nanda.jpg"
     },
     "r ganesh narayanan": {
       "scholar_url": "https://scholar.google.com/citations?user=u-IxKpwAAAAJ"
     },
     "rachit panda": {
       "linkedin_url": "https://www.linkedin.com/in/rachit-panda-59381432b/",
-      "scholar_url": "https://scholar.google.com/citations?user=zdwlXgIAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=zdwlXgIAAAAJ",
+      "photo_url": "./avatars/linkedin-rachit-panda.jpg"
     },
     "raj kumar": {
       "linkedin_url": "https://in.linkedin.com/in/dr-raj-kumar-74833b112",
-      "scholar_url": "https://scholar.google.com/citations?user=6WllvnUAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=6WllvnUAAAAJ",
+      "photo_url": "./avatars/linkedin-raj-kumar.jpg"
     },
     "rajesh ghosh": {
       "scholar_url": "https://scholar.google.com/citations?user=hd4sfNkAAAAJ"
@@ -172,11 +191,13 @@
     },
     "ritwik maiti": {
       "linkedin_url": "https://in.linkedin.com/in/ritwik-maiti-ph-d-0aa34129",
-      "scholar_url": "https://scholar.google.com/citations?user=rMEi8jcAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=rMEi8jcAAAAJ",
+      "photo_url": "./avatars/linkedin-ritwik-maiti.jpg"
     },
     "romi dhakad": {
       "linkedin_url": "https://in.linkedin.com/in/dr-romi-dhakad-9b21b5100",
-      "scholar_url": "https://scholar.google.com/citations?user=5pwHccIAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=5pwHccIAAAAJ",
+      "photo_url": "./avatars/linkedin-romi-dhakad.jpg"
     },
     "sambit majumder": {
       "linkedin_url": "https://www.linkedin.com/in/sambit-majumder-86b37751/",
@@ -184,7 +205,8 @@
       "photo_url": "./avatars/linkedin-sambit-majumder.jpg"
     },
     "sangeet borpuzari": {
-      "linkedin_url": "https://www.linkedin.com/in/sangeet-borpuzari-728400315/"
+      "linkedin_url": "https://www.linkedin.com/in/sangeet-borpuzari-728400315/",
+      "photo_url": "./avatars/linkedin-sangeet-borpuzari.jpg"
     },
     "santosh kumar shaw": {
       "scholar_url": "https://scholar.google.com/citations?user=Wm7uCdcAAAAJ"
@@ -214,14 +236,16 @@
     },
     "somnath santra": {
       "linkedin_url": "https://in.linkedin.com/in/somnath-santra-02687679",
-      "scholar_url": "https://scholar.google.com/citations?user=NiKlLaUAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=NiKlLaUAAAAJ",
+      "photo_url": "./avatars/linkedin-somnath-santra.jpg"
     },
     "sonu kumar": {
       "scholar_url": "https://scholar.google.com/citations?user=POIlSVgAAAAJ"
     },
     "soumya mukherjee": {
       "linkedin_url": "https://in.linkedin.com/in/dr-soumya-mukherjee-857094a8",
-      "scholar_url": "https://scholar.google.com/citations?user=uiBBBncAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=uiBBBncAAAAJ",
+      "photo_url": "./avatars/linkedin-soumya-mukherjee.jpg"
     },
     "sourav ganguly": {
       "scholar_url": "https://scholar.google.com/citations?user=jRc6huIAAAAJ"
@@ -245,14 +269,16 @@
     },
     "sunil manohar maharana": {
       "linkedin_url": "https://in.linkedin.com/in/dr-sunil-manohar-maharana-29541721b",
-      "scholar_url": "https://scholar.google.com/citations?user=mkz0JCEAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=mkz0JCEAAAAJ",
+      "photo_url": "./avatars/linkedin-sunil-manohar-maharana.jpg"
     },
     "sunrit mukherjee": {
       "linkedin_url": "https://www.linkedin.com/in/sunritm/"
     },
     "supratik mukhopadhyay": {
       "linkedin_url": "https://in.linkedin.com/in/supratik-mukhopadhyay-b2840679",
-      "scholar_url": "https://scholar.google.com/citations?user=rlFhhvsAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=rlFhhvsAAAAJ",
+      "photo_url": "./avatars/linkedin-supratik-mukhopadhyay.jpg"
     },
     "swarup bag": {
       "scholar_url": "https://scholar.google.com/citations?user=xMEW5_0AAAAJ",
@@ -260,10 +286,12 @@
     },
     "t nilavarasan": {
       "linkedin_url": "https://in.linkedin.com/in/t-nilavarasan-8b1bb43b7",
-      "scholar_url": "https://scholar.google.com/citations?user=dH2T3LQAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=dH2T3LQAAAAJ",
+      "photo_url": "./avatars/linkedin-t-nilavarasan.jpg"
     },
     "umang tiwari": {
-      "linkedin_url": "https://in.linkedin.com/in/ut25"
+      "linkedin_url": "https://in.linkedin.com/in/ut25",
+      "photo_url": "./avatars/linkedin-umang-tiwari.jpg"
     },
     "ushasi roy": {
       "linkedin_url": "https://in.linkedin.com/in/ushasi-roy-6b086a108",
@@ -271,11 +299,13 @@
     },
     "ved prakash sharma": {
       "linkedin_url": "https://in.linkedin.com/in/dr-ved-prakash-sharma-74274065",
-      "scholar_url": "https://scholar.google.com/citations?user=Oa2XxdUAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=Oa2XxdUAAAAJ",
+      "photo_url": "./avatars/linkedin-ved-prakash-sharma.jpg"
     },
     "vishabjeet singh": {
       "linkedin_url": "https://in.linkedin.com/in/vishabjeet-singh-148235223",
-      "scholar_url": "https://scholar.google.com/citations?user=kxF9kTQAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=kxF9kTQAAAAJ",
+      "photo_url": "./avatars/linkedin-vishabjeet-singh.jpg"
     },
     "vishwa s": {
       "scholar_url": "https://scholar.google.com/citations?user=tTrYwswAAAAJ"
