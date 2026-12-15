@@ -68,8 +68,16 @@
   const ATTENDEE_GROUP_LABELS = {
     keynotes: "Invited keynote speakers",
     contributed: "Contributed talk presenters",
+    sessionChairs: "Session chairs",
+    trackChairs: "Track chairs",
     other: "Other attendees"
   };
+
+  const CHAIR_ROLES = [
+    { field: "session_chair", group: "sessionChairs", label: "Session chair" },
+    { field: "track_chair", group: "trackChairs", label: "Track chair" }
+  ];
+  const CHAIR_NAME_ALIASES = { shuvrangsudas: "shuvrangsu" };
 
   const state = {
     data: null,
@@ -364,7 +372,8 @@
     }
     const map = state.enrichment || {};
     if (Array.isArray(dataset.people)) {
-      const people = reconcileVolunteerAssignments(dataset.people, dataset.volunteer_groups, includeOps);
+      const roster = dataset.people.filter((person) => !person.person_id?.startsWith("programme-chair-"));
+      const people = reconcileVolunteerAssignments(roster, dataset.volunteer_groups, includeOps);
       const feeStatuses = new Map();
       if (includeOps) {
         for (const row of dataset.programme_operations || []) {
@@ -395,6 +404,7 @@
         return {
           ...p,
           name,
+          chairAssignments: undefined,
           registration_fee_status: includeOps ? feeStatuses.get(paymentNameKey(p.registration_name || p.name)) : undefined,
           photo_url: normalizePhotoUrl(profiles.photo_url || p.photo_url || enr.photo_url || ""),
           linkedin_url: profiles.linkedin_url || "",
@@ -478,7 +488,57 @@
         String(a.start_time || "").localeCompare(String(b.start_time || ""))
       );
     }
+    if (Array.isArray(dataset.people)) attachProgrammeChairs(dataset);
     return dataset;
+  }
+
+  function attachProgrammeChairs(dataset) {
+    const peopleByName = new Map();
+    for (const person of dataset.people) {
+      const key = paymentNameKey(person.name);
+      if (!peopleByName.has(key)) peopleByName.set(key, []);
+      peopleByName.get(key).push(person);
+    }
+    for (const slot of dataset.schedule || []) {
+      for (const track of getParallelTracks(slot)) {
+        for (const { field, group } of CHAIR_ROLES) {
+          for (const name of (track[field] || "").split("/").map((value) => value.trim())) {
+            if (!name || /^to be announced$/i.test(name)) continue;
+            const programmeName = paymentNameKey(name);
+            const key = CHAIR_NAME_ALIASES[programmeName] || programmeName;
+            const matches = peopleByName.get(key) || [];
+            const attendeeMatches = matches.filter(isAttendee);
+            let person = matches.length === 1 ? matches[0] : attendeeMatches.length === 1 ? attendeeMatches[0] : null;
+            if (!person) {
+              person = {
+                person_id: "programme-chair-" + key,
+                name,
+                primary_category: "Programme",
+                all_categories: ["Programme"],
+                roles: []
+              };
+              peopleByName.set(key, [person]);
+              dataset.people.push(person);
+            }
+            person.chairAssignments ||= {};
+            person.chairAssignments[group] ||= [];
+            person.chairAssignments[group].push({
+              title: track.title,
+              date: slot.date,
+              day: slot.day_key,
+              time: slot.start_time,
+              end: slot.end_time,
+              venue: TRACK_HALLS[track.venue_code]?.label || slot.venue_full
+            });
+          }
+        }
+      }
+    }
+  }
+
+  function renderChairBadges(person) {
+    return CHAIR_ROLES.filter(({ group }) => person.chairAssignments?.[group])
+      .map(({ label }) => `<span class="badge tone-blue">${label}</span>`).join("");
   }
 
   function getInitials(name) {
@@ -545,7 +605,7 @@
   }
 
   function renderRegistrationFee(person, iconOnly) {
-    if (isScheduledKeynote(person)) return "";
+    if (isScheduledKeynote(person) || person.chairAssignments?.sessionChairs) return "";
     if (state.mode !== "ops" || !isAttendee(person)) return "";
     return renderFeeStatus(person.registration_fee_status, "Registration fee", iconOnly);
   }
@@ -893,7 +953,7 @@
 
   function updateAttendeeCount() {
     if (els.participantsPill && state.data && Array.isArray(state.data.people)) {
-      const attendeesCount = state.data.people.filter((person) => isAttendee(person) || isScheduledKeynote(person)).length;
+      const attendeesCount = state.data.people.filter((person) => isAttendee(person) || isScheduledKeynote(person) || person.chairAssignments).length;
       els.participantsPill.textContent = attendeesCount > 0 ? `Attendees (${attendeesCount})` : "Attendees";
     }
   }
@@ -1301,6 +1361,7 @@
             </div>
           </div>
           <div class="card-top-meta">
+            ${renderChairBadges(p)}
             ${renderRegistrationFee(p, true)}
             <span class="badge ${categoryBadgeClass(p.primary_category)}">${esc(p.primary_category)}</span>
           </div>
@@ -1686,8 +1747,12 @@
 
   function renderAttendeeGroups(people) {
     const slots = new Map((state.data.schedule || []).map((slot) => [slot.slot_id, slot]));
-    const groups = { keynotes: [], contributed: [], other: [] };
+    const groups = { keynotes: [], contributed: [], sessionChairs: [], trackChairs: [], other: [] };
     for (const person of people) {
+      for (const { group } of CHAIR_ROLES) {
+        const assignments = person.chairAssignments?.[group];
+        if (assignments) groups[group].push({ person, talks: assignments });
+      }
       if (isScheduledKeynote(person)) {
         const name = canonicalNameKey(person.name);
         const keynote = programmeTalks().find((talk) =>
@@ -1698,7 +1763,8 @@
         }] });
       } else if (isAttendee(person)) {
         const talks = contributedTalksFor(person, slots);
-        (talks.some((talk) => talk.inContributedDirectory) ? groups.contributed : groups.other).push({ person, talks });
+        if (talks.some((talk) => talk.inContributedDirectory)) groups.contributed.push({ person, talks });
+        else if (!person.chairAssignments || talks.length) groups.other.push({ person, talks });
       }
     }
     const selected = state.attendeeGroup;
@@ -1958,6 +2024,7 @@
         <div>
           <p style="margin:0 0 6px;">${esc([p.department_or_affiliation, p.institute].filter(Boolean).join(", ") || (isAttendee(p) ? "M3PM 2026 Attendee" : "M3PM 2026 Team"))}</p>
           <div class="badge-row" style="margin-top:0;">
+            ${renderChairBadges(p)}
             ${renderRegistrationFee(p, false)}
             ${(p.roles || []).map((r) => `<span class="badge">${esc(r)}</span>`).join("")}
             ${p.paper_id ? `<span class="paper-chip">${esc(p.paper_id)}</span>` : ""}
@@ -1967,12 +2034,17 @@
       </div>
 
       ${renderKeynoteTalkDetails(p)}
+      ${CHAIR_ROLES.filter(({ group }) => p.chairAssignments?.[group]).map(({ group, label }) => `
+        <div class="detail-block">
+          <h4>${label} assignments</h4>
+          ${renderAttendeeProgramme(p.chairAssignments[group])}
+        </div>`).join("")}
       ${contributedTalks.length ? `
         <div class="detail-block">
           <h4>Contributed talk schedule</h4>
           <p class="muted-text attendee-programme-note">Individual talk times are provisional and shown in IST.</p>
           ${renderAttendeeProgramme(contributedTalks)}
-        </div>` : isAttendee(p) && !isScheduledKeynote(p)
+        </div>` : isAttendee(p) && !isScheduledKeynote(p) && !p.chairAssignments
           ? '<div class="detail-block"><h4>Talk schedule</h4><p class="muted-text">No talk assignment confirmed in the programme.</p></div>' : ""}
 
       ${actionIcons || (showOps && (p.roll_id || p.ops_notes)) ? `
