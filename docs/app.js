@@ -1143,7 +1143,7 @@
     els.filterBar.classList.toggle("hidden", !active);
     els.clearBtn.classList.toggle("hidden", !state.query && !state.activeFilter && state.activeTab === "all");
 
-    els.quickPills.querySelectorAll(".pill").forEach((btn) => {
+    els.quickPills.querySelectorAll("button.pill").forEach((btn) => {
       const act = btn.dataset.action;
       const val = btn.dataset.value;
       const isMatch =
@@ -2516,7 +2516,7 @@
     });
 
     els.quickPills.addEventListener("click", (e) => {
-      const btn = e.target.closest(".pill");
+      const btn = e.target.closest("button.pill");
       if (!btn) return;
       const act = btn.dataset.action;
       const val = btn.dataset.value;
