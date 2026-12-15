@@ -372,7 +372,8 @@
     }
     const map = state.enrichment || {};
     if (Array.isArray(dataset.people)) {
-      const roster = dataset.people.filter((person) => !person.person_id?.startsWith("programme-chair-"));
+      const roster = dataset.people.filter((person) =>
+        !person.person_id?.startsWith("programme-chair-") && !person.person_id?.startsWith("programme-presenter-"));
       const people = reconcileVolunteerAssignments(roster, dataset.volunteer_groups, includeOps);
       const feeStatuses = new Map();
       if (includeOps) {
@@ -405,6 +406,7 @@
           ...p,
           name,
           chairAssignments: undefined,
+          programmePresenter: undefined,
           registration_fee_status: includeOps ? feeStatuses.get(paymentNameKey(p.registration_name || p.name)) : undefined,
           photo_url: normalizePhotoUrl(profiles.photo_url || p.photo_url || enr.photo_url || ""),
           linkedin_url: profiles.linkedin_url || "",
@@ -488,7 +490,10 @@
         String(a.start_time || "").localeCompare(String(b.start_time || ""))
       );
     }
-    if (Array.isArray(dataset.people)) attachProgrammeChairs(dataset);
+    if (Array.isArray(dataset.people)) {
+      attachProgrammeChairs(dataset);
+      attachUnconfirmedPresenters(dataset);
+    }
     return dataset;
   }
 
@@ -534,6 +539,26 @@
         }
       }
     }
+  }
+
+  function attachUnconfirmedPresenters(dataset) {
+    const slots = new Map((dataset.schedule || []).map((slot) => [slot.slot_id, slot]));
+    for (const [key, entries] of state.attendeePresentations) {
+      const entry = entries.find((item) => item.same_paper_payment_unconfirmed);
+      if (!entry) continue;
+      const name = entry.attendee;
+      const candidate = { name, person_id: "programme-presenter-" + key, primary_category: "Programme",
+        all_categories: ["Programme"], programmePresenter: true };
+      if (!contributedTalksFor(candidate, slots).some((talk) => talk.paperId === entry.paperId)) continue;
+      const matches = dataset.people.filter((person) => paymentNameKey(person.registration_name || person.name) === key);
+      if (matches.length === 1) matches[0].programmePresenter = true;
+      else if (!matches.length) dataset.people.push(candidate);
+    }
+  }
+
+  function renderCoauthorBadge(person) {
+    const entries = state.attendeePresentations.get(paymentNameKey(person.registration_name || person.name));
+    return entries?.some((entry) => entry.scheduled_presenter) ? '<span class="badge tone-blue">Co-author</span>' : "";
   }
 
   function renderChairBadges(person) {
@@ -799,7 +824,7 @@
       p.department_or_affiliation,
       p.institute,
       p.paper_id || "",
-      ...(isAttendee(p) ? state.attendeePresentations.get(paymentNameKey(p.registration_name || p.name)) || [] : [])
+      ...(isAttendee(p) || p.programmePresenter ? state.attendeePresentations.get(paymentNameKey(p.registration_name || p.name)) || [] : [])
         .map((entry) => scheduledPaperSearchText(entry.paperId)),
       p.public_notes,
       p.phone || "",
@@ -953,7 +978,8 @@
 
   function updateAttendeeCount() {
     if (els.participantsPill && state.data && Array.isArray(state.data.people)) {
-      const attendeesCount = state.data.people.filter((person) => isAttendee(person) || isScheduledKeynote(person) || person.chairAssignments).length;
+      const attendeesCount = state.data.people.filter((person) =>
+        isAttendee(person) || isScheduledKeynote(person) || person.chairAssignments || person.programmePresenter).length;
       els.participantsPill.textContent = attendeesCount > 0 ? `Attendees (${attendeesCount})` : "Attendees";
     }
   }
@@ -1362,6 +1388,7 @@
           </div>
           <div class="card-top-meta">
             ${renderChairBadges(p)}
+            ${renderCoauthorBadge(p)}
             ${renderRegistrationFee(p, true)}
             <span class="badge ${categoryBadgeClass(p.primary_category)}">${esc(p.primary_category)}</span>
           </div>
@@ -1721,6 +1748,8 @@
       return [{
         paperId: entry.paperId,
         inContributedDirectory: entry.contributed_directory !== false,
+        scheduledPresenter: entry.scheduled_presenter,
+        samePaperPaymentUnconfirmed: entry.same_paper_payment_unconfirmed,
         title: state.scheduledPapers[entry.paperId]?.title,
         day: slot.day_key,
         date: slot.date,
@@ -1741,6 +1770,10 @@
           ${talk.title ? `<strong>${esc(talk.title)}</strong>` : ""}
           <span>${esc([talk.date, talk.time && ([talk.time, talk.end].filter(Boolean).join("–") + " IST")].filter(Boolean).join(" · "))}</span>
           <span>${esc([talk.venue, talk.session].filter(Boolean).join(" · "))}</span>
+          ${talk.scheduledPresenter ? `
+            <span><strong>Scheduled presenter:</strong> ${esc(talk.scheduledPresenter)}.
+              The workbook confirms the co-author's payment for this paper. The presenter has no payment recorded under this paper ID.</span>`
+            : talk.samePaperPaymentUnconfirmed ? '<span>Payment for this paper ID was not confirmed in the workbook.</span>' : ""}
         </li>`).join("")}
     </ul>`;
   }
@@ -1748,6 +1781,9 @@
   function renderAttendeeGroups(people) {
     const slots = new Map((state.data.schedule || []).map((slot) => [slot.slot_id, slot]));
     const groups = { keynotes: [], contributed: [], sessionChairs: [], trackChairs: [], other: [] };
+    const coveredPresenters = new Set([...state.attendeePresentations.values()].flat()
+      .filter((entry) => entry.scheduled_presenter)
+      .map((entry) => paymentNameKey(entry.scheduled_presenter)));
     for (const person of people) {
       for (const { group } of CHAIR_ROLES) {
         const assignments = person.chairAssignments?.[group];
@@ -1761,10 +1797,15 @@
           day: slots.get(keynote.slot_id)?.day_key || "",
           time: keynote.start_time
         }] });
-      } else if (isAttendee(person)) {
+      } else if (isAttendee(person) || person.programmePresenter) {
         const talks = contributedTalksFor(person, slots);
-        if (talks.some((talk) => talk.inContributedDirectory)) groups.contributed.push({ person, talks });
-        else if (!person.chairAssignments || talks.length) groups.other.push({ person, talks });
+        const confirmed = talks.filter((talk) => talk.inContributedDirectory);
+        const otherTalks = talks.filter((talk) => !talk.inContributedDirectory);
+        const covered = coveredPresenters.has(paymentNameKey(person.registration_name || person.name));
+        if (confirmed.length) groups.contributed.push({ person, talks: confirmed });
+        if (otherTalks.length || (!confirmed.length && !person.chairAssignments && !covered)) {
+          groups.other.push({ person, talks: otherTalks });
+        }
       }
     }
     const selected = state.attendeeGroup;
@@ -2016,7 +2057,11 @@
 
     const showOps = state.mode === "ops";
     const slots = new Map((state.data.schedule || []).map((slot) => [slot.slot_id, slot]));
-    const contributedTalks = isAttendee(p) ? contributedTalksFor(p, slots) : [];
+    let contributedTalks = isAttendee(p) || p.programmePresenter ? contributedTalksFor(p, slots) : [];
+    if (state.activeTab === "attendees" && ["contributed", "other"].includes(state.attendeeGroup)) {
+      contributedTalks = contributedTalks.filter((talk) =>
+        talk.inContributedDirectory === (state.attendeeGroup === "contributed"));
+    }
     const actionIcons = renderActionIcons(p, { showCopy: true, includeDuties: false });
     els.detailBody.innerHTML = `
       <div class="modal-person-hero">
@@ -2025,6 +2070,7 @@
           <p style="margin:0 0 6px;">${esc([p.department_or_affiliation, p.institute].filter(Boolean).join(", ") || (isAttendee(p) ? "M3PM 2026 Attendee" : "M3PM 2026 Team"))}</p>
           <div class="badge-row" style="margin-top:0;">
             ${renderChairBadges(p)}
+            ${renderCoauthorBadge(p)}
             ${renderRegistrationFee(p, false)}
             ${(p.roles || []).map((r) => `<span class="badge">${esc(r)}</span>`).join("")}
             ${p.paper_id ? `<span class="paper-chip">${esc(p.paper_id)}</span>` : ""}

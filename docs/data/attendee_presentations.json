@@ -39,13 +39,24 @@
     "start_time": "16:28",
     "end_time": "16:40"
   },
+  "CONF-2026-00017": {
+    "attendee": "Dr. Sourav Rakshit",
+    "slot_id": "S005",
+    "day_key": "day2",
+    "venue_code": "V4",
+    "start_time": "09:02",
+    "end_time": "09:14",
+    "scheduled_presenter": "Karri Om Venkata Bhargava Rama Reddy"
+  },
   "CONF-2026-00018": {
     "attendee": "Mr. Sudhir Kumar",
     "slot_id": "S013",
     "day_key": "day3",
     "venue_code": "V4",
     "start_time": "12:12",
-    "end_time": "12:24"
+    "end_time": "12:24",
+    "contributed_directory": false,
+    "same_paper_payment_unconfirmed": true
   },
   "CONF-2026-00022": {
     "attendee": "Dr. Ashish P U",
@@ -70,6 +81,15 @@
     "venue_code": "V3",
     "start_time": "09:02",
     "end_time": "09:14"
+  },
+  "CONF-2026-00028": {
+    "attendee": "Dr. K T Balaram Padal",
+    "slot_id": "S008",
+    "day_key": "day2",
+    "venue_code": "G",
+    "start_time": "15:52",
+    "end_time": "16:04",
+    "scheduled_presenter": "Navuri Karteek"
   },
   "CONF-2026-00029": {
     "attendee": "M S Harihara Sudhan",
@@ -325,6 +345,16 @@
     "start_time": "09:26",
     "end_time": "09:38"
   },
+  "CONF-2026-00081": {
+    "attendee": "Jatin Sharma",
+    "slot_id": "S014",
+    "day_key": "day3",
+    "venue_code": "V3",
+    "start_time": "15:38",
+    "end_time": "15:50",
+    "contributed_directory": false,
+    "same_paper_payment_unconfirmed": true
+  },
   "CONF-2026-00083": {
     "attendee": "Mr. Sayantan Dawn",
     "slot_id": "S012",
@@ -430,12 +460,13 @@
     "end_time": "15:14"
   },
   "CONF-2026-00102": {
-    "attendee": "Mr. GAURAV KUMAR MISHRA",
+    "attendee": "Dr. Ritwik Maiti",
     "slot_id": "S014",
     "day_key": "day3",
     "venue_code": "M",
     "start_time": "15:26",
-    "end_time": "15:38"
+    "end_time": "15:38",
+    "scheduled_presenter": "Gaurav Kumar Mishra"
   },
   "CONF-2026-00103": {
     "attendee": "Mr. KARTICK MANNA",
@@ -508,6 +539,16 @@
     "venue_code": "V4",
     "start_time": "13:00",
     "end_time": "13:12"
+  },
+  "CONF-2026-00119": {
+    "attendee": "Izhar Sabri",
+    "slot_id": "S017",
+    "day_key": "day4",
+    "venue_code": "V4",
+    "start_time": "09:26",
+    "end_time": "09:38",
+    "contributed_directory": false,
+    "same_paper_payment_unconfirmed": true
   },
   "CONF-2026-00120": {
     "attendee": "Mr. Navaneeth C K",
@@ -656,6 +697,15 @@
     "start_time": "09:02",
     "end_time": "09:14"
   },
+  "CONF-2026-00164": {
+    "attendee": "Mr. Putty sai vishal",
+    "slot_id": "S016",
+    "day_key": "day3",
+    "venue_code": "G",
+    "start_time": "18:04",
+    "end_time": "18:16",
+    "scheduled_presenter": "Vemula Chinna Srinivasa Rao"
+  },
   "CONF-2026-00165": {
     "attendee": "Mohammad Junaid Siddiqui",
     "slot_id": "S018",
@@ -753,7 +803,8 @@
     "venue_code": "G",
     "start_time": "15:14",
     "end_time": "15:26",
-    "contributed_directory": false
+    "contributed_directory": false,
+    "same_paper_payment_unconfirmed": true
   },
   "CONF-2026-00187": {
     "attendee": "Miss Kashvi Agrawal",
@@ -810,6 +861,15 @@
     "venue_code": "G",
     "start_time": "12:47",
     "end_time": "12:59"
+  },
+  "CONF-2026-00198": {
+    "attendee": "Dr. Ved Prakash Sharma",
+    "slot_id": "S016",
+    "day_key": "day3",
+    "venue_code": "M",
+    "start_time": "17:53",
+    "end_time": "18:05",
+    "scheduled_presenter": "Mubahat Bashir"
   },
   "CONF-2026-00200": {
     "attendee": "Dr. Somnath Santra",
@@ -1070,6 +1130,15 @@
     "start_time": "12:58",
     "end_time": "13:10"
   },
+  "CONF-2026-00264": {
+    "attendee": "Dr. Swarup Bag",
+    "slot_id": "S014",
+    "day_key": "day3",
+    "venue_code": "G",
+    "start_time": "15:38",
+    "end_time": "15:50",
+    "scheduled_presenter": "Ashimjyoti Chutia"
+  },
   "CONF-2026-00267": {
     "attendee": "Miss KIMUDU KUSUMA SAI SRI",
     "slot_id": "S017",
@@ -1085,6 +1154,15 @@
     "venue_code": "G",
     "start_time": "11:47",
     "end_time": "11:59"
+  },
+  "CONF-2026-00270": {
+    "attendee": "Dr. Rajesh Ghosh",
+    "slot_id": "S009",
+    "day_key": "day2",
+    "venue_code": "V4",
+    "start_time": "18:16",
+    "end_time": "18:28",
+    "scheduled_presenter": "Hima Vamsi, K. A."
   },
   "CONF-2026-00271": {
     "attendee": "Mr. AMIT KUMAR SINGH",
@@ -1119,12 +1197,13 @@
     "end_time": "09:38"
   },
   "CONF-2026-00277": {
-    "attendee": "Mr. Yuvanesh J",
+    "attendee": "Mr. Vishva",
     "slot_id": "S014",
     "day_key": "day3",
     "venue_code": "G",
     "start_time": "15:50",
-    "end_time": "16:02"
+    "end_time": "16:02",
+    "scheduled_presenter": "Yuvanesh J"
   },
   "CONF-2026-00278": {
     "attendee": "Mr. Navaneeth C K",
