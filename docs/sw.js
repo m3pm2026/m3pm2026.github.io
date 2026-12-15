@@ -1,17 +1,18 @@
-const CACHE_NAME = "m3pm-2026-v60";
+const CACHE_NAME = "m3pm-2026-v61";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=58",
+  "./styles.css?v=59",
   "./config.js?v=32",
   "./reminder-schedule.js?v=35",
   "./web-push.js?v=33",
-  "./app.js?v=58",
+  "./app.js?v=59",
   "./manifest.webmanifest",
   "./data/public_snapshot.json",
   "./data/profiles_enrichment.json",
   "./data/verified_directory_profiles.json",
   "./data/scheduled_papers.json",
+  "./data/attendee_presentations.json",
   "./data/poster_presentations.json",
   "./data/parallel_tracks.json",
   "./data/keynote_talks.json",

@@ -1,0 +1,1050 @@
+{
+  "CONF-2026-00002": {
+    "attendee": "Mr. Sunrit Mukherjee",
+    "slot_id": "S005",
+    "day_key": "day2",
+    "venue_code": "G",
+    "start_time": "09:26",
+    "end_time": "09:38"
+  },
+  "CONF-2026-00004": {
+    "attendee": "Mr. Purusottam Nanda",
+    "slot_id": "S005",
+    "day_key": "day2",
+    "venue_code": "V4",
+    "start_time": "09:26",
+    "end_time": "09:38"
+  },
+  "CONF-2026-00008": {
+    "attendee": "Mr. Abhinav Thiyagarajan",
+    "slot_id": "S008",
+    "day_key": "day2",
+    "venue_code": "G",
+    "start_time": "16:28",
+    "end_time": "16:40"
+  },
+  "CONF-2026-00015": {
+    "attendee": "Mr. Ashley Melvin P A",
+    "slot_id": "S005",
+    "day_key": "day2",
+    "venue_code": "V3",
+    "start_time": "09:14",
+    "end_time": "09:26"
+  },
+  "CONF-2026-00016": {
+    "attendee": "Mr. Sidharth Mahesh",
+    "slot_id": "S008",
+    "day_key": "day2",
+    "venue_code": "M",
+    "start_time": "16:28",
+    "end_time": "16:40"
+  },
+  "CONF-2026-00018": {
+    "attendee": "Mr. Sudhir Kumar",
+    "slot_id": "S013",
+    "day_key": "day3",
+    "venue_code": "V4",
+    "start_time": "12:12",
+    "end_time": "12:24"
+  },
+  "CONF-2026-00022": {
+    "attendee": "Dr. Ashish P U",
+    "slot_id": "S014",
+    "day_key": "day3",
+    "venue_code": "V3",
+    "start_time": "15:02",
+    "end_time": "15:14"
+  },
+  "CONF-2026-00025": {
+    "attendee": "Mr. Saibal Mishra",
+    "slot_id": "S011",
+    "day_key": "day3",
+    "venue_code": "V4",
+    "start_time": "09:14",
+    "end_time": "09:26"
+  },
+  "CONF-2026-00026": {
+    "attendee": "Mr. Arnav Sethi",
+    "slot_id": "S017",
+    "day_key": "day4",
+    "venue_code": "V3",
+    "start_time": "09:02",
+    "end_time": "09:14"
+  },
+  "CONF-2026-00030": {
+    "attendee": "Mr. Goutam Adarsh Adigoppula",
+    "slot_id": "S013",
+    "day_key": "day3",
+    "venue_code": "M",
+    "start_time": "12:24",
+    "end_time": "12:36"
+  },
+  "CONF-2026-00032": {
+    "attendee": "Mr. Mohammad Zaid Yasin Balbale",
+    "slot_id": "S007",
+    "day_key": "day2",
+    "venue_code": "V4",
+    "start_time": "12:22",
+    "end_time": "12:34"
+  },
+  "CONF-2026-00034": {
+    "attendee": "Mr. DIVYANSH KUMAR SINGH",
+    "slot_id": "S014",
+    "day_key": "day3",
+    "venue_code": "M",
+    "start_time": "15:50",
+    "end_time": "16:02"
+  },
+  "CONF-2026-00035": {
+    "attendee": "Mr. Akash Verma",
+    "slot_id": "S005",
+    "day_key": "day2",
+    "venue_code": "V4",
+    "start_time": "09:38",
+    "end_time": "09:50"
+  },
+  "CONF-2026-00038": {
+    "attendee": "Miss Monisha Reddi",
+    "slot_id": "S014",
+    "day_key": "day3",
+    "venue_code": "M",
+    "start_time": "15:14",
+    "end_time": "15:26"
+  },
+  "CONF-2026-00039": {
+    "attendee": "Dr. Sunil Manohar Maharana",
+    "slot_id": "S005",
+    "day_key": "day2",
+    "venue_code": "M",
+    "start_time": "09:02",
+    "end_time": "09:14"
+  },
+  "CONF-2026-00040": {
+    "attendee": "Mr. Golla Saikiran",
+    "slot_id": "S012",
+    "day_key": "day3",
+    "venue_code": "V4",
+    "start_time": "10:56",
+    "end_time": "11:08"
+  },
+  "CONF-2026-00045": {
+    "attendee": "Miss SARANYA HARIKUMAR",
+    "slot_id": "S008",
+    "day_key": "day2",
+    "venue_code": "G",
+    "start_time": "16:04",
+    "end_time": "16:16"
+  },
+  "CONF-2026-00047": {
+    "attendee": "Dr. Arnov Paul",
+    "slot_id": "S012",
+    "day_key": "day3",
+    "venue_code": "V4",
+    "start_time": "10:44",
+    "end_time": "10:56"
+  },
+  "CONF-2026-00048": {
+    "attendee": "Dr. Simhachala Rao chikkala",
+    "slot_id": "S005",
+    "day_key": "day2",
+    "venue_code": "V3",
+    "start_time": "09:38",
+    "end_time": "09:50"
+  },
+  "CONF-2026-00049": {
+    "attendee": "Mr. Madhusudan Purohit",
+    "slot_id": "S012",
+    "day_key": "day3",
+    "venue_code": "V3",
+    "start_time": "11:31",
+    "end_time": "11:43"
+  },
+  "CONF-2026-00050": {
+    "attendee": "Mr. Romi Dhakad",
+    "slot_id": "S014",
+    "day_key": "day3",
+    "venue_code": "V4",
+    "start_time": "15:14",
+    "end_time": "15:26"
+  },
+  "CONF-2026-00055": {
+    "attendee": "Miss RASHMI PANDEY",
+    "slot_id": "S017",
+    "day_key": "day4",
+    "venue_code": "M",
+    "start_time": "09:50",
+    "end_time": "10:02"
+  },
+  "CONF-2026-00058": {
+    "attendee": "Miss Dasari Navya",
+    "slot_id": "S011",
+    "day_key": "day3",
+    "venue_code": "M",
+    "start_time": "09:26",
+    "end_time": "09:38"
+  },
+  "CONF-2026-00059": {
+    "attendee": "Mr. Soumyadeep Das",
+    "slot_id": "S018",
+    "day_key": "day4",
+    "venue_code": "G",
+    "start_time": "11:59",
+    "end_time": "12:11"
+  },
+  "CONF-2026-00060": {
+    "attendee": "Mr. SOUVIK PAL",
+    "slot_id": "S005",
+    "day_key": "day2",
+    "venue_code": "V3",
+    "start_time": "09:02",
+    "end_time": "09:14"
+  },
+  "CONF-2026-00062": {
+    "attendee": "Dr. D S Kushan",
+    "slot_id": "S011",
+    "day_key": "day3",
+    "venue_code": "G",
+    "start_time": "09:14",
+    "end_time": "09:26"
+  },
+  "CONF-2026-00063": {
+    "attendee": "Mr. Sonu Kumar",
+    "slot_id": "S011",
+    "day_key": "day3",
+    "venue_code": "G",
+    "start_time": "09:02",
+    "end_time": "09:14"
+  },
+  "CONF-2026-00064": {
+    "attendee": "Mr. Ratnakar Lande",
+    "slot_id": "S008",
+    "day_key": "day2",
+    "venue_code": "V3",
+    "start_time": "15:17",
+    "end_time": "15:29"
+  },
+  "CONF-2026-00065": {
+    "attendee": "Mr. Sanjeet Kumar",
+    "slot_id": "S005",
+    "day_key": "day2",
+    "venue_code": "G",
+    "start_time": "09:14",
+    "end_time": "09:26"
+  },
+  "CONF-2026-00075": {
+    "attendee": "Dr. M Arrutselvi",
+    "slot_id": "S007",
+    "day_key": "day2",
+    "venue_code": "G",
+    "start_time": "12:34",
+    "end_time": "12:46"
+  },
+  "CONF-2026-00076": {
+    "attendee": "Mr. Milind Singh",
+    "slot_id": "S013",
+    "day_key": "day3",
+    "venue_code": "V3",
+    "start_time": "12:47",
+    "end_time": "12:59"
+  },
+  "CONF-2026-00077": {
+    "attendee": "Miss Prajakta Pawar",
+    "slot_id": "S008",
+    "day_key": "day2",
+    "venue_code": "M",
+    "start_time": "16:16",
+    "end_time": "16:28"
+  },
+  "CONF-2026-00078": {
+    "attendee": "Mr. Dinesh",
+    "slot_id": "S007",
+    "day_key": "day2",
+    "venue_code": "V3",
+    "start_time": "12:22",
+    "end_time": "12:34"
+  },
+  "CONF-2026-00080": {
+    "attendee": "Mr. Ashutosh Kumar",
+    "slot_id": "S005",
+    "day_key": "day2",
+    "venue_code": "V3",
+    "start_time": "09:26",
+    "end_time": "09:38"
+  },
+  "CONF-2026-00083": {
+    "attendee": "Mr. Sayantan Dawn",
+    "slot_id": "S012",
+    "day_key": "day3",
+    "venue_code": "M",
+    "start_time": "11:19",
+    "end_time": "11:31"
+  },
+  "CONF-2026-00084": {
+    "attendee": "Mr. Flasio Tennessee Colaco",
+    "slot_id": "S008",
+    "day_key": "day2",
+    "venue_code": "M",
+    "start_time": "16:04",
+    "end_time": "16:16"
+  },
+  "CONF-2026-00085": {
+    "attendee": "Miss Aditi Choudhury",
+    "slot_id": "S007",
+    "day_key": "day2",
+    "venue_code": "G",
+    "start_time": "12:46",
+    "end_time": "12:58"
+  },
+  "CONF-2026-00087": {
+    "attendee": "Miss G V Madhavi Reddy",
+    "slot_id": "S012",
+    "day_key": "day3",
+    "venue_code": "V3",
+    "start_time": "11:07",
+    "end_time": "11:19"
+  },
+  "CONF-2026-00088": {
+    "attendee": "Mr. Akshat Mishra",
+    "slot_id": "S005",
+    "day_key": "day2",
+    "venue_code": "V4",
+    "start_time": "09:14",
+    "end_time": "09:26"
+  },
+  "CONF-2026-00089": {
+    "attendee": "Mr. Somrik Banerjee",
+    "slot_id": "S012",
+    "day_key": "day3",
+    "venue_code": "V3",
+    "start_time": "11:19",
+    "end_time": "11:31"
+  },
+  "CONF-2026-00090": {
+    "attendee": "Mr. Vishwa S",
+    "slot_id": "S007",
+    "day_key": "day2",
+    "venue_code": "G",
+    "start_time": "12:22",
+    "end_time": "12:34"
+  },
+  "CONF-2026-00091": {
+    "attendee": "Mr. GAURAV KUMAR MISHRA",
+    "slot_id": "S014",
+    "day_key": "day3",
+    "venue_code": "M",
+    "start_time": "15:02",
+    "end_time": "15:14"
+  },
+  "CONF-2026-00093": {
+    "attendee": "Mr. AKULA DEEPCHANDER",
+    "slot_id": "S005",
+    "day_key": "day2",
+    "venue_code": "G",
+    "start_time": "09:38",
+    "end_time": "09:50"
+  },
+  "CONF-2026-00094": {
+    "attendee": "Dr. Devendra Sahu",
+    "slot_id": "S008",
+    "day_key": "day2",
+    "venue_code": "G",
+    "start_time": "16:16",
+    "end_time": "16:28"
+  },
+  "CONF-2026-00095": {
+    "attendee": "Mr. BHUKYA SHOBHAN",
+    "slot_id": "S011",
+    "day_key": "day3",
+    "venue_code": "G",
+    "start_time": "09:26",
+    "end_time": "09:38"
+  },
+  "CONF-2026-00097": {
+    "attendee": "Mr. PRABHU PRASAD PATHY",
+    "slot_id": "S016",
+    "day_key": "day3",
+    "venue_code": "G",
+    "start_time": "17:52",
+    "end_time": "18:04"
+  },
+  "CONF-2026-00100": {
+    "attendee": "Mr. Balakrishna",
+    "slot_id": "S014",
+    "day_key": "day3",
+    "venue_code": "V4",
+    "start_time": "15:02",
+    "end_time": "15:14"
+  },
+  "CONF-2026-00102": {
+    "attendee": "Mr. GAURAV KUMAR MISHRA",
+    "slot_id": "S014",
+    "day_key": "day3",
+    "venue_code": "M",
+    "start_time": "15:26",
+    "end_time": "15:38"
+  },
+  "CONF-2026-00103": {
+    "attendee": "Mr. KARTICK MANNA",
+    "slot_id": "S017",
+    "day_key": "day4",
+    "venue_code": "G",
+    "start_time": "09:50",
+    "end_time": "10:02"
+  },
+  "CONF-2026-00105": {
+    "attendee": "Mr. Manoj Paul",
+    "slot_id": "S009",
+    "day_key": "day2",
+    "venue_code": "V3",
+    "start_time": "18:04",
+    "end_time": "18:16"
+  },
+  "CONF-2026-00106": {
+    "attendee": "Mr. Ghanshyam Sitaram Bharate",
+    "slot_id": "S014",
+    "day_key": "day3",
+    "venue_code": "M",
+    "start_time": "15:38",
+    "end_time": "15:50"
+  },
+  "CONF-2026-00107": {
+    "attendee": "Mr. Gagan Chaudhary",
+    "slot_id": "S007",
+    "day_key": "day2",
+    "venue_code": "M",
+    "start_time": "12:34",
+    "end_time": "12:46"
+  },
+  "CONF-2026-00109": {
+    "attendee": "Mr. Ayushman Kundu",
+    "slot_id": "S018",
+    "day_key": "day4",
+    "venue_code": "M",
+    "start_time": "11:02",
+    "end_time": "11:14"
+  },
+  "CONF-2026-00110": {
+    "attendee": "Mr. Naveen Kumar",
+    "slot_id": "S011",
+    "day_key": "day3",
+    "venue_code": "M",
+    "start_time": "09:02",
+    "end_time": "09:14"
+  },
+  "CONF-2026-00113": {
+    "attendee": "Miss Vanshika",
+    "slot_id": "S005",
+    "day_key": "day2",
+    "venue_code": "M",
+    "start_time": "09:26",
+    "end_time": "09:38"
+  },
+  "CONF-2026-00114": {
+    "attendee": "Dr. RAJ KUMAR",
+    "slot_id": "S013",
+    "day_key": "day3",
+    "venue_code": "V3",
+    "start_time": "13:11",
+    "end_time": "13:23"
+  },
+  "CONF-2026-00118": {
+    "attendee": "Mr. SOURAV KUMAR",
+    "slot_id": "S013",
+    "day_key": "day3",
+    "venue_code": "V4",
+    "start_time": "13:00",
+    "end_time": "13:12"
+  },
+  "CONF-2026-00120": {
+    "attendee": "Mr. Navaneeth C K",
+    "slot_id": "S017",
+    "day_key": "day4",
+    "venue_code": "G",
+    "start_time": "10:02",
+    "end_time": "10:14"
+  },
+  "CONF-2026-00121": {
+    "attendee": "Mr. Amritanshu Pandey",
+    "slot_id": "S009",
+    "day_key": "day2",
+    "venue_code": "V3",
+    "start_time": "17:52",
+    "end_time": "18:04"
+  },
+  "CONF-2026-00122": {
+    "attendee": "Miss Shreeya Rajesh Tumme",
+    "slot_id": "S007",
+    "day_key": "day2",
+    "venue_code": "M",
+    "start_time": "12:46",
+    "end_time": "12:58"
+  },
+  "CONF-2026-00124": {
+    "attendee": "Mr. Dileep R Sekhar",
+    "slot_id": "S016",
+    "day_key": "day3",
+    "venue_code": "M",
+    "start_time": "17:29",
+    "end_time": "17:41"
+  },
+  "CONF-2026-00130": {
+    "attendee": "Mr. Sourav Ganguly",
+    "slot_id": "S009",
+    "day_key": "day2",
+    "venue_code": "M",
+    "start_time": "17:52",
+    "end_time": "18:04"
+  },
+  "CONF-2026-00134": {
+    "attendee": "Dr. Paritosh Mahata",
+    "slot_id": "S007",
+    "day_key": "day2",
+    "venue_code": "V3",
+    "start_time": "12:34",
+    "end_time": "12:46"
+  },
+  "CONF-2026-00136": {
+    "attendee": "Mr. Pradeep Toppo",
+    "slot_id": "S011",
+    "day_key": "day3",
+    "venue_code": "G",
+    "start_time": "09:38",
+    "end_time": "09:50"
+  },
+  "CONF-2026-00137": {
+    "attendee": "Mr. PANKAJ DHIMAN",
+    "slot_id": "S007",
+    "day_key": "day2",
+    "venue_code": "V4",
+    "start_time": "12:34",
+    "end_time": "12:46"
+  },
+  "CONF-2026-00138": {
+    "attendee": "Mr. SATYABRATA SAHOO",
+    "slot_id": "S009",
+    "day_key": "day2",
+    "venue_code": "V3",
+    "start_time": "18:16",
+    "end_time": "18:28"
+  },
+  "CONF-2026-00140": {
+    "attendee": "Miss Kasturi Priyadarshinee Borah",
+    "slot_id": "S007",
+    "day_key": "day2",
+    "venue_code": "V4",
+    "start_time": "12:46",
+    "end_time": "12:58"
+  },
+  "CONF-2026-00148": {
+    "attendee": "Mr. NEERAJ KUMAR SHARMA",
+    "slot_id": "S017",
+    "day_key": "day4",
+    "venue_code": "G",
+    "start_time": "09:26",
+    "end_time": "09:38"
+  },
+  "CONF-2026-00149": {
+    "attendee": "Mr. Thangavel Sudeep",
+    "slot_id": "S007",
+    "day_key": "day2",
+    "venue_code": "M",
+    "start_time": "12:58",
+    "end_time": "13:10"
+  },
+  "CONF-2026-00152": {
+    "attendee": "Miss Shayani S V",
+    "slot_id": "S012",
+    "day_key": "day3",
+    "venue_code": "M",
+    "start_time": "11:07",
+    "end_time": "11:19"
+  },
+  "CONF-2026-00154": {
+    "attendee": "Mr. Md Nisar Ahmed",
+    "slot_id": "S016",
+    "day_key": "day3",
+    "venue_code": "V4",
+    "start_time": "17:41",
+    "end_time": "17:53"
+  },
+  "CONF-2026-00161": {
+    "attendee": "Miss GOTTIPATI AKHILA",
+    "slot_id": "S017",
+    "day_key": "day4",
+    "venue_code": "G",
+    "start_time": "09:02",
+    "end_time": "09:14"
+  },
+  "CONF-2026-00167": {
+    "attendee": "Miss Akansha Singh",
+    "slot_id": "S016",
+    "day_key": "day3",
+    "venue_code": "G",
+    "start_time": "18:16",
+    "end_time": "18:28"
+  },
+  "CONF-2026-00174": {
+    "attendee": "Mr. Suraj Singh",
+    "slot_id": "S014",
+    "day_key": "day3",
+    "venue_code": "V4",
+    "start_time": "15:50",
+    "end_time": "16:02"
+  },
+  "CONF-2026-00177": {
+    "attendee": "Mr. Santosh Kumar Shaw",
+    "slot_id": "S013",
+    "day_key": "day3",
+    "venue_code": "V3",
+    "start_time": "12:59",
+    "end_time": "13:11"
+  },
+  "CONF-2026-00178": {
+    "attendee": "Mr. Shubhadip Mondal",
+    "slot_id": "S008",
+    "day_key": "day2",
+    "venue_code": "V3",
+    "start_time": "15:41",
+    "end_time": "15:53"
+  },
+  "CONF-2026-00179": {
+    "attendee": "Miss Asmita Rahatgaonkar",
+    "slot_id": "S014",
+    "day_key": "day3",
+    "venue_code": "G",
+    "start_time": "15:02",
+    "end_time": "15:14"
+  },
+  "CONF-2026-00180": {
+    "attendee": "Mr. Nitin Kumar Aman",
+    "slot_id": "S012",
+    "day_key": "day3",
+    "venue_code": "G",
+    "start_time": "11:07",
+    "end_time": "11:19"
+  },
+  "CONF-2026-00181": {
+    "attendee": "Dr. BABLU KUMAR JHA",
+    "slot_id": "S009",
+    "day_key": "day2",
+    "venue_code": "G",
+    "start_time": "18:16",
+    "end_time": "18:28"
+  },
+  "CONF-2026-00183": {
+    "attendee": "Dr. Boda Ramalingaiah",
+    "slot_id": "S013",
+    "day_key": "day3",
+    "venue_code": "M",
+    "start_time": "12:12",
+    "end_time": "12:24"
+  },
+  "CONF-2026-00185": {
+    "attendee": "Mr. Viswasarathi N M",
+    "slot_id": "S013",
+    "day_key": "day3",
+    "venue_code": "M",
+    "start_time": "12:36",
+    "end_time": "12:48"
+  },
+  "CONF-2026-00187": {
+    "attendee": "Miss Kashvi Agrawal",
+    "slot_id": "S017",
+    "day_key": "day4",
+    "venue_code": "V4",
+    "start_time": "09:14",
+    "end_time": "09:26"
+  },
+  "CONF-2026-00188": {
+    "attendee": "Dr. T Nilavarasan",
+    "slot_id": "S014",
+    "day_key": "day3",
+    "venue_code": "G",
+    "start_time": "15:26",
+    "end_time": "15:38"
+  },
+  "CONF-2026-00192": {
+    "attendee": "Mr. G S S Chandrasekhar varma",
+    "slot_id": "S017",
+    "day_key": "day4",
+    "venue_code": "G",
+    "start_time": "10:14",
+    "end_time": "10:26"
+  },
+  "CONF-2026-00194": {
+    "attendee": "Mr. SARANSH BHARDWAJ",
+    "slot_id": "S014",
+    "day_key": "day3",
+    "venue_code": "V3",
+    "start_time": "15:14",
+    "end_time": "15:26"
+  },
+  "CONF-2026-00195": {
+    "attendee": "Mr. Sangeet Borpuzari",
+    "slot_id": "S009",
+    "day_key": "day2",
+    "venue_code": "M",
+    "start_time": "18:04",
+    "end_time": "18:16"
+  },
+  "CONF-2026-00196": {
+    "attendee": "Mr. Arpit Mathur",
+    "slot_id": "S013",
+    "day_key": "day3",
+    "venue_code": "G",
+    "start_time": "12:59",
+    "end_time": "13:11"
+  },
+  "CONF-2026-00197": {
+    "attendee": "Miss Anushruti",
+    "slot_id": "S013",
+    "day_key": "day3",
+    "venue_code": "G",
+    "start_time": "12:47",
+    "end_time": "12:59"
+  },
+  "CONF-2026-00200": {
+    "attendee": "Dr. Somnath Santra",
+    "slot_id": "S013",
+    "day_key": "day3",
+    "venue_code": "G",
+    "start_time": "13:11",
+    "end_time": "13:23"
+  },
+  "CONF-2026-00202": {
+    "attendee": "Mr. RANU RAJ",
+    "slot_id": "S011",
+    "day_key": "day3",
+    "venue_code": "V4",
+    "start_time": "09:02",
+    "end_time": "09:14"
+  },
+  "CONF-2026-00203": {
+    "attendee": "Mr. Parees Ashish Palkar",
+    "slot_id": "S011",
+    "day_key": "day3",
+    "venue_code": "M",
+    "start_time": "09:14",
+    "end_time": "09:26"
+  },
+  "CONF-2026-00206": {
+    "attendee": "Miss DEEPIKA SHAW",
+    "slot_id": "S008",
+    "day_key": "day2",
+    "venue_code": "V3",
+    "start_time": "15:29",
+    "end_time": "15:41"
+  },
+  "CONF-2026-00207": {
+    "attendee": "Dr. Nagappa Siddgonde",
+    "slot_id": "S012",
+    "day_key": "day3",
+    "venue_code": "G",
+    "start_time": "11:19",
+    "end_time": "11:31"
+  },
+  "CONF-2026-00212": {
+    "attendee": "Mr. Rohit Kumar",
+    "slot_id": "S009",
+    "day_key": "day2",
+    "venue_code": "V4",
+    "start_time": "18:04",
+    "end_time": "18:16"
+  },
+  "CONF-2026-00213": {
+    "attendee": "Miss Sharma Anjali",
+    "slot_id": "S012",
+    "day_key": "day3",
+    "venue_code": "G",
+    "start_time": "11:31",
+    "end_time": "11:43"
+  },
+  "CONF-2026-00218": {
+    "attendee": "Mr. Saksham Pathak",
+    "slot_id": "S009",
+    "day_key": "day2",
+    "venue_code": "V4",
+    "start_time": "17:52",
+    "end_time": "18:04"
+  },
+  "CONF-2026-00219": {
+    "attendee": "Mr. Sudip Banik",
+    "slot_id": "S017",
+    "day_key": "day4",
+    "venue_code": "V4",
+    "start_time": "09:02",
+    "end_time": "09:14"
+  },
+  "CONF-2026-00222": {
+    "attendee": "Mr. Rachit Panda",
+    "slot_id": "S016",
+    "day_key": "day3",
+    "venue_code": "V4",
+    "start_time": "17:29",
+    "end_time": "17:41"
+  },
+  "CONF-2026-00225": {
+    "attendee": "Mr. Vishabjeet Singh",
+    "slot_id": "S016",
+    "day_key": "day3",
+    "venue_code": "M",
+    "start_time": "17:41",
+    "end_time": "17:53"
+  },
+  "CONF-2026-00226": {
+    "attendee": "Mr. Abhinesh Kumar",
+    "slot_id": "S012",
+    "day_key": "day3",
+    "venue_code": "M",
+    "start_time": "11:31",
+    "end_time": "11:43"
+  },
+  "CONF-2026-00227": {
+    "attendee": "Mr. Jugabrat Saikia",
+    "slot_id": "S018",
+    "day_key": "day4",
+    "venue_code": "G",
+    "start_time": "11:35",
+    "end_time": "11:47"
+  },
+  "CONF-2026-00229": {
+    "attendee": "Mr. CHAPATI VENKATA SRIKANTH REDDY",
+    "slot_id": "S016",
+    "day_key": "day3",
+    "venue_code": "V3",
+    "start_time": "17:17",
+    "end_time": "17:29"
+  },
+  "CONF-2026-00230": {
+    "attendee": "Mr. Aashwin Agrawal",
+    "slot_id": "S016",
+    "day_key": "day3",
+    "venue_code": "V3",
+    "start_time": "17:29",
+    "end_time": "17:41"
+  },
+  "CONF-2026-00231": {
+    "attendee": "Mr. Vinod Kumar Jaiswal",
+    "slot_id": "S016",
+    "day_key": "day3",
+    "venue_code": "V3",
+    "start_time": "17:41",
+    "end_time": "17:53"
+  },
+  "CONF-2026-00235": {
+    "attendee": "Mr. Tumu sai teja",
+    "slot_id": "S008",
+    "day_key": "day2",
+    "venue_code": "M",
+    "start_time": "15:52",
+    "end_time": "16:04"
+  },
+  "CONF-2026-00236": {
+    "attendee": "Dr. Atri Nath",
+    "slot_id": "S012",
+    "day_key": "day3",
+    "venue_code": "V4",
+    "start_time": "11:08",
+    "end_time": "11:20"
+  },
+  "CONF-2026-00238": {
+    "attendee": "Mr. Yuvanesh J",
+    "slot_id": "S012",
+    "day_key": "day3",
+    "venue_code": "V4",
+    "start_time": "10:32",
+    "end_time": "10:44"
+  },
+  "CONF-2026-00240": {
+    "attendee": "Mr. Prashant Kumar Gautam",
+    "slot_id": "S014",
+    "day_key": "day3",
+    "venue_code": "V3",
+    "start_time": "15:26",
+    "end_time": "15:38"
+  },
+  "CONF-2026-00244": {
+    "attendee": "Mr. Rahul Kumar",
+    "slot_id": "S016",
+    "day_key": "day3",
+    "venue_code": "V4",
+    "start_time": "17:17",
+    "end_time": "17:29"
+  },
+  "CONF-2026-00249": {
+    "attendee": "Mr. Himanshu Katwal",
+    "slot_id": "S007",
+    "day_key": "day2",
+    "venue_code": "V3",
+    "start_time": "12:46",
+    "end_time": "12:58"
+  },
+  "CONF-2026-00251": {
+    "attendee": "Miss Nancy Patel",
+    "slot_id": "S017",
+    "day_key": "day4",
+    "venue_code": "M",
+    "start_time": "09:26",
+    "end_time": "09:38"
+  },
+  "CONF-2026-00255": {
+    "attendee": "Mr. Aquib Ahmad Siddiqui",
+    "slot_id": "S017",
+    "day_key": "day4",
+    "venue_code": "V3",
+    "start_time": "09:14",
+    "end_time": "09:26"
+  },
+  "CONF-2026-00257": {
+    "attendee": "Mr. ASWIN",
+    "slot_id": "S017",
+    "day_key": "day4",
+    "venue_code": "M",
+    "start_time": "09:14",
+    "end_time": "09:26"
+  },
+  "CONF-2026-00259": {
+    "attendee": "Mr. Sourav Goswami",
+    "slot_id": "S011",
+    "day_key": "day3",
+    "venue_code": "V4",
+    "start_time": "09:38",
+    "end_time": "09:50"
+  },
+  "CONF-2026-00260": {
+    "attendee": "Mr. Sanjeev Kumar",
+    "slot_id": "S017",
+    "day_key": "day4",
+    "venue_code": "V3",
+    "start_time": "09:26",
+    "end_time": "09:38"
+  },
+  "CONF-2026-00262": {
+    "attendee": "Mr. Sudhakar Karunamurthy",
+    "slot_id": "S005",
+    "day_key": "day2",
+    "venue_code": "G",
+    "start_time": "09:02",
+    "end_time": "09:14"
+  },
+  "CONF-2026-00263": {
+    "attendee": "Mr. Augustine Charly",
+    "slot_id": "S007",
+    "day_key": "day2",
+    "venue_code": "G",
+    "start_time": "12:58",
+    "end_time": "13:10"
+  },
+  "CONF-2026-00267": {
+    "attendee": "Miss KIMUDU KUSUMA SAI SRI",
+    "slot_id": "S017",
+    "day_key": "day4",
+    "venue_code": "M",
+    "start_time": "09:02",
+    "end_time": "09:14"
+  },
+  "CONF-2026-00268": {
+    "attendee": "Mr. Sujoy Halder",
+    "slot_id": "S018",
+    "day_key": "day4",
+    "venue_code": "G",
+    "start_time": "11:47",
+    "end_time": "11:59"
+  },
+  "CONF-2026-00271": {
+    "attendee": "Mr. AMIT KUMAR SINGH",
+    "slot_id": "S011",
+    "day_key": "day3",
+    "venue_code": "V3",
+    "start_time": "09:02",
+    "end_time": "09:14"
+  },
+  "CONF-2026-00272": {
+    "attendee": "Mr. Arnab Roy",
+    "slot_id": "S007",
+    "day_key": "day2",
+    "venue_code": "M",
+    "start_time": "12:22",
+    "end_time": "12:34"
+  },
+  "CONF-2026-00274": {
+    "attendee": "Mr. ANJAN CHOUDHURY",
+    "slot_id": "S011",
+    "day_key": "day3",
+    "venue_code": "V3",
+    "start_time": "09:14",
+    "end_time": "09:26"
+  },
+  "CONF-2026-00276": {
+    "attendee": "Mr. UMANG TIWARI",
+    "slot_id": "S011",
+    "day_key": "day3",
+    "venue_code": "V4",
+    "start_time": "09:26",
+    "end_time": "09:38"
+  },
+  "CONF-2026-00277": {
+    "attendee": "Mr. Yuvanesh J",
+    "slot_id": "S014",
+    "day_key": "day3",
+    "venue_code": "G",
+    "start_time": "15:50",
+    "end_time": "16:02"
+  },
+  "CONF-2026-00278": {
+    "attendee": "Mr. Navaneeth C K",
+    "slot_id": "S017",
+    "day_key": "day4",
+    "venue_code": "G",
+    "start_time": "09:14",
+    "end_time": "09:26"
+  },
+  "CONF-2026-00281": {
+    "attendee": "Mr. Sudhir Kumar",
+    "slot_id": "S012",
+    "day_key": "day3",
+    "venue_code": "V4",
+    "start_time": "11:20",
+    "end_time": "11:32"
+  },
+  "CONF-2026-00282": {
+    "attendee": "Mr. Anirban Das",
+    "slot_id": "S009",
+    "day_key": "day2",
+    "venue_code": "G",
+    "start_time": "17:52",
+    "end_time": "18:04"
+  },
+  "CONF-2026-00288": {
+    "attendee": "Dr. Kethavath Naveen Naik",
+    "slot_id": "S009",
+    "day_key": "day2",
+    "venue_code": "G",
+    "start_time": "18:04",
+    "end_time": "18:16"
+  },
+  "CONF-2026-00290": {
+    "attendee": "Miss KAUSHAL",
+    "slot_id": "S014",
+    "day_key": "day3",
+    "venue_code": "V4",
+    "start_time": "15:38",
+    "end_time": "15:50"
+  },
+  "CONF-2026-00306": {
+    "attendee": "Mr. Iqbal Ahmed",
+    "slot_id": "S013",
+    "day_key": "day3",
+    "venue_code": "M",
+    "start_time": "12:48",
+    "end_time": "13:00"
+  },
+  "CONF-2026-00307": {
+    "attendee": "Mr. Md Zia Khurshid",
+    "slot_id": "S017",
+    "day_key": "day4",
+    "venue_code": "V4",
+    "start_time": "09:38",
+    "end_time": "09:50"
+  }
+}

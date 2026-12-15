@@ -66,8 +66,8 @@
   }
 
   const ATTENDEE_GROUP_LABELS = {
-    contributed: "Contributed talk presenters",
     keynotes: "Invited keynote speakers",
+    contributed: "Contributed talk presenters",
     other: "Other attendees"
   };
 
@@ -79,6 +79,7 @@
     enrichment: {},
     verifiedProfiles: {},
     scheduledPapers: {},
+    attendeePresentations: new Map(),
     posterPresentations: {},
     parallelTracks: {},
     venueContacts: {},
@@ -87,7 +88,7 @@
     loggedInEmail: "",
     deskPin: "",
     registrationFilter: "",
-    attendeeGroup: "contributed",
+    attendeeGroup: "keynotes",
     sessionPin: "",
     rememberedOps: null,
     lastPollAt: 0,
@@ -771,6 +772,8 @@
       p.department_or_affiliation,
       p.institute,
       p.paper_id || "",
+      ...(isAttendee(p) ? state.attendeePresentations.get(paymentNameKey(p.registration_name || p.name)) || [] : [])
+        .map((entry) => scheduledPaperSearchText(entry.paperId)),
       regSt === "pending" ? "" : regSt,
       p.public_notes,
       p.phone || "",
@@ -980,14 +983,15 @@
   }
 
   async function loadInitialData() {
-    [state.enrichment, state.verifiedProfiles, state.scheduledPapers, state.parallelTracks, state.venueContacts, state.keynoteTalks, state.posterPresentations] = await Promise.all([
+    [state.enrichment, state.verifiedProfiles, state.scheduledPapers, state.parallelTracks, state.venueContacts, state.keynoteTalks, state.posterPresentations, state.attendeePresentations] = await Promise.all([
       loadPublicLookup("./data/profiles_enrichment.json"),
       loadPublicLookup("./data/verified_directory_profiles.json"),
       loadPublicLookup("./data/scheduled_papers.json"),
       loadPublicLookup("./data/parallel_tracks.json"),
       loadPublicLookup("./data/venue_contacts.json"),
       loadPublicLookup("./data/keynote_talks.json"),
-      loadPublicLookup("./data/poster_presentations.json")
+      loadPublicLookup("./data/poster_presentations.json"),
+      loadPublicLookup("./data/attendee_presentations.json").then(indexAttendeePresentations)
     ]);
 
     const opsSession = sessionStorage.getItem(CACHE_OPS_KEY);
@@ -1321,7 +1325,7 @@
     return isVolunteer(person) ? "tone-green" : "";
   }
 
-  function renderPersonCard(p) {
+  function renderPersonCard(p, { programme = "" } = {}) {
     return `
       <article class="card ${personToneClass(p)}" data-kind="person" data-id="${esc(p.person_id)}">
         <div class="card-top">
@@ -1338,6 +1342,7 @@
             <span class="badge ${categoryBadgeClass(p.primary_category)}">${esc(p.primary_category)}</span>
           </div>
         </div>
+        ${programme}
         <div class="card-footer-row">
           <div class="badge-row" style="margin-top:0;">
             ${renderRegBadge(p, true)}
@@ -1674,25 +1679,80 @@
     els.resultsContainer.innerHTML = html;
   }
 
+  function indexAttendeePresentations(papers) {
+    const byAttendee = new Map();
+    for (const [paperId, entry] of Object.entries(papers)) {
+      const name = paymentNameKey(entry.attendee);
+      if (!name) continue;
+      if (!byAttendee.has(name)) byAttendee.set(name, []);
+      byAttendee.get(name).push({ ...entry, paperId });
+    }
+    return byAttendee;
+  }
+
+  function renderAttendeeProgramme(talks) {
+    if (!talks.length) return "";
+    return `<ul class="attendee-programme">
+      ${talks.map((talk) => `
+        <li>
+          ${talk.paperId ? `<span class="paper-chip">${esc(talk.paperId)}</span>` : ""}
+          ${talk.title ? `<strong>${esc(talk.title)}</strong>` : ""}
+          <span>${esc([talk.date, talk.time && ([talk.time, talk.end].filter(Boolean).join("–") + " IST")].filter(Boolean).join(" · "))}</span>
+          <span>${esc([talk.venue, talk.session].filter(Boolean).join(" · "))}</span>
+        </li>`).join("")}
+    </ul>`;
+  }
+
   function renderAttendeeGroups(people) {
     const registrationFilter = state.mode === "ops" ? state.registrationFilter : "";
-    const paperIds = new Set((state.data.schedule || []).flatMap((slot) => slot.paper_ids || []));
-    const presenterKeys = new Set([...paperIds]
-      .map((id) => paymentNameKey(state.scheduledPapers[id]?.applicant))
-      .filter(Boolean));
-    const groups = { contributed: [], keynotes: [], other: [] };
+    const slots = new Map((state.data.schedule || []).map((slot) => [slot.slot_id, slot]));
+    const groups = { keynotes: [], contributed: [], other: [] };
     for (const person of people) {
       if (isScheduledKeynote(person)) {
-        groups.keynotes.push(person);
+        const name = canonicalNameKey(person.name);
+        const talks = programmeTalks().filter((talk) =>
+          talk.kind === "Keynote" && canonicalNameKey(talk.speaker) === name)
+          .map((talk) => {
+            const slot = slots.get(talk.slot_id);
+            return {
+              title: talk.title || "Talk title to be announced",
+              day: slot?.day_key || "",
+              date: slot?.date,
+              time: talk.start_time,
+              end: talk.end_time,
+              venue: TRACK_HALLS[talk.venue_code]?.label || talk.venue,
+              session: talk.track_title || slot?.session_title
+            };
+          });
+        groups.keynotes.push({ person, talks });
       } else if (isAttendee(person) &&
           (!registrationFilter || normalizeRegStatus(person.registration_status) === registrationFilter)) {
-        const isPresenter = paperIds.has(person.paper_id) ||
-          presenterKeys.has(paymentNameKey(person.registration_name || person.name));
-        (isPresenter ? groups.contributed : groups.other).push(person);
+        const key = paymentNameKey(person.registration_name || person.name);
+        const talks = (state.attendeePresentations.get(key) || []).flatMap((entry) => {
+          const slot = slots.get(entry.slot_id);
+          const track = slot && getParallelTracks(slot).find((item) =>
+            item.venue_code === entry.venue_code && item.paper_ids.includes(entry.paperId));
+          if (!track || slot.day_key !== entry.day_key ||
+              entry.start_time < slot.start_time || entry.end_time > slot.end_time) return [];
+          return [{
+            paperId: entry.paperId,
+            title: state.scheduledPapers[entry.paperId]?.title,
+            day: slot.day_key,
+            date: slot.date,
+            time: entry.start_time,
+            end: entry.end_time,
+            venue: TRACK_HALLS[entry.venue_code]?.label,
+            session: track.title
+          }];
+        }).sort((a, b) => a.day.localeCompare(b.day) || a.time.localeCompare(b.time));
+        (talks.length ? groups.contributed : groups.other).push({ person, talks });
       }
     }
     const selected = state.attendeeGroup;
-    const list = groups[selected].sort(compareAttendeeNames);
+    const list = groups[selected].sort((a, b) =>
+      (a.talks[0]?.day || "").localeCompare(b.talks[0]?.day || "") ||
+      (a.talks[0]?.time || "").localeCompare(b.talks[0]?.time || "") ||
+      compareAttendeeNames(a.person, b.person));
     const filters = state.mode === "ops" && selected !== "keynotes" ? `<div class="venue-filters" role="group" aria-label="Registration status">
       ${[["", "All"], ["registered", "Registered"], ["unregistered", "Unregistered"], ["pending", "Pending"]].map(([status, label]) =>
         `<button type="button" class="pill tone-violet" data-registration-filter="${status}" aria-pressed="${status === registrationFilter}">${label}</button>`
@@ -1711,8 +1771,13 @@
       ${filters}
       ${entries.map(([group, label]) => `
         <section id="attendee-panel-${group}" role="tabpanel" tabindex="0" aria-labelledby="attendee-tab-${group}" ${group === selected ? "" : "hidden"}>
+          ${group === selected && list.length
+            ? `<p class="muted-text attendee-programme-note">${group === "other"
+              ? "Attendees whose contributed-presenter details are still unconfirmed."
+              : "Individual talk times are provisional and shown in IST."}</p>` : ""}
           ${group !== selected ? "" : list.length
-            ? `<div class="cards-grid">${list.map(renderPersonCard).join("")}</div>`
+            ? `<div class="cards-grid">${list.map(({ person, talks }) =>
+              renderPersonCard(person, { programme: renderAttendeeProgramme(talks) })).join("")}</div>`
             : `<p class="empty-state">No matching people in ${label.toLowerCase()}.</p>`}
         </section>`).join("")}
     `;
@@ -2519,7 +2584,7 @@
       state.activeFilter = entry.filter;
       state.query = entry.query;
       state.registrationFilter = state.mode === "ops" ? entry.registration : "";
-      state.attendeeGroup = Object.hasOwn(ATTENDEE_GROUP_LABELS, entry.attendeeGroup) ? entry.attendeeGroup : "contributed";
+      state.attendeeGroup = Object.hasOwn(ATTENDEE_GROUP_LABELS, entry.attendeeGroup) ? entry.attendeeGroup : "keynotes";
       els.searchInput.value = entry.query;
       render();
 

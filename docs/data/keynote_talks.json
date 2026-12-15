@@ -8,7 +8,8 @@
     "track_title": "Track 1",
     "start_time": "17:02",
     "end_time": "17:37",
-    "tentative": true
+    "tentative": true,
+    "title": "From Microchannels to Megawatts: Multiphysics and Multiscale Engineering for Sustainable AI Data Centres"
   },
   {
     "speaker": "Prof. A. Senthil Kumar",
@@ -19,7 +20,8 @@
     "track_title": "Track 2",
     "start_time": "17:02",
     "end_time": "17:37",
-    "tentative": true
+    "tentative": true,
+    "title": "Development of a Smart Manufacturing Framework"
   },
   {
     "speaker": "Prof. Gautam Biswas",
@@ -30,7 +32,8 @@
     "track_title": "Track 1",
     "start_time": "17:37",
     "end_time": "18:12",
-    "tentative": true
+    "tentative": true,
+    "title": "The Transitional Regimes between Partial Coalescence and Splashing Drops"
   },
   {
     "speaker": "Prof. Anil K. Bhowmick",
@@ -41,7 +44,8 @@
     "track_title": "Track 2",
     "start_time": "17:37",
     "end_time": "18:12",
-    "tentative": true
+    "tentative": true,
+    "title": "Multifunctional and Multiscale Polymeric Materials: From Fundamental Understanding to Applications"
   },
   {
     "speaker": "Shri. Vivek Kumar",
@@ -52,7 +56,8 @@
     "track_title": "Advanced Modeling & Simulation-II",
     "start_time": "11:47",
     "end_time": "12:22",
-    "tentative": true
+    "tentative": true,
+    "title": "From Resolved Physics to Autonomous Simulation: GPU Computing, AI Surrogates, and Engineering Agents for Multiscale Multiphysics."
   },
   {
     "speaker": "Prof. Sudipto Mukherjee",
@@ -63,7 +68,8 @@
     "track_title": "Biomechanics -I",
     "start_time": "11:47",
     "end_time": "12:22",
-    "tentative": true
+    "tentative": true,
+    "title": "Mera Juta Hindustani"
   },
   {
     "speaker": "Prof. Bidyut Baran Saha",
@@ -74,7 +80,8 @@
     "track_title": "Energy-I",
     "start_time": "11:47",
     "end_time": "12:22",
-    "tentative": true
+    "tentative": true,
+    "title": "Engineering Multifunctional Biomass-Derived Activated Carbons for Thermal Energy Conversion and CO2 Capture Applications"
   },
   {
     "speaker": "Prof. Debraj Ghosh",
@@ -85,7 +92,8 @@
     "track_title": "Multifunctional Metamaterials-II",
     "start_time": "11:47",
     "end_time": "12:22",
-    "tentative": true
+    "tentative": true,
+    "title": "Dynamics of social spider webs: an emergent systems perspective"
   },
   {
     "speaker": "Prof. Erdogan Madenci",
@@ -96,7 +104,8 @@
     "track_title": "Failure & Damage-I",
     "start_time": "15:17",
     "end_time": "15:52",
-    "tentative": true
+    "tentative": true,
+    "title": "Multiphysics modeling and simulation using peridynamics"
   },
   {
     "speaker": "Prof. Jaywant H. Arakeri",
@@ -107,7 +116,8 @@
     "track_title": "Fluid-Structure Interaction-I",
     "start_time": "15:17",
     "end_time": "15:52",
-    "tentative": true
+    "tentative": true,
+    "title": "A convective cloud chamber to study role of turbulence in droplet growth leading to rain"
   },
   {
     "speaker": "Prof. Pradip Dutta",
@@ -118,7 +128,8 @@
     "track_title": "Energy-II",
     "start_time": "17:17",
     "end_time": "17:52",
-    "tentative": true
+    "tentative": true,
+    "title": "Thermochemical Energy Storage and Multifunctional Thermal Systems"
   },
   {
     "speaker": "Prof. Sushanta Mitra",
@@ -129,7 +140,8 @@
     "track_title": "Microfluidics-I",
     "start_time": "17:17",
     "end_time": "17:52",
-    "tentative": true
+    "tentative": true,
+    "title": "Liquid–Liquid Encapsulation: A programable liquid-liquid interface"
   },
   {
     "speaker": "Prof. Biswajit Basu",
@@ -140,7 +152,8 @@
     "track_title": "Advanced Modeling & Simulation-III",
     "start_time": "17:17",
     "end_time": "17:52",
-    "tentative": true
+    "tentative": true,
+    "title": "Quantum Algorithms for Shock and Travelling Wave Solutions in Fluid Dynamics"
   },
   {
     "speaker": "Prof. Mandar Inamdar",
@@ -151,7 +164,8 @@
     "track_title": "Biomechanics-II",
     "start_time": "17:17",
     "end_time": "17:52",
-    "tentative": true
+    "tentative": true,
+    "title": "Mechanics of Epithelial Morphogenesis: From Cellular Forces to Tissue Form"
   },
   {
     "speaker": "Prof. Manish K. Tiwari",
@@ -162,7 +176,8 @@
     "track_title": "Micro & Nano Mechanics-II",
     "start_time": "10:32",
     "end_time": "11:07",
-    "tentative": true
+    "tentative": true,
+    "title": "Engineering with reticular materials: towards life-saving sensors and sustainable surface treatments"
   },
   {
     "speaker": "Prof. Sanjay Mittal",
@@ -173,7 +188,8 @@
     "track_title": "Fluid-Structure Interaction-II",
     "start_time": "10:32",
     "end_time": "11:07",
-    "tentative": true
+    "tentative": true,
+    "title": "Fluid-Structure Interactions"
   },
   {
     "speaker": "Prof. Anirban Patra",
@@ -184,7 +200,8 @@
     "track_title": "Failure & Damage-II",
     "start_time": "10:32",
     "end_time": "11:07",
-    "tentative": true
+    "tentative": true,
+    "title": "Physically-Based Modeling of Anisotropic Deformation in Structural Alloys using ρ- CP"
   },
   {
     "speaker": "Prof. Amit Agrawal",
@@ -195,7 +212,8 @@
     "track_title": "Microfluidics-II",
     "start_time": "12:12",
     "end_time": "12:47",
-    "tentative": true
+    "tentative": true,
+    "title": "Some novel ways of solving fluid flow equations analytically"
   },
   {
     "speaker": "Prof. Sudib Kumar Mishra",
@@ -206,7 +224,8 @@
     "track_title": "Failure & Damage -III",
     "start_time": "12:12",
     "end_time": "12:47",
-    "tentative": true
+    "tentative": true,
+    "title": "Ovalization-dominated Random Imperfections in Additively Manufactured Cylindrical Shells: Experiments, Modelling and Influence on Post-critical Load drop"
   },
   {
     "speaker": "Prof. Karl P. Travis",
@@ -223,7 +242,8 @@
     "track_title": "Multiphase & Reacting Flows-IV",
     "start_time": "17:17",
     "end_time": "17:52",
-    "tentative": true
+    "tentative": true,
+    "title": "From Liquid Breakup to Flame Stabilization: Eulerian–Lagrangian LES of Turbulent Spray Combustion"
   },
   {
     "speaker": "Prof. Achintya Mukhopadhyay",
@@ -234,6 +254,7 @@
     "track_title": "Microfluidics-III",
     "start_time": "11:00",
     "end_time": "11:35",
-    "tentative": true
+    "tentative": true,
+    "title": "Investigation of Dynamics of Coupled Natural Circulation Loop through Reduced Order Models"
   }
 ]

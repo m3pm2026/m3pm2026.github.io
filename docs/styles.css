@@ -1068,6 +1068,33 @@ body:not(.landing-mode) .quick-days small::before {
   line-height: 1.4;
 }
 
+.attendee-programme {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attendee-programme li {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--edge, var(--border));
+  border-radius: 10px;
+  background: var(--card-bg);
+}
+
+.attendee-programme li > span:not(.paper-chip) {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.attendee-programme-note {
+  margin: 0 0 10px;
+}
+
 .card-footer-row {
   display: flex;
   align-items: center;
