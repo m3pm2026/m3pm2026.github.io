@@ -2053,7 +2053,8 @@
     const showOps = state.mode === "ops";
     const slots = new Map((state.data.schedule || []).map((slot) => [slot.slot_id, slot]));
     let contributedTalks = isAttendee(p) || p.programmePresenter ? contributedTalksFor(p, slots) : [];
-    if (state.activeTab === "attendees" && ["contributed", "other"].includes(state.attendeeGroup)) {
+    const fromOtherAttendees = state.activeTab === "attendees" && state.attendeeGroup === "other";
+    if (state.activeTab === "attendees" && (state.attendeeGroup === "contributed" || fromOtherAttendees)) {
       contributedTalks = contributedTalks.filter((talk) =>
         talk.inContributedDirectory === (state.attendeeGroup === "contributed"));
     }
@@ -2080,12 +2081,19 @@
           <h4>${label} assignments</h4>
           ${renderAttendeeProgramme(p.chairAssignments[group])}
         </div>`).join("")}
+      ${fromOtherAttendees ? `
+        <div class="detail-block">
+          <h4>Why this card is under Other attendees</h4>
+          <p class="muted-text">${contributedTalks.length
+            ? "The programme lists a contributed talk, but the registration workbook has no confirmed payment for the paper ID shown below."
+            : "The conference programme has no confirmed presenting slot under this attendee’s name."}</p>
+        </div>` : ""}
       ${contributedTalks.length ? `
         <div class="detail-block">
           <h4>Contributed talk schedule</h4>
           <p class="muted-text attendee-programme-note">Individual talk times are provisional and shown in IST.</p>
           ${renderAttendeeProgramme(contributedTalks)}
-        </div>` : isAttendee(p) && !isScheduledKeynote(p) && !p.chairAssignments
+        </div>` : !fromOtherAttendees && isAttendee(p) && !isScheduledKeynote(p) && !p.chairAssignments
           ? '<div class="detail-block"><h4>Talk schedule</h4><p class="muted-text">No talk assignment confirmed in the programme.</p></div>' : ""}
 
       ${actionIcons || (showOps && (p.roll_id || p.ops_notes)) ? `
