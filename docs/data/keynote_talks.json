@@ -1,5 +1,12 @@
 [
   {
+    "speaker": "Prof. Ajay Kumar Sood",
+    "kind": "Plenary",
+    "slot_id": "S002",
+    "venue_id": "V002",
+    "title": "The Engines of Science and Science Advice: Multilevel Thinking"
+  },
+  {
     "speaker": "Prof. Poh Seng Lee",
     "kind": "Keynote",
     "slot_id": "S004",
@@ -201,7 +208,7 @@
     "start_time": "10:32",
     "end_time": "11:07",
     "tentative": true,
-    "title": "Physically-Based Modeling of Anisotropic Deformation in Structural Alloys using ρ- CP"
+    "title": "Physically-Based Modeling of Anisotropic Deformation in Structural Alloys using ρ-CP"
   },
   {
     "speaker": "Prof. Amit Agrawal",

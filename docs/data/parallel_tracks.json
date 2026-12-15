@@ -59,7 +59,8 @@
         "CONF-2026-00035"
       ],
       "venue_code": "V4",
-      "track_chair": "Aghna Mukherjee"
+      "track_chair": "Aghna Mukherjee",
+      "session_chair": "Jitendra Prasad Khatait"
     }
   ],
   "S007": [
@@ -203,7 +204,8 @@
       "keynote": true,
       "venue_code": "V4",
       "previous_slot_id": "S016",
-      "track_chair": "Saikat Mukherjee"
+      "track_chair": "Saikat Mukherjee",
+      "session_chair": "Soumya Mukherjee"
     }
   ],
   "S011": [
@@ -216,7 +218,8 @@
         "CONF-2026-00136"
       ],
       "venue_code": "G",
-      "track_chair": "Anubhav Roy"
+      "track_chair": "Anubhav Roy",
+      "session_chair": "Mohammad Talha"
     },
     {
       "title": "Multiphase & Reacting Flows-II",
@@ -276,7 +279,7 @@
       ],
       "keynote": true,
       "venue_code": "M",
-      "session_chair": "Sandip Sarkar",
+      "session_chair": "Nirmalendu Biswas",
       "track_chair": "Suman Dutta"
     },
     {
@@ -288,7 +291,7 @@
       ],
       "keynote": true,
       "venue_code": "V3",
-      "session_chair": "R GANESH NARAYANAN",
+      "session_chair": "R Ganesh Narayanan",
       "track_chair": "Sundaram Vinod Kumar Anicode"
     },
     {
@@ -301,7 +304,8 @@
         "CONF-2026-00281"
       ],
       "venue_code": "V4",
-      "track_chair": "Pratyush Kumar"
+      "track_chair": "Pratyush Kumar",
+      "session_chair": "Augustine Charly"
     }
   ],
   "S013": [
@@ -381,7 +385,7 @@
         "CONF-2026-00034"
       ],
       "venue_code": "M",
-      "session_chair": "Simhachala Rao chikkala",
+      "session_chair": "Simhachala Rao Chikkala",
       "track_chair": "Arpit Mishra"
     },
     {
@@ -435,7 +439,8 @@
         "CONF-2026-00198"
       ],
       "venue_code": "M",
-      "track_chair": "Sundaram Vinod Kumar Anicode"
+      "track_chair": "Sundaram Vinod Kumar Anicode",
+      "session_chair": "To be announced"
     },
     {
       "title": "Fluid-Structure Interaction-III",
@@ -458,7 +463,8 @@
       ],
       "venue_code": "V4",
       "previous_slot_id": "S009",
-      "track_chair": "Aswani Kumar Singh"
+      "track_chair": "Aswani Kumar Singh",
+      "session_chair": "Shuvrangsu Das"
     }
   ],
   "S017": [
@@ -474,7 +480,8 @@
         "CONF-2026-00192"
       ],
       "venue_code": "G",
-      "track_chair": "Priyam Chakraborty"
+      "track_chair": "Priyam Chakraborty",
+      "session_chair": "To be announced"
     },
     {
       "title": "Composites-IV",
@@ -527,7 +534,8 @@
       ],
       "keynote": true,
       "venue_code": "G",
-      "track_chair": "Manikandan D"
+      "track_chair": "Manikandan D",
+      "session_chair": "To be announced"
     },
     {
       "title": "Biomechanics-IV",
@@ -539,7 +547,8 @@
         "CONF-2026-00056"
       ],
       "venue_code": "M",
-      "track_chair": "Ananth S M"
+      "track_chair": "Ananth S M",
+      "session_chair": "To be announced"
     }
   ]
 }

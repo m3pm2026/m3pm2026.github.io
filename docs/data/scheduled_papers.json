@@ -24,11 +24,11 @@
     "title": "Parametric Investigation of Vertical Water Impact Dynamics of a Rigid Sphere"
   },
   "CONF-2026-00017": {
-    "applicant": "Dr. Sourav Rakshit",
+    "applicant": "Karri Om Venkata Bhargava Rama Reddy",
     "title": "Concurrent material and structural topology optimization with multiscale stress and volume constraints"
   },
   "CONF-2026-00018": {
-    "applicant": "Dr. Rajeev Ranjan",
+    "applicant": "Sudhir Kumar",
     "title": "Impact of vibration support during TIG welding for enhanced mechanical properties and microstructural refinement of AA5052 aluminum alloy"
   },
   "CONF-2026-00022": {
@@ -44,7 +44,7 @@
     "title": "Effect of Corner Rounding on Flow-Induced Vibrations of a Two-Degree-of-Freedom Triangular Cylinder"
   },
   "CONF-2026-00028": {
-    "applicant": "Dr. K T Balaram Padal",
+    "applicant": "Navuri Karteek",
     "title": "Design and Fatigue Analysis of Fuselage Lug"
   },
   "CONF-2026-00029": {
@@ -84,7 +84,7 @@
     "title": "Ultrasonic Testing for Detection of Fine–Coarse Grain Interfaces in Polycrystalline Materials"
   },
   "CONF-2026-00041": {
-    "applicant": "Dr. Shuvrangsu",
+    "applicant": "Yash Saste",
     "title": "Inferring material distribution in heterogeneous structures from full-field displacement measurements"
   },
   "CONF-2026-00045": {
@@ -140,7 +140,7 @@
     "title": "3D-Printed Dental Crown Materials: A Critical Review of Mechanical Properties, Processing Parameters, and Experimental Characterization"
   },
   "CONF-2026-00065": {
-    "applicant": "Mr. Sanjeet Kushwaha",
+    "applicant": "Sanjeet Kumar",
     "title": "MODELING AND DYNAMIC ANALYSIS OF MULTI-FAULT ROTOR SYSTEM USING KALMAN FILTER ESTIMATION"
   },
   "CONF-2026-00066": {
@@ -148,7 +148,7 @@
     "title": "Gravity Dependence of Cryogenic Pulsating Heat Pipes: A Numerical Study"
   },
   "CONF-2026-00069": {
-    "applicant": "Dr. R GANESH NARAYANAN",
+    "applicant": "Vakkanthula Phanidhar",
     "title": "PREDICTION OF HOLE STRETCHING OF 17-4 PH STAINLESS STEEL SHEETS USING A SIMULATION-MACHINE LEARNING FRAMEWORK"
   },
   "CONF-2026-00070": {
@@ -180,7 +180,7 @@
     "title": "Minimum Ignition Energy and Flame Propagation Analysis for Ammonia and Methane Mixture"
   },
   "CONF-2026-00081": {
-    "applicant": "Dr. Prabhat Agnihotri",
+    "applicant": "Jatin Sharma",
     "title": "Exploring lattice materials in reducing traumatic brain injury"
   },
   "CONF-2026-00083": {
@@ -240,7 +240,7 @@
     "title": "Frequency Response of Finite Element Modelled Functionally Graded Doubly Curved Sandwich Panels with Auxetic Core"
   },
   "CONF-2026-00102": {
-    "applicant": "Dr. Ritwik Maiti",
+    "applicant": "Gaurav Kumar Mishra",
     "title": "Wall Slip and Near-Wall Flow Reorganization during Eccentric Silo Discharge"
   },
   "CONF-2026-00103": {
@@ -280,7 +280,7 @@
     "title": "A hard-sphere free-energy-based constitutive modelling for failure response of noncrystalline solids"
   },
   "CONF-2026-00117": {
-    "applicant": "Dr. Supratik Mukhopadhyay",
+    "applicant": "Amit Chaudhary",
     "title": "A kinematically enriched two-scale fibre kinking failure model for composites in a large-deformation framework"
   },
   "CONF-2026-00118": {
@@ -288,7 +288,7 @@
     "title": "The hybrid element-based FE2 with embedded elements in the context of finite deformation"
   },
   "CONF-2026-00119": {
-    "applicant": "Mr. Shrivatsa Raj Gahoi",
+    "applicant": "Izhar Sabri",
     "title": "Nanofluids: A Critical Review of Two Decades of Progress, Emerging Trends, and Future Directions"
   },
   "CONF-2026-00120": {
@@ -444,7 +444,7 @@
     "title": "Electrohydrodynamically Modulated Dynamics of White Blood Cells in an Elastic Stenosed Artery"
   },
   "CONF-2026-00198": {
-    "applicant": "Dr. Ved Prakash Sharma",
+    "applicant": "Mubahat Bashir",
     "title": "CMT-Deposited Inconel 625 Hardfacing on SS304L Stainless Steel for Enhanced Surface Characteristics"
   },
   "CONF-2026-00200": {
@@ -468,7 +468,7 @@
     "title": "Micromechanical Modeling of 3D Orthogonal Interlock Woven Fabric Composite:Numerical and Analytical Approach"
   },
   "CONF-2026-00209": {
-    "applicant": "Dr. Ushasi Roy",
+    "applicant": "Lalit Kushwaha",
     "title": "A coupled phase field finite element framework to model shear dominated dynamic fracture"
   },
   "CONF-2026-00210": {
@@ -524,7 +524,7 @@
     "title": "Reduced-Order Prediction Framework for Cylinder Wake Flow Using CFD Snapshots"
   },
   "CONF-2026-00234": {
-    "applicant": "Dr. Nirmalendu Biswas",
+    "applicant": "Deepanjan Das",
     "title": "THERMOCAPILLARY EFFECT ON DROPLET COALESCENCE IN A BIFURCATED MICROCHANNEL"
   },
   "CONF-2026-00235": {
@@ -552,7 +552,7 @@
     "title": "Localised damage detection in CNF/GFRP composite via Electrical Impedance Tomography"
   },
   "CONF-2026-00248": {
-    "applicant": "Dr. Chandan Bose",
+    "applicant": "Arjun Shergill",
     "title": "Comparitive Study of Wing-Wake Interactions Across Butterfly Species"
   },
   "CONF-2026-00249": {
@@ -653,7 +653,7 @@
   },
   "CONF-2026-00306": {
     "applicant": "Iqbal Ahmed",
-    "title": "Attenuation Band Tuneability Study in Asymmetric Periodic Beam with Periodic Elastic Support under Biaxial Flexural Vibration"
+    "title": "Attenuation band tuneability study in asymmetric periodic structures with periodic elastic support and exposed to flexural vibration"
   },
   "CONF-2026-00307": {
     "applicant": "Md Zia Khurshid",

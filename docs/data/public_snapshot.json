@@ -2128,8 +2128,8 @@
       "start_time": "11:00",
       "end_time": "13:00",
       "format": "Inauguration",
-      "session_title": "Inaugural Ceremony- Welcome address by Director, IIT Kharagpur",
-      "tracks_summary": "Inaugural Ceremony- Welcome address by Director, IIT Kharagpur\nChief Guests: Professor Ajay Kumar Sood",
+      "session_title": "Inaugural Ceremony and Plenary Lecture",
+      "tracks_summary": "Welcome address by the Director, IIT Kharagpur.\nPlenary lecture by Prof. Ajay Kumar Sood.\nThe Engines of Science and Science Advice: Multilevel Thinking",
       "paper_ids": [],
       "venue_code": "Kalidas Auditorium",
       "venue_full": "Kalidas Auditorium",
@@ -2692,6 +2692,23 @@
         "Inauguration + Plenary + Cultural (Female)"
       ],
       "public_notes": "Tentative schedule from mmmpm2026.in; check updates at Registration Desk."
+    },
+    {
+      "slot_id": "S020",
+      "day_key": "day2",
+      "day_label": "Day 2",
+      "date": "Friday, 18 December 2026",
+      "start_time": "10:30",
+      "end_time": "11:30",
+      "format": "Panel Discussion",
+      "session_title": "Panel Discussion",
+      "tracks_summary": "Panel discussion",
+      "paper_ids": [],
+      "venue_code": "Kalidas Auditorium",
+      "venue_full": "Kalidas Auditorium",
+      "linked_speakers": [],
+      "linked_volunteer_groups": [],
+      "public_notes": ""
     }
   ],
   "volunteer_groups": [
