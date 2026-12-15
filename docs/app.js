@@ -2828,48 +2828,10 @@
       }
     });
 
-    // Install App prompt (native Android/Desktop prompt when available, clear modal fallback for iOS Safari)
-    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-    if (isStandalone && els.installAppBtn) {
-      els.installAppBtn.classList.add("hidden");
-    }
-
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      state.deferredInstallPrompt = e;
-      if (els.installAppBtn && !isStandalone) {
-        els.installAppBtn.classList.remove("hidden");
-      }
+    els.closeInstallBtn.addEventListener("click", () => closeNavigationPanel("install"));
+    els.installModal.addEventListener("click", (e) => {
+      if (e.target === els.installModal) closeNavigationPanel("install");
     });
-
-    window.addEventListener("appinstalled", () => {
-      state.deferredInstallPrompt = null;
-      if (els.installAppBtn) els.installAppBtn.classList.add("hidden");
-      closeNavigationPanel("install");
-    });
-
-    if (els.installAppBtn) {
-      els.installAppBtn.addEventListener("click", async () => {
-        if (state.deferredInstallPrompt) {
-          state.deferredInstallPrompt.prompt();
-          try {
-            await state.deferredInstallPrompt.userChoice;
-          } catch (_) {}
-          state.deferredInstallPrompt = null;
-        } else if (els.installModal) {
-          showNavigationPanel(els.installModal, { kind: "install" });
-        }
-      });
-    }
-
-    if (els.closeInstallBtn) {
-      els.closeInstallBtn.addEventListener("click", () => closeNavigationPanel("install"));
-    }
-    if (els.installModal) {
-      els.installModal.addEventListener("click", (e) => {
-        if (e.target === els.installModal) closeNavigationPanel("install");
-      });
-    }
 
     // Session Alerts & 5-minute notification bindings
     els.reminderBell.innerHTML = SVG.bell;
@@ -2899,7 +2861,7 @@
       });
     }
     els.openProgrammeOpsBtn.addEventListener("click", openProgrammeOperations);
-    els.browserNotifyBtn.addEventListener("click", toggleBrowserNotifications);
+    els.browserNotifyBtn.addEventListener("click", () => toggleBrowserNotifications());
     els.phoneTestCodeBtn.addEventListener("click", async () => {
       els.phoneTestCodeBtn.disabled = true;
       els.phoneTestCodeStatus.hidden = false;
@@ -3501,6 +3463,119 @@
     }
   }
 
+  function bindAppSetup() {
+    const dialog = document.getElementById("appSetupDialog");
+    const installButton = document.getElementById("setupInstallBtn");
+    const notifyButton = document.getElementById("setupNotifyBtn");
+    const message = document.getElementById("appSetupMessage");
+    const status = document.getElementById("appSetupStatus");
+    const standalone = window.matchMedia("(display-mode: standalone)");
+    let installed = standalone.matches || navigator.standalone === true;
+    const appleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const shown = new Set();
+
+    function refreshSetup() {
+      els.installAppBtn.classList.toggle("hidden", installed);
+      const permission = browserNotificationPermission();
+      const needsInstall = !installed;
+      const needsNotifications = permission !== "unavailable" &&
+        (!appleMobile || standalone.matches || navigator.standalone === true) &&
+        !browserNotificationsEnabled();
+
+      if (!needsInstall && !needsNotifications) {
+        if (dialog.open) dialog.close();
+        return;
+      }
+
+      installButton.hidden = !needsInstall;
+      notifyButton.hidden = !needsNotifications || permission === "denied";
+      const steps = [];
+      if (needsInstall) steps.push("Add the conference app to your Home Screen for quick access to the schedule.");
+      if (needsNotifications) {
+        steps.push(permission === "denied"
+          ? "Notifications are blocked. To receive alerts, allow notifications in your browser or device settings."
+          : "Allow notifications for conference announcements and session reminders.");
+      } else if (needsInstall && appleMobile) {
+        steps.push("On iPhone or iPad, open the app from your Home Screen to enable notifications.");
+      }
+      message.textContent = steps.join(" ");
+
+      if (document.hidden || navigationPanel || typeof dialog.showModal !== "function") return;
+      const key = installed ? "m3pm_setup_seen_installed_v1" : "m3pm_setup_seen_browser_v1";
+      if (shown.has(key)) return;
+      try {
+        if (localStorage.getItem(key)) return;
+      } catch (_) {}
+      if (!dialog.open) dialog.showModal();
+      shown.add(key);
+      try { localStorage.setItem(key, "yes"); } catch (_) {}
+    }
+
+    async function requestInstall() {
+      const prompt = state.deferredInstallPrompt;
+      if (prompt) {
+        state.deferredInstallPrompt = null;
+        try {
+          await prompt.prompt();
+          const choice = await prompt.userChoice;
+          if (choice.outcome === "accepted") {
+            installed = true;
+            refreshSetup();
+          }
+          return;
+        } catch (_) {}
+      }
+      if (dialog.open) dialog.close();
+      showNavigationPanel(els.installModal, { kind: "install" });
+    }
+
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      state.deferredInstallPrompt = event;
+    });
+    window.addEventListener("appinstalled", () => {
+      installed = true;
+      state.deferredInstallPrompt = null;
+      closeNavigationPanel("install");
+      refreshSetup();
+    });
+    standalone.addEventListener("change", () => {
+      if (standalone.matches) installed = true;
+      refreshSetup();
+    });
+
+    els.installAppBtn.addEventListener("click", requestInstall);
+    installButton.addEventListener("click", requestInstall);
+    notifyButton.addEventListener("click", async () => {
+      if (els.browserNotifyBtn.disabled) return;
+      notifyButton.disabled = true;
+      status.textContent = "";
+      try { await toggleBrowserNotifications({ enableOnly: true }); }
+      finally {
+        notifyButton.disabled = false;
+        refreshSetup();
+        if (dialog.open && !browserNotificationsEnabled() && browserNotificationPermission() !== "denied") {
+          status.textContent = "Notifications are still off. You can try again here or from the top bar.";
+        }
+      }
+    });
+
+    async function checkInstallation() {
+      if (!installed && typeof navigator.getInstalledRelatedApps === "function") {
+        try {
+          const apps = await navigator.getInstalledRelatedApps();
+          if (apps.some((app) => app.platform === "webapp")) installed = true;
+        } catch (_) {}
+      }
+      refreshSetup();
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) refreshSetup();
+      });
+    }
+    checkInstallation();
+  }
+
   function browserNotificationPermission() {
     return "Notification" in window ? Notification.permission : "unavailable";
   }
@@ -3553,13 +3628,13 @@
     return null;
   }
 
-  async function toggleBrowserNotifications() {
+  async function toggleBrowserNotifications({ enableOnly = false } = {}) {
     const permission = browserNotificationPermission();
     const prefs = getAlertsPrefs();
     const button = els.browserNotifyBtn;
     button.disabled = true;
     try {
-      if ((prefs.enabled || backgroundPush.active) && (backgroundPush.active || !backgroundPush.supported)) {
+      if (!enableOnly && (prefs.enabled || backgroundPush.active) && (backgroundPush.active || !backgroundPush.supported)) {
         saveAlertsPrefs({ ...prefs, enabled: false });
         const stopped = await backgroundPush.stop();
         showToast(stopped ? "Browser notifications paused." : "Could not pause background notifications. Try again when online.");
@@ -3945,4 +4020,5 @@
     }
   });
   registerServiceWorker();
+  bindAppSetup();
 })();

@@ -4,6 +4,13 @@
   "description": "Searchable schedule, speakers, committees, venues, and volunteer operations directory for M3PM 2026 at IIT Kharagpur.",
   "start_url": "./",
   "scope": "./",
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "./manifest.webmanifest",
+      "id": "https://m3pm2026.github.io/"
+    }
+  ],
   "display": "standalone",
   "background_color": "#f8fafc",
   "theme_color": "#0f2942",
