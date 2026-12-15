@@ -26,8 +26,8 @@
     whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22,6 12,13 2,6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
-    linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="2" y="9" width="4" height="12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="4" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
-    scholar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12v5c3 3 9 3 12 0v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.61 0 4.27 2.37 4.27 5.46v6.28zM5.33 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.11 20.45H3.55V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/></svg>',
+    scholar: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>',
     checkCircle: '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     xCircle: '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>',
     mapPin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
@@ -77,7 +77,11 @@
     { field: "session_chair", group: "sessionChairs", label: "Session chair" },
     { field: "track_chair", group: "trackChairs", label: "Track chair" }
   ];
-  const CHAIR_NAME_ALIASES = { shuvrangsudas: "shuvrangsu" };
+  const CHAIR_NAME_ALIASES = {
+    ambatipudimanikalyani: "ambatipudiamanikalyani",
+    chetankumarsureshbhaimistry: "chetanmistry",
+    shuvrangsudas: "shuvrangsu"
+  };
 
   const state = {
     data: null,
@@ -400,6 +404,7 @@
           linkedin_url: p.linkedin_url || enr.linkedin_url,
           scholar_url: p.scholar_url || enr.scholar_url
         };
+        const speakerProfile = state.verifiedProfiles.programme?.speakers?.[ckey];
         const name = isOrganizer(p) && !isVolunteer(p)
           ? "Prof. " + String(p.name || "").replace(/^prof(?:essor)?\.?\s+/i, "")
           : p.name;
@@ -409,9 +414,9 @@
           chairAssignments: undefined,
           programmePresenter: undefined,
           registration_fee_status: includeOps ? feeStatuses.get(paymentNameKey(p.registration_name || p.name)) : undefined,
-          photo_url: normalizePhotoUrl(profiles.photo_url || p.photo_url || enr.photo_url || ""),
-          linkedin_url: profiles.linkedin_url || "",
-          scholar_url: profiles.scholar_url || ""
+          photo_url: normalizePhotoUrl(speakerProfile?.photo_url || profiles.photo_url || p.photo_url || enr.photo_url || ""),
+          linkedin_url: speakerProfile?.linkedin_url || profiles.linkedin_url || "",
+          scholar_url: speakerProfile?.scholar_url || profiles.scholar_url || ""
         };
       });
     }
@@ -532,6 +537,11 @@
               peopleByName.set(key, [person]);
               dataset.people.push(person);
             }
+            const profile = programmeChairProfile(name);
+            person.photo_url = profile.photo_url || person.photo_url;
+            person.linkedin_url = profile.linkedin_url || person.linkedin_url;
+            person.scholar_url = profile.scholar_url || person.scholar_url;
+            person.department_or_affiliation ||= profile.affiliation;
             person.chairAssignments ||= {};
             person.chairAssignments[group] ||= [];
             person.chairAssignments[group].push({
@@ -707,19 +717,40 @@
     return btns;
   }
 
-  function renderProgrammeProfiles(names) {
-    const icons = names.flatMap((name) => {
-      const key = canonicalNameKey(name);
-      const people = (state.data.people || []).filter((person) => canonicalNameKey(person.name) === key);
-      if (!people.length) return [];
-      const profile = { name };
-      for (const field of ["linkedin_url", "scholar_url"]) {
-        const urls = people.map((person) => person[field]).filter(Boolean);
-        if (urls.length === people.length && new Set(urls).size === 1) profile[field] = urls[0];
-      }
-      return profileActionIcons(profile);
-    });
-    return icons.length ? `<div class="icon-actions">${icons.join("")}</div>` : "";
+  function renderProgrammePerson(name, role, { person, profile = {} } = {}) {
+    const displayName = String(name || "").trim();
+    if (!displayName) return "";
+    if (/^to be announced$/i.test(displayName)) {
+      return '<p class="card-sub">' + esc(role + " to be announced") + '</p>';
+    }
+
+    const publicProfile = { ...person, ...profile, name: displayName };
+    const affiliation = profile.affiliation || person?.department_or_affiliation || person?.institute;
+    const icons = profileActionIcons(publicProfile);
+    return `<div class="programme-person mini-person-row">
+      <div class="mini-person-top">
+        <div class="person-head">
+          ${renderAvatar(publicProfile, "avatar-sm")}
+          <div class="person-head-text">
+            <div class="programme-person-role">${esc(role)}</div>
+            ${person?.person_id ? `<button type="button" class="mini-person-name programme-person-name"
+              data-open-kind="person" data-open-id="${esc(person.person_id)}">${esc(displayName)}</button>`
+              : `<strong class="mini-person-name">${esc(displayName)}</strong>`}
+            ${affiliation ? `<div class="muted-text mini-person-sub">${esc(affiliation)}</div>` : ""}
+          </div>
+        </div>
+      </div>
+      ${icons.length ? `<div class="icon-actions">${icons.join("")}</div>` : ""}
+    </div>`;
+  }
+
+  function verifiedPresenterProfile(name, paperId) {
+    const key = canonicalNameKey(name);
+    const unprefixed = key.replace(/^miss\s+/, "");
+    const directory = state.verifiedProfiles.attendees;
+    const profile = directory?.[key] || directory?.[unprefixed] || {};
+    const paperProfile = state.verifiedProfiles.programme?.presenters?.[paperId];
+    return paperProfile?.name_key === unprefixed ? { ...profile, ...paperProfile } : profile;
   }
 
   function renderActionIcons(person, options = {}) {
@@ -846,7 +877,7 @@
 
   function scheduledPaperSearchText(id) {
     const paper = state.scheduledPapers[id];
-    return paper ? [id, paper.title, paper.applicant].join(" ") : id;
+    return paper ? [id, paper.title, paper.presenter || paper.applicant].join(" ") : id;
   }
 
   function scheduleSearchBlob(s) {
@@ -1927,12 +1958,12 @@
     return `<div class="detail-block detail-panel tone-pink">
       <h4>${esc(talks[0].kind)} ${talks.length === 1 ? "speaker" : "speakers"}</h4>
       ${talks.map((talk) => {
-        const speaker = findPersonByName(talk.speaker);
-        return `<div class="mini-link-card" ${speaker ? `data-open-kind="person" data-open-id="${esc(speaker.person_id)}"` : ""}>
-          <strong>${esc(talk.speaker)}</strong>
+        const person = findPersonByName(talk.speaker);
+        const profile = state.verifiedProfiles.programme?.speakers?.[canonicalNameKey(talk.speaker)];
+        return `<div class="mini-link-card">
+          ${renderProgrammePerson(talk.speaker, talk.kind + " speaker", { person, profile })}
           ${renderAbstractTitle(talk.title, "keynotes", keynoteAbstractKey(talk))}
           ${talk.tentative ? `<div class="card-sub">${esc(programmeTalkTime(talk, slot))}</div>` : ""}
-          ${renderProgrammeProfiles([talk.speaker])}
         </div>`;
       }).join("")}
     </div>`;
@@ -2227,8 +2258,9 @@
       ${matches.map((poster) => `<li class="scheduled-paper">
         ${poster.paper_id ? `<span class="paper-chip">${esc(poster.paper_id)}</span>` : ""}
         <strong>${esc(poster.title)}</strong>
-        <span class="card-sub">Presenter: ${esc(poster.presenter)}</span>
-        ${renderProgrammeProfiles(String(poster.presenter || "").split(/\s+and\s+/i))}
+        ${String(poster.presenter || "").split(/\s+and\s+/i).map((name) =>
+          renderProgrammePerson(name, "Poster presenter", { profile: verifiedPresenterProfile(name, poster.paper_id) })
+        ).join("")}
         ${poster.board_number ? `<span class="card-sub">Board ${esc(poster.board_number)}</span>` : ""}
       </li>`).join("")}
     </ul>`;
@@ -2274,12 +2306,14 @@
         idsOnly.push(id);
         return;
       }
+      const presenter = paper.presenter || paper.applicant;
       records.push(`
         <li class="scheduled-paper">
           <span class="paper-chip">${esc(id)}</span>
           ${renderAbstractTitle(paper.title, "papers", id)}
-          <span class="card-sub">Presenter: ${esc(paper.applicant)}</span>
-          ${renderProgrammeProfiles([paper.applicant])}
+          ${renderProgrammePerson(presenter, "Scheduled presenter", {
+            profile: verifiedPresenterProfile(presenter, id)
+          })}
         </li>
       `);
     });
@@ -2298,13 +2332,31 @@
     `;
   }
 
-  function renderChairs({ session_chair, track_chair }) {
-    if (!session_chair && !track_chair) return "";
-    return `<div class="detail-block detail-panel tone-blue">
+  function programmeChairProfile(name) {
+    const key = canonicalNameKey(name);
+    return {
+      ...state.verifiedProfiles.attendees?.[key],
+      ...state.verifiedProfiles.programme?.chairs?.[key]
+    };
+  }
+
+  function renderChairs(session) {
+    const cards = CHAIR_ROLES.flatMap(({ field, group, label }) =>
+      String(session[field] || "").split("/").map((name) => {
+        const key = paymentNameKey(name);
+        const alias = CHAIR_NAME_ALIASES[key] || key;
+        const matches = (state.data.people || []).filter((person) =>
+          paymentNameKey(person.name) === alias && person.chairAssignments?.[group]
+        );
+        const person = matches.length === 1 ? matches[0] : undefined;
+        const profile = programmeChairProfile(name);
+        return renderProgrammePerson(name, label, { person, profile });
+      })
+    ).join("");
+    return cards ? `<div class="detail-block detail-panel tone-blue">
       <h4>Chairs</h4>
-      ${session_chair ? `<div><p class="card-sub"><strong>Session chair</strong> &middot; ${esc(session_chair)}</p>${renderProgrammeProfiles([session_chair])}</div>` : ""}
-      ${track_chair ? `<div><p class="card-sub"><strong>Track chair</strong> &middot; ${esc(track_chair)}</p>${renderProgrammeProfiles([track_chair])}</div>` : ""}
-    </div>`;
+      ${cards}
+    </div>` : "";
   }
 
   function renderParallelTracks(slot, tracks, reminderId) {
@@ -2450,6 +2502,7 @@
           <h4>Tracks & Schedule Details</h4>
           ${renderTracksSummary(s.tracks_summary, false)}
         </div>
+        ${renderChairs(s)}
         ${renderProgrammeSpeakers(s)}
         ${isPosterSession(s) ? `<div class="detail-block detail-panel tone-violet">
           <h4>Posters</h4>
@@ -2862,8 +2915,9 @@
         }, 1200);
         return;
       }
-      if (e.target.closest("a, button")) return;
       const linkCard = e.target.closest("[data-open-kind]");
+      const control = e.target.closest("a, button");
+      if (control && control !== linkCard) return;
       if (!linkCard) return;
       const kind = linkCard.dataset.openKind;
       const id = linkCard.dataset.openId;

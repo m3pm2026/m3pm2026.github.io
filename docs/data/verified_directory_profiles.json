@@ -938,5 +938,500 @@
       "linkedin_url": "https://in.linkedin.com/in/ravi-prakash-prajapati-741880131",
       "name_key": "ravi prakash prajapati"
     }
+  },
+  "programme": {
+    "chairs": {
+      "ambatipudi mani kalyani": {
+        "source_url": "https://www.iitkgp.ac.in/department/ME/faculty/me-kalyani",
+        "affiliation": "IIT Kharagpur, Mechanical Engineering",
+        "photo_url": "./avatars/programme-ambatipudi-mani-kalyani.jpg",
+        "linkedin_url": "https://in.linkedin.com/in/mani-kalyani-ambatipudi-099"
+      },
+      "ananth s m": {
+        "source_url": "https://www.iitkgp.ac.in/department/AE/faculty/ae-ananthsm",
+        "affiliation": "IIT Kharagpur, Aerospace Engineering",
+        "photo_url": "./avatars/programme-ananth-s-m.jpg",
+        "scholar_url": "https://scholar.google.com/citations?user=WDUf3IQAAAAJ",
+        "linkedin_url": "https://in.linkedin.com/in/ananth-s-m-46675592"
+      },
+      "anirban dhar": {
+        "source_url": "https://www.iitkgp.ac.in/department/CE/faculty/ce-anirban",
+        "affiliation": "IIT Kharagpur, Civil Engineering",
+        "photo_url": "./avatars/programme-anirban-dhar.jpg",
+        "linkedin_url": "https://in.linkedin.com/in/anirbanw",
+        "scholar_url": "https://scholar.google.com/citations?user=C1WJWGEAAAAJ",
+        "scholar_source_url": "https://vidwan.inflibnet.ac.in/profile/64524"
+      },
+      "anirvan dasgupta": {
+        "source_url": "https://www.iitkgp.ac.in/department/ME/faculty/me-anir",
+        "affiliation": "IIT Kharagpur, Mechanical Engineering",
+        "photo_url": "./avatars/programme-anirvan-dasgupta.jpg"
+      },
+      "anubhav roy": {
+        "source_url": "https://www.iitkgp.ac.in/department/AE/faculty/ae-anubhav.roy",
+        "affiliation": "IIT Kharagpur, Aerospace Engineering",
+        "photo_url": "./avatars/programme-anubhav-roy.jpg",
+        "scholar_url": "https://scholar.google.com/citations?user=OF5DERIAAAAJ",
+        "linkedin_url": "https://in.linkedin.com/in/anubhav-roy-psu23"
+      },
+      "anup ghosh": {
+        "source_url": "https://www.iitkgp.ac.in/department/AE/faculty/ae-anup",
+        "affiliation": "IIT Kharagpur, Aerospace Engineering",
+        "photo_url": "./avatars/programme-anup-ghosh.jpg",
+        "scholar_url": "https://scholar.google.com/citations?user=JvIGv_cAAAAJ",
+        "scholar_source_url": "https://orcid.org/0000-0002-1593-002X"
+      },
+      "arnab atta": {
+        "source_url": "https://facweb.iitkgp.ac.in/~arnabatta/profile.html",
+        "affiliation": "IIT Kharagpur, Chemical Engineering",
+        "photo_url": "./avatars/programme-arnab-atta.jpg",
+        "scholar_url": "https://scholar.google.com/citations?user=H9rIc5AAAAAJ",
+        "linkedin_url": "https://www.linkedin.com/in/arnabatta/"
+      },
+      "aswani kumar singh": {
+        "linkedin_url": "https://in.linkedin.com/in/aswani-kumar-singh-137a5013a",
+        "affiliation": "IIT Kharagpur, Mechanical Engineering",
+        "scholar_url": "https://scholar.google.com/citations?user=Haix6TAAAAAJ",
+        "scholar_source_url": "https://sites.google.com/view/drashwanikumarsingh/home"
+      },
+      "chandan bose": {
+        "source_url": "https://www.birmingham.ac.uk/staff/profiles/metallurgy/bose-chandan",
+        "affiliation": "University of Birmingham",
+        "scholar_url": "https://scholar.google.com/citations?user=pj618AMAAAAJ",
+        "linkedin_url": "https://www.linkedin.com/in/cbose1991/"
+      },
+      "chetankumar sureshbhai mistry": {
+        "source_url": "https://www.iitkgp.ac.in/department/AE/faculty/ae-csmistry",
+        "affiliation": "IIT Kharagpur, Aerospace Engineering",
+        "photo_url": "./avatars/programme-chetankumar-sureshbhai-mistry.jpg"
+      },
+      "indranil ghosh": {
+        "source_url": "https://www.iitkgp.ac.in/department/CR/faculty/cr-indranil",
+        "affiliation": "IIT Kharagpur, Cryogenic Engineering",
+        "photo_url": "./avatars/programme-indranil-ghosh.jpg"
+      },
+      "jitendra prasad khatait": {
+        "source_url": "https://mech.iitd.ac.in/faculty/jitendra-prasad-khatait",
+        "affiliation": "IIT Delhi, Mechanical Engineering",
+        "photo_url": "./avatars/programme-jitendra-prasad-khatait.jpg",
+        "linkedin_url": "https://in.linkedin.com/in/khatait"
+      },
+      "kethavath naveen naik": {
+        "linkedin_url": "https://in.linkedin.com/in/naveen-kethavath-485332129"
+      },
+      "kiran adhithya ramakrishnan": {
+        "linkedin_url": "https://in.linkedin.com/in/kiran-adhithya-ramakrishnan-4322a4107"
+      },
+      "kondeti lakshmi vasudev": {
+        "linkedin_url": "https://in.linkedin.com/in/kondeti-vasudev-8b001b51"
+      },
+      "mainak chakraborty": {
+        "source_url": "https://www.iitkgp.ac.in/department/NA/faculty/na-mchakraborty",
+        "affiliation": "IIT Kharagpur, Ocean Engg and Naval Architecture",
+        "photo_url": "./avatars/programme-mainak-chakraborty.jpg",
+        "scholar_url": "https://scholar.google.com/citations?user=lFBmFyUAAAAJ",
+        "linkedin_url": "https://in.linkedin.com/in/mainak-chakraborty-97590161"
+      },
+      "mangal roy": {
+        "source_url": "https://www.iitkgp.ac.in/department/MT/faculty/mt-mroy",
+        "affiliation": "IIT Kharagpur, Metallurgical and Materials Engineering",
+        "photo_url": "./avatars/programme-mangal-roy.jpg"
+      },
+      "naresh varma datla": {
+        "source_url": "https://mech.iitd.ac.in/faculty/naresh-varma-datla",
+        "affiliation": "IIT Delhi, Mechanical Engineering",
+        "photo_url": "./avatars/programme-naresh-varma-datla.jpg",
+        "scholar_url": "https://scholar.google.com/citations?user=9JbxPYYAAAAJ",
+        "scholar_source_url": "https://vidwan.inflibnet.ac.in/profile/70427"
+      },
+      "pabitra badhuk": {
+        "source_url": "https://www.iitkgp.ac.in/department/ME/faculty/me-pabitrabadhuk",
+        "affiliation": "IIT Kharagpur, Mechanical Engineering",
+        "photo_url": "./avatars/programme-pabitra-badhuk.jpg",
+        "linkedin_url": "https://in.linkedin.com/in/pabitra-badhuk-8036a096"
+      },
+      "pavan kumar asur vijaya kumar": {
+        "source_url": "https://www.iitkgp.ac.in/department/ME/faculty/me-pavan.asur",
+        "affiliation": "IIT Kharagpur, Mechanical Engineering",
+        "photo_url": "./avatars/programme-pavan-kumar-asur-vijaya-kumar.jpg",
+        "linkedin_url": "https://in.linkedin.com/in/pavan-kumar-asur"
+      },
+      "poonam sundriyal": {
+        "source_url": "https://www.iitkgp.ac.in/department/ME/faculty/me-psundriyal",
+        "affiliation": "IIT Kharagpur, Mechanical Engineering",
+        "photo_url": "./avatars/programme-poonam-sundriyal.jpg",
+        "scholar_url": "https://scholar.google.com/citations?user=PDth8gUAAAAJ",
+        "linkedin_url": "https://in.linkedin.com/in/poonam-sundriyal"
+      },
+      "pratyush kumar": {
+        "source_url": "https://www.iitkgp.ac.in/department/CE/faculty/ce-pratyush",
+        "affiliation": "IIT Kharagpur, Civil Engineering",
+        "photo_url": "./avatars/programme-pratyush-kumar.jpg",
+        "linkedin_url": "https://in.linkedin.com/in/pratyush-kumar-abba501b9"
+      },
+      "ranadev datta": {
+        "source_url": "https://www.iitkgp.ac.in/department/NA/faculty/na-ranadev",
+        "affiliation": "IIT Kharagpur, Ocean Engg and Naval Architecture",
+        "photo_url": "./avatars/programme-ranadev-datta.jpg",
+        "linkedin_url": "https://in.linkedin.com/in/ranadev-datta-b0760549"
+      },
+      "saikat mukherjee": {
+        "source_url": "https://www.iitkgp.ac.in/department/ME/faculty/me-saikat",
+        "affiliation": "IIT Kharagpur, Mechanical Engineering",
+        "photo_url": "./avatars/programme-saikat-mukherjee.jpg",
+        "linkedin_url": "https://in.linkedin.com/in/saikat-mukherjee-1425a667",
+        "scholar_url": "https://scholar.google.com/citations?user=XNc0cMwAAAAJ",
+        "scholar_source_url": "https://saikatiitkgp.github.io/msg/"
+      },
+      "sambit majumder": {
+        "source_url": "https://archive.nitm.ac.in/department/mechanical-engineering-1/faculty-7/dr-sambit-majumder-1",
+        "affiliation": "NIT Meghalaya, Mechanical Engineering",
+        "scholar_url": "https://scholar.google.com/citations?user=EorXOaIAAAAJ"
+      },
+      "shuvrangsu das": {
+        "linkedin_url": "https://in.linkedin.com/in/shuvrangsu-das-9180212a0"
+      },
+      "shyam kumar m": {
+        "source_url": "https://www.iitkgp.ac.in/department/ME/faculty/me-skumarm",
+        "affiliation": "IIT Kharagpur, Mechanical Engineering",
+        "photo_url": "./avatars/programme-shyam-kumar-m.jpg",
+        "linkedin_url": "https://in.linkedin.com/in/shyam-kumar-m-171aba66"
+      },
+      "soumyadip choudhury": {
+        "source_url": "https://www.iitkgp.ac.in/department/RT/faculty/rt-soumyadip.choudhury",
+        "affiliation": "IIT Kharagpur, Rubber Technology",
+        "photo_url": "./avatars/programme-soumyadip-choudhury.jpg",
+        "scholar_url": "https://scholar.google.com/citations?user=yY2kD0IAAAAJ",
+        "scholar_source_url": "https://sites.google.com/view/choudhury-lab/about-group-leader"
+      },
+      "srinibas karmakar": {
+        "source_url": "https://www.iitkgp.ac.in/department/AE/faculty/ae-skarmakar",
+        "affiliation": "IIT Kharagpur, Aerospace Engineering",
+        "photo_url": "./avatars/programme-srinibas-karmakar.jpg",
+        "scholar_url": "https://scholar.google.com/citations?user=o3BG2gkAAAAJ",
+        "linkedin_url": "https://in.linkedin.com/in/srinibas-karmakar-99303043"
+      },
+      "suman dutta": {
+        "source_url": "https://www.iitkgp.ac.in/department/ME/faculty/me-sumandutta",
+        "affiliation": "IIT Kharagpur, Mechanical Engineering",
+        "photo_url": "./avatars/programme-suman-dutta.jpg",
+        "linkedin_url": "https://in.linkedin.com/in/sumanduttame"
+      },
+      "sundaram vinod kumar anicode": {
+        "source_url": "https://www.iitkgp.ac.in/department/AE/faculty/ae-svkanicode",
+        "affiliation": "IIT Kharagpur, Aerospace Engineering",
+        "photo_url": "./avatars/programme-sundaram-vinod-kumar-anicode.jpg",
+        "scholar_url": "https://scholar.google.com/citations?user=3n_-OTAAAAAJ"
+      }
+    },
+    "speakers": {
+      "amit agrawal": {
+        "linkedin_url": "https://in.linkedin.com/in/amit-agrawal-a1658a137"
+      },
+      "ashoke de": {
+        "linkedin_url": "https://in.linkedin.com/in/ashoke-de-31945515"
+      },
+      "manish k tiwari": {
+        "linkedin_url": "https://uk.linkedin.com/in/manish-tiwari-24b28821"
+      }
+    },
+    "presenters": {
+      "CONF-2026-00002": {
+        "name_key": "sunrit mukherjee",
+        "affiliation": "Jadavpur University, Mechanical Engineering"
+      },
+      "CONF-2026-00006": {
+        "name_key": "nandigana vishal",
+        "linkedin_url": "https://in.linkedin.com/in/nandigana-vishal-699037267",
+        "affiliation": "IIT Madras, Mechanical Engineering",
+        "photo_url": "./avatars/programme-nandigana-vishal.jpg",
+        "source_url": "https://mech.iitm.ac.in/profile.php?fname=nandiga"
+      },
+      "CONF-2026-00008": {
+        "name_key": "abhinav thiyagarajan",
+        "affiliation": "IIT Madras, Mechanical Engineering"
+      },
+      "CONF-2026-00015": {
+        "name_key": "ashley melvin p a",
+        "affiliation": "IIT Bombay, Aerospace Engineering"
+      },
+      "CONF-2026-00016": {
+        "name_key": "sidharth mahesh",
+        "affiliation": "BITS Pilani, Hyderabad campus, Mechanical Engineering"
+      },
+      "CONF-2026-00017": {
+        "name_key": "karri om venkata bhargava rama reddy",
+        "linkedin_url": "https://in.linkedin.com/in/dr-om-venkata-bhargava-rama-reddy-karri-2a2b521b1",
+        "affiliation": "IIT Hyderabad"
+      },
+      "CONF-2026-00025": {
+        "name_key": "saibal mishra",
+        "affiliation": "IIT Roorkee, Multiscale & Multiphysics Mechanics Laboratory"
+      },
+      "CONF-2026-00026": {
+        "name_key": "arnav sethi",
+        "affiliation": "BITS Pilani, Goa campus, Mechanical Engineering"
+      },
+      "CONF-2026-00028": {
+        "name_key": "navuri karteek",
+        "linkedin_url": "https://in.linkedin.com/in/navuri-karteek-757652380"
+      },
+      "CONF-2026-00030": {
+        "name_key": "goutam adarsh adigoppula",
+        "affiliation": "IIT Kharagpur, Mechanical Engineering"
+      },
+      "CONF-2026-00031": {
+        "name_key": "smruti ranjan sahoo",
+        "affiliation": "IIT Kharagpur, Aerospace Engineering"
+      },
+      "CONF-2026-00040": {
+        "name_key": "golla saikiran",
+        "affiliation": "IIT Kharagpur, Aerospace Engineering"
+      },
+      "CONF-2026-00048": {
+        "name_key": "simhachala rao chikkala",
+        "affiliation": "U. R. Rao Satellite Centre, ISRO, Thermal Systems Group"
+      },
+      "CONF-2026-00056": {
+        "name_key": "shambhu kumar tati",
+        "affiliation": "IIT Kharagpur, Aerospace Engineering and Government Polytechnic Aurangabad, Bihar, Mechanical Engineering"
+      },
+      "CONF-2026-00058": {
+        "name_key": "dasari navya",
+        "affiliation": "IIT Kharagpur, Civil Engineering"
+      },
+      "CONF-2026-00059": {
+        "name_key": "soumyadeep das",
+        "affiliation": "IIT Kharagpur, Mechanical Engineering"
+      },
+      "CONF-2026-00065": {
+        "name_key": "sanjeet kumar",
+        "affiliation": "IIT Kharagpur, Mechanical Engineering"
+      },
+      "CONF-2026-00066": {
+        "name_key": "abhinav singh",
+        "affiliation": "IIT Kharagpur, Cryogenic Engineering Centre"
+      },
+      "CONF-2026-00069": {
+        "name_key": "vakkanthula phanidhar",
+        "linkedin_url": "https://in.linkedin.com/in/phanidharvakkanthula344"
+      },
+      "CONF-2026-00070": {
+        "name_key": "souvik mahata",
+        "affiliation": "Jadavpur University, Civil Engineering"
+      },
+      "CONF-2026-00075": {
+        "name_key": "m arrutselvi",
+        "affiliation": "IIT Madras, Mechanical Engineering"
+      },
+      "CONF-2026-00079": {
+        "name_key": "prashanth shivanoor ravikumar",
+        "affiliation": "IIT Kharagpur, Cryogenic Engineering Centre"
+      },
+      "CONF-2026-00087": {
+        "name_key": "g v madhavi reddy",
+        "affiliation": "IIT Madras, Mechanical Engineering and GeM, Nantes"
+      },
+      "CONF-2026-00090": {
+        "name_key": "vishwa s",
+        "affiliation": "IIT Madras, Mechanical Engineering"
+      },
+      "CONF-2026-00091": {
+        "name_key": "gaurav kumar mishra",
+        "affiliation": "BIT Mesra, Ranchi, Mechanical Engineering"
+      },
+      "CONF-2026-00093": {
+        "name_key": "akula deepchander",
+        "affiliation": "IIT Tirupati, Chemical Engineering and JNTU Hyderabad, Mechanical Engineering"
+      },
+      "CONF-2026-00100": {
+        "name_key": "balakrishna",
+        "affiliation": "IIT Mandi, Computational Design Lab"
+      },
+      "CONF-2026-00103": {
+        "name_key": "kartick manna",
+        "affiliation": "IIT Kharagpur, Mechanical Engineering"
+      },
+      "CONF-2026-00113": {
+        "name_key": "vanshika",
+        "affiliation": "IIT Mandi, Computational Design Lab"
+      },
+      "CONF-2026-00118": {
+        "name_key": "sourav kumar",
+        "affiliation": "IIT Ropar"
+      },
+      "CONF-2026-00123": {
+        "name_key": "aamir anwar nezami",
+        "linkedin_url": "https://in.linkedin.com/in/aamiranwarnezami",
+        "affiliation": "IIT Kharagpur, Structural Engineering"
+      },
+      "CONF-2026-00124": {
+        "name_key": "dileep r sekhar",
+        "affiliation": "IIT Delhi"
+      },
+      "CONF-2026-00132": {
+        "name_key": "chaudhary varun",
+        "affiliation": "IIT Hyderabad, Mechanical and Aerospace Engineering"
+      },
+      "CONF-2026-00136": {
+        "name_key": "pradeep toppo",
+        "affiliation": "BIT Mesra, Ranchi"
+      },
+      "CONF-2026-00137": {
+        "name_key": "pankaj dhiman",
+        "affiliation": "IIT Mandi, Computational Design Lab"
+      },
+      "CONF-2026-00140": {
+        "name_key": "kasturi priyadarshinee borah",
+        "affiliation": "IIT Mandi, Computational Design Lab",
+        "linkedin_url": "https://in.linkedin.com/in/kasturi-priyadarshinee-borah-9101a7225"
+      },
+      "CONF-2026-00149": {
+        "name_key": "thangavel sudeep",
+        "affiliation": "IIT Kanpur, Mechanical Engineering"
+      },
+      "CONF-2026-00152": {
+        "name_key": "shayani s v",
+        "affiliation": "NIT Karnataka, Surathkal, Mechanical Engineering",
+        "linkedin_url": "https://in.linkedin.com/in/shayani-rao"
+      },
+      "CONF-2026-00167": {
+        "name_key": "akansha singh",
+        "affiliation": "BITS Pilani, Mechanical Engineering",
+        "linkedin_url": "https://in.linkedin.com/in/akansha887"
+      },
+      "CONF-2026-00178": {
+        "name_key": "shubhadip mondal",
+        "affiliation": "IIT Kharagpur"
+      },
+      "CONF-2026-00181": {
+        "name_key": "bablu kumar jha",
+        "affiliation": "IIT Kharagpur, Mechanical Engineering and GL Bajaj GOI Mathura"
+      },
+      "CONF-2026-00186": {
+        "name_key": "aditya tiwari",
+        "affiliation": "BITS Pilani, Pilani campus, Mechanical Engineering"
+      },
+      "CONF-2026-00192": {
+        "name_key": "g s s chandrasekhar varma",
+        "affiliation": "Andhra University (workbook domain)"
+      },
+      "CONF-2026-00194": {
+        "name_key": "saransh bhardwaj",
+        "affiliation": "IIT Mandi, Computational Design Lab"
+      },
+      "CONF-2026-00196": {
+        "name_key": "arpit mathur",
+        "affiliation": "NIT Silchar, Mechanical Engineering",
+        "linkedin_url": "https://in.linkedin.com/in/arpit-mathur-707765381"
+      },
+      "CONF-2026-00197": {
+        "name_key": "anushruti",
+        "affiliation": "NIT Silchar, Mechanical Engineering"
+      },
+      "CONF-2026-00212": {
+        "name_key": "rohit kumar",
+        "affiliation": "IIT Mandi, Computational Design Lab"
+      },
+      "CONF-2026-00213": {
+        "name_key": "sharma anjali",
+        "affiliation": "BITS Pilani, Micro Nano Bio Engineering Lab"
+      },
+      "CONF-2026-00215": {
+        "name_key": "amiya prakash das",
+        "affiliation": "IIT Madras, Mechanical Engineering"
+      },
+      "CONF-2026-00218": {
+        "name_key": "saksham pathak",
+        "affiliation": "NIT Raipur, Biomedical Engineering"
+      },
+      "CONF-2026-00229": {
+        "name_key": "chapati venkata srikanth reddy",
+        "affiliation": "IIT Kharagpur, Mechanical Engineering"
+      },
+      "CONF-2026-00231": {
+        "name_key": "vinod kumar jaiswal",
+        "affiliation": "IIT Kharagpur, Mechanical Engineering"
+      },
+      "CONF-2026-00235": {
+        "name_key": "tumu sai teja",
+        "affiliation": "SDSC SHAR, Sriharikota"
+      },
+      "CONF-2026-00237": {
+        "name_key": "siddharth durgaprasad sharma",
+        "affiliation": "IIT Kharagpur, Centre for Computational and Data Sciences"
+      },
+      "CONF-2026-00244": {
+        "name_key": "rahul kumar",
+        "scholar_url": "https://scholar.google.com/citations?user=m_4K9CkAAAAJ"
+      },
+      "CONF-2026-00249": {
+        "name_key": "himanshu katwal",
+        "affiliation": "IIT Mandi, Computational Design Lab"
+      },
+      "CONF-2026-00251": {
+        "name_key": "nancy patel",
+        "linkedin_url": "https://www.linkedin.com/in/nancy-patel0805/"
+      },
+      "CONF-2026-00257": {
+        "name_key": "aswin",
+        "affiliation": "Shiv Nadar Institution of Eminence, Civil Engineering"
+      },
+      "CONF-2026-00259": {
+        "name_key": "sourav goswami",
+        "affiliation": "Rajiv Gandhi National Aviation University, Aerospace Engineering"
+      },
+      "CONF-2026-00260": {
+        "name_key": "sanjeev kumar",
+        "affiliation": "IIT Delhi, Mechanical Engineering",
+        "linkedin_url": "https://www.linkedin.com/in/k-sanjeev-iitd/"
+      },
+      "CONF-2026-00264": {
+        "name_key": "ashimjyoti chutia",
+        "affiliation": "IIT Guwahati, Mechanical Engineering",
+        "photo_url": "./avatars/programme-ashimjyoti-chutia.jpg",
+        "source_url": "https://www.iitg.ac.in/mech/academics/phd/research-scholors/2024-batch/"
+      },
+      "CONF-2026-00267": {
+        "name_key": "kimudu kusuma sai sri",
+        "affiliation": "University College of Engineering, JNTU Kakinada, Mechanical Engineering"
+      },
+      "CONF-2026-00268": {
+        "name_key": "sujoy halder",
+        "affiliation": "IIT Bhilai, Mechanical Engineering"
+      },
+      "CONF-2026-00271": {
+        "name_key": "amit kumar singh",
+        "affiliation": "IIT Mandi, School of Mechanical and Materials Engineering"
+      },
+      "CONF-2026-00274": {
+        "name_key": "anjan choudhury",
+        "affiliation": "IIEST Shibpur, Mechanical Engineering and MAKAUT, Robotics and Additive Manufacturing Technology"
+      },
+      "CONF-2026-00281": {
+        "name_key": "sudhir kumar",
+        "affiliation": "Sarala Birla University, Mechanical Engineering"
+      },
+      "CONF-2026-00282": {
+        "name_key": "anirban das",
+        "affiliation": "IIT Kharagpur, School of Energy Science and Engineering"
+      },
+      "CONF-2026-00288": {
+        "name_key": "kethavath naveen naik",
+        "linkedin_url": "https://in.linkedin.com/in/naveen-kethavath-485332129"
+      },
+      "CONF-2026-00290": {
+        "name_key": "kaushal",
+        "linkedin_url": "https://www.linkedin.com/in/kaushal-malhotra-a58676230/"
+      },
+      "CONF-2026-00306": {
+        "name_key": "iqbal ahmed",
+        "affiliation": "IIT Kharagpur, Aerospace Engineering"
+      },
+      "CONF-2026-00307": {
+        "name_key": "md zia khurshid",
+        "affiliation": "IIT Kharagpur, Mechanical Engineering"
+      }
+    }
   }
 }

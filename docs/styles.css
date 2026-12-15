@@ -1488,6 +1488,37 @@ body:has(.modal-backdrop:not(.hidden)) {
   line-height: 1.35;
 }
 
+.programme-person {
+  width: 100%;
+  padding: 6px 0;
+}
+
+.programme-person + .programme-person {
+  border-top: 1px solid var(--edge);
+}
+
+.programme-person-role {
+  margin-bottom: 2px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.programme-person-name {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.programme-talk-title {
+  display: block;
+  margin-top: 5px;
+}
+
 .mini-person-actions {
   display: flex;
   align-items: center;
