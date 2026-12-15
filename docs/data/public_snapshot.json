@@ -3101,13 +3101,13 @@
       "linked_volunteer_groups": []
     },
     {
-      "item_id": "V014",
+      "item_id": "V017",
       "category": "Restaurant",
-      "title": "Billoo’s Restaurant",
-      "location_or_code": "IIT Kharagpur campus",
+      "title": "Sahara Restaurant",
+      "location_or_code": "IIT Kharagpur campus, near Dreamland",
       "coordinates": "",
-      "map_url": "https://www.google.com/maps/search/?api=1&query=Billoos+Restaurant%2C+IIT+Kharagpur",
-      "details": "Punjabi food.",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=8874%2BM77%2C+Kharagpur%2C+West+Bengal",
+      "details": "Indian restaurant.",
       "official_contact": "",
       "linked_volunteer_groups": []
     },
@@ -3123,13 +3123,24 @@
       "linked_volunteer_groups": []
     },
     {
-      "item_id": "V016",
+      "item_id": "V018",
       "category": "Restaurant",
-      "title": "Chedi’s",
-      "location_or_code": "Puri Gate, IIT Kharagpur",
+      "title": "Indian Fusion",
+      "location_or_code": "Bhetia, Demouli, Kharagpur",
       "coordinates": "",
-      "map_url": "https://www.google.com/maps/search/?api=1&query=Chedis%2C+Puri+Gate%2C+IIT+Kharagpur",
-      "details": "Dhaba by Puri Gate.",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=Indian+Fusion%2C+Bhetia%2C+Demouli%2C+Kharagpur%2C+West+Bengal+721145",
+      "details": "Biryani and Chinese dishes.",
+      "official_contact": "",
+      "linked_volunteer_groups": []
+    },
+    {
+      "item_id": "V019",
+      "category": "Restaurant",
+      "title": "Food Studio",
+      "location_or_code": "Regent Mall, Jhapetapur, Kharagpur",
+      "coordinates": "",
+      "map_url": "https://www.google.com/maps/search/?api=1&query=Food+Studio%2C+Regent+Mall%2C+Jhapetapur%2C+Kharagpur",
+      "details": "Multi-cuisine restaurant and café.",
       "official_contact": "",
       "linked_volunteer_groups": []
     }
