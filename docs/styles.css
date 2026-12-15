@@ -2664,14 +2664,8 @@ body:has(.modal-backdrop:not(.hidden)) {
   font: inherit;
   font-weight: 700;
   text-align: start;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  overflow-wrap: anywhere;
-}
-
-.abstract-title-button[data-abstract-kind="papers"] {
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 .abstract-title-button:hover,

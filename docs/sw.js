@@ -1,8 +1,8 @@
-const CACHE_NAME = "m3pm-2026-v78";
+const CACHE_NAME = "m3pm-2026-v79";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=65",
+  "./styles.css?v=66",
   "./config.js?v=32",
   "./reminder-schedule.js?v=35",
   "./web-push.js?v=33",
