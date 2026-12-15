@@ -2670,6 +2670,10 @@ body:has(.modal-backdrop:not(.hidden)) {
   overflow-wrap: anywhere;
 }
 
+.abstract-title-button[data-abstract-kind="papers"] {
+  text-decoration: none;
+}
+
 .abstract-title-button:hover,
 .abstract-title-button:focus-visible {
   color: var(--teal);
