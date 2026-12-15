@@ -1750,6 +1750,7 @@
         inContributedDirectory: entry.contributed_directory !== false,
         scheduledPresenter: entry.scheduled_presenter,
         duplicateOf: entry.duplicate_of,
+        paymentRecordedUnder: entry.payment_recorded_under,
         samePaperPaymentUnconfirmed: entry.same_paper_payment_unconfirmed,
         title: state.scheduledPapers[entry.paperId]?.title,
         day: slot.day_key,
@@ -1774,7 +1775,9 @@
           ${talk.duplicateOf ? `<span>Duplicate of paper ${esc(talk.duplicateOf)}.</span>` : ""}
           ${talk.scheduledPresenter ? `
             <span><strong>Scheduled presenter:</strong> ${esc(talk.scheduledPresenter)}.
-              The co-author's payment is confirmed for this paper. No separate payment is recorded for the scheduled presenter under this paper ID.</span>`
+              ${talk.paymentRecordedUnder
+                ? `The co-author paid the registration fee. The workbook records the payment under ${esc(talk.paymentRecordedUnder)}, while this talk is scheduled under ${esc(talk.paperId)}.`
+                : "The co-author's payment is confirmed for this paper. No separate payment is recorded for the scheduled presenter under this paper ID."}</span>`
             : talk.samePaperPaymentUnconfirmed ? '<span>Payment for this paper ID was not confirmed in the workbook.</span>' : ""}
         </li>`).join("")}
     </ul>`;

@@ -866,14 +866,14 @@
     "end_time": "12:48"
   },
   "CONF-2026-00186": {
-    "attendee": "Aditya Tiwari",
+    "attendee": "Dr. Goutam Dutta",
     "slot_id": "S014",
     "day_key": "day3",
     "venue_code": "G",
     "start_time": "15:14",
     "end_time": "15:26",
-    "contributed_directory": false,
-    "same_paper_payment_unconfirmed": true
+    "scheduled_presenter": "Aditya Tiwari",
+    "payment_recorded_under": "CONF-2026-00305"
   },
   "CONF-2026-00187": {
     "attendee": "Miss Kashvi Agrawal",
