@@ -1921,19 +1921,11 @@
 
     const abstract = state.talkAbstracts[kind]?.[id];
     const speaker = record.presenter || record.applicant || record.speaker;
-    const source = abstract?.section === "summary"
-      ? "Summary of the submitted extended abstract"
-      : abstract?.section === "abstract"
-        ? "Excerpt from the submitted abstract"
-        : "Excerpt from the submitted extended abstract";
-    const citation = abstract?.page ? source + " · Abstract book, p. " + abstract.page : source;
-
     els.detailEyebrow.textContent = isPaper ? "Abstract · " + id : record.kind + " abstract";
     els.detailTitle.textContent = record.title;
     els.detailBody.innerHTML = `
       ${speaker ? `<p class="card-sub">${esc(speaker)}</p>` : ""}
       <p class="talk-abstract-text">${esc(abstract?.text || "A verified abstract is not available for this talk.")}</p>
-      ${abstract?.text ? `<p class="muted-text">${esc(citation)}</p>` : ""}
     `;
     showNavigationPanel(els.detailModal, { kind: "talk-abstract", abstractKind: kind, id });
     els.detailBody.scrollTop = 0;
