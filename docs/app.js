@@ -1516,7 +1516,7 @@
   function renderVenueContacts(venue) {
     const groups = venueVolunteerGroups(venue);
     if (!groups.length) {
-      const showValues = Boolean(state.venueContacts.venues?.[venue.item_id]?.official_contact);
+      const showValues = !venue.contact_name && Boolean(state.venueContacts.venues?.[venue.item_id]?.official_contact);
       const label = venue.contact_label || (venue.category === "Health" ? "Emergency desk" : "Contact");
       const official = renderOfficialContact(venue.official_contact, venue.contact_name || venue.title, showValues);
       return official ? `<div class="venue-contact-line"><strong>${esc(label)}</strong>
