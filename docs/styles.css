@@ -1510,7 +1510,7 @@ body:has(.modal-backdrop:not(.hidden)) {
   font-family: inherit;
   font-weight: 700;
   text-align: left;
-  text-decoration: underline;
+  text-decoration: none;
   cursor: pointer;
 }
 
