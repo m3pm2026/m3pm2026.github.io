@@ -1,0 +1,793 @@
+{
+  "papers": {
+    "CONF-2026-00002": {
+      "text": "The present work offers an analysis of contact behaviour of a single viscoelastic hemispherical asperity against a rigid flat surface under dynamic flattening conditions. A two-term Prony series simulates full quasi-static hysteresis of a PMMA flattening contact and a DMA-based SDoF framework yields closed-form expressions of storage and loss stiffness, as well as system natural frequency. The displacement-modulated frequency variation is an inherent consequence of the viscoelastic hysteresis and has no analogue in purely elastic contact models.",
+      "page": 12,
+      "section": "conclusion"
+    },
+    "CONF-2026-00004": {
+      "text": "This study investigates the contact mechanics of an magneto-elastic membrane with a deformable flat sub-strate under magnetic actuation. The framework can be extended to curved or complex substrates, adhesive contact and delamination, with experimental validation and magnetic inflatable grippers identified as promis-ing future directions.",
+      "page": 14,
+      "section": "conclusion"
+    },
+    "CONF-2026-00006": {
+      "text": "Pain mechanism to object when they condem the act and degree of stress convergence vehemently to exhaustive unsatisfied results. Cricket bat is considered as the object. The object must say they concur the motion using the feeling of phrase wins of some material fine objects. Further the object should say the expression act of having the ability or no ability to fills any new particles in three phases only in earth. The three known phases are land, air and water substance regions. The cricket bat object have to absent or never ever inform the emotion of the feeling of topic pain in the object. The pain formula thereby provides evidence with the understanding of absence of pain in the object. The discussion should give the validation by the object.",
+      "page": 16,
+      "section": "intro"
+    },
+    "CONF-2026-00008": {
+      "text": "The present work has introduced a localising gradient damage formulation within the framework of the adaptive SBFEM. A staggered solution strategy is adopted, in which the damage variable is assumed to remain constant within each scaled boundary subdomain and is evaluated from the micro-equivalent strain at the scaling centre. The performance of the proposed formulation has been demonstrated through a series of benchmark problems involving both mechanical and thermo-mechanical loading.",
+      "page": 18,
+      "section": "conclusion"
+    },
+    "CONF-2026-00015": {
+      "text": "A novel HLLC-type path-conservative method is proposed for incompressible flows with phase change. The Riemann solver accounts for the interfacial jumps in pressure and velocity without the need for their explicit specification as in the sharp-interface methods. Further, the hyperbolic system is extended to include the energy equation with the interfacial thermal conditions embedded in the HLLC solver as well as the discretization of the thermal diffusion term. Lastly, owing to the weakly compressible framework adopted in the present work, a fully-explicit solver is developed for incompressible two-phase flows with phase change.",
+      "section": "conclusion"
+    },
+    "CONF-2026-00016": {
+      "text": "The results identify ~75° as a favourable truncation angle for reducing water-entry acceleration within the investigated range. The findings provide a basis for reducing impact loads in underwater vehicles, torpedoes, marine projectiles and drop-tested submersible components. The comparative ALE–SPH results also provide useful numerical guidance for future studies of water-entry FSI and impact-resistant underwater body designs.",
+      "page": 20,
+      "section": "conclusion"
+    },
+    "CONF-2026-00017": {
+      "text": "The results demonstrate that stress control at one scale does not generally ensure stress control at the other; therefore, macro-and micro-scale stress constraints must be imposed simultaneously when independent lim-its are prescribed at both scales. The proposed framework provides a consistent basis for the concurrent design of structural topology and periodic material micro-structure under multiscale stress constraints. Fu-ture work will consider micro-structure-dependent macroscopic stress limits, three-dimensional structures, nonlinear material behaviour, and additional failure mechanisms such as buckling, fatigue, and fracture.",
+      "page": 22,
+      "section": "conclusion"
+    },
+    "CONF-2026-00018": {
+      "text": "Based on the experiment it is confirmed that the assistance of low frequency vibrations during TIG welding enhances the weld pool dynamic, which lead to improved mechanical properties and grain refinement of the AA5052 weldment. There are potential applications of this cost-effective technique to improve the quality of the weldment in different industries. Future research will broaden the focus to include residual stresses, fatigue life, and dimensional stability by considering vibration amplitude, acceleration, and different modes.",
+      "section": "conclusion"
+    },
+    "CONF-2026-00022": {
+      "text": "This problem combines the impact-like loading with the response of a compliant offshore structure in an extreme environment. The findings contribute to the design of energy-absorbing and motion-controlling marine structures for satellite launch applications, where stability, load redistribution, and structural resilience are essential. Given that minimizing top-side pitch is critical for a safe satellite launch, the response control provided by the ball-and-socket joint damping is significant.",
+      "page": 24,
+      "section": "conclusion"
+    },
+    "CONF-2026-00025": {
+      "text": "The numerical investigation establishes a clear relationship between the QZS characteristics of the unit cell and its dispersion behaviour. The proposed structure demonstrates the potential to achieve wide and ultra-low-frequency elastic-wave bandgaps, making it promising for vibration isolation, wave mitigation, and adaptive acoustic and mechanical applications.",
+      "page": 26,
+      "section": "conclusion"
+    },
+    "CONF-2026-00026": {
+      "text": "Downstream corner rounding significantly alters the FIV response of a 2-DOF triangular cylinder. The transverse amplitude is non-monotonic with e, peaking near e = 0.10; the in-line amplitude is suppressed progressively for e > 0.10, with sensitivity evident beyond e = 0.05. The peak reduced velocity shifts lower with increasing e for both responses, indicating earlier lock-in, supported by the phase trends. A wake-topology change at e = 0.25 confirms that corner rounding substantially modifies the amplitude, lock-in and phase characteristics of triangular-cylinder FIV, establishing it as an effective passive control strategy.",
+      "page": 28,
+      "section": "conclusion"
+    },
+    "CONF-2026-00028": {
+      "text": "The experimental and numerical investigation demonstrates that AA7050-T7451 exhibits excellent fatigue performance for aerospace structural applications. At an operating frequency of 30 Hz, the material achieves its endurance limit of 106 cycles at stress amplitudes up to 250 MPa. Under standard operational design loads of 2024 N, the fuselage lug experiences a peak stress of 184.33 MPa, ensuring infinite fatigue life and reliable structural integrity. However, subjecting the assembly to severe overload conditions exceeding 5000 N forces localized regions past the yield threshold 441.25 MPa, driving the component into low-cycle fatigue failure modes.",
+      "page": 30,
+      "section": "conclusion"
+    },
+    "CONF-2026-00029": {
+      "text": "This study investigates the wake dynamics and the associated hydrodynamic forces of two tandem circular cylinders undergoing antiphase oscillation in a quiescent fluid. At G/D = 0.5, vortex shedding is not observed at KC = 2 and 4, whereas increasing KC from 6 to 12 leads to irregular vortex shedding due to strong cylinder–vortex interactions. The CD of the UC and DC generally exhibit opposite variations, while their CL,RMS show a similar trend. Further simulations will be conducted at G/D = 1.0, 1.5, and 2.0 to examine the effect of gap ratio G/D on the wake characteristics and the corresponding drag and lift forces.",
+      "page": 32,
+      "section": "conclusion"
+    },
+    "CONF-2026-00030": {
+      "text": "The study demonstrates that symmetry breaking and strategically configured continuous-fiber reinforcement can improve the cyclic compressive performance and energy absorption of auxetic metamaterials. Symmetry breaking promotes progressive deformation and delays densification, while peripheral reinforcement further enhances load distribution and structural stability. The combined approach therefore provides a promising strategy for developing auxetic metamaterials with improved load-bearing capacity, deformation tolerance, and energy-absorption performance.",
+      "page": 34,
+      "section": "conclusion"
+    },
+    "CONF-2026-00031": {
+      "text": "A higher-order shear deformation theory-based formulation has been presented for investigating the free vibration behavior of functionally graded sandwich plates. The model considers continuously varying material properties in the FGM layers and a sandwich configuration consisting of functionally graded face sheets and a homogeneous core. Non-polynomial Higher-order shear deformation theory is adopted to account for transverse shear deformation and rotary inertia effects, making the formulation suitable for both thin and moderately thick sandwich plates.",
+      "page": 36,
+      "section": "conclusion"
+    },
+    "CONF-2026-00032": {
+      "text": "A unified, thermodynamically consistent variational framework is presented that captures pH-and salt-responsive swelling for both anionic and cationic polyelectrolyte hydrogels, with counterion trapping treated as a dissipative kinetic process rather than an ad hoc energetic fix. This generalizes the classical Donnan-based approach and provides a single foundation for modeling mixed-chemistry and cyclic chemo-mechanical loading in programmable hydrogel structures.",
+      "page": 38,
+      "section": "conclusion"
+    },
+    "CONF-2026-00034": {
+      "text": "Submergence of a bridge deck during extreme flood events creates a restricted flow passage beneath the superstructure, which results in strong vertical flow contraction and changes in the local flow and sediment-transport behaviour. The interaction between the contracted flow and the mobile sediment bed produces non-uniform erosion and deposition. The location of maximum scour can shift from beneath the deck towards the downstream expansion region depending on the degree of confinement [1]. Laboratory studies by Kumcu [7] have shown that the scour location changes with the bridge-opening ratio. For relatively larger openings, the contraction-induced shear stress is dominant and maximum scour occurs beneath the deck. With increasing confinement, flow separation and jet formation near the downstream edge become more important, which can shift the maximum scour location towards the downstream region [2].",
+      "page": 40,
+      "section": "intro"
+    },
+    "CONF-2026-00035": {
+      "text": "This study demonstrates that incorporating curvilinear elements significantly expands the design space of hexagonal lattices by introducing tunable, low-frequency and wide band gaps, thereby enabling both forward and inverse design strategies and facilitating the development of lightweight, single-phase, broadband metamaterials with reduced material usage.",
+      "page": 44,
+      "section": "conclusion"
+    },
+    "CONF-2026-00038": {
+      "text": "A PSR-based numerical framework for TMA–oxidizer ALD of Al2O3 in ANSYS Chemkin reproduced the characteristic self-limiting behaviour and established a clear parameter hierarchy: reactor pressure and gas temperature dominate film growth, while the influence of TMA flow rate and inlet concentration becomes negligible once the surface reaches saturation. Growth saturates into an ALD window of ~650–700 K (~135–136 nm), making temperature the most practical control parameter, and a simple cycle-time optimization delivered a 13.5% throughput improvement at 700 K without affecting thickness. As the results are simulation-based, experimental validation is recommended; future work could automate a multi-parameter search to capture coupled interactions that a one-parameter-at-a-time study cannot reveal.",
+      "page": 46,
+      "section": "conclusion"
+    },
+    "CONF-2026-00039": {
+      "text": "The identified experimental and simulation effective modulus values are almost identical, exhibiting a discrepancy of 3.40% in the longitudinal direction and 11.04% in the transverse direction. The fiber packing is observed to considerably affect the mechanical behavior of the representative volume element and the unidirectional composites. The stress concentration within the matrix of the RVE can be further employed in the multiscale fatigue simulation of unidirectional composites.",
+      "page": 48,
+      "section": "conclusion"
+    },
+    "CONF-2026-00040": {
+      "text": "A numerical framework was developed to study ultrasonic wave propagation in Neper-generated SS316L polycrystalline microstructures. The uniform-grain simulations show wave attenuation and backscattering due to interactions between the ultrasonic wave and grain boundaries. These results provide a baseline for investigating the effect of grain-size variation on ultrasonic responses. The next stage of the work will introduce fine-and coarse-grained regions with a distinct interface and investigate the changes in ultrasonic response across this region. Attenuation coefficient, FFT spectrum, spectral centroid, and envelope energy will be evaluated to determine their ability to locate the grain-size interface. Different grain-size combinations and multiple microstructures will also be considered, followed by experimental validation as future work.",
+      "page": 50,
+      "section": "conclusion"
+    },
+    "CONF-2026-00045": {
+      "text": "Interlaminar fracture toughness of a composite–adhesive bonded joint was characterized across the full mode-mixity range using DCB and MMB tests per ASTM D5528 and D6671 [1,2], confirming that fracture resistance rises monotonically with shear-mode content. This dataset provides a validated baseline for a mixed-mode failure criterion (e.g., Benzeggagh–Kenane law). As an extension, the measured GIc, GIIc, and mixed-mode envelope will validate a cohesive zone model (CZM) via a custom Abaqus UMAT subroutine for predictive simulation of crack growth in the bonded joint.",
+      "page": 54,
+      "section": "conclusion"
+    },
+    "CONF-2026-00047": {
+      "text": "The proposed G-PINN introduces a methodological advancement by embedding relevant non-dimensional parameters directly into the network inputs, enabling a single data-free model to learn a generalized solution space across diverse operating conditions. Unlike conventional PINNs requiring case-specific retraining, the framework facilitates rapid prediction of coupled thermo-fluid and reactive transport fields without separate CFD simulations. The close agreement with CFD results demonstrates its potential as an efficient surrogate for parametric reactive pipe-flow.",
+      "page": 56,
+      "section": "conclusion"
+    },
+    "CONF-2026-00048": {
+      "text": "Two-phase mechanically pumped fluid loops (MPFL) with microchannel evaporators are emerging as promising solutions to mitigate thermal challenges in the thermal management of high-power communication satellites and interplanetary missions. This paper investigates the performance of an MPFL with four zig-zag-shaped microchannel evaporators connected in parallel under various heat loads up to 1.0 kW, three mass flow rates (1.72×10-2 kg/s, 1.32×10-2 kg/s, 8.13×10-3 kg/s), and three coolant temperatures (-40 °C, -20 °C, 0 °C), using pentane as the working fluid. Multiple evaporators (each of size: 500 μm × 500 μm, length: 47 mm) are connected in a closed-loop system with a tube-in-shell heat exchanger attached to a chiller for heat removal. Thermo-hydraulic characteristics of the MPFL with zig-zag microchannel evaporators, i.e., heat transfer, pressure drop, wall temperature, and critical heat flux, were studied in detail and compared with those of an MPFL with square microchannel evaporators.",
+      "page": 58,
+      "section": "abstract"
+    },
+    "CONF-2026-00049": {
+      "text": "Results indicate dual-mode creep retardation in the RO membrane stack, with fast ( 12–20 s) and slow ( 600 s) clocks. Linking these modes to pore-size distribution or active/support-layer dynamics remains open. Longer holds are needed to saturate the slow mode before J∞can be interpreted as equilibrium compliance. To ensure robust parameter estimates, identifiability analysis via Bayesian MCMC inference is needed.",
+      "page": 61,
+      "section": "conclusion"
+    },
+    "CONF-2026-00050": {
+      "text": "The blast performance of six enhanced reentrant metamaterial sandwich structures (ERM-I to ERM-VI) was comparatively evaluated in terms of face-sheet deflection and energy absorption. The results reveal a trade-off between blast protection and energy absorption, with ERM-I providing the highest blast resistance and ERM-VI exhibiting the highest specific energy absorption.",
+      "page": 63,
+      "section": "conclusion"
+    },
+    "CONF-2026-00055": {
+      "text": "This study has successfully produced a GO-PDMS composite and confirmed its structural and chemical characteristics. FTIR results showed that the Si–O–Si and Si–C backbone of PDMS, along with its characteristic CH3 signals, remained intact after processing, while Raman results confirmed both the preserved PDMS backbone and GO's presence via its characteristic D band. These findings support that the composite formed correctly and that GO is expected to enhance its tunable dielectric behaviour, supporting its potential as a flexible, biocompatible dielectric layer for digital microfluidic biosensing platforms, where droplet actuation and embedded biosensing must be combined. Future work will explore GO-PDMS composites with varying GO content and their effect on dielectric and electrical behaviour, before integrating the best-performing formulation as the dielectric/actuation layer of a DMF biosensing platform to evaluate actuation efficiency, sensing performance, and biocompatibility.",
+      "page": 65,
+      "section": "conclusion"
+    },
+    "CONF-2026-00056": {
+      "text": "Crescent asymmetric stenosis generates more severe hemodynamic disturbances than circular stenosis, particularly in terms of wall shear stress and pressure loss. The results provide useful insights for understanding disease progression and may assist in the design of patient-specific diagnostic and treatment strategies.",
+      "page": 67,
+      "section": "conclusion"
+    },
+    "CONF-2026-00058": {
+      "text": "The filling and emptying processes in IWSS lead to several long-term and short-term implications. The findings revealed that the high transient pressure wave developed at the air-water interface, has attained a magnitude of 4 times the initial pressure head applied during pressurization. This study explains the major problem in intermittent water supply systems and emphasizes the need for continuous pressurized smart water systems in technically feasible regions of India.",
+      "page": 69,
+      "section": "conclusion"
+    },
+    "CONF-2026-00059": {
+      "text": "In this work, a Q-tensor-based framework is developed to investigate electro-nematodynamic transport in ion-containing NLC. The model is validated against ELP theory, showing excellent agreement in the appropriate limit. The results demonstrate the coupled influence of viscous, elastic, and electrostatic effects on flow and director alignment in electroosmotic and pressure-driven configurations. This framework provides a useful basis for understanding electrically driven NLC transport in confined microfluidic systems.",
+      "page": 71,
+      "section": "conclusion"
+    },
+    "CONF-2026-00060": {
+      "text": "Present study proves that replacing water with aq. Ammonia consistently accelerates green monopropellant evaporation kinetics across all tested temperatures. These quantitative trends demonstrate that adding ammonia effectively alters the liquid gas phase transition consequently serving as a vital empirical input for developing high efficiency atomization systems in modern green propulsion.",
+      "page": 73,
+      "section": "conclusion"
+    },
+    "CONF-2026-00062": {
+      "text": "Deposition time was identified as a critical parameter influencing tribological performance, with 3 s depo-sition time resulting in incomplete coverage and unstable friction behavior. The findings highlight that a single, tunable FM formulation can effectively control friction and wear, offering a simplified alternative to conventional grease and sand-based systems.",
+      "page": 75,
+      "section": "conclusion"
+    },
+    "CONF-2026-00063": {
+      "text": "A higher-order shear deformation formulation based on the refined couple stress theory is presented for the bending analysis of laminated composite microplates. A trigonometric shear strain function has been employed, and the governing equations have been solved using the Navier solution for supported boundary conditions. The numerical study demonstrates the influence of the length-scale parameter and laminate configuration on the bending behaviour of laminated composite microplates.",
+      "page": 77,
+      "section": "conclusion"
+    },
+    "CONF-2026-00064": {
+      "text": "Custom-made 3D printed dental crowns are an attractive option, however the mechanical performance is highly dependent on 3D printing material formulation and parameters, post-processing and crown geometry. Resin-based materials offer processing benefits, while ceramic/zirconia systems typically offer superior mechanical performance. The behaviors of printed materials are highly dependent on their build orientation, thickness of the layer, exposure and curing conditions, and should be reported and controlled. One of the biggest research challenges is the integration of standard material characterization with crown level fracture and fatigue testing under clinically relevant loading and ageing conditions. FEA with experimental corrections is used to determine critical stress regions and can also be used to optimize the crown geometry and printing parameters. Future research should try to develop quantitative process– structure–property relationships and validated long-term performance models.",
+      "page": 79,
+      "section": "conclusion"
+    },
+    "CONF-2026-00065": {
+      "text": "The proposed methodology is quantitatively robust in state estimation of the bearing responses. Moreover, the challenge would be in the parameter estimation and updating of the system, and the method is tested in the laboratory to verify the actual machine.",
+      "page": 81,
+      "section": "conclusion"
+    },
+    "CONF-2026-00066": {
+      "text": "The 2D CFD simulations of a single-loop nitrogen-based pulsating heat pipe have been modelled to investigate the thermohydraulic behaviour under 1g and 0.01g conditions by monitoring temperature and velocity changes at locations along the capillary tubes. Significant differences between the two operating conditions have been observed in the initial start-up, flow-pattern distributions, and associated temperature profiles.",
+      "page": 83,
+      "section": "conclusion"
+    },
+    "CONF-2026-00069": {
+      "text": "A hybrid FE-ML framework was developed to predict the hole-stretchability of 17-4 PH stainless steel sheets under AR, SHT, and AH conditions. The C-L criterion enabled identification of fracture initiation in the three-dimensional HET simulations, while variations in punch velocity, BHP, and friction quantified their effects on fracture strain, lip height, and punch displacement. AH exhibited the highest formability, while lubrication increased fracture strain and lip height by promoting smoother material flow and delaying strain localization. The Random Forest models achieved high prediction accuracy, with the best performance obtained for AH. The combined FE-ML approach can reduce the need for computationally expensive simulations while retaining accurate prediction of key hole-stretchability responses, supporting sheet-forming design and process optimization.",
+      "page": 85,
+      "section": "conclusion"
+    },
+    "CONF-2026-00070": {
+      "text": "Across all case studies, the modal strain energy (MSE) distribution along both the longitudinal and vertical directions exhibit a consistent pattern, with maximum values occurring directly beneath the crack tip due to the associated stress concentration and localized strain energy accumulation. A comparatively lower degree of stress concentration is also observed on either side of the crack, attributable to the abrupt change in geometry and stiffness introduced by the defect. This consistent behavior confirms that a region exhibiting an abrupt increase in MSE relative to its surroundings may be inferred to correspond to the crack tip location, while near-zero MSE values obtained at the crack opening provide a further basis for predicting the crack location.",
+      "page": 87,
+      "section": "conclusion"
+    },
+    "CONF-2026-00075": {
+      "text": "A pattern-based implementation of the Virtual Element Method for adaptive quadtree meshes has been pre-sented. By precomputing element matrices for a small number of canonical patterns and reusing them through scaling, the proposed approach substantially reduces assembly costs without sacrificing accuracy. The method is particularly well suited for large-scale adaptive and image-based simulations. Future work will extend the pattern-based framework to three-dimensional octree meshes.",
+      "page": 89,
+      "section": "conclusion"
+    },
+    "CONF-2026-00076": {
+      "text": "The present CP model showed the good matching between the experimental and simulated stress-strain data. Some grains, the strain accumulation is more compared to the remaining grains. Further, the present model is able to capture the dislocation activity on different slip planes.",
+      "page": 91,
+      "section": "conclusion"
+    },
+    "CONF-2026-00077": {
+      "text": "The numerical results demonstrate a strong transient coupling between ciliary deformation and fluid transport. The cilium tip velocity reached approximately 0.35m/s, while the cilium tip pressure peaked at about 1800Pa at a non-dimensional time scale of 1.0.The corresponding maximum deformation angle was approximately 12.50,with tip displacement of about 20μm. In the surrounding fluid,the maximum fluid pressure is about 1950Pa. The fluid kinetic energy density reached a maximum 1.48 J/m-3 at non-dimensional time scale 1.0 × 10 −7 and subsequently decreased as ciliary motion decayed. Overall,these quantitative results confirm effective transfer of ciliary mechanical motion into fluid velocity, pressure, and kinetic energy,demonstrating the potential of the model to characterize cilia-driven fluid transport and offers a computational basis for understanding mucociliary clearance.",
+      "page": 93,
+      "section": "conclusion"
+    },
+    "CONF-2026-00078": {
+      "text": "The formulation reproduces diffusion, mechanical and equilibrium swelling benchmarks and provides a basis for predicting expansion and stress in HC particles. Development of trapping-mediated diffusion and HC storage through adsorption, intercalation and pore filling is currently in progress.",
+      "page": 95,
+      "section": "conclusion"
+    },
+    "CONF-2026-00079": {
+      "text": "A CFD model of a rectangular swaying tank with a metal foam baffle has been successfully developed. The metal foam baffle has been found to suppress sloshing waves, reducing dynamic pressure by ~96% and offering weight savings of up to 65%, making it an ideal replacement for conventional solid baffles.",
+      "page": 97,
+      "section": "conclusion"
+    },
+    "CONF-2026-00080": {
+      "text": "Overall, the present study establishes a numerical framework to investigate NH3/CH4 combustion over a wide range of fuel compositions and equivalence ratios using two complementary computational approaches. The results can provide useful insights into the feasibility of ammonia–methane blends as transitional low-carbon fuels and help identify fuel compositions and operating conditions that improve ignition and flame propagation characteristics. The combined analysis of minimum ignition energy and flame propagation is particularly relevant to the design and optimisation of practical ammonia-based combustion systems, where reliable ignition and stable flame propagation are essential. Reference [1] Qu, Z., Wang, Y., Chen, X., & Chen, Z.",
+      "page": 99,
+      "section": "conclusion"
+    },
+    "CONF-2026-00081": {
+      "text": "The comparative analysis of FEM impact simulations reveals that the use of lattice structure based liner and back support helps in reducing the severity level of brain traumatic injury during accidents. Based on the present study, experimental testing may be carried out to verify the simulation predictions.",
+      "page": 101,
+      "section": "conclusion"
+    },
+    "CONF-2026-00083": {
+      "text": "These findings establish a multiphysics framework connecting membrane mechanics, unsteady microhydrodynamics, geometric confinement, and cellular transport. The approach provides a mechanistic foundation for subsequently examining how disease-associated alterations in RBC deformability and morphology perturb microvascular transport, including conditions such as sickle-cell disease, diabetes mellitus, and malaria. From a broader perspective, the study demonstrates how microscale fluid–structure interactions can generate emergent transport signatures relevant to blood microrheology under physiologically realistic unsteady forcing.",
+      "page": 103,
+      "section": "conclusion"
+    },
+    "CONF-2026-00084": {
+      "text": "We propose a new method for analyzing fluid flow over surfaces with flexible filament beds. Unlike tra-ditional models that rely on costly microscale fluid-structure interaction simulations, our approach avoids modeling solid filaments and geometry-resolved simulations. Instead, we use an effective empirical equa-tion to predict slip velocity, dramatically reducing computational effort. By treating the system as a fluid-only domain and applying our model as the interface boundary condition, we can efficiently study fluid flow over large surfaces lined with flexible hairy filaments, such as submerged grass canopies or blood flow in veins, with significantly fewer resources.",
+      "page": 106,
+      "section": "conclusion"
+    },
+    "CONF-2026-00085": {
+      "text": "The present study demonstrates the influence of tank geometry and porous-baffle configuration on liquid sloshing us-ing the SBFEM framework with a nonlinear Darcy-Forchheimer boundary condition. The results show that tank aspect ratio affects the natural frequencies, while the number, placement, and geometry of porous baffles significantly in-fluence the sloshing response. Among the investigated configurations, the top-convex arrangement provides the most effective attenuation, while non-uniform spacing modifies the resonance characteristics and hydrodynamic loading. The findings highlight the importance of considering both baffle geometry and spatial arrangement for effective slosh-ing control. The developed framework provides an efficient computational tool for analysing complex porous-baffle configurations, with potential applications in marine, aerospace, offshore and automotive engineering.",
+      "page": 108,
+      "section": "conclusion"
+    },
+    "CONF-2026-00087": {
+      "text": "This work presents a coupled thermo mechanical damage framework formulated with the Lip field approach. The numerical results demonstrate that the formulation captures damage localization and crack propagation while accounting for the influence of thermal loading on the fracture response. However, this comes at an increased computational cost, as it requires very fine meshes to capture the mechanical fields in the damage zone. To reduce the computational burden, the Lip field formulation will be coupled with the Scaled Boundary Finite Element Method(SBFEM) [4] to enable adaptive refinement near damaged regions.",
+      "page": 110,
+      "section": "conclusion"
+    },
+    "CONF-2026-00088": {
+      "text": "Triangular fins preserve full 2π phase coverage while lifting the transmitted amplitude well above the ceiling predicted by the equivalent exponential-horn model, by a factor rising from about 1.3 at CR = 1.1 to about 6.1 at CR = 1.4 for N = 15. The wedge geometry also admits a closed-form, piecewise-linear area law, making analytical treatment of the folded path more direct than for the stepped geometry. Work in progress addresses thermoviscous losses, a transfer-matrix description of the wedge cell, and assembly of a full metasurface for focusing and beam splitting, with experimental validation to follow.",
+      "page": 112,
+      "section": "conclusion"
+    },
+    "CONF-2026-00089": {
+      "text": "The present study successfully establishes a fractional-order continuum damage mechanics framework within the commercial ABAQUS environment. The developed implementation provides a robust and computationally efficient approach for nonlocal damage modeling while retaining the capabilities of the commercial finite element frame-work. The study demonstrates the potential of f-CDM for reliable prediction of damage initiation and propagation in complex structural configurations.",
+      "page": 114,
+      "section": "conclusion"
+    },
+    "CONF-2026-00090": {
+      "text": "A parallel Scaled Boundary Finite Element framework utilizing Balancing Domain Decomposition by Con-straints was developed by combining the geometric flexibility and semi-analytical character of SBFEM with scalable BDDC preconditioning. Strong-and weak-scaling studies for 2D scalar Poisson, 2D vector elastic-ity, and 3D scalar Poisson problems demonstrate consistent parallel performance. For the representative 2D polygonal problem, a 7.30× speedup was obtained using 16 MPI ranks. The results establish the feasibility of BDDC-preconditioned SBFEM for scalable distributed-memory computations involving scalar and vector problems.",
+      "page": 116,
+      "section": "conclusion"
+    },
+    "CONF-2026-00091": {
+      "text": "The experiments show that central inserts and sidewall friction noticeably influence granular discharge through the double-orifice silo. Two distinct flow regions develop above the sidewall-attached outlets, while the inserts redirect particles from the central region toward the openings. Among the configurations considered, the triangular insert produces the highest mass flow rate, followed by the semicircular insert. In contrast, rough sidewalls restrict particle motion and reduce the discharge rate. The results show that the combined effects of insert geometry and wall friction play an important role in controlling the flow structure and discharge rate of a double-orifice silo.",
+      "page": 118,
+      "section": "conclusion"
+    },
+    "CONF-2026-00093": {
+      "text": "The suspension system has a spiral spring that provides a spring-back effect so that the rover can be able to recover its original position when it goes up or down a slope. The primary suspension system of the rover, developed with the help of trial and error, is a system of linked and spring-connected assemblies, which was tested with prototypes and revealed problems with stability and motion control. The suspension analysis was primarily done using the spiral spring, that was taken as consideration the materials of the spring steel (SUP9) and the structural steel, as well as the beryllium copper alloy under simulated working conditions. According to the analysis, the beryllium copper alloy was the best material to be used both in space and on Earth because of the desirable density and functionality at loads.",
+      "page": 120,
+      "section": "conclusion"
+    },
+    "CONF-2026-00094": {
+      "text": "A nonlinear finite element model incorporating the Augmented Lagrangian contact formulation was devel-oped and validated through impact hammer testing for a single-bolt jointed aluminium plate assembly. The proposed model accurately predicted the first five resonance frequencies, with a maximum error of 4.5%, demonstrating a substantial improvement over the linear model. The findings confirm that contact nonlin-earity is essential for accurately predicting the dynamic behaviour of bolted joints. Future work will extend to investigate the effects of bolt preload, and multiple-bolt configurations on the nonlinear vibration charac-teristics of bolted assemblies.",
+      "page": 123,
+      "section": "conclusion"
+    },
+    "CONF-2026-00095": {
+      "text": "A custom-developed AFM system effectively improved SS316L surface integrity. Extrusion pressure was the dominant parameter affecting surface roughness and material removal. The optimum condition of 40 bar pressure, 80 μm abrasive size, and 60 cycles achieved Ra = 0.08 μm, representing an 89% reduction, with 10.5% material removal, demonstrating precise and controllable finishing.",
+      "page": 125,
+      "section": "conclusion"
+    },
+    "CONF-2026-00097": {
+      "text": "Condensation is the dominant mechanism for removing excess heat from the containment space, maintaining pressure and temperature within the design limits. During the initial phase of the accident, the flow is momentum-dominated, leading to higher steam concentration, temperature, and velocity gradients near the cold wall, and pockets of hydrogen begin to form at the upper corner of the Containment Vessel (CV). As the accident progresses, the flow becomes buoyancy-dominated, and the steam condensation rate decreases. The wall Heat Transfer Coefficient (HTC) along the height and roof of the CV is higher for the three-component mixture than for the two-component mixture due to the higher mass diffusivity of steam in the former.",
+      "page": 127,
+      "section": "conclusion"
+    },
+    "CONF-2026-00098": {
+      "text": "An SOE-based SPH framework is presented for the simulation of fractional viscoelastic materi-als. The accuracy of the proposed framework is validated against theoretical solutions and the L12 scheme, demonstrating its ability to accurately reproduce the expected fractional viscoelastic response. Finally, the computational efficiency of the proposed framework is assessed through a run-time comparison with the L12 scheme, demonstrating its potential for reducing the computational cost associated with history dependent fractional constitutive modelling.",
+      "page": 129,
+      "section": "conclusion"
+    },
+    "CONF-2026-00100": {
+      "text": "Lightweight sandwich structures with functionally graded material (FGM) facesheets and auxetic core offer significant potential for tailoring the dynamic characteristics of curved aerospace structures. This study investigates the frequency response of finite element modelled functionally graded doubly curved sandwich panels incorporating a re-entrant auxetic core. The sandwich configuration consists of ceramic to metal functionally graded facesheets bonded to an auxetic honeycomb core characterized by a negative Poisson’s ratio. A higher order shear deformation theory (HSDT) is employed to account for transverse shear deformation through the panel. The governing formulation is discretized using a nine noded isoparametric shell element with seven degrees of freedom per node. The doubly curved geometry is represented within the shallow shell framework using the principal radii of curvature, enabling the analysis of spherical, cylindrical and hyperbolic-paraboloidal configurations.",
+      "section": "abstract"
+    },
+    "CONF-2026-00102": {
+      "text": "Experiments and DEM simulations were used to quantify wall slip during eccentric granular discharge. Near-wall velocity profiles and their linear extrapolation provide an effective slip length that characterizes the boundary response. Outlet eccentricity and sidewall friction jointly modify wall slip and near-wall flow organization. The effective slip length therefore provides a useful complementary measure for characterizing wall-controlled granular discharge and for informing boundary conditions in continuum descriptions of silo flow.",
+      "page": 131,
+      "section": "conclusion"
+    },
+    "CONF-2026-00103": {
+      "text": "In this study, the delamination of a heterogeneous SEI at the silicon anode-SEI interface is analyzed using a CZM. A coupled chemo-mechanical model explores the interaction between lithium concentration and stress, shedding light on lithiation behavior in silicon anodes. Key factors influencing delamination behavior, such as SEI thickness and the Young’s moduli of sub-layers, are identified. Due to the absence of reliable experimental data on SEI, parametric studies are crucial. The research offers practical design considerations for stabilizing SEI-coated electrodes through a thor-ough parametric analysis of critical structural and material factors. It examines how changes in SEI thickness, Si anode dimensions, relative thickness ratios of sub-layers, elastic moduli of materials, and cohesive param-eters impact the state-of-charge thresholds for debonding progression. The findings elucidate the fundamen-tal principles governing SEI rupture and interfacial bond failure, providing valuable insights for designing resilient, crack-resistant anode microstructures.",
+      "page": 133,
+      "section": "conclusion"
+    },
+    "CONF-2026-00105": {
+      "text": "Input coordinates derived from the quasi-steady Bingham description improve the prediction of hysteretic displacement amplitudes and reduce the spread over random initializations by approximately a factor of seven. The advantage is confined to conditions requiring extrapolation. The normalization uses two param-eters per field level, obtained without internal geometry or fluid data.",
+      "page": 135,
+      "section": "conclusion"
+    },
+    "CONF-2026-00106": {
+      "text": "To demonstrate the effectiveness of the proposed strategy, a dam-break benchmark was simulated. Figures 1(a) and 1(b) compare the non-dimensionalized water height and front position over time against experi-mental data. The proposed sensor-based correction ( fM(1 −fp) + fp) yields significantly closer agreement with experiments than both the uncorrected scheme and the pure fM correction, preventing non-physical deceleration at late stage evolution.",
+      "page": 137,
+      "section": "conclusion"
+    },
+    "CONF-2026-00107": {
+      "text": "The model successfully predicted both the 15-week mineral apposition rate and the intermediate bone formation rates. The proposed model may be extended to investigate the long-term bone adaptation under different loading conditions and could contribute to the design of exercise-based strategies for maintaining and improving bone health.",
+      "page": 139,
+      "section": "conclusion"
+    },
+    "CONF-2026-00109": {
+      "text": "Together with these plots, a complete physical picture of the elasto-hydrodynamic beat cycle of a single cilium can be visualized. The deflection profile confirms a travelling bending wave driven by angular base oscillation. The maximum displacement varies from -2.3×10-7m at 0.0332s to 1.19×10-7m at 0.0664s. The asymmetric displacement of the cilium on both sides of the mean position can be attributed to the fact that, within one cycle of the ciliary beating, the movement of the cili-um has not attained stability. The displacement magnitude reveals the propagation of the instantaneous wave crest position from base to tip. There is a minimum in the plot of both 0.0415s and 0.0498s, which can be attributed to the fact that at these two time points, the plots have both positive and negative values at different positions on the cilium length.",
+      "page": 141,
+      "section": "conclusion"
+    },
+    "CONF-2026-00110": {
+      "text": "Swirl-stabilized combustor is widely used in gas turbine and other combustion systems because the swirling flow enhances fuel–air mixing and generates an internal recirculation zone that supports flame stabilization. However, the interaction between turbulent swirling flow and heat release produces complex flow structures, including vortex breakdown and recirculation zones, which strongly influence the flame behavior and overall combustion characteristics. The present study focuses on the numerical investigation of reacting flow in a swirl-stabilized combustor to understand the influence of swirl intensity and flow parameters on combustion.",
+      "page": 143,
+      "section": "intro"
+    },
+    "CONF-2026-00111": {
+      "text": "The dispersion analysis successfully distinguished the pass-band and stop-band regions for the periodic stepped bar. The imaginary components of the wave propagation constant provided valuable insight into the physical nature of wave propagation.",
+      "page": 145,
+      "section": "conclusion"
+    },
+    "CONF-2026-00113": {
+      "text": "Microstructure defects affect the stiffness and mass distributions of the graded beams and the kine-matic model used for the analysis of the deformation also impacts the vibration behaviour. In the present work, the influence of structural kinematics on the vibrational characteristics of functionally graded beams with microstructure defects created during fabrication is studied. Numerical analysis is performed for two node beam elements with 3 degrees of freedom on each node by using finite element method considering the first order shear deformation theory (FSDT) and the higher order shear deformation the-ory (HSDT) for even and uneven porosity distributions. Lagrange’s principle is used for the derivation of the governing equations. The beam slenderness ratio is varied from thick to slender configurations to study the dependence of the vibrational response on the modeled beam kinematic formulation along with the porosity distribution.",
+      "page": 147,
+      "section": "abstract"
+    },
+    "CONF-2026-00114": {
+      "text": "We developed hard-sphere free-energy-base model to predict how noncrystalline solid materials stretch, soften, and eventually fail under extreme stress. The results demonstrate that the proposed model can effec-tively describe both the deformation, softening and failure behavior while providing a physically meaningful basis for further experimental validation of other micro/nano soft nocrystalline solid materials.",
+      "page": 148,
+      "section": "conclusion"
+    },
+    "CONF-2026-00117": {
+      "text": "This study develops a two-scale, kinematically enriched constitutive model implemented in an Abaqus/Explicit VUMAT to capture fibre-kinking failure without requiring mesh-dependent regularisation and calibrated fracture energy parameters. By embedding the physical kink-band length scale directly into the formulation, the model ensures objective results and aligns closely with analytical FKT predictions.",
+      "page": 150,
+      "section": "conclusion"
+    },
+    "CONF-2026-00118": {
+      "page": 152,
+      "section": "summary",
+      "text": "The study applies a hybrid finite-element FE² formulation with embedded elements to fibre-reinforced composites under finite deformation. It addresses the difficulty of generating conforming microscale meshes for slender fibres and closely spaced inclusions, allowing the microscale structure to inform the predicted macroscopic response."
+    },
+    "CONF-2026-00119": {
+      "text": "This ongoing critical review has consistently extracted data from 43 of a planned 120+ nanofluids studies (2006-2026) until now. Preliminary findings suggest that hybrid nanofluids can exceed mono-nanofluid performance, although the advantage appears concentration-dependent and temperature-dependent rather that just it being a hybrid system. In addition, ‘stability’ is reported far less consistently than performance metrics. The completed review will test whether these trends hold at scale, treating nanofluid design as a multiscale mechanics problem linking nanoparticle interactions to macroscale performance.",
+      "page": 154,
+      "section": "conclusion"
+    },
+    "CONF-2026-00120": {
+      "text": "The in-house C++ LBM solver using the PSC method and ray tracing was successfully developed and it was used to successfully simulate complex, non-grid-aligned geometries. The solver demonstrated excellent ac-curacy against unconfined and wall-confined circular cylinder benchmarks at Re = 20 and 40. This validated solver is currently being used to solve flow between corrugated channels, the results will help understand enhanced momentum transfer and vortex shedding which are crucial for compact heat exchangers.",
+      "section": "conclusion"
+    },
+    "CONF-2026-00121": {
+      "text": "In summary, this study demonstrates that increasing N from 0.5 to 1.5 suppresses convective finger growth and restricts vertical penetration. For carbon sequestration applications, lower values of N are preferable to promote robust mixing and accelerate CO2 dissolution into brine. These results underscore the critical influence of thermal effects on buoyancy-driven transport, providing a key mechanism for optimizing the long-term containment of CO2 in geological formations.",
+      "page": 156,
+      "section": "conclusion"
+    },
+    "CONF-2026-00122": {
+      "text": "The findings demonstrate that blood rheology has limited influence on the peak-flow characteristics, but it becomes increasingly relevant under low-shear, decelerating conditions. Incorporating non-Newtonian behaviour may therefore provide a more representative characterization of shear dynamics during the diastolic and low-flow phases of uterine arterial pulsation. The consistent branch-wise variation with the LUA exhibiting higher velocity and shear stress than RUA, further highlights the importance of patient-specific vascular geometry on local hemodynamic behaviour and flow assessment.",
+      "page": 158,
+      "section": "conclusion"
+    },
+    "CONF-2026-00124": {
+      "text": "Numerical simulation can be used to generate and propagate Lamb waves and to support nondestructive testing and SHM of structures by detecting changes in wave responses caused by cracks. The presence of a crack produces significant changes in the wave propagation parameters. The present study contributes to the multiphysics perspective by coupling wave propagation with structural damage, where the presence of a crack modifies the displacement field through wave dispersion and reflection. Future work will focus on experimental validation, extension to anisotropic materials, and investigation of different damage types and their effects on wave propagation.",
+      "page": 160,
+      "section": "conclusion"
+    },
+    "CONF-2026-00127": {
+      "text": "The transformer-based operator predicts unseen steady bluff-body flows with modest Reynolds-number ex-trapolation and extends to vortex shedding via a Fourier representation, providing a basis for foundation of future hybrid physics-informed geometry-aware models for predicting complex unsteady flows.",
+      "page": 162,
+      "section": "conclusion"
+    },
+    "CONF-2026-00130": {
+      "text": "We have developed a variational framework for the optimal design of phoretic microswimmers, establishing explicit spectral mapping between surface chemistry and squirmer modes. Key findings include: (i) speed-optimal activ-ity aligns with mobility-weighted hydrodynamic kernels; (ii) efficiency-optimal designs favor spectrally compressed, nearly dipolar slip distributions; and (iii) Pareto analysis reveals fundamental trade-offs between speed, efficiency, and robustness. Hemispherical Janus particles with constant mobility emerge as robust, near-optimal baseline designs, while graded activity profiles offer enhanced speed at the cost of reduced robustness. The framework provides prac-tical design rules for engineering surface patterns in phoretic microswimmers, with potential applications in targeted delivery and active matter.",
+      "page": 164,
+      "section": "conclusion"
+    },
+    "CONF-2026-00132": {
+      "text": "The present study successfully established a high-fidelity, open-source, two-way coupled fluid-structure interaction (FSI) framework. By integrating OpenFOAM, CalculiX, and preCICE, the platform effectively captures the dynamic interplay between aerodynamic forces and large structural deformations in flapping wings. The framework was validated against established benchmarks, demonstrating its capability to resolve complex aeroelastic metrics. This numerical tool offers a robust methodology for analysing the influence of skeletal design on aeroelastic performance, facilitating the iterative evaluation of wing designs for Flapping- Wing Micro-Air Vehicles (FWMAVs). Future applications of this framework will focus on optimising chordwise compliance and spanwise stiffness to enhance lift and thrust production while delaying stall in low-Reynolds-number regimes.",
+      "page": 166,
+      "section": "conclusion"
+    },
+    "CONF-2026-00134": {
+      "text": "The DC voltage generated by the piezoelectric energy harvester increases with increasing mass ratio, disc velocity, and length of the cantilever beam. However, it decreases with increasing normal force. The end mass has the flexibility to create friction pair with any other moving components, so that the harvester has practical implications to harvest energy from the motion of components used in different micro-electro-mechanical systems (MEMS).",
+      "page": 168,
+      "section": "conclusion"
+    },
+    "CONF-2026-00136": {
+      "text": "The effect of TiO2 nanoparticles are investigated in terms of enhanced heat transfer rate as well as uniform temperature distribution across the cylindrical wall. However, at high Reynolds number, the cooling performance at relatively lesser load is remarkable.",
+      "page": 170,
+      "section": "conclusion"
+    },
+    "CONF-2026-00137": {
+      "text": "Metamaterial-Inspired cutting tools can be tailored through their geometric design to obtain desirable mechanical and functional characteristics such as reduced mass, controlled stiffness, enhanced vibration suppression capability and improved thermal behaviour, which is difficult to achieve simultaneously with conventional cutting tools. These characteristics provide greater flexibility in designing cutting tools for machining high-performance alloys such as Titanium (Ti) alloys. Ti alloys are widely used in engineer-ing applications due to their high strength-to-weight ratio, corrosion resistance and good biocompatible properties. The machining of such alloys is difficult due to high cutting temperature, tool wear, adhesion, built-up edge (BUE) and vibration. The geometric tailoring of metamaterial based cutting tools pro-vides a potential approach for addressing these machining challenges by adjusting the tool characteristics according to the desired performance.",
+      "page": 172,
+      "section": "abstract"
+    },
+    "CONF-2026-00138": {
+      "text": "A machine learning-based surrogate eddy viscosity model was successfully integrated with a RANS solver for turbulent backward-facing step flow. The proposed approach achieved an overprediction of approximately 0.01% in reattachment length while reducing computational time by nearly 50%. Future work will extend the methodology to complex geometries, three-dimensional flows, and higher Reynolds numbers.",
+      "page": 173,
+      "section": "conclusion"
+    },
+    "CONF-2026-00140": {
+      "text": "Auxetic metamaterials possess a rare property of a negative Poisson’s ratio (NPR), which is not found generally in regular materials. This distinctive characteristic emerges from the geometric and material arrangement within the unit cells constituting the meta-structures. In this work, the mathematical models for the effective properties of conventional and re-entrant honeycombs from the Malek–Gibson model are implemented computationally for validation and detailed parametric study. The nature of the variation of the Young’s modulus and Poisson’s ratio with the change in the cell-wall thickness-to-length ratio (t/l), vertical-wall-height-to-inclined-wall-length ratio (h/l) and negative re-entrant angles have been exam-ined. The results of effective Young’s modulus of a cell vs the cell wall thickness to length ratio show strong cubic dependence that indicates the requirement of thick cell walls for greater stiffness.",
+      "page": 175,
+      "section": "abstract"
+    },
+    "CONF-2026-00148": {
+      "text": "This study presents a comparative energy and performance analysis of a solar-powered vapor-compression refrigeration (VCR) system for milk cooling using two eco-friendly refrigerants: R1234yf and CO2 (R744). The system is evaluated at evaporator temperatures of 263–273 K and a condenser temperature of 313 K under both superheated and non-superheated conditions. The results show that solar power consumption decreases, while COP increases as evaporator temperature rises. R1234yf demonstrates superior performance, with solar power consumption of 7.68-12.42 kW and COP of 3.36- 5.43, compared with 13.42-20.71 kW and 2.01-3.11 for CO2. The improved performance of R1234yf is mainly attributed to lower compressor work compared with CO2. Furthermore, the integration of a heat exchanger enhances the refrigeration effect and reduces compressor workload. Overall, R1234yf provides better thermodynamic and energy performance, while CO2 remains a viable natural refrigerant for sustainable milk-cooling applications.",
+      "page": 176,
+      "section": "abstract"
+    },
+    "CONF-2026-00149": {
+      "text": "Attaching a flexible filament, governed solely by its flexural rigidity and the local hydrodynamic loading, meaningfully alters the wake. In theory, the wake-narrowing effect is thought to be desirable at α = 15◦ and 20◦, where separation is prevalent, and, importantly, the moderately flexible and most flexible filaments narrow the wake most effectively, especially in such flow regimes. Interestingly, this wake-narrowing effect is observed even at α = 10◦, suggesting probable drag reduction. The findings suggest the existence of an optimum filament rigidity (EI) to effectively narrow the wake, hence reduce drag, as the minimum wake width is obtained for the F2 filament. Wake width measurements at two more locations (3c and 3.5c) also reveal a similar trend for the F2 filament, indicating a genuine, angle-of-attack-and downstream-location-independent optimum filament rigidity for this airfoil, at which the desired wake-narrowing effect is achieved.",
+      "page": 178,
+      "section": "conclusion"
+    },
+    "CONF-2026-00152": {
+      "text": "Both airfoils benefited considerably from ground effect where S1223 showed a 15% lift gain, a 12% drag reduction, and a roughly 31% improvement in CL/CD, while NACA 5312 showed a comparable efficiency improvement of roughly 30%. Despite having superior lift capabilities, S1223 (CL,max ≈1.8–2.0) appears to have less favorable stability characteristics because to its thicker separated wake, bigger negative pitching moment, and earlier stall. However, superior longitudinal stability for prolonged ground effect operation is shown by NACA 5312’s shorter wake, smaller separation bubble, and smoother lift and pitching-moment variation. CFD calculations and wind-tunnel observations accord within uncertainties of ±3.0–3.2% for CL and ±4.0–5.0% for CD.",
+      "page": 180,
+      "section": "conclusion"
+    },
+    "CONF-2026-00154": {
+      "text": "For the GY 257/AD 2963 system, 0.5 wt% GNP is the optimum loading. GFRP-to-GFRP single lap joints at this loading gained 25.0% in apparent lap shear strength, 38% in displacement at failure, and roughly 95% in absorbed energy, with stiffness unchanged and scatter reduced by 31%. Bondline measurement on every joint confirms the gain originates in the adhesive, and the shift to a mixed failure mode with light fibre tear indicates the reinforced bondline is beginning to out-perform the adherend surface ply.",
+      "page": 182,
+      "section": "conclusion"
+    },
+    "CONF-2026-00161": {
+      "text": "The results demonstrate that light intensity and illumination diameter strongly influence the amplitude of light-induced surface topography in CLCE films. The non-monotonic response to light intensity and the sat-uration of deformation with increasing illumination diameter highlight the coupled effects of photomechani-cal actuation and mechanical constraints. These findings provide a mechanics-based approach for controlling topographic features through spatially patterned illumination.",
+      "page": 184,
+      "section": "conclusion"
+    },
+    "CONF-2026-00164": {
+      "text": "Rice husk-coal co-combustion is experimentally demonstrated under MILD operating conditions. It is observed that increasing the coal fraction reduces the reactor temperature due to the higher ignition delay of coal compared to rice husk.",
+      "page": 186,
+      "section": "conclusion"
+    },
+    "CONF-2026-00165": {
+      "text": "This study investigated the effects of dimples on the thrust performance of flapping airfoils, building on a passive flow-control strategy previously validated for steady wings. Results indicate that dimpled surfaces enhance thrust generation across all configurations, with the 0.75c dimple position yielding the best improvement of 2.21% in time-averaged thrust coefficient. The findings suggest that placing dimples closer to the trailing edge is more effective under flapping conditions. This research extends dimple-based flow control from fixed-wing aerodynamics to bio-inspired flapping flight, suggesting potential benefits for MAVs, as dimples are a passive geometric modification that requires no additional actuation energy. Future studies should investigate the effects of Strouhal number and dimple depth ratio, conduct detailed flow-field analysis, and examine 3D effects on the wing surface with dimples.",
+      "page": 188,
+      "section": "conclusion"
+    },
+    "CONF-2026-00167": {
+      "text": "The efficient separation of stable emulsion droplets from immiscible liquids is crucial in various industries, including pharmaceuticals, oil and gas 1. While electro-coalescence offers a highly promising method for phase separation, its effectiveness is hindered by the strong interfacial films that strongly stabilize the droplet. The current study aims to formulate and validate a Direct numerical simulation (DNS) framework integrating incompressible Navier-Stokes equations, Maxwell stress tensor and Volume-of-fluid (VoF) interface tracking for simulating the multiple-droplet emulsion systems under the action of an electric field. The objective of this study is to systematically analyse the Maxwell stresses and hydrodynamic forces for varying conductivity and permittivity ratios. With detailed numerical simulations, the study aims to uncover the fundamental physical mechanisms underlying the separation of emulsions under under electric fields.",
+      "page": 190,
+      "section": "intro"
+    },
+    "CONF-2026-00174": {
+      "text": "Multistable structures have been widely explored in aerospace engineering to develop innovative structures capable of shape-morphing and mechanical adaptivity. Among those, corrugated structures offer a highly effective approach to achieving bistability. In this paper, the scar bistability of circular corrugated sheets is investigated using analytical models and a finite element (FE) model, which are then validated through experiments. Initially, a local simplified model is first developed to predict the longitudinal curvature at the center of a corrugated unit cell, demonstrating excellent agreement with FE results. Building on this, a global analytical model, based on the moment equilibrium equation and the Codazzi–Mainardi compatibility equations, is proposed to predict the evolution of both longitudinal and transverse curvatures throughout the entire geometry. The model further demonstrates that for an isotropic material, the scar-induced bistability is independent of material properties, confirming that the phenomenon is governed primarily by geometry.",
+      "page": 192,
+      "section": "abstract"
+    },
+    "CONF-2026-00177": {
+      "text": "A dislocation-density-based crystal plasticity model with modified kinematic hardening, coupled to an entropy-based nonlinear damage summation, predicts creep–fatigue life of DD6 within a factor of two across four waveforms using a single parameter set. The static recovery term in the backstress evolution is what makes this possible, and the resulting damage partition map identifies which of creep, fatigue or their interaction controls life for a given regime. Applied to a turbine blade, the model localises damage above the dovetail fillet, offering a physically based route to component life estimation that retains crystallographic anisotropy.",
+      "page": 194,
+      "section": "conclusion"
+    },
+    "CONF-2026-00178": {
+      "text": "This study implements a quasi-static framework for the nonlinear snap-through mechanism of the BCLS. Future work will evaluate various composite weave patterns, followed by in-house manufacturing to assess their influence on snap-through mechanics and establish design guidelines for specific space applications.",
+      "page": 196,
+      "section": "conclusion"
+    },
+    "CONF-2026-00179": {
+      "text": "Several experimental and numerical studies have reported a delayed transition to turbulence in supersonic jets, resulting in a longer potential core region [1] than in subsonic jets. Consequently, an insufficient axial computational domain may truncate the downstream development of the supersonic jet and affect the jet spreading rate, velocity decay rate, and turbulence statistics before self-similar behavior is attained. Also, experimental investigations generally employ sufficiently long measurement regions to study the self-similar regime and downstream noise directivity. In the present study, we therefore perform LES to investigate the effect of axial domain length (Lx = 60r0,90r0, and 120r0) on an isothermal supersonic round jet (Mj = 1.8;Re = 5 × 105 at inflow) using the same grid resolution for all three cases.",
+      "page": 198,
+      "section": "intro"
+    },
+    "CONF-2026-00180": {
+      "text": "This study demonstrates that the uniform-friction assumption is insufficient for non-rolling particles gov-erned by heterogeneous, micro-scale discrete contacts. The resulting translation–yaw coupling and asyn-chronous stick–slip transitions measurably alter transport characteristics. The proposed equivalent friction coefficient offers a practical, single-parameter framework for engineering predictions in vibratory transport systems where idealized contact assumptions fail.",
+      "page": 200,
+      "section": "conclusion"
+    },
+    "CONF-2026-00181": {
+      "text": "Piezoelectricity is electro-mechanical coupling of the mechanical strain and electrical displacement discovered by French physicists Jacques and Pierre Curie in1880 with tourmaline crystals. Piezoelectricity is used to harvest energy from ambient mechanical vibrations. Piezoelectric effect is an electro-mechanical coupling phenomenon exhibited by non-centro symmetric dielectric materials. Two types of piezoelectric effects exist in the piezoelectric materials. One of the effects by virtue of which conversion of the mechanical energy into the electric energy occurs when the piezoelectric materials are deformed upon mechanical stimulus is called the direct piezoelectric effect. The other effect is called the converse piezoelectric effect by virtue of which piezoelectric materials are deformed due to the applied electric field resulting in conversion of the electrical energy into the mechanical energy.",
+      "page": 202,
+      "section": "intro"
+    },
+    "CONF-2026-00183": {
+      "text": "This study introduced a novel bioinspired design approach to enhance the mechanical performance of the conventional reentrant architectures. The findings highlight that bird wing-inspired reentrant architectures exhibit superior mechanical performance compared with traditional re-entrant and can be beneficial for lightweight shock and energy absorption devices.",
+      "page": 206,
+      "section": "conclusion"
+    },
+    "CONF-2026-00185": {
+      "text": "A comparative numerical study was conducted to analyse the bending performance of ARH, BRH and HH lattice structures under three-point bending load scenario. ARH outperformed both benchmark structures (BRH and HH), achieving almost a threefold increase in peak force and absorbing 1350 mJ of energy over a 30 mm displacement. These findings confirm the effectiveness of arrowhead re-entrant honeycomb architecture in lightweight crash absorption.",
+      "page": 208,
+      "section": "conclusion"
+    },
+    "CONF-2026-00186": {
+      "text": "The barrier-QP construction is valid pointwise but certifies no region of operation as published. The four obstructions above are separately correctable, and correction yields a certified basin of n±0.21 and a certified step of +0.030, the binding constraint being the specified safe set rather than the control synthesis. The methodological contributions transfer independently of the plant: the closed-form feasibility boundary, the convex basin design, and maximum certified step as the figure of merit in place of tracking error. Linear analysis further confirms a Hopf bifurcation in κ3, critical at 0.2405 s−1 against a tabulated 2.25; work in progress adds recirculation flow as a state and maps the certified basin over the power–flow plane against the Hopf locus.",
+      "page": 210,
+      "section": "conclusion"
+    },
+    "CONF-2026-00187": {
+      "text": "The mean-field solution gives a quick estimate of the local field distribution which is sufficient for engineering analysis for complex microstructure geometries. Extension of full-field simulation to 3D framework is underway.",
+      "page": 212,
+      "section": "conclusion"
+    },
+    "CONF-2026-00188": {
+      "text": "Serpentine nozzles are often employed by modern combat aircraft, to greatly limit the infra-red signature emitted through their tailpipe [1]. The inherent curvilinear design masks their high-temperature engine components and thus aides the aircraft in successfully evading advanced heat-seeking missiles. The benefit is further enhanced when this is used along with a non-axisymmetric exit, as the characteristic rapid mixing drastically reduces the hot plume’s length. While the suppression of IR signature level by the serpentine design is well understood, its noise characteristics still remain elusive. Particularly in under-expanded operating conditions, the turbulent mixing noise is superimposed with shock-associated noise, giving rise to an intricate aero-acoustic field. Among these additional noise components, the discrete high-amplitude tones called ‘screech’ is of significant interest, as it may trigger severe mechanical vibrations and structural fatigue.",
+      "page": 214,
+      "section": "intro"
+    },
+    "CONF-2026-00192": {
+      "text": "Feature selection does not provide a useful reduction in input size for the anchor GMT stability surrogate, and the full input feature set is retained. The findings provide an evidence-based basis for defining the input structure of machine-learning models for rapid intact-stability prediction of offshore transportation barges. The results are relevant to marine and offshore engineers, CAE and simulation engineers, and researchers developing data-driven stability models.",
+      "page": 216,
+      "section": "conclusion"
+    },
+    "CONF-2026-00194": {
+      "text": "In this present work, FEA was used to explore the ballistic impact behavior of auxetic sandwich com-posite human body armor. The auxetic core of the armor consisted of discrete re-entrant unit cells. The sandwich armor construction was made out of an aluminium alloy (Al 7075-T6) front panel, a UHMWPE sandwich core, and a silicon carbide (SiC) back facet. Numerical simulations were performed using Ex-plicit Dynamics. The auxetic armor reaction was predicted using various bullet velocities using consistent boundary conditions. These findings were compared to those of a thinner auxetic core. The auxetic armor proved to be more resistant to indentation. Deformation in auxetic armor was larger in all circumstances as compared to monolithic armor, owing to higher energy absorption.",
+      "page": 218,
+      "section": "abstract"
+    },
+    "CONF-2026-00195": {
+      "text": "Droplet spreading is strongly enhanced by increasing substrate rotational speed and decreasing contact angle, leading to greater deformation and spreading rates. The coupled effects of rotation and wettability significantly influence droplet morphology and footprint asymmetry, highlighting their importance in controlling droplet deposition on rotating surfaces.",
+      "page": 220,
+      "section": "conclusion"
+    },
+    "CONF-2026-00196": {
+      "text": "Stable microdroplet encapsulation occurs only within an intermediate surface-tension range, where viscous and interfacial forces remain sufficiently balanced to sustain controlled neck formation. Excessively high or low surface tension disrupts this balance, leading respectively to delayed encapsulation or premature necking and droplet escape.",
+      "page": 222,
+      "section": "conclusion"
+    },
+    "CONF-2026-00197": {
+      "text": "Wall flexibility significantly alters compound-droplet dynamics in a constricted passage by reducing peak deformation, delaying component separation, and extending the recovery process. The results highlight the important role of wall compliance in modulating droplet stability and transport under confined flow conditions.",
+      "page": 224,
+      "section": "conclusion"
+    },
+    "CONF-2026-00198": {
+      "text": "CMT-based Inconel 625 hardfacing successfully enhanced the surface performance of SS304L stainless steel through improved hardness, strong metallurgical bonding, and superior wear resistance. The microstructure–property relationship demonstrates that controlled low-heat-input deposition is an effective strategy for developing durable surfaces for severe tribological applications.",
+      "page": 226,
+      "section": "conclusion"
+    },
+    "CONF-2026-00200": {
+      "text": "The coupled thermocapillary and oscillatory effects strongly govern compound droplet coalescence, deformation, and pinch-off. Moderate thermocapillary forcing promotes film drainage and coalescence, whereas strong oscillatory forcing favours interface instability and pinch-off. The resulting regime map identifies distinct coalescence and pinch-off modes, providing a unified framework for predicting droplet interaction under combined forcing.",
+      "page": 228,
+      "section": "conclusion"
+    },
+    "CONF-2026-00202": {
+      "text": "An analytical model was developed and validated with FE simulations, showing good agreement. A frequency-response study was performed for the reentrant and solid substrates, with the reentrant design achieving 23 V at 190 Hz, compared with 6 V at 165 Hz for the solid substrate. The power output and load-resistance re-sponse were also investigated to determine the optimum electrical load for both configurations. Overall, the reentrant architecture demonstrates improved voltage and power-generation capability due to its enhanced compliance and strain amplification.",
+      "page": 230,
+      "section": "conclusion"
+    },
+    "CONF-2026-00203": {
+      "text": "These simulations provide a baseline for the ongoing investigation. The next phase will focus on further aerodynamic characterization of the aerofoil through a parametric study of the reduced frequency (Kh) and non-dimensional plunge amplitude, with emphasis on their influence on wake development and the transition from periodic to chaotic flow behaviour.",
+      "page": 232,
+      "section": "conclusion"
+    },
+    "CONF-2026-00206": {
+      "text": "The proposed formulation can predict material response to heat over time and its density changes. It provides a foundation for assessing the material's thermal protection and ablation under extreme heat conditions.",
+      "page": 234,
+      "section": "conclusion"
+    },
+    "CONF-2026-00207": {
+      "text": "Based on the present study, the proposed VAM-and FEM-based two-step homogenization framework effi-ciently predicts the effective mechanical properties of 3D orthogonal interlock composites, showing excellent agreement with numerical and experimental results.",
+      "page": 236,
+      "section": "conclusion"
+    },
+    "CONF-2026-00209": {
+      "text": "For the geometry and loading shown in Figure 1(C), the characteristic dynamic crack-branching pattern is obtained, as seen in Figure 1(B). All three benchmark cases – Mode-I, Mode-II, and dynamic crack branching – are found to match well with the literature, validating the present framework.",
+      "page": 238,
+      "section": "conclusion"
+    },
+    "CONF-2026-00210": {
+      "text": "Over We = 34-168, the maximum spreading factor on the poroelastic gel does not grow with impact energy: it stays near 2.14 up to We = 68 and falls to 1.84 at We = 168, while the residual footprint left after retraction shrinks from β ≈ 1.02 to 0.92. Both follow from the same cause, a stronger impact pushing more liquid into the gel instead of spreading it laterally. The model matches the measurement at We = 34 to within about 8% but, being axisymmetric, cannot describe the splashing at We = 168 highlighting the necessity for three-dimensional simulations.",
+      "page": 240,
+      "section": "conclusion"
+    },
+    "CONF-2026-00212": {
+      "text": "This study demonstrates that incorporating FS and PEG significantly improves the rheological and 3D printing performance of LSR. The LSR+FS+PEG formulation exhibited enhanced shear-thinning behavior, higher viscoelasticity, superior structural recovery, and improved dimensional accuracy and shape fidelity. These findings establish a strong relationship between rheological properties and printability, highlighting the potential of modified LSR for extrusion-based 3D printing in biomedical, soft robotics, and sensing applications. Future work will optimize FS and PEG concentrations to balance viscosity, mechanical strength, structural recovery, and printability.",
+      "page": 242,
+      "section": "conclusion"
+    },
+    "CONF-2026-00213": {
+      "text": "A 2D axisymmetric electro-mechano-acoustic model identifies 792.89 kHz as the preferred PMUT operating point. At 5 Vpp, the reported SPL is 186.5 dB near-field and 126.5 dB at 10 cm; the 12 kHz bandwidth gives Q ≈62.5. The model provides a basis for geometry, electrode, damping and residual-stress optimization prior to 3D and experimental validation. This PMUT produces high-intensity acoustics for long-range sensing and effective wireless charging of biomedical implants.",
+      "page": 244,
+      "section": "conclusion"
+    },
+    "CONF-2026-00215": {
+      "text": "A resolved CFD-DEM framework is used to examine the effect of particle shape on confined hydraulic transport. Large non-spherical particles settle approximately 27% slower than volume-equivalent spheres and exhibit longer, more variable residence times during vertical transport. The results demonstrate that particle morphology introduces additional drag and rotational-translational coupling that cannot be captured by a spherical representation alone. Shape effects, therefore, become important for predicting the transport of large particles in confined flows.",
+      "page": 246,
+      "section": "conclusion"
+    },
+    "CONF-2026-00218": {
+      "text": "The study shows that breath rate affects the airflow inside the tracheobronchial airway. increasing the breathing rate from 45 to 60 bpm gives rise to higher velocity, vorticity, shear rate wall shear stress and pressure changes. The strongest airflow happened at25% and 75%, while much lower at 50% the area where the airways starts and at the bifurcation especially at G1R1 had most noticeable flow effect because of airway branching and asymmetric anatomy. Overall, higher breathing rates increase both overall airflow and local interactions with the airway walls, showing how important breathing rate is for predicting airflow behavior in the airways.",
+      "page": 248,
+      "section": "conclusion"
+    },
+    "CONF-2026-00219": {
+      "text": "Understanding the mechanical behavior of hydrogen storage devices in high pressures is critical for designing advanced energy storage devices for emerging applications such as transportation [1]. Among the available hydrogen storage technologies, compressed hydrogen storage is currently one of the most widely adopted approaches [2]. In such storage interfaces, polymeric liners play a critical role in maintaining hydrogen containment; however, the interaction between the polymeric material and high-pressure hydrogen (at approx. 35-70 MPa) is not properly understood from a mechanistic perspective [3]. Additionally, the associated mechanisms occurring at different length and time scales remain uncaptured. In this work, an attempt has been made to develop interface HDPE models of hydrogen storage devices and experimentally characterize them for their mechanical and material properties. Macroscopic density and elastic modulus have been obtained experimentally as per ASTM standards under ambient conditions.",
+      "page": 250,
+      "section": "intro"
+    },
+    "CONF-2026-00222": {
+      "text": "In this study, it is observed that the porosity affects the free vibration behavior of the functionally graded composite plates reinforced with graphene nanoplatelets. It is also observed that the addition of graphene nanoplatelets to the functionally graded porous plate enhances the stiffness of the plates, resulting in an increase in the natural frequency of the composite plate. The non-polynomial shear deformation theory used in this study shows very good accuracy in comparison with existing literature. This non-polynomial shear deformation theory can be applied in various nonlinear analyses of functionally graded porous composite plates reinforced with graphene nanoplatelets.",
+      "page": 253,
+      "section": "conclusion"
+    },
+    "CONF-2026-00225": {
+      "text": "A direct algebraic update strategy for phase-field modelling of brittle fracture using TL-SPH has been pre-sented. The approach is applicable to both second-order and fourth-order phase-field formulations and di-rectly updates the discretized elliptic phase-field equation at each time step. Consequently, it avoids iterative solution procedures as well as the artificial inertia and damping associated with hyperbolic phase-field for-mulations. The numerical results demonstrate that the proposed approach can reproduce the fracture evolution ob-tained using the corresponding hyperbolic formulations while providing a simpler and computationally ef-ficient phase-field update procedure. The formulation provides a general framework for integrating elliptic phase-field models of different orders with explicit meshless methods and offers a promising approach for efficient dynamic fracture simulations.",
+      "page": 255,
+      "section": "conclusion"
+    },
+    "CONF-2026-00226": {
+      "page": 257,
+      "section": "summary",
+      "text": "The authors use a coupled computational fluid dynamics and discrete element framework to study gravity-driven granular avalanches as they pass an obstacle and interact with water. The study examines how fluid-mediated forces, particle contacts and an obstruction affect momentum transfer, energy dissipation and the development of the flow."
+    },
+    "CONF-2026-00227": {
+      "text": "The present study illustrates that the non-Newtonian behaviour of the droplet fluid has a significant role in controlling the spreading dynamics of the droplets on a rotating surface.",
+      "page": 259,
+      "section": "conclusion"
+    },
+    "CONF-2026-00229": {
+      "text": "The present study successfully establishes POD-based prediction for a heated circular cylinder undergoing vortex-induced vibration (VIV) at Re = 200. The combination of PCHIP for interpolation of the spatial modes and MQRBF to compute the temporal coefficients helps us to predict flow and thermal fields accurately at an unseen reduced velocity, Ur= 7. 7. The accurate prediction confirms the robustness of the proposed method. It has been confirmed that at different values of Ur, 20 modes are sufficient to reconstruct the flow and thermal fields. In future, the present method can be employed to predict the flow and thermal fields across both Ur and Re.",
+      "page": 262,
+      "section": "conclusion"
+    },
+    "CONF-2026-00230": {
+      "text": "In the present study, a QR Pivoting and Random sensor placement performed for sparse flow reconstruction framework for the wake flow behind a circular cylinder at a Reynolds number of 200. The results show that Random placement provides lower reconstruction error at smaller sensor counts, while QR Pivoting becomes more effective as the number of sensors increases. From six sensors onward, QR Pivoting consistently provides lower reconstruction error than Random placement, reaching 0.257% with 11 sensors compared with 0.408% for Random Placement. These results show that informed sensor placement can improve reconstruction accuracy with small number of sensors.",
+      "page": 264,
+      "section": "conclusion"
+    },
+    "CONF-2026-00231": {
+      "text": "A combination of POD and MQ-RBF interpolation was used to predict the cylinder wake at an unseen Reynolds number (Re). The computations were performed at low values of Re (< 250), and then POD analysis was carried out corresponding to each Re except Re = 250, for which the flow had to be predicted. The predicted POD modes and temporal coefficients were used to reconstruct the flow at (Re = 250), showing good agreement with the CFD solution. The reconstructed flow fields improve as the number of modes increases, and the prediction appears the same as the original velocity fields for modes greater than 10. In future work, the proposed method can be extended to a wider range of Reynolds numbers and more complex flow configurations.",
+      "page": 266,
+      "section": "conclusion"
+    },
+    "CONF-2026-00234": {
+      "text": "The study demonstrates the influences of surface tension, viscosity ratio, temperature effect and non- Newtonian fluid effect within the microchannel and identify the favorable droplet merging configuration.",
+      "page": 268,
+      "section": "conclusion"
+    },
+    "CONF-2026-00235": {
+      "text": "The application of the Moving Particle Semi-implicit (MPS) method provided a highly accurate, mesh-free resolution of the transient flow dynamics inside a three-blade planetary mixer. By tracking the probability density functions of the rheological fields, the study successfully quantified the \"dead zone breathing\" phenomenon, illustrating how planetary kinematics govern the periodic trapping and releasing of highly viscous materials. The findings underscore a fundamental engineering trade-off: while tighter blade clearances and the addition of a third blade significantly improve dispersive mixing and reduce stagnation volumes, they concurrently induce severe, periodic spikes in mechanical torque.",
+      "page": 270,
+      "section": "conclusion"
+    },
+    "CONF-2026-00236": {
+      "text": "An approach to estimate the response of the heat-affected zone (HAZ) in a welded joint is examined in this study. The parameters of the elasto-plastic model are estimated by comparing strain profiles from a finite element model to the strain results generated by Digital Image Correlation (DIC) studies during tensile tests. Future studies will be focused on the fatigue properties of the HAZ and the welds under different loading amplitudes.",
+      "page": 272,
+      "section": "conclusion"
+    },
+    "CONF-2026-00237": {
+      "text": "Due to increased velocity owing to increased heart rate during exercise condition, the vortex breakdown occurs earlier downstream the leaflets as compared to rest condition, but the flow stabilizing effects due to modification of leaflet leading and trailing edge still suppresses near level flow destabilizing effects seen in SJM type valves during exercise conditions..",
+      "page": 274,
+      "section": "conclusion"
+    },
+    "CONF-2026-00238": {
+      "text": "This project targets a 15–20% reduction in 6T FinFET SRAM bitcell area in SEMulator3D (v13.1), from a verified baseline of 37,152 nm2 (216 × 172 nm), using layout-only scaling with Lithography Emulation and LithoResolution (=22) held fixed. The approach combines two moderate, orthogonal cuts — fin pitch (X) and contracted poly pitch (Y) — rather than one aggressive single-axis cut, for lower process risk. The recommended candidate, Phase B (X = 186 nm, Y = 162 nm), achieves an 18.9% reduction (30,132 nm2) but requires two process co-edits — thinner source/drain nitride spacer and LI liner stack — to preserve trench and tungsten core integrity. A zero-process-risk fallback (X-only, 180 nm) was fully built in SEMulator3D across all 229 steps with zero errors, confirming a 16.7% reduction (30,960 nm2); structural verification (Structure Search, cross-sections) remains pending before it can be locked as final.",
+      "page": 276,
+      "section": "abstract"
+    },
+    "CONF-2026-00240": {
+      "text": "The proposed constitutive formulation establishes a finite-strain description of coupled deformation, microcracking, porosity evolution, and thermal localization in PBXs under dynamic loading. The simulations reveal pronounced strain-rate dependence of the mechanical response, while the initial flaw size governs subsequent crack evolution. Impact-velocity variation further demonstrates its direct influence on energy dissipation, damage localization, and hotspot development. These results demonstrate the capability of the formulation to resolve defect-driven response under severe impact conditions.",
+      "page": 277,
+      "section": "conclusion"
+    },
+    "CONF-2026-00244": {
+      "text": "The localized EIT using surface mounted electrode arrays offers a practical approach for large scale SHM by avoiding economic and technical challenges of a full structure electrode coverage. Arrays can instead be placed over critical regions, such as bolted joints and other damage prone areas in aerospace and wind energy structure, enabling local monitoring with limited influence from the damage outside the sensing domain.",
+      "page": 279,
+      "section": "conclusion"
+    },
+    "CONF-2026-00248": {
+      "text": "This study compared the unsteady aerodynamic behavior of three butterfly-inspired wing geometries at low Reynolds number. The results showed that the wing morphology influences vortex formation and resulting force production, and demonstrate the importance of wing shape in designing flapping-wing micro-aerial vehicles operating in low Re regimes. Future work involves investigating the wakes of multiple butterflies in swarm configurations, and the effect of wing flexibility on butterfly flight. Additionally, the flow solver may be expanded to research other insects.",
+      "page": 281,
+      "section": "conclusion"
+    },
+    "CONF-2026-00249": {
+      "text": "Piezoelectric materials are widely used in smart structures because of their ability to couple electrical and mechanical responses, making them suitable for applications such as actuators, sensors, and vibration con-trol systems. Accurate numerical modelling of this electromechanical behaviour is important for predicting the deformation and dynamic characteristics of piezoelectric structures. In the present work, a finite element formulation is developed for the analysis of piezoelectric beam and bimorph structures. A two-dimensional finite element model is used to describe the coupled mechanical and electrical behaviour of the piezoelectric structure. The developed formulation is validated through natural-frequency and voltage-induced actuation analyses of piezoelectric bimorph beams. The natural frequencies obtained from the finite element model are compared with reported results for open-and closed-circuit conditions, showing close agreement with the reference solutions.",
+      "page": 283,
+      "section": "abstract"
+    },
+    "CONF-2026-00251": {
+      "text": "The numerical results obtained from the FEniCSx model is compared with those reported in the reference paper [4] to evaluate the accuracy of the considered model. The considered approach suitably predicts the residual strength capacity of composites with different stacking sequences based on the experimentally observed reduced stiffness due to fatigue loading. Future work will focus on integrating DIC with FEM to detect fatigue damage and identify strain concentrations around open holes in CFRP laminates.",
+      "page": 284,
+      "section": "conclusion"
+    },
+    "CONF-2026-00255": {
+      "text": "A Python-based immersed boundary solver has been developed for axisymmetric fluid-structure interaction with large-deformation membranes, and applied to transverse fluid impact on a membrane, deformation of a perturbed membrane in a static fluid, and flow inside a compliant cylindrical tube. The solutions capture velocity profiles, pressure distributions, and boundary layer dynamics at the interface, and the ranges of geometry, discretization, material properties, flow conditions and kernel parameters over which the scheme remains stable have been identified. Work in progress extends the framework to reduced-order hyperelastic tube laws for the collapsible tube, with application to biomechanics and soft robotic actuation.",
+      "page": 286,
+      "section": "conclusion"
+    },
+    "CONF-2026-00257": {
+      "text": "A finite element methodology is proposed to examine the influence of joint geometry on progressive damage in mechanically fastened CFRP joints. The study links the geometric ratios e/d and w/d with local stress redistribution, bolt-hole contact pressure and the initiation of fibre-and matrix-dominated failure. The result-ing parametric comparisons are intended to identify configurations with more favourable damage behaviour and to provide a rational basis for selecting specimens for later experimental and fatigue investigations. The framework contributes to the broader objective of improving the reliability and structural efficiency of composite bolted joints used in lightweight aerospace structures.",
+      "page": 288,
+      "section": "conclusion"
+    },
+    "CONF-2026-00259": {
+      "page": 290,
+      "section": "summary",
+      "text": "The study models the free vibration of pre-twisted rotating blades made with graphene origami auxetic metamaterials. It uses a finite-element formulation based on first-order shear deformation theory to examine how rotation, temperature and the distribution of graphene reinforcement influence the blades’ natural frequencies."
+    },
+    "CONF-2026-00262": {
+      "text": "A physics-based tyre fatigue life prediction methodology integrating FEA, TFA material characterisation, and Endurica critical plane analysis has been validated across TBR and PCR tyre applications. A standardised material characterisation workflow was established, yielding consistent and repeatable crack growth parameters. Validation demonstrated robust failure location prediction and fair-to-good life correlation with indoor durability tests across both cases studied. The framework provides a computationally efficient, physics-grounded approach for simulation-driven durability assessment, enabling early-stage failure mode identification, design optimisation, and reduced dependence on physical testing. Future work aims to extend validation scope across broader tyre categories with Thermo Mechanical behaviour.",
+      "section": "conclusion"
+    },
+    "CONF-2026-00263": {
+      "text": "The wear simulation tool we developed enables timely assessments of tyre wear, both qualitatively and quantitatively. This advancement facilitates faster and more confident product design.",
+      "section": "conclusion"
+    },
+    "CONF-2026-00264": {
+      "text": "The findings establish the applicability of coupled multi-physics model for coaxially fed wire deposition and provide a computational foundation for advancing high-frequency induction heating-based wire-fed DED of high-melting-point materials.",
+      "page": 297,
+      "section": "conclusion"
+    },
+    "CONF-2026-00267": {
+      "text": "AA7075 hybrid nanocomposites reinforced with 5 wt.% Al2O3 and 0.1–0.5 wt.% CNTs were successfully fabricated by powder metallurgy. A3 (0.1 wt.% CNT) gave the maximum microhardness of 101.36 HV, whereas A4 (0.2 wt.% CNT) gave the highest tensile strength (306.66 MPa) and compressive strength (251 MPa), and the minimum wear rate (31.6 × 10−4 mm3/m) and coefficient of friction (0.296). The improvements arise from grain refinement, reinforcement strengthening, load transfer and the solid-lubricating effect of CNTs, while higher CNT contents led to agglomeration, non-uniform dispersion and porosity. A4 therefore offers the most favourable combination of mechanical and tribological properties.",
+      "page": 299,
+      "section": "conclusion"
+    },
+    "CONF-2026-00268": {
+      "text": "The proposed smartphone-integrated paper-microfluidic method demonstrates the potential for rapid, low-cost viscosity estimation from simple liquid spreading patterns, while highlighting the influence of evaporation on the measurements. Detailed validation for accuracy assessment and theoretical analysis of the spreading and evaporation mechanisms are currently in progress.",
+      "page": 301,
+      "section": "conclusion"
+    },
+    "CONF-2026-00270": {
+      "text": "Gyroid scaffolds produced greater BV/TV, whereas Diamond scaffolds achieved greater final effective lon-gitudinal modulus. This proposed method can form a basis for coupled micro-macro multiscale modeling of bone formation in degrading scaffolds.",
+      "page": 303,
+      "section": "conclusion"
+    },
+    "CONF-2026-00271": {
+      "text": "The results indicate that the mean contact pressure is higher on the right (ipsilateral) facets and lower on the left (contralateral) facets. The mean contact force is higher in the L2-L3 and L3-L4 facets as compared to other regions. The asymmetry in biomechanical response was observed during lateral bending. This asymmetry could be amplified by varying follower preload.",
+      "page": 305,
+      "section": "conclusion"
+    },
+    "CONF-2026-00272": {
+      "text": "Overall, the 3D auxetic implant provided greater spinal mobility and more uniform load distribution, whereas the 2D structure exhibited higher stiffness and lower implant stress but greater localised vertebral strain. From these findings, it can be concluded that the 3D configuration may offer a favourable balance between mobility and load distribution for lumbar artificial IVD applications.",
+      "page": 307,
+      "section": "conclusion"
+    },
+    "CONF-2026-00274": {
+      "text": "The suggested hybrid FT-transformer framework correctly predicted the mechanical properties of Mg-based alloys, including UTS, YS, and EL, using the alloy composition and processing parameters as inputs. The FT-Transformer–XGBoost group was better at predicting the future than the FT-Transformer working on its own. The group got R2 values of 0.8387 for UTS, 0.8267 for YS, and 0.5172 for EL, which are better than the FT-Transformer's values of 0.7633, 0.7296, and 0.3622. The developed data-driven system provides a computational method for testing various Mg–Zn–Zr alloy combinations. This minimizes the experimental search space and helps select suitable alloys based on their mechanical properties.",
+      "page": 309,
+      "section": "conclusion"
+    },
+    "CONF-2026-00276": {
+      "text": "The simulated results are shown to be sensitive to the internal feature shape and orientation, as observed in the three simulations. The largest apparent low frequency separation (about 2.1 kHz) of the configuration considered is obtained with the centered full circle. So, with the outer cell dimensions remaining the same, it is not the same response when the inner geometry is changed as shown by the left-half and bottom-half semicircles, which are separated by about 1.2 kHz and well converged near M, respectively. It is therefore useful to have a baseline configuration for the next step of the study, the centered circular cell. Band edges will be extracted from exported eigenfrequency data of the COMSOL model in the next step of the analysis, and the geometry and location of the feature will be systematically varied.",
+      "page": 311,
+      "section": "conclusion"
+    },
+    "CONF-2026-00277": {
+      "text": "A complete 229-step ( X-only) build of 6T FinFET SRAM bit cell contributed to 16.7% bit cell area reduction. Cell area reduction spanned from 37,152 nm2 to 30,960 nm2, which may be achieved by layout scaling alone with the process deck and lithography threshold unaltered. Cell area reduction to 18.9% can be achieved by scaling both axis (X & Y). It is crucial to distinguish between process levers, which maintain manufacturability, and layout levers, which move area. The structural verification will completed in subsequent proceedings, and the enabling modifications will be expanded into a design-of-experiments.",
+      "page": 313,
+      "section": "conclusion"
+    },
+    "CONF-2026-00279": {
+      "page": 320,
+      "section": "summary",
+      "text": "The study develops a constitutive description of nonlinear deformation in arteries with residual stress and uses numerical simulations to investigate their response to blood pressure. It also examines how to model arteries without residual stress, providing a reference for comparing the two cases."
+    },
+    "CONF-2026-00281": {
+      "text": "Based on the experiment it is confirmed that the assistance of low frequency vibrations during TIG welding enhances the weld pool dynamic, which lead to improved mechanical properties and grain refinement of the AA5052 weldment. There are potential applications of this cost-effective technique to improve the quality of the weldment in different industries. Future research will broaden the focus to include residual stresses, fatigue life, and dimensional stability by considering vibration amplitude, acceleration, and different modes.",
+      "page": 322,
+      "section": "conclusion"
+    },
+    "CONF-2026-00282": {
+      "text": "The current numerical study demonstrates how metal foams having uniform porosity influence the melting of paraffin wax, n-Octadecane (C18H38), in a rectangular cavity. Copper foam plays the role of a highly conductive network. The solid wax away from the heated wall is preheated to just below the melting point (301 K), which makes the melting process faster. During the initial stage of the melting process, the convection is weak but not negligible, having low velocity. As a result, the melting of the paraffin wax is fully complete by 925 secs. Overall, the copper foam makes melting faster and in a controlled manner, but it is unable to stabilise non-uniform buoyancy when convection becomes active.",
+      "page": 324,
+      "section": "conclusion"
+    },
+    "CONF-2026-00288": {
+      "text": "Wind farm wake losses are reduced when the ground surface undergoes a rough-to-smooth transition up-stream of the wind farm. The reduction of wake loses between the HT and the HomogT cases depends on the farm orientation. In the full paper, we will extend this analysis to quantify the impact of a wider range of wind directions and wind farm orientations by pivoting different turbines in the first column.",
+      "page": 326,
+      "section": "conclusion"
+    },
+    "CONF-2026-00290": {
+      "text": "FE-GPR-Bayesian optimization led to the discovery and validation through FE of the re-entrant cell with (θ = 50°, t = 1.625 mm) showing a more negative νeff based on the waist (−7.15 compared to −3.96) and a 1.1 % greater specific stiffness than the baseline cell. As νeff depends on θ mostly while SK depends on t and θ, an increase in t when θ = 50° yields an SK increase of +33 % with almost constant νeff, and high angle cells yield good performance with both measures.",
+      "page": 328,
+      "section": "conclusion"
+    },
+    "CONF-2026-00306": {
+      "text": "It is concluded from the analysis that biaxial flexural wave attenuation is sensitive towards the type of elastic support and the stiffness coefficient of the support. The effect of attenuation is more dominant in low frequency regime than that of comparatively higher frequency. FRF calculated from 3d FEA in Abaqus validates the analytical results with reasonable variation in results due to the lack non-coupled formulation methodology. From the cases under analysis, it is also concluded that very low frequency tunablity of the flexural wave is possible by altering the elastic support stiffness.",
+      "page": 333,
+      "section": "conclusion"
+    },
+    "CONF-2026-00307": {
+      "text": "While the laminated electromechanical model with viscous self-loading succeeds in the prediction of resonance frequency positioning for the tested AlN array, inclusive of unrevealed beam lengths, the model does not consistently predict the displacement of the entire bandwidth. The separated calibration comparison proves that there is a need for simultaneous analysis of the parameters of resonance, damping and absolute movement for evaluation of the model’s suitability for frequency-selective MEMS. Coupled-array hydrodynamics and absolute underwater acoustic reception remain outside the scope of this research.",
+      "page": 335,
+      "section": "conclusion"
+    }
+  }
+}

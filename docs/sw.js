@@ -1,17 +1,18 @@
-const CACHE_NAME = "m3pm-2026-v71-tgh-icons";
+const CACHE_NAME = "m3pm-2026-v73-tgh-icons";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=59",
+  "./styles.css?v=61",
   "./config.js?v=32",
   "./reminder-schedule.js?v=35",
   "./web-push.js?v=33",
-  "./app.js?v=69-tgh-icons",
+  "./app.js?v=71-tgh-icons",
   "./manifest.webmanifest",
   "./data/public_snapshot.json",
   "./data/profiles_enrichment.json",
   "./data/verified_directory_profiles.json",
   "./data/scheduled_papers.json",
+  "./data/talk_abstracts.json",
   "./data/attendee_presentations.json",
   "./data/poster_presentations.json",
   "./data/parallel_tracks.json",

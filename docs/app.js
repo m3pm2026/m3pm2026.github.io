@@ -88,6 +88,7 @@
     verifiedProfiles: {},
     scheduledPapers: {},
     attendeePresentations: new Map(),
+    talkAbstracts: {},
     posterPresentations: {},
     parallelTracks: {},
     venueContacts: {},
@@ -1043,7 +1044,7 @@
   }
 
   async function loadInitialData() {
-    [state.enrichment, state.verifiedProfiles, state.scheduledPapers, state.parallelTracks, state.venueContacts, state.keynoteTalks, state.posterPresentations, state.attendeePresentations] = await Promise.all([
+    [state.enrichment, state.verifiedProfiles, state.scheduledPapers, state.parallelTracks, state.venueContacts, state.keynoteTalks, state.posterPresentations, state.attendeePresentations, state.talkAbstracts] = await Promise.all([
       loadPublicLookup("./data/profiles_enrichment.json"),
       loadPublicLookup("./data/verified_directory_profiles.json"),
       loadPublicLookup("./data/scheduled_papers.json"),
@@ -1051,7 +1052,8 @@
       loadPublicLookup("./data/venue_contacts.json"),
       loadPublicLookup("./data/keynote_talks.json"),
       loadPublicLookup("./data/poster_presentations.json"),
-      loadPublicLookup("./data/attendee_presentations.json").then(indexAttendeePresentations)
+      loadPublicLookup("./data/attendee_presentations.json").then(indexAttendeePresentations),
+      loadPublicLookup("./data/talk_abstracts.json")
     ]);
 
     const opsSession = sessionStorage.getItem(CACHE_OPS_KEY);
@@ -1781,7 +1783,7 @@
       ${talks.map((talk) => `
         <li>
           ${talk.paperId ? `<span class="paper-chip">${esc(talk.paperId)}</span>` : ""}
-          ${talk.title ? `<strong>${esc(talk.title)}</strong>` : ""}
+          ${renderAbstractTitle(talk.title, "papers", talk.paperId)}
           <span>${esc([talk.date, talk.time && ([talk.time, talk.end].filter(Boolean).join("–") + " IST")].filter(Boolean).join(" · "))}</span>
           <span>${esc([talk.venue, talk.session].filter(Boolean).join(" · "))}</span>
           ${talk.duplicateOf ? `<span>Duplicate of paper ${esc(talk.duplicateOf)}.</span>` : ""}
@@ -1869,6 +1871,44 @@
     return programmeTalks().some((talk) => talk.kind === "Keynote" && canonicalNameKey(talk.speaker) === name);
   }
 
+  function keynoteAbstractKey(talk) {
+    return [talk.slot_id, talk.venue_code || "", canonicalNameKey(talk.speaker)].join("::");
+  }
+
+  function renderAbstractTitle(title, kind, id) {
+    if (!title) return "";
+    return `<button type="button" class="abstract-title-button" data-abstract-kind="${kind}"
+      data-abstract-id="${esc(id)}" aria-haspopup="dialog">${esc(title)}</button>`;
+  }
+
+  function openTalkAbstract(kind, id) {
+    const isPaper = kind === "papers";
+    const record = isPaper
+      ? state.scheduledPapers[id]
+      : programmeTalks().find((talk) => keynoteAbstractKey(talk) === id);
+    if (!record?.title) return;
+
+    const abstract = state.talkAbstracts[kind]?.[id];
+    const speaker = record.presenter || record.applicant || record.speaker;
+    const source = abstract?.section === "summary"
+      ? "Summary of the submitted extended abstract"
+      : abstract?.section === "abstract"
+        ? "Excerpt from the submitted abstract"
+        : "Excerpt from the submitted extended abstract";
+    const citation = abstract?.page ? source + " · Abstract book, p. " + abstract.page : source;
+
+    els.detailEyebrow.textContent = isPaper ? "Abstract · " + id : record.kind + " abstract";
+    els.detailTitle.textContent = record.title;
+    els.detailBody.innerHTML = `
+      ${speaker ? `<p class="card-sub">${esc(speaker)}</p>` : ""}
+      <p class="talk-abstract-text">${esc(abstract?.text || "A verified abstract is not available for this talk.")}</p>
+      ${abstract?.text ? `<p class="muted-text">${esc(citation)}</p>` : ""}
+    `;
+    showNavigationPanel(els.detailModal, { kind: "talk-abstract", abstractKind: kind, id });
+    els.detailBody.scrollTop = 0;
+    els.closeDetailBtn.focus();
+  }
+
   function programmeTalkTime(talk, slot) {
     const range = (start, end) => [start, end].filter(Boolean).join(" – ");
     const block = range(slot?.start_time, slot?.end_time);
@@ -1890,7 +1930,7 @@
         const speaker = findPersonByName(talk.speaker);
         return `<div class="mini-link-card" ${speaker ? `data-open-kind="person" data-open-id="${esc(speaker.person_id)}"` : ""}>
           <strong>${esc(talk.speaker)}</strong>
-          ${talk.title ? `<div class="card-sub">${esc(talk.title)}</div>` : ""}
+          ${renderAbstractTitle(talk.title, "keynotes", keynoteAbstractKey(talk))}
           ${talk.tentative ? `<div class="card-sub">${esc(programmeTalkTime(talk, slot))}</div>` : ""}
           ${renderProgrammeProfiles([talk.speaker])}
         </div>`;
@@ -1919,7 +1959,7 @@
         const time = programmeTalkTime(talk, slot);
         const date = slot?.date && slot.date !== slot.day_label ? slot.date : "";
         return `<div class="mini-link-card">
-          <strong>${esc(talk.title || "Talk title to be announced")}</strong>
+          ${renderAbstractTitle(talk.title, "keynotes", keynoteAbstractKey(talk)) || "<strong>Talk title to be announced</strong>"}
           <div class="muted-text">${esc([date, time && time + " IST", venueName].filter(Boolean).join(" · "))}</div>
           ${talk.track_title ? `<div class="card-sub">${esc(talk.track_title)}</div>` : ""}
           ${mapLink ? `<a class="map-link-pill" href="${esc(mapLink.url)}" target="_blank" rel="noopener">${SVG.mapPin}Venue map</a>` : ""}
@@ -2237,7 +2277,7 @@
       records.push(`
         <li class="scheduled-paper">
           <span class="paper-chip">${esc(id)}</span>
-          <strong>${esc(paper.title)}</strong>
+          ${renderAbstractTitle(paper.title, "papers", id)}
           <span class="card-sub">Presenter: ${esc(paper.applicant)}</span>
           ${renderProgrammeProfiles([paper.applicant])}
         </li>
@@ -2605,6 +2645,7 @@
         case "group": if (state.data) openGroupDetail(panel.id); break;
         case "venue": if (state.data) openVenueDetail(panel.id); break;
         case "posters": openPosterFinder(); break;
+        case "talk-abstract": openTalkAbstract(panel.abstractKind, panel.id); break;
         case "programme": openProgrammeOperations(); break;
         case "duties-person": openDutiesForPerson(panel.id); break;
         case "duties-group": openDutiesForGroup(panel.id); break;
@@ -2790,6 +2831,11 @@
     });
 
     els.detailBody.addEventListener("click", (e) => {
+      const abstractButton = e.target.closest("[data-abstract-id]");
+      if (abstractButton) {
+        openTalkAbstract(abstractButton.dataset.abstractKind, abstractButton.dataset.abstractId);
+        return;
+      }
       const posterSession = e.target.closest("[data-poster-session]");
       if (posterSession) {
         openScheduleDetail(posterSession.dataset.posterSession);

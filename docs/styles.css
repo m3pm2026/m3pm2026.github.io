@@ -2621,3 +2621,37 @@ body:has(.modal-backdrop:not(.hidden)) {
 .footer-helpline .icon-action {
   color: inherit;
 }
+
+.abstract-title-button {
+  display: block;
+  max-width: 100%;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.abstract-title-button:hover,
+.abstract-title-button:focus-visible {
+  color: var(--teal);
+}
+
+.abstract-title-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.talk-abstract-text {
+  margin: 12px 0;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
