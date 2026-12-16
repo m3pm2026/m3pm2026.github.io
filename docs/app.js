@@ -647,6 +647,10 @@
   }
 
   function renderRegistrationFee(person, iconOnly) {
+    const entries = state.attendeePresentations.get(paymentNameKey(person.registration_name || person.name));
+    if (entries?.some((entry) => entry.paper_payment?.payer)) {
+      return renderFeeStatus("Paid", "Paper registration fee", iconOnly);
+    }
     if (isScheduledKeynote(person) || person.chairAssignments?.sessionChairs) return "";
     if (state.mode !== "ops" || !isAttendee(person)) return "";
     return renderFeeStatus(person.registration_fee_status, "Registration fee", iconOnly);
@@ -1808,6 +1812,8 @@
         scheduledPresenter: entry.scheduled_presenter,
         duplicateOf: entry.duplicate_of,
         paymentRecordedUnder: entry.payment_recorded_under,
+        paperPayment: entry.paper_payment,
+        presenterName: person.name,
         samePaperPaymentUnconfirmed: entry.same_paper_payment_unconfirmed,
         title: state.scheduledPapers[entry.paperId]?.title,
         day: slot.day_key,
@@ -1830,6 +1836,9 @@
           <span>${esc([talk.date, talk.time && ([talk.time, talk.end].filter(Boolean).join("–") + " IST")].filter(Boolean).join(" · "))}</span>
           <span>${esc([talk.venue, talk.session].filter(Boolean).join(" · "))}</span>
           ${talk.duplicateOf ? `<span>Duplicate of paper ${esc(talk.duplicateOf)}.</span>` : ""}
+          ${talk.paperPayment?.payer ? `
+            <span>${esc(talk.paperPayment.payer)} registered and paid the registration fee for this paper. The scheduled presenter is ${esc(talk.presenterName)}.</span>
+            ${talk.paperPayment.upi_transaction_id ? `<span><strong>UPI transaction ID</strong> ${esc(talk.paperPayment.upi_transaction_id)}</span>` : ""}` : ""}
           ${talk.scheduledPresenter ? `
             <span><strong>Scheduled presenter:</strong> ${esc(talk.scheduledPresenter)}.
               ${talk.paymentRecordedUnder

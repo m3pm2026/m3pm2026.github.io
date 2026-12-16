@@ -387,8 +387,10 @@
     "venue_code": "V3",
     "start_time": "15:38",
     "end_time": "15:50",
-    "contributed_directory": false,
-    "same_paper_payment_unconfirmed": true
+    "paper_payment": {
+      "payer": "Manish Agrawal",
+      "upi_transaction_id": "634976491840"
+    }
   },
   "CONF-2026-00083": {
     "attendee": "Mr. Sayantan Dawn",
