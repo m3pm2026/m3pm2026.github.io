@@ -1431,7 +1431,11 @@
     "attendee": "Anubhav Roy",
     "slot_id": "S016",
     "day_key": "day3",
-    "venue_code": "V4"
+    "venue_code": "V4",
+    "start_time": "17:53",
+    "end_time": "18:05",
+    "contributed_directory": false,
+    "same_paper_payment_unconfirmed": true
   },
   "CONF-2026-00209": {
     "attendee": "Dr. Ushasi Roy",
@@ -1817,7 +1821,9 @@
       "reference_ids": [
         "190683041946"
       ]
-    }
+    },
+    "start_time": "15:53",
+    "end_time": "16:05"
   },
   "CONF-2026-00268": {
     "attendee": "Mr. Sujoy Halder",
