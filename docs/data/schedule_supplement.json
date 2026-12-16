@@ -1,11 +1,18 @@
 {
   "sessions": [
     {
+      "slot_id": "D1-BREAKFAST",
+      "day_key": "day1",
+      "start_time": "08:00",
+      "end_time": "09:30",
+      "session_title": "Breakfast"
+    },
+    {
       "slot_id": "D1-REGISTRATION",
       "day_key": "day1",
       "start_time": "08:00",
       "end_time": "09:30",
-      "session_title": "Registration and breakfast"
+      "session_title": "Registration"
     },
     {
       "slot_id": "D1-COFFEE-AM",

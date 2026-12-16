@@ -1726,6 +1726,12 @@ body:has(.modal-backdrop:not(.hidden)) {
   border-inline-start: 4px solid var(--day-accent, var(--navy));
 }
 
+.schedule-card.schedule-card-meal {
+  --day-accent: #594186;
+  --day-soft: #f1eafa;
+  --day-border: #dacbef;
+}
+
 .schedule-card .card-top {
   grid-template-columns: minmax(0, 1fr) auto;
 }

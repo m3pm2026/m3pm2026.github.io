@@ -533,7 +533,8 @@
         };
       }).sort((a, b) =>
         String(a.day_key || "").localeCompare(String(b.day_key || "")) ||
-        String(a.start_time || "").localeCompare(String(b.start_time || ""))
+        String(a.start_time || "").localeCompare(String(b.start_time || "")) ||
+        Number(b.slot_id === "D1-BREAKFAST") - Number(a.slot_id === "D1-BREAKFAST")
       );
     }
     if (Array.isArray(dataset.people)) {
@@ -1486,8 +1487,11 @@
 
   function renderScheduleCard(s) {
     const tracks = getParallelTracks(s);
+    const mealBreakClass = s.format === "Logistics" &&
+      /^(?:breakfast|coffee break|coffee service during the plenary|lunch|(?:gala )?dinner)$/i.test(s.session_title)
+      ? " schedule-card-meal" : "";
     return `
-      <article class="card schedule-card ${dayThemeClass(s.day_key)}" ${s.format === "Logistics" ? "" : `data-kind="schedule" data-id="${esc(s.slot_id)}"`}>
+      <article class="card schedule-card ${dayThemeClass(s.day_key)}${mealBreakClass}" ${s.format === "Logistics" ? "" : `data-kind="schedule" data-id="${esc(s.slot_id)}"`}>
         <div class="card-top">
           <div>
             <h3 class="card-title">${esc(s.session_title)}</h3>
