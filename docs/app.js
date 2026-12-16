@@ -893,7 +893,7 @@
         return 0;
       }
     }
-    return total;
+    return total / tokens.length;
   }
 
   function venueAliases(venueCode, venueFull) {
@@ -908,6 +908,24 @@
     return extra.join(" ");
   }
 
+  function keynoteSearchText(talk, person = findPersonByName(talk.speaker)) {
+    const profile = state.verifiedProfiles.programme?.speakers?.[canonicalNameKey(talk.speaker)];
+    return [talk.kind, talk.title, talk.speaker, talk.programme_name, talk.directory_affiliation,
+      profile?.affiliation, person && personAffiliationLabel(person)].join(" ");
+  }
+
+  function personProgrammeSearchEntries(person) {
+    const talks = programmeTalksForPerson(person);
+    const entries = talks.map((talk) => ({ title: talk.title, text: keynoteSearchText(talk, person) }));
+    if (isAttendee(person) || person.programmePresenter) {
+      const presentations = state.attendeePresentations.get(paymentNameKey(person.registration_name || person.name)) || [];
+      for (const { paperId } of presentations) {
+        entries.push({ title: state.scheduledPapers[paperId]?.title, text: scheduledPaperSearchText(paperId) });
+      }
+    }
+    return entries;
+  }
+
   function personSearchBlob(p) {
     return [
       p.name,
@@ -915,11 +933,11 @@
       ...(p.all_categories || []),
       ...(p.roles || []),
       ...(p.groups || []),
+      personAffiliationLabel(p),
       p.department_or_affiliation,
       p.institute,
       p.paper_id || "",
-      ...(isAttendee(p) || p.programmePresenter ? state.attendeePresentations.get(paymentNameKey(p.registration_name || p.name)) || [] : [])
-        .map((entry) => scheduledPaperSearchText(entry.paperId)),
+      ...personProgrammeSearchEntries(p).map((entry) => entry.text),
       p.public_notes,
       p.phone || "",
       p.email || "",
@@ -929,7 +947,17 @@
 
   function scheduledPaperSearchText(id) {
     const paper = state.scheduledPapers[id];
-    return paper ? [id, paper.title, paper.presenter || paper.applicant].join(" ") : id;
+    if (!paper) return id;
+    const presenter = paper.presenter || paper.applicant;
+    return [id, paper.title, presenter, verifiedPresenterProfile(presenter, id).affiliation].join(" ");
+  }
+
+  function scheduleProgrammeSearchEntries(slot) {
+    return [
+      ...programmeTalksForSlot(slot).map((talk) => ({ title: talk.title, text: keynoteSearchText(talk) })),
+      ...(slot.paper_ids || []).map((id) => ({ title: state.scheduledPapers[id]?.title, text: scheduledPaperSearchText(id) })),
+      ...postersForSession(slot).map((poster) => ({ title: poster.title, text: posterSearchText(poster) }))
+    ];
   }
 
   function scheduleSearchBlob(s) {
@@ -942,8 +970,7 @@
       s.session_title,
       s.tracks_summary,
       ...getParallelTracks(s).map((track) => track.title),
-      ...(s.paper_ids || []).map(scheduledPaperSearchText),
-      ...assignedPostersForSession(s).map(posterSearchText),
+      ...scheduleProgrammeSearchEntries(s).map((entry) => entry.text),
       s.venue_code,
       s.venue_full,
       venueAliases(s.venue_code, s.venue_full),
@@ -1460,6 +1487,7 @@
             <span class="badge cat-time">${esc(s.start_time)}${s.end_time ? " - " + esc(s.end_time) : ""}</span>
           </div>
         </div>
+        ${state.query.trim() ? renderMatchedProgrammeTitle(scheduleProgrammeSearchEntries(s)) : ""}
       </article>
     `;
   }
@@ -1534,6 +1562,7 @@
             <span class="badge ${categoryBadgeClass(p.primary_category)}">${esc(p.primary_category)}</span>
           </div>
         </div>
+        ${state.query.trim() ? renderMatchedProgrammeTitle(personProgrammeSearchEntries(p)) : ""}
         <div class="card-footer-row">
           <div class="badge-row" style="margin-top:0;">
             ${(p.roles || []).map((r) => `<span class="badge">${esc(r)}</span>`).join("")}
@@ -1846,7 +1875,7 @@
         ? '<p class="empty-state" role="status">No places match your search and category.</p>'
         : `
         <div class="empty-state">
-          No matches found. Try searching a speaker name, volunteer name, <code>CONF-2026</code> paper ID, hall (<code>Gargi</code>, <code>Maitreyi</code>, <code>Kalidas</code>), or clear filters.
+          No matches found. Try a name, affiliation, talk or poster title, paper ID, or venue.
         </div>
       `);
       return;
@@ -2016,10 +2045,31 @@
     return Array.isArray(state.keynoteTalks) ? state.keynoteTalks : [];
   }
 
-  function isScheduledKeynote(person) {
-    if (!isSpeaker(person)) return false;
+  function programmeTalksForPerson(person) {
     const name = canonicalNameKey(person.name);
-    return programmeTalks().some((talk) => talk.kind === "Keynote" && canonicalNameKey(talk.speaker) === name);
+    return programmeTalks().filter((talk) => canonicalNameKey(talk.speaker) === name);
+  }
+
+  function programmeTalksForSlot(slot) {
+    return programmeTalks().filter((talk) => talk.slot_id === slot.slot_id);
+  }
+
+  function renderMatchedProgrammeTitle(entries) {
+    let title = "";
+    let bestScore = 0;
+    for (const entry of entries) {
+      if (!entry.title) continue;
+      const score = scoreQueryMatch(entry.text, state.query);
+      if (score > bestScore) {
+        title = entry.title;
+        bestScore = score;
+      }
+    }
+    return title ? `<p class="card-snippet">${esc(title)}</p>` : "";
+  }
+
+  function isScheduledKeynote(person) {
+    return isSpeaker(person) && programmeTalksForPerson(person).some((talk) => talk.kind === "Keynote");
   }
 
   function keynoteAbstractKey(talk) {
@@ -2063,8 +2113,8 @@
   }
 
   function renderProgrammeSpeakers(slot, track) {
-    const talks = programmeTalks().filter((talk) =>
-      talk.slot_id === slot.slot_id && (talk.venue_code || "") === (track?.venue_code || "")
+    const talks = programmeTalksForSlot(slot).filter((talk) =>
+      (talk.venue_code || "") === (track?.venue_code || "")
     );
     if (!talks.length) return "";
     const sameKind = talks.every((talk) => talk.kind === talks[0].kind);
@@ -2096,8 +2146,7 @@
 
   function renderKeynoteTalkDetails(person) {
     const isKeynote = (person.roles || []).some((role) => /keynote/i.test(role));
-    const name = canonicalNameKey(person.name);
-    const talks = programmeTalks().filter((talk) => canonicalNameKey(talk.speaker) === name);
+    const talks = programmeTalksForPerson(person);
     if (!talks.length) {
       if (!isKeynote) return "";
       return '<div class="detail-block"><h4>Keynote / Invited Talk</h4><p class="muted-text">Talk title and venue to be announced.</p></div>';
@@ -2351,7 +2400,9 @@
   }
 
   function posterSearchText(poster) {
-    return [poster.paper_id, poster.title, poster.presenter, poster.board_number].filter(Boolean).join(" ");
+    const affiliations = String(poster.presenter || "").split(/\s+and\s+/i)
+      .map((name) => verifiedPresenterProfile(name, poster.paper_id).affiliation);
+    return [poster.paper_id, poster.title, poster.presenter, poster.board_number, ...affiliations].join(" ");
   }
 
   function renderPosterList(posters, query = "") {
@@ -2458,8 +2509,10 @@
   function renderParallelTracks(slot, tracks, reminderId) {
     const keynoteOnly = slot.format === "Parallel Keynotes";
     const query = state.query.trim();
+    const talks = programmeTalksForSlot(slot);
     const scores = tracks.map((track) => {
-      return Math.max(0, ...[track.title, ...track.paper_ids.map(scheduledPaperSearchText)]
+      const keynotes = talks.filter((talk) => talk.venue_code === track.venue_code).map((talk) => keynoteSearchText(talk));
+      return Math.max(0, ...[track.title, ...keynotes, ...track.paper_ids.map(scheduledPaperSearchText)]
         .map((entry) => scoreQueryMatch(entry, query)));
     });
     const requestedIndex = tracks.findIndex((track) => trackReminder(slot, track).reminder_id === reminderId);
@@ -2923,7 +2976,10 @@
 
     els.searchInput.addEventListener("input", () => {
       state.query = els.searchInput.value;
-      if (state.query.trim() && state.activeFilter?.type !== "venue") state.activeFilter = null;
+      if (state.query.trim() && state.activeTab !== "accommodation") {
+        state.activeTab = "all";
+        state.activeFilter = null;
+      }
       recordNavigation(searchHistoryEntry);
       searchHistoryEntry = true;
       render();
@@ -3092,6 +3148,12 @@
     });
 
     els.closeDetailBtn.addEventListener("click", () => closeNavigationPanel());
+    document.getElementById("detailSearchBtn").addEventListener("click", () => {
+      hideNavigationPanels();
+      navigationPanel = null;
+      resetSearch();
+      els.searchInput.focus();
+    });
     els.detailModal.addEventListener("click", (e) => {
       if (e.target === els.detailModal) closeNavigationPanel();
     });

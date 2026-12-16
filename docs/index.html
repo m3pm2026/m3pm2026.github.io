@@ -71,7 +71,7 @@
           autocomplete="off"
           autocapitalize="off"
           spellcheck="false"
-          placeholder="Search the conference"
+          placeholder="Search names, affiliations, talks…"
           aria-label="Search conference directory and schedule"
         >
         <button type="button" id="clearBtn" class="icon-btn hidden" aria-label="Clear search">
@@ -199,11 +199,19 @@
           <div class="modal-eyebrow" id="detailEyebrow"></div>
           <h2 class="modal-title" id="detailTitle"></h2>
         </div>
-        <button type="button" class="icon-btn" id="closeDetailBtn" aria-label="Close details">
-          <svg viewBox="0 0 24 24" width="20" height="20">
-            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </button>
+        <div class="icon-actions">
+          <button type="button" class="icon-btn" id="detailSearchBtn" aria-label="Search the entire conference" title="Search the entire conference">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5"/>
+              <path d="M16 16l4.5 4.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="closeDetailBtn" aria-label="Close details">
+            <svg viewBox="0 0 24 24" width="20" height="20">
+              <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
       </div>
       <div class="modal-body" id="detailBody"></div>
     </div>
@@ -436,7 +444,7 @@
   <script src="./config.js?v=32"></script>
   <script src="./reminder-schedule.js?v=36"></script>
   <script src="./web-push.js?v=34"></script>
-  <script src="./app.js?v=98"></script>
+  <script src="./app.js?v=99"></script>
   <script>
     {
       const countSource = document.getElementById("participantsPill");
