@@ -442,7 +442,10 @@
           registration_fee_status: includeOps ? feeStatuses.get(paymentNameKey(p.registration_name || p.name)) : undefined,
           photo_url: normalizePhotoUrl(speakerProfile?.photo_url || profiles.photo_url || p.photo_url || enr.photo_url || ""),
           linkedin_url: speakerProfile?.linkedin_url || profiles.linkedin_url || "",
-          scholar_url: speakerProfile?.scholar_url || profiles.scholar_url || ""
+          scholar_url: speakerProfile?.scholar_url || profiles.scholar_url || "",
+          public_email: (p.person_id === "P002" && canonicalNameKey(p.name) === "suman chakraborty")
+            ? ""
+            : (p.public_email || speakerProfile?.public_email || profiles.public_email || "")
         };
       });
     }
@@ -576,6 +579,9 @@
             person.photo_url = profile.photo_url || person.photo_url;
             person.linkedin_url = profile.linkedin_url || person.linkedin_url;
             person.scholar_url = profile.scholar_url || person.scholar_url;
+            person.public_email = (person.person_id === "P002" && canonicalNameKey(person.name) === "suman chakraborty")
+              ? ""
+              : (person.public_email || profile.public_email);
             person.department_or_affiliation ||= profile.affiliation;
             person.chairAssignments ||= {};
             person.chairAssignments[group] ||= [];
@@ -604,7 +610,17 @@
       const attendeeMatches = matches.filter(isAttendee);
       const person = matches.length === 1 ? matches[0] : attendeeMatches.length === 1 ? attendeeMatches[0] : null;
       if (person) person.programmePresenter = true;
-      else if (!matches.length) dataset.people.push(candidate);
+      else if (!matches.length) {
+        const vp = verifiedPresenterProfile(name, entries[0]?.paper_id);
+        dataset.people.push({
+          ...candidate,
+          photo_url: normalizePhotoUrl(vp.photo_url || ""),
+          linkedin_url: vp.linkedin_url || "",
+          scholar_url: vp.scholar_url || "",
+          public_email: vp.public_email || "",
+          department_or_affiliation: vp.affiliation || ""
+        });
+      }
     }
   }
 
@@ -786,6 +802,12 @@
     const publicProfile = { ...person, ...profile, name: displayName };
     const affiliation = profile.affiliation || person?.department_or_affiliation || person?.institute;
     const icons = profileActionIcons(publicProfile);
+    const publicEmail = (publicProfile.person_id === "P002" && canonicalNameKey(displayName) === "suman chakraborty")
+      ? ""
+      : ((state.mode === "ops" && state.loggedInEmail && publicProfile.email) || publicProfile.public_email || "");
+    if (/^[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(publicEmail)) {
+      icons.unshift(renderContactIcon("mail", publicEmail, "Email " + displayName));
+    }
     if (/^(Session|Track) chair$/i.test(role)) {
       const phone = organizerChairPhone(displayName);
       if (phone) icons.unshift(renderContactIcon("call", phone, "Call " + displayName));

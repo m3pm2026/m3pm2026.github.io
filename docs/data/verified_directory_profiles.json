@@ -6,7 +6,8 @@
     },
     "abhinav thiyagarajan": {
       "scholar_url": "https://scholar.google.com/citations?user=kfT0QHkAAAAJ",
-      "linkedin_url": "https://www.linkedin.com/in/abhinavthiyagarajan/"
+      "linkedin_url": "https://www.linkedin.com/in/abhinavthiyagarajan/",
+      "photo_url": "./avatars/scholar-abhinav-thiyagarajan.jpg"
     },
     "abhinesh kumar": {
       "scholar_url": "https://scholar.google.com/citations?user=Qm_IKtMAAAAJ",
@@ -24,17 +25,20 @@
     },
     "akula deepchander": {
       "linkedin_url": "https://in.linkedin.com/in/akula-deepchander-19470123a",
-      "scholar_url": "https://scholar.google.com/citations?user=FjGYM_AAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=FjGYM_AAAAAJ",
+      "photo_url": "./avatars/institution-akula-deepchander.jpg"
     },
     "amit kumar singh": {
-      "scholar_url": "https://scholar.google.com/citations?user=UW3Grg0AAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=UW3Grg0AAAAJ",
+      "photo_url": "./avatars/scholar-amit-kumar-singh.jpg"
     },
     "amritanshu pandey": {
       "linkedin_url": "https://in.linkedin.com/in/amritanshu-pandey-b81388240",
       "photo_url": "./avatars/linkedin-amritanshu-pandey.jpg"
     },
     "anjan choudhury": {
-      "scholar_url": "https://scholar.google.com/citations?user=zE4fKeEAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=zE4fKeEAAAAJ",
+      "photo_url": "./avatars/scholar-anjan-choudhury.jpg"
     },
     "aquib ahmad siddiqui": {
       "scholar_url": "https://scholar.google.com/citations?user=SfOKkX4AAAAJ",
@@ -85,7 +89,10 @@
       "photo_url": "./avatars/linkedin-boda-ramalingaiah.jpg"
     },
     "chandan bose": {
-      "photo_url": "./avatars/institution-chandan-bose.jpg"
+      "photo_url": "./avatars/institution-chandan-bose.jpg",
+      "linkedin_url": "https://www.linkedin.com/in/cbose1991/",
+      "scholar_url": "https://scholar.google.com/citations?user=pj618AMAAAAJ",
+      "public_email": "c.bose@bham.ac.uk"
     },
     "d s kushan": {
       "linkedin_url": "https://www.linkedin.com/in/kushan-d-s-333b281b/",
@@ -120,7 +127,8 @@
       "photo_url": "./avatars/linkedin-ghanshyam-sitaram-bharate.jpg"
     },
     "goutam adarsh adigoppula": {
-      "linkedin_url": "https://www.linkedin.com/in/goutam-adarsh-adigoppula-aa5858314/"
+      "linkedin_url": "https://www.linkedin.com/in/goutam-adarsh-adigoppula-aa5858314/",
+      "photo_url": "./avatars/institution-goutam-adarsh-adigoppula.jpg"
     },
     "goutam dutta": {
       "scholar_url": "https://scholar.google.com/citations?user=OcONbxcAAAAJ",
@@ -129,7 +137,8 @@
     },
     "iqbal ahmed": {
       "linkedin_url": "https://www.linkedin.com/in/iqbal-ahmed-766bab51/",
-      "scholar_url": "https://scholar.google.com/citations?user=4GhOfPcAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=4GhOfPcAAAAJ",
+      "photo_url": "./avatars/scholar-iqbal-ahmed.jpg"
     },
     "jadav chandra mandal": {
       "linkedin_url": "https://in.linkedin.com/in/jadav-chandra-mandal-60ab6118",
@@ -149,14 +158,17 @@
       "linkedin_url": "https://in.linkedin.com/in/kartick-manna-8728858a"
     },
     "kethavath naveen naik": {
-      "photo_url": "./avatars/institution-kethavath-naveen-naik.jpg"
+      "photo_url": "./avatars/institution-kethavath-naveen-naik.jpg",
+      "linkedin_url": "https://in.linkedin.com/in/naveen-kethavath-485332129",
+      "scholar_url": "https://scholar.google.com/citations?user=kQfOdEwAAAAJ"
     },
     "m arrutselvi": {
       "scholar_url": "https://scholar.google.com/citations?user=cOLxMWkAAAAJ"
     },
     "m s harihara sudhan": {
       "linkedin_url": "https://in.linkedin.com/in/harihara-sudhan-m-s-7313a2287",
-      "photo_url": "./avatars/institution-m-s-harihara-sudhan.webp"
+      "photo_url": "./avatars/institution-m-s-harihara-sudhan.webp",
+      "public_email": "hariharasudhanms12@kgpian.iitkgp.ac.in"
     },
     "madhusudan purohit": {
       "linkedin_url": "https://www.linkedin.com/in/madhusudan-purohit-ba0641177/",
@@ -200,7 +212,8 @@
       "photo_url": "./avatars/linkedin-deepika-shaw.jpg"
     },
     "miss g v madhavi reddy": {
-      "scholar_url": "https://scholar.google.com/citations?user=-3V08o4AAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=-3V08o4AAAAJ",
+      "photo_url": "./avatars/scholar-g-v-madhavi-reddy.jpg"
     },
     "miss gottipati akhila": {
       "scholar_url": "https://scholar.google.com/citations?user=0MnWbsAAAAAJ",
@@ -241,7 +254,8 @@
     "mohammad junaid siddiqui": {
       "linkedin_url": "https://in.linkedin.com/in/mohammad-junaid-siddiqui-35249616a",
       "scholar_url": "https://scholar.google.com/citations?user=YBZ1E4gAAAAJ",
-      "photo_url": "./avatars/institution-mohammad-junaid-siddiqui.webp"
+      "photo_url": "./avatars/institution-mohammad-junaid-siddiqui.webp",
+      "public_email": "junaidsiddiquimohammad@gmail.com"
     },
     "mohammad talha": {
       "linkedin_url": "https://in.linkedin.com/in/mdtalha",
@@ -271,7 +285,9 @@
       "photo_url": "./avatars/linkedin-neeraj-kumar-sharma.jpg"
     },
     "nirmalendu biswas": {
-      "photo_url": "./avatars/institution-nirmalendu-biswas.jpg"
+      "photo_url": "./avatars/institution-nirmalendu-biswas.jpg",
+      "scholar_url": "https://scholar.google.com/citations?user=MRsPUg0AAAAJ",
+      "public_email": "biswas.nirmalendu@gmail.com"
     },
     "nitin kumar aman": {
       "linkedin_url": "https://in.linkedin.com/in/nitin-kumar-aman",
@@ -288,7 +304,10 @@
       "photo_url": "./avatars/institution-paritosh-mahata.jpg"
     },
     "prabhat kumar agnihotri": {
-      "photo_url": "./avatars/institution-prabhat-kumar-agnihotri.jpg"
+      "photo_url": "./avatars/institution-prabhat-kumar-agnihotri.jpg",
+      "linkedin_url": "https://www.linkedin.com/in/dr-prabhat-agnihotri-a9b574a6/",
+      "scholar_url": "https://scholar.google.com/citations?user=DIQmEesAAAAJ",
+      "public_email": "prabhat@iitrpr.ac.in"
     },
     "prabhu prasad pathy": {
       "linkedin_url": "https://www.linkedin.com/in/prabhu-prasad-pathy-228940214/",
@@ -318,10 +337,14 @@
     },
     "rahul kumar": {
       "linkedin_url": "https://www.linkedin.com/in/rahul-kumar-ba5a3a238/",
-      "photo_url": "./avatars/linkedin-rahul-kumar.jpg"
+      "photo_url": "./avatars/linkedin-rahul-kumar.jpg",
+      "scholar_url": "https://scholar.google.com/citations?user=m_4K9CkAAAAJ"
     },
     "rahul roy": {
-      "photo_url": "./avatars/institution-rahul-roy.jpg"
+      "photo_url": "./avatars/institution-rahul-roy.jpg",
+      "linkedin_url": "https://www.linkedin.com/in/rahul-roy-472924349/",
+      "scholar_url": "https://scholar.google.com/citations?user=zuakVJ0AAAAJ",
+      "public_email": "rahules.24@kgpian.iitkgp.ac.in"
     },
     "raj kumar": {
       "linkedin_url": "https://in.linkedin.com/in/dr-raj-kumar-74833b112",
@@ -329,7 +352,10 @@
       "photo_url": "./avatars/linkedin-raj-kumar.jpg"
     },
     "rajeev ranjan": {
-      "photo_url": "./avatars/institution-rajeev-ranjan.jpg"
+      "photo_url": "./avatars/institution-rajeev-ranjan.jpg",
+      "linkedin_url": "https://www.linkedin.com/in/dr-rajeev-ranjan-2b10b8125/",
+      "scholar_url": "https://scholar.google.com/citations?user=qiYuldkAAAAJ",
+      "public_email": "rajeev.ranjan@sbu.ac.in"
     },
     "rajesh ghosh": {
       "scholar_url": "https://scholar.google.com/citations?user=hd4sfNkAAAAJ",
@@ -369,7 +395,8 @@
       "photo_url": "./avatars/linkedin-santosh-kumar-shaw.jpg"
     },
     "saransh bhardwaj": {
-      "scholar_url": "https://scholar.google.com/citations?user=o-QjcrEAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=o-QjcrEAAAAJ",
+      "photo_url": "./avatars/scholar-saransh-bhardwaj.jpg"
     },
     "satyabrata sahoo": {
       "scholar_url": "https://scholar.google.com/citations?user=dvVMmCkAAAAJ",
@@ -382,17 +409,23 @@
       "photo_url": "./avatars/linkedin-sayantan-dawn.jpg"
     },
     "shrivatsa raj gahoi": {
-      "photo_url": "./avatars/institution-shrivatsa-raj-gahoi.jpg"
+      "photo_url": "./avatars/institution-shrivatsa-raj-gahoi.jpg",
+      "linkedin_url": "https://www.linkedin.com/in/shrivatsarajgahoii/",
+      "public_email": "btech10958.24@bitmesra.ac.in"
     },
     "shubhadip mondal": {
       "linkedin_url": "https://www.linkedin.com/in/shubhadip-mondal-77853930b/"
     },
     "shuvrangsu": {
       "linkedin_url": "https://www.linkedin.com/in/shuvrangsu-das-9180212a0/",
-      "photo_url": "./avatars/institution-shuvrangsu.webp"
+      "photo_url": "./avatars/institution-shuvrangsu.webp",
+      "scholar_url": "https://scholar.google.com/citations?user=OdSekHAAAAAJ"
     },
     "shuvranil sanyal": {
-      "photo_url": "./avatars/institution-shuvranil-sanyal.webp"
+      "photo_url": "./avatars/institution-shuvranil-sanyal.webp",
+      "linkedin_url": "https://www.linkedin.com/in/shuvranil-sanyal-b2ab98214/",
+      "scholar_url": "https://scholar.google.com/citations?user=1uo_XlkAAAAJ",
+      "public_email": "shuvraccdsphd@kgpian.iitkgp.ac.in"
     },
     "simhachala rao chikkala": {
       "linkedin_url": "https://in.linkedin.com/in/simhachala-rao-chikkala-b3340aa6",
@@ -428,7 +461,8 @@
     },
     "sourav kumar": {
       "linkedin_url": "https://in.linkedin.com/in/sourav-kumar-b45631254",
-      "scholar_url": "https://scholar.google.com/citations?user=7nG258cAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=7nG258cAAAAJ",
+      "photo_url": "./avatars/scholar-sourav-kumar.jpg"
     },
     "sourav rakshit": {
       "linkedin_url": "https://in.linkedin.com/in/sourav-rakshit-74089336",
@@ -510,6 +544,79 @@
     "yuvanesh j": {
       "linkedin_url": "https://www.linkedin.com/in/yuvanesh-j-a65947331/",
       "photo_url": "./avatars/linkedin-yuvanesh-j.jpg"
+    },
+    "bablu kumar jha": {
+      "scholar_url": "https://scholar.google.com/citations?user=xbRbgAoAAAAJ"
+    },
+    "miss shayani s v": {
+      "linkedin_url": "https://in.linkedin.com/in/shayani-rao"
+    },
+    "miss akansha singh": {
+      "linkedin_url": "https://in.linkedin.com/in/akansha887"
+    },
+    "arpit mathur": {
+      "linkedin_url": "https://in.linkedin.com/in/arpit-mathur-707765381"
+    },
+    "sanjeev kumar": {
+      "linkedin_url": "https://www.linkedin.com/in/k-sanjeev-iitd/"
+    },
+    "dileep r sekhar": {
+      "photo_url": "./avatars/institution-dileep-r-sekhar.jpg",
+      "scholar_url": "https://scholar.google.com/citations?user=rqQIkPEAAAAJ",
+      "linkedin_url": "https://www.linkedin.com/in/dileep-r-sekhar-910261271/"
+    },
+    "sudhir kumar": {
+      "photo_url": "./avatars/scholar-sudhir-kumar.jpg",
+      "scholar_url": "https://scholar.google.com/citations?user=ibXyYbYAAAAJ"
+    },
+    "miss kasturi priyadarshinee borah": {
+      "linkedin_url": "https://in.linkedin.com/in/kasturi-priyadarshinee-borah-9101a7225"
+    },
+    "amiya prakash das": {
+      "scholar_url": "https://scholar.google.com/citations?user=9Tk8O6wAAAAJ",
+      "public_email": "ic14213@imail.iitm.ac.in"
+    },
+    "akshit jain": {
+      "public_email": "f20230490@hyderabad.bits-pilani.ac.in"
+    },
+    "abhinav singh": {
+      "photo_url": "./avatars/scholar-abhinav-singh.jpg",
+      "scholar_url": "https://scholar.google.com/citations?user=4n4LBSwAAAAJ",
+      "public_email": "abhnv11295@kgpian.iitkgp.ac.in"
+    },
+    "prashanth shivanoor ravikumar": {
+      "public_email": "prashanthsravikumar@gmail.com"
+    },
+    "aamir anwar nezami": {
+      "linkedin_url": "https://in.linkedin.com/in/aamiranwarnezami",
+      "public_email": "aamir.anwar47@gmail.com"
+    },
+    "souvik mahata": {
+      "photo_url": "./avatars/linkedin-souvik-mahata.jpg",
+      "linkedin_url": "https://www.linkedin.com/in/souvik-mahata-aba461209/",
+      "scholar_url": "https://scholar.google.com/citations?user=V9rJESsAAAAJ",
+      "public_email": "souvikmahata.in@gmail.com"
+    },
+    "aditya tiwari": {
+      "photo_url": "./avatars/linkedin-aditya-tiwari.jpg",
+      "linkedin_url": "https://www.linkedin.com/in/aditya-tiwari-a76466282/",
+      "public_email": "f20220701@pilani.bits-pilani.ac.in"
+    },
+    "siddharth durgaprasad sharma": {
+      "photo_url": "./avatars/P101.jpg",
+      "linkedin_url": "https://www.linkedin.com/in/siddharth-sharma-b1367a19a/",
+      "scholar_url": "https://scholar.google.com/citations?user=X3wSqHcAAAAJ",
+      "public_email": "siddharth.d.sharma@kgpian.iitkgp.ac.in"
+    },
+    "chaudhary varun": {
+      "photo_url": "./avatars/linkedin-chaudhary-varun.jpg",
+      "linkedin_url": "https://www.linkedin.com/in/varun-chaudhary32/",
+      "public_email": "me24mech12001@iith.ac.in"
+    },
+    "shambhu kumar tati": {
+      "photo_url": "./avatars/linkedin-shambhu-kumar-tati.jpg",
+      "linkedin_url": "https://www.linkedin.com/in/shambhu-kumar/",
+      "public_email": "kumarshambhu90@iitkgp.ac.in"
     }
   },
   "people": {
@@ -575,12 +682,14 @@
     "P036": {
       "linkedin_url": "https://in.linkedin.com/in/adityabandopadhyay",
       "name_key": "aditya bandopadhyay",
-      "scholar_url": "https://scholar.google.com/citations?user=nRyh8bcAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=nRyh8bcAAAAJ",
+      "public_email": "aditya@mech.iitkgp.ac.in"
     },
     "P037": {
       "linkedin_url": "https://in.linkedin.com/in/aghnamukherjee",
       "name_key": "aghna mukherjee",
-      "scholar_url": "https://scholar.google.com/citations?user=oHtZlH0AAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=oHtZlH0AAAAJ",
+      "public_email": "amukherjee@mech.iitkgp.ac.in"
     },
     "P038": {
       "name_key": "akshay prakash",
@@ -589,22 +698,26 @@
     "P039": {
       "linkedin_url": "https://in.linkedin.com/in/amardip-ghosh-20865224",
       "name_key": "amardip ghosh",
-      "scholar_url": "https://scholar.google.com/citations?user=jR7ooDcAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=jR7ooDcAAAAJ",
+      "public_email": "amardip.ghosh@aero.iitkgp.ac.in"
     },
     "P040": {
       "name_key": "ambatipudi a mani kalyani",
       "scholar_url": "https://scholar.google.com/citations?user=3J-CqMMAAAAJ",
-      "linkedin_url": "https://www.linkedin.com/in/mani-kalyani-ambatipudi-099/"
+      "linkedin_url": "https://www.linkedin.com/in/mani-kalyani-ambatipudi-099/",
+      "public_email": "kalyani@mech.iitkgp.ac.in"
     },
     "P041": {
       "name_key": "amit shaw",
       "scholar_url": "https://scholar.google.com/citations?user=DzPuAZgAAAAJ",
-      "linkedin_url": "https://www.linkedin.com/in/amit-shaw-863411100/"
+      "linkedin_url": "https://www.linkedin.com/in/amit-shaw-863411100/",
+      "public_email": "abshaw@civil.iitkgp.ac.in"
     },
     "P042": {
       "linkedin_url": "https://in.linkedin.com/in/amlan-dutta-a108a8148",
       "name_key": "amlan dutta",
-      "scholar_url": "https://scholar.google.com/citations?user=wAxqNz0AAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=wAxqNz0AAAAJ",
+      "public_email": "amlan.dutta@metal.iitkgp.ac.in"
     },
     "P043": {
       "linkedin_url": "https://in.linkedin.com/in/anirban-bhattacharyya-549bb051",
@@ -614,119 +727,143 @@
     "P044": {
       "linkedin_url": "https://in.linkedin.com/in/antarip-poddar-106aa880",
       "name_key": "antarip poddar",
-      "scholar_url": "https://scholar.google.com/citations?user=FvPQ7nMAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=FvPQ7nMAAAAJ",
+      "public_email": "antarip@iitism.ac.in"
     },
     "P045": {
       "linkedin_url": "https://in.linkedin.com/in/archana-arbind-17b606207",
       "name_key": "archana arbind",
-      "scholar_url": "https://scholar.google.com/citations?user=ZD6geGgAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=ZD6geGgAAAAJ",
+      "public_email": "archana.arbind@mech.iitkgp.ac.in"
     },
     "P046": {
       "linkedin_url": "https://in.linkedin.com/in/arghya-deb-9243041a",
-      "name_key": "arghya deb"
+      "name_key": "arghya deb",
+      "public_email": "arghya@civil.iitkgp.ac.in"
     },
     "P047": {
       "name_key": "bidyut pal",
       "scholar_url": "https://scholar.google.com/citations?user=p0jwGssAAAAJ",
-      "linkedin_url": "https://www.linkedin.com/in/bidyut-pal-86a5b32b/"
+      "linkedin_url": "https://www.linkedin.com/in/bidyut-pal-86a5b32b/",
+      "public_email": "bidyutpal@mech.iiests.ac.in"
     },
     "P048": {
       "scholar_url": "https://scholar.google.com/citations?user=1MNRJGQAAAAJ",
       "name_key": "biswanath banerjee",
-      "linkedin_url": "https://www.linkedin.com/in/biswanath-banerjee-59774bb/"
+      "linkedin_url": "https://www.linkedin.com/in/biswanath-banerjee-59774bb/",
+      "public_email": "biswanath@civil.iitkgp.ac.in"
     },
     "P049": {
       "name_key": "chetan mistry",
       "scholar_url": "https://scholar.google.com/citations?user=3uI9AmoAAAAJ",
-      "linkedin_url": "https://www.linkedin.com/in/chetan-mistry-phd-4875291b/"
+      "linkedin_url": "https://www.linkedin.com/in/chetan-mistry-phd-4875291b/",
+      "public_email": "csmistry@aero.iitkgp.ac.in"
     },
     "P050": {
       "linkedin_url": "https://in.linkedin.com/in/chirodeep-bakli-bbb27312",
       "name_key": "chirodeep bakli",
-      "scholar_url": "https://scholar.google.com/citations?user=cBwTBoQAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=cBwTBoQAAAAJ",
+      "public_email": "chirodeep@iitkgp.ac.in"
     },
     "P051": {
       "name_key": "dipak kumar maiti",
       "scholar_url": "https://scholar.google.com/citations?user=8LtPTNkAAAAJ",
-      "linkedin_url": "https://www.linkedin.com/in/dipak-kumar-maiti-141b74179/"
+      "linkedin_url": "https://www.linkedin.com/in/dipak-kumar-maiti-141b74179/",
+      "public_email": "dkmaiti@aero.iitkgp.ac.in"
     },
     "P052": {
       "scholar_url": "https://scholar.google.com/citations?user=0jKAB2sAAAAJ",
       "name_key": "hari v warrior",
-      "linkedin_url": "https://www.linkedin.com/in/hari-warrior-883376372/"
+      "linkedin_url": "https://www.linkedin.com/in/hari-warrior-883376372/",
+      "public_email": "warrior@naval.iitkgp.ac.in"
     },
     "P053": {
       "linkedin_url": "https://in.linkedin.com/in/kaushik-mukherjee-ph-d-02800029",
       "name_key": "kaushik mukherjee",
-      "scholar_url": "https://scholar.google.com/citations?user=OZ_rmrgAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=OZ_rmrgAAAAJ",
+      "public_email": "kmukherjee@mech.iitd.ac.in"
     },
     "P054": {
       "scholar_url": "https://scholar.google.com/citations?user=5c2ZG5EAAAAJ",
       "name_key": "manab kumar das",
-      "linkedin_url": "https://www.linkedin.com/in/manab-das-77140b54/"
+      "linkedin_url": "https://www.linkedin.com/in/manab-das-77140b54/",
+      "public_email": "manab@mech.iitkgp.ac.in"
     },
     "P055": {
       "linkedin_url": "https://www.linkedin.com/in/professor-dr-manas-chandra-ray-481a5b1aa/",
       "scholar_url": "https://scholar.google.com/citations?user=5DdMpIUAAAAJ",
-      "name_key": "manas chandra ray"
+      "name_key": "manas chandra ray",
+      "public_email": "mcray@mech.iitkgp.ac.in"
     },
     "P056": {
       "scholar_url": "https://scholar.google.com/citations?user=yJJGvygAAAAJ",
-      "name_key": "md rushdie ibne islam"
+      "name_key": "md rushdie ibne islam",
+      "public_email": "mrii@naval.iitkgp.ac.in"
     },
     "P057": {
       "linkedin_url": "https://in.linkedin.com/in/mohammed-rabius-sunny-8b647272",
       "name_key": "mohammed rabius sunny",
-      "scholar_url": "https://scholar.google.com/citations?user=2IJ_-kwAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=2IJ_-kwAAAAJ",
+      "public_email": "sunny@aero.iitkgp.ac.in"
     },
     "P058": {
       "name_key": "prashant kumar",
       "scholar_url": "https://scholar.google.com/citations?user=Jlo4SnQAAAAJ",
-      "linkedin_url": "https://www.linkedin.com/in/prashant-kumar-9630ab6b/"
+      "linkedin_url": "https://www.linkedin.com/in/prashant-kumar-9630ab6b/",
+      "public_email": "prashant@mech.iitkgp.ac.in"
     },
     "P059": {
       "linkedin_url": "https://in.linkedin.com/in/priyam-chakraborty-10412a86",
       "name_key": "priyam chakraborty",
-      "scholar_url": "https://scholar.google.com/citations?user=6x96FqIAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=6x96FqIAAAAJ",
+      "public_email": "priyam@aero.iitkgp.ac.in"
     },
     "P060": {
       "linkedin_url": "https://in.linkedin.com/in/rajaram-lakkaraju-4682534b",
       "name_key": "rajaram lakkaraju",
-      "scholar_url": "https://scholar.google.com/citations?user=MlsGaRYAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=MlsGaRYAAAAJ",
+      "public_email": "rlakkaraju@mech.iitkgp.ac.in"
     },
     "P061": {
       "linkedin_url": "https://in.linkedin.com/in/ritwik-ghoshal-58b2b815",
       "name_key": "ritwik ghoshal",
-      "scholar_url": "https://scholar.google.com/citations?user=2L6Xum4AAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=2L6Xum4AAAAJ",
+      "public_email": "ritwik@naval.iitkgp.ac.in"
     },
     "P062": {
       "linkedin_url": "https://in.linkedin.com/in/sai-sidhardh-b40961189",
       "name_key": "sai siddhardh",
-      "scholar_url": "https://scholar.google.com/citations?user=AJLGjNAAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=AJLGjNAAAAAJ",
+      "public_email": "sidhardh@mae.iith.ac.in"
     },
     "P063": {
       "linkedin_url": "https://in.linkedin.com/in/sandip-sarkar-497a7914",
       "name_key": "sandip sarkar",
-      "scholar_url": "https://scholar.google.com/citations?user=kgVQd3sAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=kgVQd3sAAAAJ",
+      "public_email": "sandipsarkar.mech@jadavpuruniversity.in"
     },
     "P064": {
       "scholar_url": "https://scholar.google.com/citations?user=HlAUSzgAAAAJ",
       "name_key": "sukanta chakraborty",
-      "linkedin_url": "https://www.linkedin.com/in/sukanta-chakraborty-iitism/"
+      "linkedin_url": "https://www.linkedin.com/in/sukanta-chakraborty-iitism/",
+      "public_email": "sukanta@iitism.ac.in"
     },
     "P065": {
       "linkedin_url": "https://in.linkedin.com/in/sunita-mishra-06739769",
       "name_key": "sunita mishra",
-      "scholar_url": "https://scholar.google.com/citations?user=iOQkbH8AAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=iOQkbH8AAAAJ",
+      "public_email": "smishra@mining.iitkgp.ac.in"
     },
     "P066": {
       "linkedin_url": "https://in.linkedin.com/in/supratik-mukhopadhyay-b2840679",
       "name_key": "supratik mukhopadhyay",
-      "scholar_url": "https://scholar.google.com/citations?user=rlFhhvsAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=rlFhhvsAAAAJ",
+      "public_email": "smukh@iitk.ac.in"
     },
     "P067": {
       "scholar_url": "https://scholar.google.com/citations?user=Lno5vU8AAAAJ",
-      "name_key": "sushanta chakraborty"
+      "name_key": "sushanta chakraborty",
+      "public_email": "sushanta@civil.iitkgp.ac.in"
     },
     "P068": {
       "scholar_url": "https://scholar.google.com/citations?user=1l34rMIAAAAJ",
@@ -734,12 +871,14 @@
     },
     "P069": {
       "scholar_url": "https://scholar.google.com/citations?user=lXGrvLoAAAAJ",
-      "name_key": "vatsalya sharma"
+      "name_key": "vatsalya sharma",
+      "public_email": "vatsalya@aero.iitkgp.ac.in"
     },
     "P070": {
       "linkedin_url": "https://in.linkedin.com/in/vikranth-racherla-b46b596",
       "name_key": "vikranth racherla",
-      "scholar_url": "https://scholar.google.com/citations?user=2jWvEGkAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=2jWvEGkAAAAJ",
+      "public_email": "vikranth.racherla@mech.iitkgp.ac.in"
     },
     "P071": {
       "linkedin_url": "https://in.linkedin.com/in/dr-prabir-sikdar-873b97147",
@@ -781,7 +920,8 @@
     "P079": {
       "linkedin_url": "https://in.linkedin.com/in/arjun-garva",
       "name_key": "arjun garva",
-      "scholar_url": "https://scholar.google.com/citations?user=OzpQDdEAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=OzpQDdEAAAAJ",
+      "public_email": "arjungarva@iitkgp.ac.in"
     },
     "P080": {
       "name_key": "abhishek kumar jaiswal",
@@ -790,7 +930,8 @@
     "P081": {
       "linkedin_url": "https://in.linkedin.com/in/biswajit-tripathy-260381379",
       "name_key": "biswajit tripathy",
-      "scholar_url": "https://scholar.google.com/citations?user=H0ox60AAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=H0ox60AAAAAJ",
+      "public_email": "btripathy007@gmail.com"
     },
     "P082": {
       "linkedin_url": "https://www.linkedin.com/in/ashutosh-kumar-7950971ab/",
@@ -862,11 +1003,13 @@
     },
     "P101": {
       "name_key": "abdulrehaman asif bagwan",
-      "linkedin_url": "https://www.linkedin.com/in/abdulrehamanbagwan/"
+      "linkedin_url": "https://www.linkedin.com/in/abdulrehamanbagwan/",
+      "public_email": "ambagwan98@gmail.com"
     },
     "P102": {
       "linkedin_url": "https://in.linkedin.com/in/tarun-teja-yadav-nalliboina-279b8a18a",
-      "name_key": "tarun teja yadav"
+      "name_key": "tarun teja yadav",
+      "public_email": "tarun.tej200026@kgpian.iitkgp.ac.in"
     },
     "P103::gangadhar v r pinapatruni": {
       "linkedin_url": "https://in.linkedin.com/in/gangadharvenkataramana",
@@ -919,7 +1062,8 @@
     "P112::siddharth sharma": {
       "name_key": "siddharth sharma",
       "linkedin_url": "https://www.linkedin.com/in/siddharth-sharma-b1367a19a/",
-      "scholar_url": "https://scholar.google.com/citations?user=X3wSqHcAAAAJ"
+      "scholar_url": "https://scholar.google.com/citations?user=X3wSqHcAAAAJ",
+      "public_email": "siddharth.d.sharma@kgpian.iitkgp.ac.in"
     },
     "P113": {
       "linkedin_url": "https://in.linkedin.com/in/ravi-prakash-prajapati-741880131",
@@ -937,6 +1081,113 @@
     "P115::ravi prakash prajapati": {
       "linkedin_url": "https://in.linkedin.com/in/ravi-prakash-prajapati-741880131",
       "name_key": "ravi prakash prajapati"
+    },
+    "P001::ajay kumar sood": {
+      "name_key": "ajay kumar sood",
+      "public_email": "sood.ajay@gov.in"
+    },
+    "P003::poh seng lee": {
+      "name_key": "poh seng lee",
+      "public_email": "pohseng@nus.edu.sg"
+    },
+    "P004::a. senthil kumar": {
+      "name_key": "a. senthil kumar",
+      "public_email": "mpeask@nus.edu.sg"
+    },
+    "P005::anil k. bhowmick": {
+      "name_key": "anil k. bhowmick",
+      "public_email": "akbhowmick@uh.edu"
+    },
+    "P006::sushanta mitra": {
+      "name_key": "sushanta mitra",
+      "public_email": "skmitra@uwaterloo.ca"
+    },
+    "P007::manish k. tiwari": {
+      "name_key": "manish k. tiwari",
+      "linkedin_url": "https://www.linkedin.com/in/manish-tiwari-24b28821/",
+      "public_email": "m.tiwari@ucl.ac.uk"
+    },
+    "P008::karl p. travis": {
+      "name_key": "karl p. travis",
+      "linkedin_url": "https://www.linkedin.com/in/karl-travis-22365811/",
+      "public_email": "k.travis@sheffield.ac.uk"
+    },
+    "P009::erdogan madenci": {
+      "name_key": "erdogan madenci",
+      "public_email": "madenci@arizona.edu"
+    },
+    "P010::bidyut baran saha": {
+      "name_key": "bidyut baran saha",
+      "public_email": "saha.baran.bidyut.213@m.kyushu-u.ac.jp"
+    },
+    "P011::jaywant h. arakeri": {
+      "name_key": "jaywant h. arakeri",
+      "linkedin_url": "https://www.linkedin.com/in/jaywant-arakeri-3a6306248/",
+      "public_email": "jaywant@iisc.ac.in"
+    },
+    "P012::gautam biswas": {
+      "name_key": "gautam biswas",
+      "linkedin_url": "https://www.linkedin.com/in/gautam-biswas-379807158/",
+      "public_email": "gautamb@goa.bits-pilani.ac.in"
+    },
+    "P013::pradip dutta": {
+      "name_key": "pradip dutta",
+      "public_email": "pradip@iisc.ac.in"
+    },
+    "P014::amit agrawal": {
+      "name_key": "amit agrawal",
+      "public_email": "amit.agrawal@iitb.ac.in"
+    },
+    "P015::sanjay mittal": {
+      "name_key": "sanjay mittal",
+      "public_email": "smittal@iitk.ac.in"
+    },
+    "P016::anirban patra": {
+      "name_key": "anirban patra",
+      "public_email": "anirbanpatra@iitb.ac.in"
+    },
+    "P017::sudipto mukherjee": {
+      "name_key": "sudipto mukherjee",
+      "public_email": "sudipto@mech.iitd.ac.in"
+    },
+    "P018::biswajit basu": {
+      "name_key": "biswajit basu",
+      "public_email": "basub@tcd.ie"
+    },
+    "P019::ashoke de": {
+      "name_key": "ashoke de",
+      "public_email": "ashoke@iitk.ac.in"
+    },
+    "P020::mandar inamdar": {
+      "name_key": "mandar inamdar",
+      "public_email": "minamdar@civil.iitb.ac.in"
+    },
+    "P021::debraj ghosh": {
+      "name_key": "debraj ghosh",
+      "linkedin_url": "https://www.linkedin.com/in/debraj-ghosh-45637935a/",
+      "public_email": "dghosh@iisc.ac.in"
+    },
+    "P022::sudib kumar mishra": {
+      "name_key": "sudib kumar mishra",
+      "public_email": "smishra@iitk.ac.in"
+    },
+    "P023::vivek kumar": {
+      "name_key": "vivek kumar",
+      "public_email": "Vivek.kumar@ansys.com"
+    },
+    "P024::achintya mukhopadhyay": {
+      "name_key": "achintya mukhopadhyay",
+      "public_email": "achintya.mukhopadhyay@jadavpuruniversity.in"
+    },
+    "P109::orkodip mookherjee": {
+      "name_key": "orkodip mookherjee",
+      "photo_url": "./avatars/P109.jpg",
+      "linkedin_url": "https://www.linkedin.com/in/orkodip/",
+      "scholar_url": "https://scholar.google.com/citations?user=ZXDv2QsAAAAJ"
+    },
+    "P092::samrat": {
+      "name_key": "samrat",
+      "linkedin_url": "https://www.linkedin.com/in/samrat-b50ba9112/"
     }
   },
   "programme": {
@@ -945,14 +1196,17 @@
         "source_url": "https://www.iitkgp.ac.in/department/ME/faculty/me-kalyani",
         "affiliation": "IIT Kharagpur, Mechanical Engineering",
         "photo_url": "./avatars/programme-ambatipudi-mani-kalyani.jpg",
-        "linkedin_url": "https://in.linkedin.com/in/mani-kalyani-ambatipudi-099"
+        "linkedin_url": "https://in.linkedin.com/in/mani-kalyani-ambatipudi-099",
+        "scholar_url": "https://scholar.google.com/citations?user=3J-CqMMAAAAJ",
+        "public_email": "kalyani@mech.iitkgp.ac.in"
       },
       "ananth s m": {
         "source_url": "https://www.iitkgp.ac.in/department/AE/faculty/ae-ananthsm",
         "affiliation": "IIT Kharagpur, Aerospace Engineering",
         "photo_url": "./avatars/programme-ananth-s-m.jpg",
         "scholar_url": "https://scholar.google.com/citations?user=WDUf3IQAAAAJ",
-        "linkedin_url": "https://in.linkedin.com/in/ananth-s-m-46675592"
+        "linkedin_url": "https://in.linkedin.com/in/ananth-s-m-46675592",
+        "public_email": "ananthsm@aero.iitkgp.ac.in"
       },
       "anirban dhar": {
         "source_url": "https://www.iitkgp.ac.in/department/CE/faculty/ce-anirban",
@@ -960,120 +1214,157 @@
         "photo_url": "./avatars/programme-anirban-dhar.jpg",
         "linkedin_url": "https://in.linkedin.com/in/anirbanw",
         "scholar_url": "https://scholar.google.com/citations?user=C1WJWGEAAAAJ",
-        "scholar_source_url": "https://vidwan.inflibnet.ac.in/profile/64524"
+        "scholar_source_url": "https://vidwan.inflibnet.ac.in/profile/64524",
+        "public_email": "anirban@civil.iitkgp.ac.in"
       },
       "anirvan dasgupta": {
         "source_url": "https://www.iitkgp.ac.in/department/ME/faculty/me-anir",
         "affiliation": "IIT Kharagpur, Mechanical Engineering",
-        "photo_url": "./avatars/programme-anirvan-dasgupta.jpg"
+        "photo_url": "./avatars/programme-anirvan-dasgupta.jpg",
+        "scholar_url": "https://scholar.google.com/citations?user=AG2PJKAAAAAJ",
+        "public_email": "anir@mech.iitkgp.ac.in"
       },
       "anubhav roy": {
         "source_url": "https://www.iitkgp.ac.in/department/AE/faculty/ae-anubhav.roy",
         "affiliation": "IIT Kharagpur, Aerospace Engineering",
         "photo_url": "./avatars/programme-anubhav-roy.jpg",
         "scholar_url": "https://scholar.google.com/citations?user=OF5DERIAAAAJ",
-        "linkedin_url": "https://in.linkedin.com/in/anubhav-roy-psu23"
+        "linkedin_url": "https://in.linkedin.com/in/anubhav-roy-psu23",
+        "public_email": "anubhav.roy@aero.iitkgp.ac.in"
       },
       "anup ghosh": {
         "source_url": "https://www.iitkgp.ac.in/department/AE/faculty/ae-anup",
         "affiliation": "IIT Kharagpur, Aerospace Engineering",
         "photo_url": "./avatars/programme-anup-ghosh.jpg",
         "scholar_url": "https://scholar.google.com/citations?user=JvIGv_cAAAAJ",
-        "scholar_source_url": "https://orcid.org/0000-0002-1593-002X"
+        "scholar_source_url": "https://orcid.org/0000-0002-1593-002X",
+        "public_email": "anup@aero.iitkgp.ac.in"
       },
       "arnab atta": {
         "source_url": "https://facweb.iitkgp.ac.in/~arnabatta/profile.html",
         "affiliation": "IIT Kharagpur, Chemical Engineering",
         "photo_url": "./avatars/programme-arnab-atta.jpg",
         "scholar_url": "https://scholar.google.com/citations?user=H9rIc5AAAAAJ",
-        "linkedin_url": "https://www.linkedin.com/in/arnabatta/"
+        "linkedin_url": "https://www.linkedin.com/in/arnabatta/",
+        "public_email": "arnab@che.iitkgp.ac.in"
       },
       "aswani kumar singh": {
         "linkedin_url": "https://in.linkedin.com/in/aswani-kumar-singh-137a5013a",
         "affiliation": "IIT Kharagpur, Mechanical Engineering",
         "scholar_url": "https://scholar.google.com/citations?user=Haix6TAAAAAJ",
-        "scholar_source_url": "https://sites.google.com/view/drashwanikumarsingh/home"
+        "scholar_source_url": "https://sites.google.com/view/drashwanikumarsingh/home",
+        "photo_url": "./avatars/programme-aswani-kumar-singh.jpg",
+        "public_email": "aswanisingh@mech.iitkgp.ac.in"
       },
       "chandan bose": {
         "source_url": "https://www.birmingham.ac.uk/staff/profiles/metallurgy/bose-chandan",
         "affiliation": "University of Birmingham",
         "scholar_url": "https://scholar.google.com/citations?user=pj618AMAAAAJ",
-        "linkedin_url": "https://www.linkedin.com/in/cbose1991/"
+        "linkedin_url": "https://www.linkedin.com/in/cbose1991/",
+        "photo_url": "./avatars/institution-chandan-bose.jpg",
+        "public_email": "c.bose@bham.ac.uk"
       },
       "chetankumar sureshbhai mistry": {
         "source_url": "https://www.iitkgp.ac.in/department/AE/faculty/ae-csmistry",
         "affiliation": "IIT Kharagpur, Aerospace Engineering",
-        "photo_url": "./avatars/programme-chetankumar-sureshbhai-mistry.jpg"
+        "photo_url": "./avatars/programme-chetankumar-sureshbhai-mistry.jpg",
+        "linkedin_url": "https://www.linkedin.com/in/chetan-mistry-phd-4875291b/",
+        "scholar_url": "https://scholar.google.com/citations?user=3uI9AmoAAAAJ",
+        "public_email": "csmistry@aero.iitkgp.ac.in"
       },
       "indranil ghosh": {
         "source_url": "https://www.iitkgp.ac.in/department/CR/faculty/cr-indranil",
         "affiliation": "IIT Kharagpur, Cryogenic Engineering",
-        "photo_url": "./avatars/programme-indranil-ghosh.jpg"
+        "photo_url": "./avatars/programme-indranil-ghosh.jpg",
+        "scholar_url": "https://scholar.google.com/citations?user=3uHkU58AAAAJ",
+        "public_email": "indranil@cryo.iitkgp.ac.in"
       },
       "jitendra prasad khatait": {
         "source_url": "https://mech.iitd.ac.in/faculty/jitendra-prasad-khatait",
         "affiliation": "IIT Delhi, Mechanical Engineering",
         "photo_url": "./avatars/programme-jitendra-prasad-khatait.jpg",
-        "linkedin_url": "https://in.linkedin.com/in/khatait"
+        "linkedin_url": "https://in.linkedin.com/in/khatait",
+        "scholar_url": "https://scholar.google.com/citations?user=dF7gmc4AAAAJ",
+        "public_email": "jpkhatait@mech.iitd.ac.in"
       },
       "kethavath naveen naik": {
-        "linkedin_url": "https://in.linkedin.com/in/naveen-kethavath-485332129"
+        "linkedin_url": "https://in.linkedin.com/in/naveen-kethavath-485332129",
+        "photo_url": "./avatars/institution-kethavath-naveen-naik.jpg",
+        "scholar_url": "https://scholar.google.com/citations?user=kQfOdEwAAAAJ",
+        "public_email": "knaveen@iitj.ac.in"
       },
       "kiran adhithya ramakrishnan": {
-        "linkedin_url": "https://in.linkedin.com/in/kiran-adhithya-ramakrishnan-4322a4107"
+        "linkedin_url": "https://in.linkedin.com/in/kiran-adhithya-ramakrishnan-4322a4107",
+        "public_email": "kiranadhithya@naval.iitkgp.ac.in"
       },
       "kondeti lakshmi vasudev": {
-        "linkedin_url": "https://in.linkedin.com/in/kondeti-vasudev-8b001b51"
+        "linkedin_url": "https://in.linkedin.com/in/kondeti-vasudev-8b001b51",
+        "photo_url": "./avatars/programme-kondeti-lakshmi-vasudev.jpg",
+        "scholar_url": "https://scholar.google.com/citations?user=XYskUigAAAAJ",
+        "public_email": "lakshmivasudev@naval.iitkgp.ac.in"
       },
       "mainak chakraborty": {
         "source_url": "https://www.iitkgp.ac.in/department/NA/faculty/na-mchakraborty",
         "affiliation": "IIT Kharagpur, Ocean Engg and Naval Architecture",
         "photo_url": "./avatars/programme-mainak-chakraborty.jpg",
         "scholar_url": "https://scholar.google.com/citations?user=lFBmFyUAAAAJ",
-        "linkedin_url": "https://in.linkedin.com/in/mainak-chakraborty-97590161"
+        "linkedin_url": "https://in.linkedin.com/in/mainak-chakraborty-97590161",
+        "public_email": "mchakraborty@naval.iitkgp.ac.in"
       },
       "mangal roy": {
         "source_url": "https://www.iitkgp.ac.in/department/MT/faculty/mt-mroy",
         "affiliation": "IIT Kharagpur, Metallurgical and Materials Engineering",
-        "photo_url": "./avatars/programme-mangal-roy.jpg"
+        "photo_url": "./avatars/programme-mangal-roy.jpg",
+        "scholar_url": "https://scholar.google.com/citations?user=NX61aLUAAAAJ",
+        "public_email": "mroy@metal.iitkgp.ac.in"
       },
       "naresh varma datla": {
         "source_url": "https://mech.iitd.ac.in/faculty/naresh-varma-datla",
         "affiliation": "IIT Delhi, Mechanical Engineering",
         "photo_url": "./avatars/programme-naresh-varma-datla.jpg",
         "scholar_url": "https://scholar.google.com/citations?user=9JbxPYYAAAAJ",
-        "scholar_source_url": "https://vidwan.inflibnet.ac.in/profile/70427"
+        "scholar_source_url": "https://vidwan.inflibnet.ac.in/profile/70427",
+        "public_email": "datla@mech.iitd.ac.in"
       },
       "pabitra badhuk": {
         "source_url": "https://www.iitkgp.ac.in/department/ME/faculty/me-pabitrabadhuk",
         "affiliation": "IIT Kharagpur, Mechanical Engineering",
         "photo_url": "./avatars/programme-pabitra-badhuk.jpg",
-        "linkedin_url": "https://in.linkedin.com/in/pabitra-badhuk-8036a096"
+        "linkedin_url": "https://in.linkedin.com/in/pabitra-badhuk-8036a096",
+        "scholar_url": "https://scholar.google.com/citations?user=I42KzOsAAAAJ",
+        "public_email": "pabitrabadhuk@mech.iitkgp.ac.in"
       },
       "pavan kumar asur vijaya kumar": {
         "source_url": "https://www.iitkgp.ac.in/department/ME/faculty/me-pavan.asur",
         "affiliation": "IIT Kharagpur, Mechanical Engineering",
         "photo_url": "./avatars/programme-pavan-kumar-asur-vijaya-kumar.jpg",
-        "linkedin_url": "https://in.linkedin.com/in/pavan-kumar-asur"
+        "linkedin_url": "https://in.linkedin.com/in/pavan-kumar-asur",
+        "scholar_url": "https://scholar.google.com/citations?user=0wNyJAcAAAAJ",
+        "public_email": "pavan.asur@mech.iitkgp.ac.in"
       },
       "poonam sundriyal": {
         "source_url": "https://www.iitkgp.ac.in/department/ME/faculty/me-psundriyal",
         "affiliation": "IIT Kharagpur, Mechanical Engineering",
         "photo_url": "./avatars/programme-poonam-sundriyal.jpg",
         "scholar_url": "https://scholar.google.com/citations?user=PDth8gUAAAAJ",
-        "linkedin_url": "https://in.linkedin.com/in/poonam-sundriyal"
+        "linkedin_url": "https://in.linkedin.com/in/poonam-sundriyal",
+        "public_email": "psundriyal@mech.iitkgp.ac.in"
       },
       "pratyush kumar": {
         "source_url": "https://www.iitkgp.ac.in/department/CE/faculty/ce-pratyush",
         "affiliation": "IIT Kharagpur, Civil Engineering",
         "photo_url": "./avatars/programme-pratyush-kumar.jpg",
-        "linkedin_url": "https://in.linkedin.com/in/pratyush-kumar-abba501b9"
+        "linkedin_url": "https://in.linkedin.com/in/pratyush-kumar-abba501b9",
+        "scholar_url": "https://scholar.google.com/citations?user=qa_SA-cAAAAJ",
+        "public_email": "pratyush@civil.iitkgp.ac.in"
       },
       "ranadev datta": {
         "source_url": "https://www.iitkgp.ac.in/department/NA/faculty/na-ranadev",
         "affiliation": "IIT Kharagpur, Ocean Engg and Naval Architecture",
         "photo_url": "./avatars/programme-ranadev-datta.jpg",
-        "linkedin_url": "https://in.linkedin.com/in/ranadev-datta-b0760549"
+        "linkedin_url": "https://in.linkedin.com/in/ranadev-datta-b0760549",
+        "scholar_url": "https://scholar.google.com/citations?user=uVEJDpAAAAAJ",
+        "public_email": "ranadev@naval.iitkgp.ac.in"
       },
       "saikat mukherjee": {
         "source_url": "https://www.iitkgp.ac.in/department/ME/faculty/me-saikat",
@@ -1081,55 +1372,84 @@
         "photo_url": "./avatars/programme-saikat-mukherjee.jpg",
         "linkedin_url": "https://in.linkedin.com/in/saikat-mukherjee-1425a667",
         "scholar_url": "https://scholar.google.com/citations?user=XNc0cMwAAAAJ",
-        "scholar_source_url": "https://saikatiitkgp.github.io/msg/"
+        "scholar_source_url": "https://saikatiitkgp.github.io/msg/",
+        "public_email": "saikat@mech.iitkgp.ac.in"
       },
       "sambit majumder": {
         "source_url": "https://archive.nitm.ac.in/department/mechanical-engineering-1/faculty-7/dr-sambit-majumder-1",
         "affiliation": "NIT Meghalaya, Mechanical Engineering",
-        "scholar_url": "https://scholar.google.com/citations?user=EorXOaIAAAAJ"
+        "scholar_url": "https://scholar.google.com/citations?user=EorXOaIAAAAJ",
+        "photo_url": "./avatars/programme-sambit-majumder.jpg",
+        "public_email": "sambit.majumder@nitm.ac.in",
+        "linkedin_url": "https://www.linkedin.com/in/sambit-majumder-86b37751/"
       },
       "shuvrangsu das": {
-        "linkedin_url": "https://in.linkedin.com/in/shuvrangsu-das-9180212a0"
+        "linkedin_url": "https://in.linkedin.com/in/shuvrangsu-das-9180212a0",
+        "photo_url": "./avatars/institution-shuvrangsu.webp",
+        "scholar_url": "https://scholar.google.com/citations?user=OdSekHAAAAAJ",
+        "public_email": "shuvra@iitm.ac.in"
       },
       "shyam kumar m": {
         "source_url": "https://www.iitkgp.ac.in/department/ME/faculty/me-skumarm",
         "affiliation": "IIT Kharagpur, Mechanical Engineering",
         "photo_url": "./avatars/programme-shyam-kumar-m.jpg",
-        "linkedin_url": "https://in.linkedin.com/in/shyam-kumar-m-171aba66"
+        "linkedin_url": "https://in.linkedin.com/in/shyam-kumar-m-171aba66",
+        "public_email": "skumarm@mech.iitkgp.ac.in"
       },
       "soumyadip choudhury": {
         "source_url": "https://www.iitkgp.ac.in/department/RT/faculty/rt-soumyadip.choudhury",
         "affiliation": "IIT Kharagpur, Rubber Technology",
         "photo_url": "./avatars/programme-soumyadip-choudhury.jpg",
         "scholar_url": "https://scholar.google.com/citations?user=yY2kD0IAAAAJ",
-        "scholar_source_url": "https://sites.google.com/view/choudhury-lab/about-group-leader"
+        "scholar_source_url": "https://sites.google.com/view/choudhury-lab/about-group-leader",
+        "public_email": "soumyadip.choudhury@rtc.iitkgp.ac.in"
       },
       "srinibas karmakar": {
         "source_url": "https://www.iitkgp.ac.in/department/AE/faculty/ae-skarmakar",
         "affiliation": "IIT Kharagpur, Aerospace Engineering",
         "photo_url": "./avatars/programme-srinibas-karmakar.jpg",
         "scholar_url": "https://scholar.google.com/citations?user=o3BG2gkAAAAJ",
-        "linkedin_url": "https://in.linkedin.com/in/srinibas-karmakar-99303043"
+        "linkedin_url": "https://in.linkedin.com/in/srinibas-karmakar-99303043",
+        "public_email": "skarmakar@aero.iitkgp.ac.in"
       },
       "suman dutta": {
         "source_url": "https://www.iitkgp.ac.in/department/ME/faculty/me-sumandutta",
         "affiliation": "IIT Kharagpur, Mechanical Engineering",
         "photo_url": "./avatars/programme-suman-dutta.jpg",
-        "linkedin_url": "https://in.linkedin.com/in/sumanduttame"
+        "linkedin_url": "https://in.linkedin.com/in/sumanduttame",
+        "scholar_url": "https://scholar.google.com/citations?user=WpXfmUMAAAAJ",
+        "public_email": "sumandutta@mech.iitkgp.ac.in"
       },
       "sundaram vinod kumar anicode": {
         "source_url": "https://www.iitkgp.ac.in/department/AE/faculty/ae-svkanicode",
         "affiliation": "IIT Kharagpur, Aerospace Engineering",
         "photo_url": "./avatars/programme-sundaram-vinod-kumar-anicode.jpg",
-        "scholar_url": "https://scholar.google.com/citations?user=3n_-OTAAAAAJ"
+        "scholar_url": "https://scholar.google.com/citations?user=3n_-OTAAAAAJ",
+        "public_email": "svkanicode@aero.iitkgp.ac.in"
+      },
+      "arpit mishra": {
+        "photo_url": "./avatars/programme-arpit-mishra.jpg",
+        "linkedin_url": "https://www.linkedin.com/in/arpit-mishra-ph-d-940962a0/",
+        "scholar_url": "https://scholar.google.com/citations?user=vEc9m44AAAAJ",
+        "public_email": "arpit.mishra@naval.iitkgp.ac.in"
+      },
+      "manikandan d": {
+        "photo_url": "./avatars/programme-manikandan-d.jpg",
+        "scholar_url": "https://scholar.google.com/citations?user=inYKrnwAAAAJ",
+        "public_email": "manikandan@ccds.iitkgp.ac.in"
+      },
+      "sudhakar k": {
+        "public_email": "ksreddy@civil.iitkgp.ac.in"
       }
     },
     "speakers": {
       "amit agrawal": {
-        "linkedin_url": "https://in.linkedin.com/in/amit-agrawal-a1658a137"
+        "linkedin_url": "https://in.linkedin.com/in/amit-agrawal-a1658a137",
+        "public_email": "amit.agrawal@iitb.ac.in"
       },
       "ashoke de": {
-        "linkedin_url": "https://in.linkedin.com/in/ashoke-de-31945515"
+        "linkedin_url": "https://in.linkedin.com/in/ashoke-de-31945515",
+        "public_email": "ashoke@iitk.ac.in"
       },
       "manish k tiwari": {
         "linkedin_url": "https://uk.linkedin.com/in/manish-tiwari-24b28821"
@@ -1138,299 +1458,446 @@
     "presenters": {
       "CONF-2026-00002": {
         "name_key": "sunrit mukherjee",
-        "affiliation": "Jadavpur University, Mechanical Engineering"
+        "affiliation": "Jadavpur University, Mechanical Engineering",
+        "linkedin_url": "https://www.linkedin.com/in/sunritm/",
+        "public_email": "sunritmukherjee@gmail.com"
       },
       "CONF-2026-00006": {
         "name_key": "nandigana vishal",
         "linkedin_url": "https://in.linkedin.com/in/nandigana-vishal-699037267",
         "affiliation": "IIT Madras, Mechanical Engineering",
         "photo_url": "./avatars/programme-nandigana-vishal.jpg",
-        "source_url": "https://mech.iitm.ac.in/profile.php?fname=nandiga"
+        "source_url": "https://mech.iitm.ac.in/profile.php?fname=nandiga",
+        "scholar_url": "https://scholar.google.com/citations?user=duGIdGEAAAAJ",
+        "public_email": "nandiga@zmail.iitm.ac.in"
       },
       "CONF-2026-00008": {
         "name_key": "abhinav thiyagarajan",
-        "affiliation": "IIT Madras, Mechanical Engineering"
+        "affiliation": "IIT Madras, Mechanical Engineering",
+        "photo_url": "./avatars/scholar-abhinav-thiyagarajan.jpg",
+        "linkedin_url": "https://www.linkedin.com/in/abhinavthiyagarajan/",
+        "scholar_url": "https://scholar.google.com/citations?user=kfT0QHkAAAAJ",
+        "public_email": "tabhinav@alumni.iitm.ac.in"
       },
       "CONF-2026-00015": {
         "name_key": "ashley melvin p a",
-        "affiliation": "IIT Bombay, Aerospace Engineering"
+        "affiliation": "IIT Bombay, Aerospace Engineering",
+        "public_email": "mandal@aero.iitb.ac.in"
       },
       "CONF-2026-00016": {
         "name_key": "sidharth mahesh",
-        "affiliation": "BITS Pilani, Hyderabad campus, Mechanical Engineering"
+        "affiliation": "BITS Pilani, Hyderabad campus, Mechanical Engineering",
+        "public_email": "p20250526@hyderabad.bits-pilani.ac.in"
       },
       "CONF-2026-00017": {
         "name_key": "karri om venkata bhargava rama reddy",
         "linkedin_url": "https://in.linkedin.com/in/dr-om-venkata-bhargava-rama-reddy-karri-2a2b521b1",
-        "affiliation": "IIT Hyderabad"
+        "affiliation": "IIT Hyderabad",
+        "photo_url": "./avatars/scholar-karri-om-venkata-bhargava-rama-reddy.jpg",
+        "scholar_url": "https://scholar.google.com/citations?user=5E09bz8AAAAJ",
+        "public_email": "srakshit@iitm.ac.in"
       },
       "CONF-2026-00025": {
         "name_key": "saibal mishra",
-        "affiliation": "IIT Roorkee, Multiscale & Multiphysics Mechanics Laboratory"
+        "affiliation": "IIT Roorkee, Multiscale & Multiphysics Mechanics Laboratory",
+        "public_email": "siladitya.pal@me.iitr.ac.in"
       },
       "CONF-2026-00026": {
         "name_key": "arnav sethi",
-        "affiliation": "BITS Pilani, Goa campus, Mechanical Engineering"
+        "affiliation": "BITS Pilani, Goa campus, Mechanical Engineering",
+        "linkedin_url": "https://www.linkedin.com/in/arnav-sethi-972202245/",
+        "public_email": "vaibhavj@goa.bits-pilani.ac.in"
       },
       "CONF-2026-00028": {
         "name_key": "navuri karteek",
-        "linkedin_url": "https://in.linkedin.com/in/navuri-karteek-757652380"
+        "linkedin_url": "https://in.linkedin.com/in/navuri-karteek-757652380",
+        "public_email": "prof.balarampadal@andhrauniversity.edu.in"
       },
       "CONF-2026-00030": {
         "name_key": "goutam adarsh adigoppula",
-        "affiliation": "IIT Kharagpur, Mechanical Engineering"
+        "affiliation": "IIT Kharagpur, Mechanical Engineering",
+        "photo_url": "./avatars/institution-goutam-adarsh-adigoppula.jpg",
+        "linkedin_url": "https://www.linkedin.com/in/goutam-adarsh-adigoppula-aa5858314/",
+        "public_email": "adarsh_2007.24@kgpian.iitkgp.ac.in"
       },
       "CONF-2026-00031": {
         "name_key": "smruti ranjan sahoo",
-        "affiliation": "IIT Kharagpur, Aerospace Engineering"
+        "affiliation": "IIT Kharagpur, Aerospace Engineering",
+        "photo_url": "./avatars/P083.jpg",
+        "linkedin_url": "https://www.linkedin.com/in/smruti-ranjan-sahoo-667b39235/",
+        "scholar_url": "https://scholar.google.com/citations?user=l_sy4zYAAAAJ",
+        "public_email": "smrutisahoo500@gmail.com"
       },
       "CONF-2026-00040": {
         "name_key": "golla saikiran",
-        "affiliation": "IIT Kharagpur, Aerospace Engineering"
+        "affiliation": "IIT Kharagpur, Aerospace Engineering",
+        "public_email": "gsaikiran303@gmail.com"
       },
       "CONF-2026-00048": {
         "name_key": "simhachala rao chikkala",
-        "affiliation": "U. R. Rao Satellite Centre, ISRO, Thermal Systems Group"
+        "affiliation": "U. R. Rao Satellite Centre, ISRO, Thermal Systems Group",
+        "linkedin_url": "https://in.linkedin.com/in/simhachala-rao-chikkala-b3340aa6",
+        "scholar_url": "https://scholar.google.com/citations?user=h9Eg-VEAAAAJ",
+        "public_email": "simhach@ursc.gov.in"
       },
       "CONF-2026-00056": {
         "name_key": "shambhu kumar tati",
-        "affiliation": "IIT Kharagpur, Aerospace Engineering and Government Polytechnic Aurangabad, Bihar, Mechanical Engineering"
+        "affiliation": "IIT Kharagpur, Aerospace Engineering and Government Polytechnic Aurangabad, Bihar, Mechanical Engineering",
+        "photo_url": "./avatars/linkedin-shambhu-kumar-tati.jpg",
+        "linkedin_url": "https://www.linkedin.com/in/shambhu-kumar/",
+        "public_email": "kumarshambhu90@iitkgp.ac.in"
       },
       "CONF-2026-00058": {
         "name_key": "dasari navya",
-        "affiliation": "IIT Kharagpur, Civil Engineering"
+        "affiliation": "IIT Kharagpur, Civil Engineering",
+        "linkedin_url": "https://www.linkedin.com/in/navyadasari03/",
+        "scholar_url": "https://scholar.google.com/citations?user=rKu6Q4sAAAAJ",
+        "public_email": "dasarinavya@kgpian.iitkgp.ac.in"
       },
       "CONF-2026-00059": {
         "name_key": "soumyadeep das",
-        "affiliation": "IIT Kharagpur, Mechanical Engineering"
+        "affiliation": "IIT Kharagpur, Mechanical Engineering",
+        "public_email": "soumyadeepdas1996@gmail.com"
       },
       "CONF-2026-00065": {
         "name_key": "sanjeet kumar",
-        "affiliation": "IIT Kharagpur, Mechanical Engineering"
+        "affiliation": "IIT Kharagpur, Mechanical Engineering",
+        "public_email": "amohanty@mech.iitkgp.ac.in"
       },
       "CONF-2026-00066": {
         "name_key": "abhinav singh",
-        "affiliation": "IIT Kharagpur, Cryogenic Engineering Centre"
+        "affiliation": "IIT Kharagpur, Cryogenic Engineering Centre",
+        "photo_url": "./avatars/scholar-abhinav-singh.jpg",
+        "scholar_url": "https://scholar.google.com/citations?user=4n4LBSwAAAAJ",
+        "public_email": "abhnv11295@kgpian.iitkgp.ac.in"
       },
       "CONF-2026-00069": {
         "name_key": "vakkanthula phanidhar",
-        "linkedin_url": "https://in.linkedin.com/in/phanidharvakkanthula344"
+        "linkedin_url": "https://in.linkedin.com/in/phanidharvakkanthula344",
+        "photo_url": "./avatars/institution-vakkanthula-phanidhar.jpg",
+        "public_email": "ganu@iitg.ac.in"
       },
       "CONF-2026-00070": {
         "name_key": "souvik mahata",
-        "affiliation": "Jadavpur University, Civil Engineering"
+        "affiliation": "Jadavpur University, Civil Engineering",
+        "photo_url": "./avatars/linkedin-souvik-mahata.jpg",
+        "linkedin_url": "https://www.linkedin.com/in/souvik-mahata-aba461209/",
+        "scholar_url": "https://scholar.google.com/citations?user=V9rJESsAAAAJ",
+        "public_email": "souvikmahata.in@gmail.com"
       },
       "CONF-2026-00075": {
         "name_key": "m arrutselvi",
-        "affiliation": "IIT Madras, Mechanical Engineering"
+        "affiliation": "IIT Madras, Mechanical Engineering",
+        "scholar_url": "https://scholar.google.com/citations?user=cOLxMWkAAAAJ",
+        "public_email": "arrut.m@gmail.com"
       },
       "CONF-2026-00079": {
         "name_key": "prashanth shivanoor ravikumar",
-        "affiliation": "IIT Kharagpur, Cryogenic Engineering Centre"
+        "affiliation": "IIT Kharagpur, Cryogenic Engineering Centre",
+        "public_email": "prashanthsravikumar@gmail.com"
       },
       "CONF-2026-00087": {
         "name_key": "g v madhavi reddy",
-        "affiliation": "IIT Madras, Mechanical Engineering and GeM, Nantes"
+        "affiliation": "IIT Madras, Mechanical Engineering and GeM, Nantes",
+        "photo_url": "./avatars/scholar-g-v-madhavi-reddy.jpg",
+        "scholar_url": "https://scholar.google.com/citations?user=-3V08o4AAAAJ",
+        "public_email": "me22d023@smail.iitm.ac.in"
       },
       "CONF-2026-00090": {
         "name_key": "vishwa s",
-        "affiliation": "IIT Madras, Mechanical Engineering"
+        "affiliation": "IIT Madras, Mechanical Engineering",
+        "scholar_url": "https://scholar.google.com/citations?user=tTrYwswAAAAJ",
+        "public_email": "me24d402@smail.iitm.ac.in"
       },
       "CONF-2026-00091": {
         "name_key": "gaurav kumar mishra",
-        "affiliation": "BIT Mesra, Ranchi, Mechanical Engineering"
+        "affiliation": "BIT Mesra, Ranchi, Mechanical Engineering",
+        "linkedin_url": "https://in.linkedin.com/in/gaurav-kumar-mishra-a8474480",
+        "public_email": "ritwik.maiti@bitmesra.ac.in"
       },
       "CONF-2026-00093": {
         "name_key": "akula deepchander",
-        "affiliation": "IIT Tirupati, Chemical Engineering and JNTU Hyderabad, Mechanical Engineering"
+        "affiliation": "IIT Tirupati, Chemical Engineering and JNTU Hyderabad, Mechanical Engineering",
+        "photo_url": "./avatars/institution-akula-deepchander.jpg",
+        "linkedin_url": "https://in.linkedin.com/in/akula-deepchander-19470123a",
+        "scholar_url": "https://scholar.google.com/citations?user=FjGYM_AAAAAJ",
+        "public_email": "ch24d002@iittp.ac.in"
       },
       "CONF-2026-00100": {
         "name_key": "balakrishna",
-        "affiliation": "IIT Mandi, Computational Design Lab"
+        "affiliation": "IIT Mandi, Computational Design Lab",
+        "public_email": "talha@iitmandi.ac.in"
       },
       "CONF-2026-00103": {
         "name_key": "kartick manna",
-        "affiliation": "IIT Kharagpur, Mechanical Engineering"
+        "affiliation": "IIT Kharagpur, Mechanical Engineering",
+        "linkedin_url": "https://in.linkedin.com/in/kartick-manna-8728858a",
+        "public_email": "kartick.manna@kgpian.iitkgp.ac.in"
       },
       "CONF-2026-00113": {
         "name_key": "vanshika",
-        "affiliation": "IIT Mandi, Computational Design Lab"
+        "affiliation": "IIT Mandi, Computational Design Lab",
+        "public_email": "talha@iitmandi.ac.in"
       },
       "CONF-2026-00118": {
         "name_key": "sourav kumar",
-        "affiliation": "IIT Ropar"
+        "affiliation": "IIT Ropar",
+        "photo_url": "./avatars/scholar-sourav-kumar.jpg",
+        "linkedin_url": "https://in.linkedin.com/in/sourav-kumar-b45631254",
+        "scholar_url": "https://scholar.google.com/citations?user=7nG258cAAAAJ",
+        "public_email": "sourav.20mez0010@iitrpr.ac.in"
       },
       "CONF-2026-00123": {
         "name_key": "aamir anwar nezami",
         "linkedin_url": "https://in.linkedin.com/in/aamiranwarnezami",
-        "affiliation": "IIT Kharagpur, Structural Engineering"
+        "affiliation": "IIT Kharagpur, Structural Engineering",
+        "public_email": "aamir.anwar47@gmail.com"
       },
       "CONF-2026-00124": {
         "name_key": "dileep r sekhar",
-        "affiliation": "IIT Delhi"
+        "affiliation": "IIT Delhi",
+        "photo_url": "./avatars/institution-dileep-r-sekhar.jpg",
+        "scholar_url": "https://scholar.google.com/citations?user=rqQIkPEAAAAJ",
+        "public_email": "mez268508@mech.iitd.ac.in",
+        "linkedin_url": "https://www.linkedin.com/in/dileep-r-sekhar-910261271/"
       },
       "CONF-2026-00132": {
         "name_key": "chaudhary varun",
-        "affiliation": "IIT Hyderabad, Mechanical and Aerospace Engineering"
+        "affiliation": "IIT Hyderabad, Mechanical and Aerospace Engineering",
+        "photo_url": "./avatars/linkedin-chaudhary-varun.jpg",
+        "linkedin_url": "https://www.linkedin.com/in/varun-chaudhary32/",
+        "public_email": "me24mech12001@iith.ac.in"
       },
       "CONF-2026-00136": {
         "name_key": "pradeep toppo",
-        "affiliation": "BIT Mesra, Ranchi"
+        "affiliation": "BIT Mesra, Ranchi",
+        "photo_url": "./avatars/institution-pradeep-toppo.png",
+        "public_email": "pradeep@bitmesra.ac.in"
       },
       "CONF-2026-00137": {
         "name_key": "pankaj dhiman",
-        "affiliation": "IIT Mandi, Computational Design Lab"
+        "affiliation": "IIT Mandi, Computational Design Lab",
+        "public_email": "talha@iitmandi.ac.in"
       },
       "CONF-2026-00140": {
         "name_key": "kasturi priyadarshinee borah",
         "affiliation": "IIT Mandi, Computational Design Lab",
-        "linkedin_url": "https://in.linkedin.com/in/kasturi-priyadarshinee-borah-9101a7225"
+        "linkedin_url": "https://in.linkedin.com/in/kasturi-priyadarshinee-borah-9101a7225",
+        "public_email": "talha@iitmandi.ac.in"
       },
       "CONF-2026-00149": {
         "name_key": "thangavel sudeep",
-        "affiliation": "IIT Kanpur, Mechanical Engineering"
+        "affiliation": "IIT Kanpur, Mechanical Engineering",
+        "linkedin_url": "https://www.linkedin.com/in/sudeep-thangavel-212b6b363/",
+        "public_email": "sachin@iitk.ac.in"
       },
       "CONF-2026-00152": {
         "name_key": "shayani s v",
         "affiliation": "NIT Karnataka, Surathkal, Mechanical Engineering",
-        "linkedin_url": "https://in.linkedin.com/in/shayani-rao"
+        "linkedin_url": "https://in.linkedin.com/in/shayani-rao",
+        "public_email": "mervinthomas@nitk.edu.in"
       },
       "CONF-2026-00167": {
         "name_key": "akansha singh",
         "affiliation": "BITS Pilani, Mechanical Engineering",
-        "linkedin_url": "https://in.linkedin.com/in/akansha887"
+        "linkedin_url": "https://in.linkedin.com/in/akansha887",
+        "public_email": "ss.yadav@pilani.bits-pilani.ac.in"
       },
       "CONF-2026-00178": {
         "name_key": "shubhadip mondal",
-        "affiliation": "IIT Kharagpur"
+        "affiliation": "IIT Kharagpur",
+        "linkedin_url": "https://www.linkedin.com/in/shubhadip-mondal-77853930b/",
+        "public_email": "shubhadip202525@kgpian.iitkgp.ac.in"
       },
       "CONF-2026-00181": {
         "name_key": "bablu kumar jha",
-        "affiliation": "IIT Kharagpur, Mechanical Engineering and GL Bajaj GOI Mathura"
+        "affiliation": "IIT Kharagpur, Mechanical Engineering and GL Bajaj GOI Mathura",
+        "scholar_url": "https://scholar.google.com/citations?user=xbRbgAoAAAAJ",
+        "public_email": "bablu04me17@gmail.com"
       },
       "CONF-2026-00186": {
         "name_key": "aditya tiwari",
-        "affiliation": "BITS Pilani, Pilani campus, Mechanical Engineering"
+        "affiliation": "BITS Pilani, Pilani campus, Mechanical Engineering",
+        "photo_url": "./avatars/linkedin-aditya-tiwari.jpg",
+        "linkedin_url": "https://www.linkedin.com/in/aditya-tiwari-a76466282/",
+        "public_email": "goutam.dutta@iitjammu.ac.in"
       },
       "CONF-2026-00192": {
         "name_key": "g s s chandrasekhar varma",
-        "affiliation": "Andhra University (workbook domain)"
+        "affiliation": "Andhra University (workbook domain)",
+        "public_email": "chandrasekhargss01@gmail.com"
       },
       "CONF-2026-00194": {
         "name_key": "saransh bhardwaj",
-        "affiliation": "IIT Mandi, Computational Design Lab"
+        "affiliation": "IIT Mandi, Computational Design Lab",
+        "photo_url": "./avatars/scholar-saransh-bhardwaj.jpg",
+        "scholar_url": "https://scholar.google.com/citations?user=o-QjcrEAAAAJ",
+        "public_email": "talha@iitmandi.ac.in"
       },
       "CONF-2026-00196": {
         "name_key": "arpit mathur",
         "affiliation": "NIT Silchar, Mechanical Engineering",
-        "linkedin_url": "https://in.linkedin.com/in/arpit-mathur-707765381"
+        "linkedin_url": "https://in.linkedin.com/in/arpit-mathur-707765381",
+        "public_email": "somnath@mech.nits.ac.in"
       },
       "CONF-2026-00197": {
         "name_key": "anushruti",
-        "affiliation": "NIT Silchar, Mechanical Engineering"
+        "affiliation": "NIT Silchar, Mechanical Engineering",
+        "linkedin_url": "https://www.linkedin.com/in/anushruti-singh-a09645430/",
+        "public_email": "somnath@mech.nits.ac.in"
       },
       "CONF-2026-00212": {
         "name_key": "rohit kumar",
-        "affiliation": "IIT Mandi, Computational Design Lab"
+        "affiliation": "IIT Mandi, Computational Design Lab",
+        "public_email": "Talha@iitmandi.ac.in"
       },
       "CONF-2026-00213": {
         "name_key": "sharma anjali",
-        "affiliation": "BITS Pilani, Micro Nano Bio Engineering Lab"
+        "affiliation": "BITS Pilani, Micro Nano Bio Engineering Lab",
+        "public_email": "venkateshkp.rao@pilani.bits-pilani.ac.in"
       },
       "CONF-2026-00215": {
         "name_key": "amiya prakash das",
-        "affiliation": "IIT Madras, Mechanical Engineering"
+        "affiliation": "IIT Madras, Mechanical Engineering",
+        "scholar_url": "https://scholar.google.com/citations?user=9Tk8O6wAAAAJ",
+        "public_email": "ic14213@imail.iitm.ac.in"
       },
       "CONF-2026-00218": {
         "name_key": "saksham pathak",
-        "affiliation": "NIT Raipur, Biomedical Engineering"
+        "affiliation": "NIT Raipur, Biomedical Engineering",
+        "public_email": "arinbit.bme@nitrr.ac.in"
       },
       "CONF-2026-00229": {
         "name_key": "chapati venkata srikanth reddy",
-        "affiliation": "IIT Kharagpur, Mechanical Engineering"
+        "affiliation": "IIT Kharagpur, Mechanical Engineering",
+        "public_email": "srikanthreddychapati16@gmail.com"
       },
       "CONF-2026-00231": {
         "name_key": "vinod kumar jaiswal",
-        "affiliation": "IIT Kharagpur, Mechanical Engineering"
+        "affiliation": "IIT Kharagpur, Mechanical Engineering",
+        "public_email": "vinodkumarjaiswal097@gmail.com"
       },
       "CONF-2026-00235": {
         "name_key": "tumu sai teja",
-        "affiliation": "SDSC SHAR, Sriharikota"
+        "affiliation": "SDSC SHAR, Sriharikota",
+        "public_email": "saitejatumu@gmail.com"
       },
       "CONF-2026-00237": {
         "name_key": "siddharth durgaprasad sharma",
-        "affiliation": "IIT Kharagpur, Centre for Computational and Data Sciences"
+        "affiliation": "IIT Kharagpur, Centre for Computational and Data Sciences",
+        "photo_url": "./avatars/P101.jpg",
+        "linkedin_url": "https://www.linkedin.com/in/siddharth-sharma-b1367a19a/",
+        "scholar_url": "https://scholar.google.com/citations?user=X3wSqHcAAAAJ",
+        "public_email": "siddharth.d.sharma@kgpian.iitkgp.ac.in"
       },
       "CONF-2026-00244": {
         "name_key": "rahul kumar",
-        "scholar_url": "https://scholar.google.com/citations?user=m_4K9CkAAAAJ"
+        "scholar_url": "https://scholar.google.com/citations?user=m_4K9CkAAAAJ",
+        "photo_url": "./avatars/linkedin-rahul-kumar.jpg",
+        "linkedin_url": "https://www.linkedin.com/in/rahul-kumar-ba5a3a238/",
+        "public_email": "mez248225@iitd.ac.in"
       },
       "CONF-2026-00249": {
         "name_key": "himanshu katwal",
-        "affiliation": "IIT Mandi, Computational Design Lab"
+        "affiliation": "IIT Mandi, Computational Design Lab",
+        "public_email": "talha@iitmandi.ac.in"
       },
       "CONF-2026-00251": {
         "name_key": "nancy patel",
-        "linkedin_url": "https://www.linkedin.com/in/nancy-patel0805/"
+        "linkedin_url": "https://www.linkedin.com/in/nancy-patel0805/",
+        "photo_url": "./avatars/linkedin-nancy-patel.png",
+        "public_email": "atri.nath@snu.edu.in"
       },
       "CONF-2026-00257": {
         "name_key": "aswin",
-        "affiliation": "Shiv Nadar Institution of Eminence, Civil Engineering"
+        "affiliation": "Shiv Nadar Institution of Eminence, Civil Engineering",
+        "public_email": "atri.nath@snu.edu.in"
       },
       "CONF-2026-00259": {
         "name_key": "sourav goswami",
-        "affiliation": "Rajiv Gandhi National Aviation University, Aerospace Engineering"
+        "affiliation": "Rajiv Gandhi National Aviation University, Aerospace Engineering",
+        "public_email": "pmajiaero@rgnau.ac.in"
       },
       "CONF-2026-00260": {
         "name_key": "sanjeev kumar",
         "affiliation": "IIT Delhi, Mechanical Engineering",
-        "linkedin_url": "https://www.linkedin.com/in/k-sanjeev-iitd/"
+        "linkedin_url": "https://www.linkedin.com/in/k-sanjeev-iitd/",
+        "public_email": "agupta@mech.iitd.ac.in"
       },
       "CONF-2026-00264": {
         "name_key": "ashimjyoti chutia",
         "affiliation": "IIT Guwahati, Mechanical Engineering",
         "photo_url": "./avatars/programme-ashimjyoti-chutia.jpg",
-        "source_url": "https://www.iitg.ac.in/mech/academics/phd/research-scholors/2024-batch/"
+        "source_url": "https://www.iitg.ac.in/mech/academics/phd/research-scholors/2024-batch/",
+        "public_email": "swarupbag@iitg.ac.in"
       },
       "CONF-2026-00267": {
         "name_key": "kimudu kusuma sai sri",
-        "affiliation": "University College of Engineering, JNTU Kakinada, Mechanical Engineering"
+        "affiliation": "University College of Engineering, JNTU Kakinada, Mechanical Engineering",
+        "public_email": "kkss29062003@gmail.com"
       },
       "CONF-2026-00268": {
         "name_key": "sujoy halder",
-        "affiliation": "IIT Bhilai, Mechanical Engineering"
+        "affiliation": "IIT Bhilai, Mechanical Engineering",
+        "public_email": "sampad@iitbhilai.ac.in"
       },
       "CONF-2026-00271": {
         "name_key": "amit kumar singh",
-        "affiliation": "IIT Mandi, School of Mechanical and Materials Engineering"
+        "affiliation": "IIT Mandi, School of Mechanical and Materials Engineering",
+        "photo_url": "./avatars/scholar-amit-kumar-singh.jpg",
+        "scholar_url": "https://scholar.google.com/citations?user=UW3Grg0AAAAJ",
+        "public_email": "rajesh@iitmandi.ac.in"
       },
       "CONF-2026-00274": {
         "name_key": "anjan choudhury",
-        "affiliation": "IIEST Shibpur, Mechanical Engineering and MAKAUT, Robotics and Additive Manufacturing Technology"
+        "affiliation": "IIEST Shibpur, Mechanical Engineering and MAKAUT, Robotics and Additive Manufacturing Technology",
+        "photo_url": "./avatars/scholar-anjan-choudhury.jpg",
+        "scholar_url": "https://scholar.google.com/citations?user=zE4fKeEAAAAJ",
+        "public_email": "bidyutpal@mech.iiests.ac.in"
       },
       "CONF-2026-00281": {
         "name_key": "sudhir kumar",
-        "affiliation": "Sarala Birla University, Mechanical Engineering"
+        "affiliation": "Sarala Birla University, Mechanical Engineering",
+        "photo_url": "./avatars/scholar-sudhir-kumar.jpg",
+        "scholar_url": "https://scholar.google.com/citations?user=ibXyYbYAAAAJ",
+        "public_email": "sudhir02kr@gmail.com"
       },
       "CONF-2026-00282": {
         "name_key": "anirban das",
-        "affiliation": "IIT Kharagpur, School of Energy Science and Engineering"
+        "affiliation": "IIT Kharagpur, School of Energy Science and Engineering",
+        "public_email": "access2anirban@gmail.com"
       },
       "CONF-2026-00288": {
         "name_key": "kethavath naveen naik",
-        "linkedin_url": "https://in.linkedin.com/in/naveen-kethavath-485332129"
+        "linkedin_url": "https://in.linkedin.com/in/naveen-kethavath-485332129",
+        "photo_url": "./avatars/institution-kethavath-naveen-naik.jpg",
+        "public_email": "knaveen@iitj.ac.in"
       },
       "CONF-2026-00290": {
         "name_key": "kaushal",
-        "linkedin_url": "https://www.linkedin.com/in/kaushal-malhotra-a58676230/"
+        "linkedin_url": "https://www.linkedin.com/in/kaushal-malhotra-a58676230/",
+        "photo_url": "./avatars/linkedin-kaushal.jpg",
+        "public_email": "_talha@iitmandi.ac.in"
       },
       "CONF-2026-00306": {
         "name_key": "iqbal ahmed",
-        "affiliation": "IIT Kharagpur, Aerospace Engineering"
+        "affiliation": "IIT Kharagpur, Aerospace Engineering",
+        "photo_url": "./avatars/scholar-iqbal-ahmed.jpg",
+        "linkedin_url": "https://www.linkedin.com/in/iqbal-ahmed-766bab51/",
+        "scholar_url": "https://scholar.google.com/citations?user=4GhOfPcAAAAJ",
+        "public_email": "iqahmed42@gmail.com"
       },
       "CONF-2026-00307": {
         "name_key": "md zia khurshid",
-        "affiliation": "IIT Kharagpur, Mechanical Engineering"
+        "affiliation": "IIT Kharagpur, Mechanical Engineering",
+        "linkedin_url": "https://www.linkedin.com/in/ziakhurshid/",
+        "public_email": "ziakhurshid1@gmail.com"
+      },
+      "CONF-2026-00081": {
+        "name_key": "manish agrawal",
+        "photo_url": "./avatars/scholar-manish-agrawal.jpg",
+        "scholar_url": "https://scholar.google.com/citations?user=NP5sZhUAAAAJ",
+        "public_email": "manish.agrawal@iitrpr.ac.in"
       }
     }
   }
