@@ -4,7 +4,11 @@
   display: none;
 }
 
-body.landing-mode .home-navigation,
+body.landing-mode .home-navigation {
+  display: grid;
+  gap: 12px;
+}
+
 body.landing-mode .install-label-home {
   display: block;
 }
@@ -64,54 +68,6 @@ body.landing-mode .search-bar-wrap {
 
 body.landing-mode .quick-pills {
   margin-top: 22px;
-}
-
-.home-browse-tabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5px;
-  margin-bottom: 10px;
-  padding: 4px;
-  border: 1px solid #cbd8ec;
-  border-radius: 13px;
-  background: #ffffffbf;
-}
-
-.home-browse-tab {
-  display: grid;
-  position: relative;
-  place-items: center;
-  min-height: 44px;
-  padding: 5px;
-  border-radius: 9px;
-  color: #17365b;
-  font-size: 0.86rem;
-  font-weight: 700;
-  text-align: center;
-  cursor: pointer;
-}
-
-.home-browse-tab:has(:checked) {
-  background: #193f76;
-  color: #fff;
-}
-
-.home-browse-tab:has(:focus-visible) {
-  outline: 2px solid #014492;
-  outline-offset: 2px;
-}
-
-.home-browse-tab input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: 0;
-  opacity: 0;
-}
-
-.home-navigation:has([value="schedule"]:checked) #home-directory,
-.home-navigation:has([value="directory"]:checked) #home-schedule {
-  display: none;
 }
 
 body.landing-mode .home-navigation :is(.quick-days, .quick-directory) {
