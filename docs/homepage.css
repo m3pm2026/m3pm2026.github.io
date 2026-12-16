@@ -254,7 +254,7 @@ body.landing-mode .tool-btn {
   gap: 6px;
 }
 
-.home-campus-map-venues a {
+.home-campus-map-venues button {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -263,17 +263,20 @@ body.landing-mode .tool-btn {
   border-radius: 9px;
   background: #eaf0fc;
   color: #173969;
+  cursor: pointer;
+  font: inherit;
   font-size: .8rem;
   font-weight: 650;
   text-decoration: none;
 }
 
-.home-campus-map-venues a:hover,
-.home-campus-map-venues a:focus-visible {
+.home-campus-map-venues button[aria-pressed="true"],
+.home-campus-map-venues button:hover,
+.home-campus-map-venues button:focus-visible {
   background: #d8e7ff;
 }
 
-.home-campus-map iframe {
+.home-campus-map-view {
   display: block;
   width: 100%;
   height: clamp(240px, 65vw, 380px);
