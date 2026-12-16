@@ -2704,6 +2704,10 @@
       ? tracks.find((track) => trackReminder(s, track).reminder_id === reminderId)
       : undefined;
     const showBlockDetails = !contributor || Boolean(selectedTheme);
+    const featuredSpeakers = new Set(programmeTalks()
+      .filter((talk) => !tracks.length && talk.slot_id === s.slot_id && !talk.venue_code)
+      .map((talk) => canonicalNameKey(talk.speaker)));
+    const linkedSpeakers = (s.linked_speakers || []).filter((name) => !featuredSpeakers.has(canonicalNameKey(name)));
     const posters = postersForSession(s);
     const assignedVolunteers = [];
     const seenIds = new Set();
@@ -2756,10 +2760,10 @@
         </div>` : renderScheduledPapers(s.paper_ids || [])}
       `}
 
-      ${showBlockDetails && (s.linked_speakers || []).length ? `
+      ${showBlockDetails && linkedSpeakers.length ? `
         <div class="detail-block detail-panel tone-pink">
           <h4>Linked Speakers / Dignitaries</h4>
-          ${s.linked_speakers.map((spName) => {
+          ${linkedSpeakers.map((spName) => {
             const sp = findPersonByName(spName);
             const workshopEmail = isAnsysWorkshop(s) &&
               canonicalNameKey(spName) === ANSYS_WORKSHOP_CONTACT.nameKey &&
