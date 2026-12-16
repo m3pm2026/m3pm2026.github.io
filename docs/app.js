@@ -1603,14 +1603,14 @@
     }
   }
 
-  function renderPersonCard(p) {
+  function renderPersonCard(p, { displayName = p.name } = {}) {
     return `
       <article class="card ${personToneClass(p)}" data-kind="person" data-id="${esc(p.person_id)}">
         <div class="card-top">
           <div class="person-head">
             ${renderAvatar(p, "avatar-md")}
             <div class="person-head-text">
-              <h3 class="card-title">${esc(p.name)}</h3>
+              <h3 class="card-title">${esc(displayName)}</h3>
               <p class="card-sub">${esc(personAffiliationLabel(p))}</p>
             </div>
           </div>
@@ -2085,6 +2085,7 @@
     }
     const selected = state.attendeeGroup;
     const list = groups[selected].sort(compareAttendeeNames);
+    const isChairTab = CHAIR_ROLES.some(({ group }) => group === selected);
     const entries = Object.entries(ATTENDEE_GROUP_LABELS);
     els.resultMeta.textContent = `${list.length} ${list.length === 1 ? "person" : "people"}`;
     els.resultsContainer.innerHTML = `
@@ -2098,7 +2099,9 @@
       ${entries.map(([group, label]) => `
         <section id="attendee-panel-${group}" role="tabpanel" tabindex="0" aria-labelledby="attendee-tab-${group}" ${group === selected ? "" : "hidden"}>
           ${group !== selected ? "" : list.length
-            ? `<div class="cards-grid">${list.map(renderPersonCard).join("")}</div>`
+            ? `<div class="cards-grid">${list.map((person) => renderPersonCard(person, {
+              displayName: isChairTab ? `Prof. ${person.name.replace(/^(?:(?:dr|prof|professor)\.?\s+)+/i, "")}` : person.name,
+            })).join("")}</div>`
             : `<p class="empty-state">No matching people in ${label.toLowerCase()}.</p>`}
         </section>`).join("")}
     `;
