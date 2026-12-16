@@ -1420,6 +1420,17 @@
     return isVolunteer(person) ? "tone-green" : "";
   }
 
+  function personAffiliationLabel(person) {
+    switch (canonicalNameKey(person.name)) {
+      case "ajay kumar sood":
+        return "Principal Scientific Adviser to the Government of India";
+      case "suman chakraborty":
+        return "Director, IIT Kharagpur";
+      default:
+        return [person.department_or_affiliation, person.institute].filter(Boolean).join(", ");
+    }
+  }
+
   function renderPersonCard(p) {
     return `
       <article class="card ${personToneClass(p)}" data-kind="person" data-id="${esc(p.person_id)}">
@@ -1428,7 +1439,7 @@
             ${renderAvatar(p, "avatar-md")}
             <div class="person-head-text">
               <h3 class="card-title">${esc(p.name)}</h3>
-              <p class="card-sub">${esc([p.department_or_affiliation, p.institute].filter(Boolean).join(", "))}</p>
+              <p class="card-sub">${esc(personAffiliationLabel(p))}</p>
             </div>
           </div>
           <div class="card-top-meta">
@@ -2151,7 +2162,7 @@
       <div class="modal-person-hero">
         ${renderAvatar(p, "avatar-lg")}
         <div>
-          <p style="margin:0 0 6px;">${esc([p.department_or_affiliation, p.institute].filter(Boolean).join(", ") || (isAttendee(p) ? "M3PM 2026 Attendee" : "M3PM 2026 Team"))}</p>
+          <p style="margin:0 0 6px;">${esc(personAffiliationLabel(p) || (isAttendee(p) ? "M3PM 2026 Attendee" : "M3PM 2026 Team"))}</p>
           <div class="badge-row" style="margin-top:0;">
             ${renderChairBadges(p)}
             ${renderCoauthorBadge(p)}
