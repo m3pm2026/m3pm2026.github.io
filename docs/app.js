@@ -2237,7 +2237,6 @@
       ${contributedTalks.length ? `
         <div class="detail-block">
           <h4>Contributed talk schedule</h4>
-          <p class="muted-text attendee-programme-note">Individual talk times are provisional and shown in IST.</p>
           ${renderAttendeeProgramme(contributedTalks)}
         </div>` : !fromOtherAttendees && isAttendee(p) && !isScheduledKeynote(p) && !p.chairAssignments
           ? '<div class="detail-block"><h4>Talk schedule</h4><p class="muted-text">No talk assignment confirmed in the programme.</p></div>' : ""}

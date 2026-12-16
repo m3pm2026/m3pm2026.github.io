@@ -767,7 +767,7 @@ body:not(.landing-mode) .quick-days small::before {
   transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
 }
 
-#attendee-panel-sessionChairs .cards-grid > .card {
+:is(#attendee-panel-sessionChairs, #attendee-panel-trackChairs, #attendee-panel-other) .cards-grid > .card {
   background: var(--card-bg);
 }
 
@@ -1093,10 +1093,6 @@ body:not(.landing-mode) .quick-days small::before {
 .attendee-programme li > span:not(.paper-chip) {
   color: var(--muted);
   font-size: 0.85rem;
-}
-
-.attendee-programme-note {
-  margin: 0 0 10px;
 }
 
 .paper-payment-note {
