@@ -17,6 +17,19 @@
   const ORGANIZING_CATS = ["Chief Patron", "Convener", "Co-Convener", "Secretary", "Treasurer"];
   const reminderSchedule = window.M3PM_REMINDER_SCHEDULE;
   const { TRACK_HALLS, getReminderId, trackReminder, parseSessionWindow, normalizeParallelSessionLabel, resolveReminderId } = reminderSchedule;
+  // Keep the website programme in sync while the reminder sender still reads the live master.
+  const PAPER_REVISIONS = {
+    S008: { venue: "V3", add: "CONF-2026-00267" },
+    S016: { venue: "V4", add: "CONF-2026-00208" },
+    S017: { venue: "M", remove: "CONF-2026-00267" }
+  };
+
+  function revisePaperIds(ids, { add, remove }) {
+    const revised = (ids || []).filter((id) => id !== remove);
+    if (add && !revised.includes(add)) revised.push(add);
+    return revised;
+  }
+
   const getParallelTracks = (slot) => reminderSchedule.getParallelTracks(slot, state.parallelTracks);
   const getSelectedReminders = (slots, ids) => reminderSchedule.getSelectedReminders(slots, ids, state.parallelTracks);
   const upcomingReminderSessions = (slots, prefs) => reminderSchedule.upcomingReminderSessions(slots, prefs, state.parallelTracks);
@@ -484,7 +497,9 @@
           ].join("\n");
         }
 
-        const sessionTracks = getParallelTracks(s);
+        const paperRevision = PAPER_REVISIONS[s.slot_id];
+        const paperIds = paperRevision ? revisePaperIds(s.paper_ids, paperRevision) : s.paper_ids;
+        const sessionTracks = getParallelTracks({ ...s, paper_ids: paperIds });
         if (sessionTracks.length) {
           const listedHalls = new Set(Object.values(TRACK_HALLS).map((hall) => hall.group));
           const assignedHalls = new Set(sessionTracks.map((track) => TRACK_HALLS[track.venue_code]?.group));
@@ -495,6 +510,7 @@
           ...s,
           session_title: normalizeParallelSessionLabel(s.session_title),
           linked_volunteer_groups: linkedGroups,
+          paper_ids: paperIds,
           tracks_summary: tracks,
           public_notes: ansysWorkshop ? removeWorkshopEmail(s.public_notes) : s.public_notes
         };
@@ -1079,12 +1095,22 @@
     return false;
   }
 
+  function applyTrackPaperRevisions(trackTable) {
+    for (const [slotId, revision] of Object.entries(PAPER_REVISIONS)) {
+      const track = trackTable[slotId]?.find((item) => item.venue_code === revision.venue);
+      if (track) track.paper_ids = revisePaperIds(track.paper_ids, revision);
+    }
+  }
+
   async function loadInitialData() {
     [state.enrichment, state.verifiedProfiles, state.scheduledPapers, state.parallelTracks, state.venueContacts, state.keynoteTalks, state.posterPresentations, state.attendeePresentations, state.talkAbstracts, state.speakerBios] = await Promise.all([
       loadPublicLookup("./data/profiles_enrichment.json"),
       loadPublicLookup("./data/verified_directory_profiles.json"),
       loadPublicLookup("./data/scheduled_papers.json"),
-      loadPublicLookup("./data/parallel_tracks.json"),
+      loadPublicLookup("./data/parallel_tracks.json").then((tracks) => {
+        applyTrackPaperRevisions(tracks);
+        return tracks;
+      }),
       loadPublicLookup("./data/venue_contacts.json"),
       loadPublicLookup("./data/keynote_talks.json"),
       loadPublicLookup("./data/poster_presentations.json"),
@@ -1808,8 +1834,9 @@
       const slot = slots.get(entry.slot_id);
       const track = slot && getParallelTracks(slot).find((item) =>
         item.venue_code === entry.venue_code && item.paper_ids.includes(entry.paperId));
-      if (!track || slot.day_key !== entry.day_key ||
-          entry.start_time < slot.start_time || entry.end_time > slot.end_time) return [];
+      if (!track || slot.day_key !== entry.day_key) return [];
+      const hasTalkTime = Boolean(entry.start_time && entry.end_time);
+      if (hasTalkTime && (entry.start_time < slot.start_time || entry.end_time > slot.end_time)) return [];
       return [{
         paperId: entry.paperId,
         inContributedDirectory: entry.contributed_directory !== false,
@@ -1821,8 +1848,9 @@
         title: state.scheduledPapers[entry.paperId]?.title,
         day: slot.day_key,
         date: slot.date,
-        time: entry.start_time,
-        end: entry.end_time,
+        time: hasTalkTime ? entry.start_time : slot.start_time,
+        end: hasTalkTime ? entry.end_time : slot.end_time,
+        sessionWindow: !hasTalkTime,
         venue: TRACK_HALLS[entry.venue_code]?.label,
         session: track.title
       }];
@@ -1856,7 +1884,7 @@
         <li>
           ${talk.paperId ? `<span class="paper-chip">${esc(talk.paperId)}</span>` : ""}
           ${renderAbstractTitle(talk.title, "papers", talk.paperId)}
-          <span>${esc([talk.date, talk.time && ([talk.time, talk.end].filter(Boolean).join("–") + " IST")].filter(Boolean).join(" · "))}</span>
+          <span>${esc([talk.date, talk.time && ((talk.sessionWindow ? "Session window " : "") + [talk.time, talk.end].filter(Boolean).join("–") + " IST")].filter(Boolean).join(" · "))}</span>
           <span>${esc([talk.venue, talk.session].filter(Boolean).join(" · "))}</span>
           ${talk.duplicateOf ? `<span>Duplicate of paper ${esc(talk.duplicateOf)}.</span>` : ""}
           ${renderPaperPaymentNote(talk.paperId, talk.presenterName)}

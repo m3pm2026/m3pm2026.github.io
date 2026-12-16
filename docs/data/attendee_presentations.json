@@ -1427,6 +1427,12 @@
       ]
     }
   },
+  "CONF-2026-00208": {
+    "attendee": "Anubhav Roy",
+    "slot_id": "S016",
+    "day_key": "day3",
+    "venue_code": "V4"
+  },
   "CONF-2026-00209": {
     "attendee": "Dr. Ushasi Roy",
     "slot_id": "S016",
@@ -1804,11 +1810,9 @@
   },
   "CONF-2026-00267": {
     "attendee": "Miss KIMUDU KUSUMA SAI SRI",
-    "slot_id": "S017",
-    "day_key": "day4",
-    "venue_code": "M",
-    "start_time": "09:02",
-    "end_time": "09:14",
+    "slot_id": "S008",
+    "day_key": "day2",
+    "venue_code": "V3",
     "paper_payment": {
       "reference_ids": [
         "190683041946"
