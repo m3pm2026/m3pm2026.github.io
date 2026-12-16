@@ -3935,13 +3935,11 @@
         return;
       }
 
-      installButton.hidden = installed || !state.deferredInstallPrompt;
+      installButton.hidden = installed;
       notifyButton.hidden = !installed || permission === "denied" || permission === "unavailable";
       notifyButton.disabled = enablingNotifications;
       if (!installed) {
-        message.textContent = appleMobile
-          ? "In Safari, tap Share, choose Add to Home Screen, then open M3PM from your Home Screen."
-          : "Install M3PM to continue. If the install button is unavailable, use Install app in your browser menu or open M3PM from your app launcher.";
+        message.textContent = "Please pin the app to the home screen to receive notifications.";
       } else if (permission === "denied") {
         message.textContent = "Notifications are blocked. Allow notifications for M3PM in your device or browser settings, then return here.";
       } else if (permission === "unavailable") {
@@ -3967,6 +3965,7 @@
           installed ||= apps.some((app) => app.platform === "webapp");
         } catch (_) {}
       }
+      if (installed && !installButton.hidden) status.textContent = "";
       refreshSetup();
     }
 
@@ -3977,9 +3976,13 @@
         try {
           await prompt.prompt();
           await prompt.userChoice;
+          await checkSetupOnReturn();
+          return;
         } catch (_) {}
       }
-      await checkInstallation();
+      status.textContent = appleMobile
+        ? "In Safari, tap Share, choose Add to Home Screen, then open M3PM from your Home Screen."
+        : "Open your browser menu, choose Install app or Add to Home screen, then open M3PM.";
     }
 
     async function checkSetupOnReturn() {
@@ -4001,6 +4004,7 @@
     window.addEventListener("appinstalled", () => {
       installed = true;
       state.deferredInstallPrompt = null;
+      status.textContent = "";
       refreshSetup({ tryGranted: true });
     });
     standalone.addEventListener("change", checkSetupOnReturn);
