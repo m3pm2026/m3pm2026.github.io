@@ -1,0 +1,146 @@
+{
+  "sessions": [
+    {
+      "slot_id": "D1-REGISTRATION",
+      "day_key": "day1",
+      "start_time": "08:00",
+      "end_time": "09:30",
+      "session_title": "Registration and breakfast"
+    },
+    {
+      "slot_id": "D1-COFFEE-AM",
+      "day_key": "day1",
+      "start_time": "11:15",
+      "end_time": "11:45",
+      "session_title": "Coffee break"
+    },
+    {
+      "slot_id": "D1-LUNCH",
+      "day_key": "day1",
+      "start_time": "13:00",
+      "end_time": "14:00",
+      "session_title": "Lunch"
+    },
+    {
+      "slot_id": "D1-COFFEE-PM",
+      "day_key": "day1",
+      "start_time": "16:30",
+      "end_time": "17:00",
+      "session_title": "Coffee break"
+    },
+    {
+      "slot_id": "D1-DINNER",
+      "day_key": "day1",
+      "start_time": "19:30",
+      "end_time": "Onwards",
+      "session_title": "Dinner"
+    },
+    {
+      "slot_id": "D2-BREAKFAST",
+      "day_key": "day2",
+      "start_time": "08:00",
+      "end_time": "08:45",
+      "session_title": "Breakfast"
+    },
+    {
+      "slot_id": "D2-COFFEE-AM",
+      "day_key": "day2",
+      "start_time": "10:00",
+      "end_time": "10:30",
+      "session_title": "Coffee break"
+    },
+    {
+      "slot_id": "D2-LUNCH",
+      "day_key": "day2",
+      "start_time": "13:25",
+      "end_time": "15:15",
+      "session_title": "Lunch"
+    },
+    {
+      "slot_id": "D2-COFFEE-PM",
+      "day_key": "day2",
+      "start_time": "17:00",
+      "end_time": "17:15",
+      "session_title": "Coffee break"
+    },
+    {
+      "slot_id": "D2-GALA",
+      "day_key": "day2",
+      "start_time": "19:30",
+      "end_time": "Onwards",
+      "session_title": "Gala dinner"
+    },
+    {
+      "slot_id": "D3-BREAKFAST",
+      "day_key": "day3",
+      "start_time": "08:00",
+      "end_time": "08:45",
+      "session_title": "Breakfast"
+    },
+    {
+      "slot_id": "D3-COFFEE-AM",
+      "day_key": "day3",
+      "start_time": "10:00",
+      "end_time": "10:30",
+      "session_title": "Coffee break"
+    },
+    {
+      "slot_id": "D3-LUNCH",
+      "day_key": "day3",
+      "start_time": "13:40",
+      "end_time": "15:00",
+      "session_title": "Lunch"
+    },
+    {
+      "slot_id": "D3-COFFEE-PLENARY",
+      "day_key": "day3",
+      "start_time": "16:15",
+      "end_time": "Onwards",
+      "session_title": "Coffee service during the plenary"
+    },
+    {
+      "slot_id": "D3-DINNER",
+      "day_key": "day3",
+      "start_time": "20:00",
+      "end_time": "Onwards",
+      "session_title": "Dinner"
+    },
+    {
+      "slot_id": "D4-BREAKFAST",
+      "day_key": "day4",
+      "start_time": "08:00",
+      "end_time": "08:45",
+      "session_title": "Breakfast"
+    },
+    {
+      "slot_id": "D4-COFFEE-AM",
+      "day_key": "day4",
+      "start_time": "10:30",
+      "end_time": "11:00",
+      "session_title": "Coffee break"
+    },
+    {
+      "slot_id": "D4-LUNCH",
+      "day_key": "day4",
+      "start_time": "After closing",
+      "end_time": "",
+      "session_title": "Lunch"
+    }
+  ],
+  "updates": {
+    "S002": {
+      "tracks_summary": "Inaugural keynote by Prof. Suman Chakraborty and plenary lecture by Prof. Ajay Kumar Sood."
+    },
+    "S006": {
+      "tracks_summary": "Coffee service is available from 16:15 during the plenary lecture."
+    },
+    "S010": {
+      "session_title": "Cultural programme",
+      "end_time": "",
+      "tracks_summary": "The cultural programme starts at 19:00. Gala dinner follows from 19:30."
+    },
+    "S015": {
+      "tracks_summary": "Poster Session 2 starts at 18:30 in the Foyer, 10 minutes before the parallel contributor sessions end at 18:40."
+    }
+  }
+}

@@ -1,5 +1,12 @@
 [
   {
+    "speaker": "Prof. Suman Chakraborty",
+    "kind": "Keynote",
+    "slot_id": "S002",
+    "venue_id": "V002",
+    "title": "When Fluids Begin to Remember: Reimagining the Future of Mechanical Engineering through Nanoscale Transport and Physical Intelligence"
+  },
+  {
     "speaker": "Prof. Ajay Kumar Sood",
     "kind": "Plenary",
     "slot_id": "S002",
@@ -148,7 +155,8 @@
     "start_time": "17:17",
     "end_time": "17:52",
     "tentative": true,
-    "title": "Liquid–Liquid Encapsulation: A programable liquid-liquid interface"
+    "title": "Liquid–Liquid Encapsulation: A programable liquid-liquid interface",
+    "programme_name": "Prof. Sushanta K. Mitra"
   },
   {
     "speaker": "Prof. Biswajit Basu",
@@ -172,7 +180,8 @@
     "start_time": "17:17",
     "end_time": "17:52",
     "tentative": true,
-    "title": "Mechanics of Epithelial Morphogenesis: From Cellular Forces to Tissue Form"
+    "title": "Mechanics of Epithelial Morphogenesis: From Cellular Forces to Tissue Form",
+    "programme_name": "Prof. Mandar M. Inamdar"
   },
   {
     "speaker": "Prof. Manish K. Tiwari",

@@ -37,7 +37,7 @@
 
   const getParallelTracks = (slot) => reminderSchedule.getParallelTracks(slot, state.parallelTracks);
   const getSelectedReminders = (slots, ids) => reminderSchedule.getSelectedReminders(slots, ids, state.parallelTracks);
-  const upcomingReminderSessions = (slots, prefs) => reminderSchedule.upcomingReminderSessions(slots, prefs, state.parallelTracks);
+  const upcomingReminderSessions = (slots, prefs) => reminderSchedule.upcomingReminderSessions(slots.filter((slot) => slot.format !== "Logistics"), prefs, state.parallelTracks);
 
   const SVG = {
     phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -116,6 +116,7 @@
     parallelTracks: {},
     venueContacts: {},
     keynoteTalks: [],
+    scheduleSupplement: {},
     speakerBios: {},
     mode: "public",
     loggedInEmail: "",
@@ -480,7 +481,13 @@
       });
     }
     if (Array.isArray(dataset.schedule)) {
-      dataset.schedule = dataset.schedule.map((s) => {
+      const slots = new Map(dataset.schedule.map((slot) => [slot.slot_id, slot]));
+      for (const item of state.scheduleSupplement.sessions || []) {
+        const day = dataset.schedule.find((slot) => slot.day_key === item.day_key && slot.date);
+        if (day) slots.set(item.slot_id, { day_label: day.day_label, date: day.date, format: "Logistics", ...item });
+      }
+      dataset.schedule = [...slots.values()].map((slot) => {
+        const s = { ...slot, ...state.scheduleSupplement.updates?.[slot.slot_id] };
         const titleLower = String(s.session_title || "").toLowerCase();
         const fmtLower = String(s.format || "").toLowerCase();
         let linkedGroups = Array.isArray(s.linked_volunteer_groups) ? [...s.linked_volunteer_groups] : [];
@@ -1130,7 +1137,7 @@
   }
 
   async function loadInitialData() {
-    [state.enrichment, state.verifiedProfiles, state.scheduledPapers, state.parallelTracks, state.venueContacts, state.keynoteTalks, state.posterPresentations, state.attendeePresentations, state.talkAbstracts, state.speakerBios] = await Promise.all([
+    [state.enrichment, state.verifiedProfiles, state.scheduledPapers, state.parallelTracks, state.venueContacts, state.keynoteTalks, state.posterPresentations, state.attendeePresentations, state.talkAbstracts, state.speakerBios, state.scheduleSupplement] = await Promise.all([
       loadPublicLookup("./data/profiles_enrichment.json"),
       loadPublicLookup("./data/verified_directory_profiles.json"),
       loadPublicLookup("./data/scheduled_papers.json"),
@@ -1146,7 +1153,8 @@
         return indexAttendeePresentations(papers);
       }),
       loadPublicLookup("./data/talk_abstracts.json"),
-      loadPublicLookup("./data/speaker_bios.json")
+      loadPublicLookup("./data/speaker_bios.json"),
+      loadPublicLookup("./data/schedule_supplement.json")
     ]);
 
     const opsSession = sessionStorage.getItem(CACHE_OPS_KEY);
@@ -1427,17 +1435,17 @@
   function renderScheduleCard(s) {
     const tracks = getParallelTracks(s);
     return `
-      <article class="card schedule-card ${dayThemeClass(s.day_key)}" data-kind="schedule" data-id="${esc(s.slot_id)}">
+      <article class="card schedule-card ${dayThemeClass(s.day_key)}" ${s.format === "Logistics" ? "" : `data-kind="schedule" data-id="${esc(s.slot_id)}"`}>
         <div class="card-top">
           <div>
             <h3 class="card-title">${esc(s.session_title)}</h3>
-            <p class="card-sub">${esc(s.day_label)} (${esc(s.date)}) | ${esc(s.venue_full)}</p>
+            <p class="card-sub">${esc([s.day_label + " (" + s.date + ")", s.venue_full].filter(Boolean).join(" | "))}</p>
           </div>
           <div class="card-top-meta">
             ${tracks.length ? `
               <button type="button" class="icon-action act-bell" data-choose-track-alert="${esc(s.slot_id)}"
                 title="Choose a track reminder" aria-label="Choose a track reminder for ${esc(s.session_title)}">${SVG.bell}</button>
-            ` : renderReminderBell(s)}
+            ` : s.format === "Logistics" ? "" : renderReminderBell(s)}
             <span class="badge cat-time">${esc(s.start_time)}${s.end_time ? " - " + esc(s.end_time) : ""}</span>
           </div>
         </div>
@@ -2021,7 +2029,7 @@
     if (!record?.title) return;
 
     const abstract = state.talkAbstracts[kind]?.[id];
-    const speaker = record.presenter || record.applicant || record.speaker;
+    const speaker = record.presenter || record.applicant || record.programme_name || record.speaker;
     els.detailEyebrow.textContent = isPaper ? "Abstract · " + id : record.kind + " abstract";
     els.detailTitle.textContent = record.title;
     els.detailBody.innerHTML = `
@@ -2048,13 +2056,15 @@
       talk.slot_id === slot.slot_id && (talk.venue_code || "") === (track?.venue_code || "")
     );
     if (!talks.length) return "";
+    const sameKind = talks.every((talk) => talk.kind === talks[0].kind);
+    const heading = sameKind ? talks[0].kind + (talks.length === 1 ? " speaker" : " speakers") : "Keynote and plenary speakers";
     return `<div class="detail-block detail-panel tone-pink">
-      <h4>${esc(talks[0].kind)} ${talks.length === 1 ? "speaker" : "speakers"}</h4>
+      <h4>${esc(heading)}</h4>
       ${talks.map((talk) => {
         const person = findPersonByName(talk.speaker);
         const profile = state.verifiedProfiles.programme?.speakers?.[canonicalNameKey(talk.speaker)];
         return `<div class="mini-link-card">
-          ${renderProgrammePerson(talk.speaker, talk.kind + " speaker", { person, profile })}
+          ${renderProgrammePerson(talk.programme_name || talk.speaker, talk.kind + " speaker", { person, profile })}
           ${renderAbstractTitle(talk.title, "keynotes", keynoteAbstractKey(talk))}
           ${talk.tentative ? `<div class="card-sub">${esc(programmeTalkTime(talk, slot))}</div>` : ""}
         </div>`;
@@ -2415,6 +2425,9 @@
   function renderChairs(session) {
     const cards = CHAIR_ROLES.flatMap(({ field, group, label }) =>
       String(session[field] || "").split("/").map((name) => {
+        if (/^to be announced$/i.test(name.trim())) {
+          return `<p class="card-sub"><strong>${esc(label)}</strong> · To be announced</p>`;
+        }
         const key = paymentNameKey(name);
         const alias = CHAIR_NAME_ALIASES[key] || key;
         const matches = (state.data.people || []).filter((person) =>
@@ -4161,6 +4174,7 @@
   function renderAlertSessionPicker(slots, selectedIds) {
     const grouped = new Map();
     for (const slot of slots) {
+      if (slot.format === "Logistics") continue;
       const tracks = getParallelTracks(slot);
       const choices = tracks.length ? tracks.map((track) => trackReminder(slot, track)) : [slot];
       for (const session of choices) {
