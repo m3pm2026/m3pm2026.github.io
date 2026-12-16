@@ -3033,6 +3033,8 @@
         case "venue": if (state.data) openVenueDetail(panel.id); break;
         case "posters": openPosterSessions(); break;
         case "talk-abstract": openTalkAbstract(panel.abstractKind, panel.id); break;
+        case "broadcast-detail": openBroadcastDetail(panel.id); break;
+        case "alert-detail": openAlertDetail(panel.id); break;
         case "duties-person": openDutiesForPerson(panel.id); break;
         case "duties-group": openDutiesForGroup(panel.id); break;
         case "login": openOrganizerLogin(); break;
@@ -3350,6 +3352,11 @@
 
     if (els.broadcastBanner) {
       els.broadcastBanner.addEventListener("click", (e) => {
+        const titleButton = e.target.closest("[data-open-broadcast]");
+        if (titleButton) {
+          openBroadcastDetail(titleButton.dataset.openBroadcast);
+          return;
+        }
         const dismissBtn = e.target.closest("[data-dismiss-broadcast]");
         if (dismissBtn) {
           dismissBroadcast(dismissBtn.dataset.dismissBroadcast);
@@ -3363,6 +3370,11 @@
 
     if (els.broadcastFeedList) {
       els.broadcastFeedList.addEventListener("click", (e) => {
+        const titleButton = e.target.closest("[data-open-broadcast]");
+        if (titleButton) {
+          openBroadcastDetail(titleButton.dataset.openBroadcast);
+          return;
+        }
         const removeBtn = e.target.closest("[data-remove-broadcast]");
         if (removeBtn) {
           addBroadcastIdToSet(REMOVED_BROADCASTS_KEY, removeBtn.dataset.removeBroadcast);
@@ -3528,6 +3540,12 @@
         }
       });
     }
+    els.toastText?.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-open-alert]");
+      if (!button) return;
+      els.toastBanner.classList.add("hidden");
+      openAlertDetail(button.dataset.openAlert);
+    });
     if (els.closeToastBtn) {
       els.closeToastBtn.addEventListener("click", () => els.toastBanner.classList.add("hidden"));
     }
@@ -3934,7 +3952,7 @@
           `M3PM 2026 | ${audTag}`,
           `${newest.title}: ${newest.message}`,
           newest.broadcast_id,
-          { privateAnnouncement: newest.audience === "organizers" }
+          { privateAnnouncement: newest.audience === "organizers", broadcastId: newest.broadcast_id, previewTitle: newest.title }
         );
       }
     }
@@ -3959,10 +3977,7 @@
     els.broadcastBanner.className = `broadcast-banner ${isOrg ? "audience-organizers" : "audience-all"}`;
     els.broadcastBanner.innerHTML = `
       <div class="broadcast-banner-head">
-        <div class="broadcast-banner-meta">
-          <span class="broadcast-pill ${isOrg ? "aud-organizers" : "aud-all"}">${isOrg ? "Organizers Only" : "Live Announcement"}</span>
-          <span class="broadcast-time">${esc(formatBroadcastTime(latest.timestamp_utc))}</span>
-        </div>
+        <button type="button" class="abstract-title-button broadcast-banner-title" data-open-broadcast="${esc(latest.broadcast_id)}" aria-haspopup="dialog">${esc(latest.title)}</button>
         <div class="broadcast-banner-actions">
           <button type="button" class="link-btn" data-view-broadcasts="1">All (${items.length})</button>
           <button type="button" class="icon-btn" data-dismiss-broadcast="${esc(latest.broadcast_id)}" title="Dismiss banner" aria-label="Dismiss announcement" style="min-width:28px;min-height:28px;">
@@ -3970,9 +3985,19 @@
           </button>
         </div>
       </div>
-      <div class="broadcast-banner-title">${renderTextWithContactIcons(latest.title)}</div>
-      <p class="broadcast-banner-msg">${renderTextWithContactIcons(latest.message)}</p>
     `;
+  }
+
+  function openBroadcastDetail(id) {
+    const broadcast = getVisibleBroadcasts().find((item) => item.broadcast_id === id);
+    if (!broadcast) return;
+
+    const audience = broadcast.audience === "organizers" ? "Organizers & volunteers only" : "Announcement";
+    els.detailEyebrow.textContent = [audience, formatBroadcastTime(broadcast.timestamp_utc)].filter(Boolean).join(" · ");
+    els.detailTitle.textContent = broadcast.title;
+    els.detailBody.innerHTML = `<p class="talk-abstract-text" style="white-space:pre-wrap">${renderTextWithContactIcons(broadcast.message)}</p>`;
+    showNavigationPanel(els.detailModal, { kind: "broadcast-detail", id });
+    els.closeDetailBtn.focus();
   }
 
   function canRemoveBroadcastForEveryone(broadcast) {
@@ -4003,18 +4028,13 @@
       return `
         <div class="broadcast-card ${isOrg ? "audience-organizers" : "audience-all"}">
           <div class="broadcast-card-head">
-            <div class="broadcast-banner-meta">
-              <span class="broadcast-pill ${isOrg ? "aud-organizers" : "aud-all"}">${isOrg ? "Organizers & Volunteers Only" : "Everyone"}</span>
-              <span class="broadcast-time">${esc(formatBroadcastTime(b.timestamp_utc))}</span>
-            </div>
+            <button type="button" class="abstract-title-button broadcast-card-title" data-open-broadcast="${esc(b.broadcast_id)}" aria-haspopup="dialog">${esc(b.title)}</button>
             <div class="broadcast-banner-actions">
               <button type="button" class="link-btn" data-remove-broadcast="${esc(b.broadcast_id)}"
                 aria-label="Remove announcement on this device">Remove</button>
               ${canRemoveBroadcastForEveryone(b) ? `<button type="button" class="link-btn" data-remove-broadcast-for-everyone="${esc(b.broadcast_id)}">Remove for everyone</button>` : ""}
             </div>
           </div>
-          <div class="broadcast-card-title">${renderTextWithContactIcons(b.title)}</div>
-          <p class="broadcast-card-msg">${renderTextWithContactIcons(b.message)}</p>
         </div>
       `;
     }).join("");
@@ -4463,8 +4483,7 @@
       <div class="mini-link-card" data-open-slot="${esc(s.slot_id)}" data-open-reminder="${esc(s.reminder_id || "")}">
         <div class="mini-person-row">
           <div>
-            <strong>${esc(s.session_title)}</strong>
-            <div class="muted-text">${esc([s.day_label, s.start_time, s.venue_full].filter(Boolean).join(" · "))}</div>
+            <button type="button" class="abstract-title-button" aria-haspopup="dialog">${esc(s.session_title)}</button>
           </div>
           <button type="button" class="link-btn" data-toggle-alert="${esc(getReminderId(s))}"
             aria-label="Delete reminder for ${esc(s.session_title)}">Delete reminder</button>
@@ -4473,9 +4492,27 @@
     `).join("");
   }
 
-  function showToast(msg) {
+  let activeAlertPreview;
+
+  function openAlertDetail(id) {
+    const preview = activeAlertPreview;
+    if (!preview || preview.id !== id) return;
+    if (preview.broadcastId) {
+      openBroadcastDetail(preview.broadcastId);
+      return;
+    }
+    els.detailEyebrow.textContent = "Alert";
+    els.detailTitle.textContent = preview.title;
+    els.detailBody.innerHTML = `<p class="talk-abstract-text">${renderTextWithContactIcons(preview.body)}</p>`;
+    showNavigationPanel(els.detailModal, { kind: "alert-detail", id });
+    els.closeDetailBtn.focus();
+  }
+
+  function showToast(msg, alertId) {
     if (!els.toastBanner || !els.toastText) return;
-    els.toastText.innerHTML = renderTextWithContactIcons(msg);
+    els.toastText.innerHTML = alertId
+      ? `<button type="button" class="abstract-title-button" style="color:inherit" data-open-alert="${esc(alertId)}" aria-haspopup="dialog">${esc(msg)}</button>`
+      : renderTextWithContactIcons(msg);
     els.toastBanner.classList.remove("hidden");
     if (state.toastTimer) clearTimeout(state.toastTimer);
     state.toastTimer = setTimeout(() => {
@@ -4483,8 +4520,10 @@
     }, 5500);
   }
 
-  async function dispatchSessionNotification(title, body, tag, { localOnly, privateAnnouncement } = {}) {
-    showToast(`${title}: ${body}`);
+  async function dispatchSessionNotification(title, body, tag, { localOnly, privateAnnouncement, broadcastId, previewTitle } = {}) {
+    const id = tag || "conference-alert";
+    activeAlertPreview = { id, title: previewTitle || title, body: broadcastId ? "" : body, broadcastId };
+    showToast(activeAlertPreview.title, id);
     const deliveredByPush = backgroundPush.active &&
       (!privateAnnouncement || backgroundPush.organizerUntil > Date.now());
     if (!browserNotificationsEnabled() || (!localOnly && deliveredByPush)) return;
@@ -4538,7 +4577,8 @@
           dispatchSessionNotification(
             `M3PM 2026 | Starts in ${minsLeft} min`,
             `${s.session_title} at ${s.venue_full}`,
-            fireKey
+            fireKey,
+            { previewTitle: s.session_title }
           );
         }
       }
