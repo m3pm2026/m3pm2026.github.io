@@ -267,6 +267,9 @@
   <dialog class="modal-card modal-compact setup-dialog" id="appSetupDialog" closedby="none" aria-labelledby="appSetupTitle" aria-describedby="appSetupMessage">
     <div class="modal-head">
       <h2 class="modal-title" id="appSetupTitle">Set up the conference app</h2>
+      <button type="button" class="icon-btn" id="closeSetupBtn" aria-label="Close conference app setup">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
     </div>
     <div class="modal-body">
       <p class="muted-text" id="appSetupMessage"></p>
@@ -433,7 +436,7 @@
   <script src="./config.js?v=32"></script>
   <script src="./reminder-schedule.js?v=36"></script>
   <script src="./web-push.js?v=34"></script>
-  <script src="./app.js?v=97"></script>
+  <script src="./app.js?v=98"></script>
   <script>
     {
       const countSource = document.getElementById("participantsPill");

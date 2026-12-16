@@ -3946,6 +3946,7 @@
       (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     let installed = standalone.matches || navigator.standalone === true;
     let nextAutoEnableAt = 0;
+    let setupDismissed = false;
 
     function refreshSetup({ tryGranted = false } = {}) {
       const permission = browserNotificationPermission();
@@ -3972,7 +3973,7 @@
         message.textContent = "Allow notifications to continue and receive conference announcements and reminders.";
       }
 
-      if (!dialog.open) dialog.showModal();
+      if (!dialog.open && !setupDismissed) dialog.showModal();
       if (permission !== "granted") nextAutoEnableAt = 0;
       if (tryGranted && installed && permission === "granted" && Date.now() >= nextAutoEnableAt &&
           !enablingNotifications && (!backgroundPush.supported || pushRegistrationReady)) {
@@ -4016,7 +4017,10 @@
 
     refreshRequiredSetup = refreshSetup;
     dialog.addEventListener("cancel", (event) => event.preventDefault());
-    dialog.addEventListener("close", () => refreshSetup());
+    document.getElementById("closeSetupBtn").addEventListener("click", () => {
+      setupDismissed = true;
+      dialog.close();
+    });
     dialog.addEventListener("keydown", (event) => {
       if (event.key === "Escape") event.preventDefault();
     });
