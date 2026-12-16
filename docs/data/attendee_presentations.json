@@ -5,12 +5,7 @@
     "day_key": "day2",
     "venue_code": "G",
     "start_time": "09:26",
-    "end_time": "09:38",
-    "paper_payment": {
-      "reference_ids": [
-        "100846944494"
-      ]
-    }
+    "end_time": "09:38"
   },
   "CONF-2026-00004": {
     "attendee": "Mr. Purusottam Nanda",
@@ -18,12 +13,7 @@
     "day_key": "day2",
     "venue_code": "V4",
     "start_time": "09:26",
-    "end_time": "09:38",
-    "paper_payment": {
-      "reference_ids": [
-        "779778782311"
-      ]
-    }
+    "end_time": "09:38"
   },
   "CONF-2026-00006": {
     "attendee": "Nandigana Vishal",
@@ -32,8 +22,7 @@
     "venue_code": "M",
     "start_time": "11:14",
     "end_time": "11:26",
-    "contributed_directory": false,
-    "same_paper_payment_unconfirmed": true
+    "contributed_directory": false
   },
   "CONF-2026-00008": {
     "attendee": "Mr. Abhinav Thiyagarajan",
@@ -41,13 +30,7 @@
     "day_key": "day2",
     "venue_code": "G",
     "start_time": "16:28",
-    "end_time": "16:40",
-    "paper_payment": {
-      "reference_ids": [
-        "665487614865",
-        "667505977503"
-      ]
-    }
+    "end_time": "16:40"
   },
   "CONF-2026-00015": {
     "attendee": "Mr. Ashley Melvin P A",
@@ -55,12 +38,7 @@
     "day_key": "day2",
     "venue_code": "V3",
     "start_time": "09:14",
-    "end_time": "09:26",
-    "paper_payment": {
-      "reference_ids": [
-        "630798094185"
-      ]
-    }
+    "end_time": "09:26"
   },
   "CONF-2026-00016": {
     "attendee": "Mr. Sidharth Mahesh",
@@ -68,12 +46,7 @@
     "day_key": "day2",
     "venue_code": "M",
     "start_time": "16:28",
-    "end_time": "16:40",
-    "paper_payment": {
-      "reference_ids": [
-        "667514844152"
-      ]
-    }
+    "end_time": "16:40"
   },
   "CONF-2026-00017": {
     "attendee": "Dr. Sourav Rakshit",
@@ -82,12 +55,7 @@
     "venue_code": "V4",
     "start_time": "09:02",
     "end_time": "09:14",
-    "scheduled_presenter": "Karri Om Venkata Bhargava Rama Reddy",
-    "paper_payment": {
-      "reference_ids": [
-        "628901289638"
-      ]
-    }
+    "scheduled_presenter": "Karri Om Venkata Bhargava Rama Reddy"
   },
   "CONF-2026-00022": {
     "attendee": "Dr. Ashish P U",
@@ -95,12 +63,7 @@
     "day_key": "day3",
     "venue_code": "V3",
     "start_time": "15:02",
-    "end_time": "15:14",
-    "paper_payment": {
-      "reference_ids": [
-        "629674595992"
-      ]
-    }
+    "end_time": "15:14"
   },
   "CONF-2026-00025": {
     "attendee": "Mr. Saibal Mishra",
@@ -108,13 +71,7 @@
     "day_key": "day3",
     "venue_code": "V4",
     "start_time": "09:14",
-    "end_time": "09:26",
-    "paper_payment": {
-      "reference_ids": [
-        "010458868684",
-        "011048440521"
-      ]
-    }
+    "end_time": "09:26"
   },
   "CONF-2026-00026": {
     "attendee": "Mr. Arnav Sethi",
@@ -131,12 +88,7 @@
     "venue_code": "G",
     "start_time": "15:52",
     "end_time": "16:04",
-    "scheduled_presenter": "Navuri Karteek",
-    "paper_payment": {
-      "reference_ids": [
-        "801839377160"
-      ]
-    }
+    "scheduled_presenter": "Navuri Karteek"
   },
   "CONF-2026-00029": {
     "attendee": "M S Harihara Sudhan",
@@ -145,8 +97,7 @@
     "venue_code": "V3",
     "start_time": "09:38",
     "end_time": "09:50",
-    "contributed_directory": false,
-    "same_paper_payment_unconfirmed": true
+    "contributed_directory": false
   },
   "CONF-2026-00030": {
     "attendee": "Mr. Goutam Adarsh Adigoppula",
@@ -154,12 +105,7 @@
     "day_key": "day3",
     "venue_code": "M",
     "start_time": "12:24",
-    "end_time": "12:36",
-    "paper_payment": {
-      "reference_ids": [
-        "813748462985"
-      ]
-    }
+    "end_time": "12:36"
   },
   "CONF-2026-00031": {
     "attendee": "Smruti Ranjan Sahoo",
@@ -168,8 +114,7 @@
     "venue_code": "M",
     "start_time": "09:38",
     "end_time": "09:50",
-    "contributed_directory": false,
-    "same_paper_payment_unconfirmed": true
+    "contributed_directory": false
   },
   "CONF-2026-00032": {
     "attendee": "Mr. Mohammad Zaid Yasin Balbale",
@@ -177,12 +122,7 @@
     "day_key": "day2",
     "venue_code": "V4",
     "start_time": "12:22",
-    "end_time": "12:34",
-    "paper_payment": {
-      "reference_ids": [
-        "630759544533"
-      ]
-    }
+    "end_time": "12:34"
   },
   "CONF-2026-00034": {
     "attendee": "Mr. DIVYANSH KUMAR SINGH",
@@ -190,12 +130,7 @@
     "day_key": "day3",
     "venue_code": "M",
     "start_time": "15:50",
-    "end_time": "16:02",
-    "paper_payment": {
-      "reference_ids": [
-        "630306049861"
-      ]
-    }
+    "end_time": "16:02"
   },
   "CONF-2026-00035": {
     "attendee": "Mr. Akash Verma",
@@ -203,12 +138,7 @@
     "day_key": "day2",
     "venue_code": "V4",
     "start_time": "09:38",
-    "end_time": "09:50",
-    "paper_payment": {
-      "reference_ids": [
-        "629527233333"
-      ]
-    }
+    "end_time": "09:50"
   },
   "CONF-2026-00038": {
     "attendee": "Miss Monisha Reddi",
@@ -216,12 +146,7 @@
     "day_key": "day3",
     "venue_code": "M",
     "start_time": "15:14",
-    "end_time": "15:26",
-    "paper_payment": {
-      "reference_ids": [
-        "422426723866"
-      ]
-    }
+    "end_time": "15:26"
   },
   "CONF-2026-00039": {
     "attendee": "Dr. Sunil Manohar Maharana",
@@ -229,12 +154,7 @@
     "day_key": "day2",
     "venue_code": "M",
     "start_time": "09:02",
-    "end_time": "09:14",
-    "paper_payment": {
-      "reference_ids": [
-        "629466135222"
-      ]
-    }
+    "end_time": "09:14"
   },
   "CONF-2026-00040": {
     "attendee": "Mr. Golla Saikiran",
@@ -242,12 +162,7 @@
     "day_key": "day3",
     "venue_code": "V4",
     "start_time": "10:56",
-    "end_time": "11:08",
-    "paper_payment": {
-      "reference_ids": [
-        "261947103670"
-      ]
-    }
+    "end_time": "11:08"
   },
   "CONF-2026-00041": {
     "attendee": "Dr. Shuvrangsu",
@@ -256,13 +171,7 @@
     "venue_code": "M",
     "start_time": "09:14",
     "end_time": "09:26",
-    "scheduled_presenter": "Yash Saste",
-    "paper_payment": {
-      "reference_ids": [
-        "665581407673",
-        "665561311762"
-      ]
-    }
+    "scheduled_presenter": "Yash Saste"
   },
   "CONF-2026-00045": {
     "attendee": "Miss SARANYA HARIKUMAR",
@@ -270,12 +179,7 @@
     "day_key": "day2",
     "venue_code": "G",
     "start_time": "16:04",
-    "end_time": "16:16",
-    "paper_payment": {
-      "reference_ids": [
-        "628844292656"
-      ]
-    }
+    "end_time": "16:16"
   },
   "CONF-2026-00047": {
     "attendee": "Dr. Arnov Paul",
@@ -283,12 +187,7 @@
     "day_key": "day3",
     "venue_code": "V4",
     "start_time": "10:44",
-    "end_time": "10:56",
-    "paper_payment": {
-      "reference_ids": [
-        "764952132440"
-      ]
-    }
+    "end_time": "10:56"
   },
   "CONF-2026-00048": {
     "attendee": "Dr. Simhachala Rao chikkala",
@@ -296,12 +195,7 @@
     "day_key": "day2",
     "venue_code": "V3",
     "start_time": "09:38",
-    "end_time": "09:50",
-    "paper_payment": {
-      "reference_ids": [
-        "630949804539"
-      ]
-    }
+    "end_time": "09:50"
   },
   "CONF-2026-00049": {
     "attendee": "Mr. Madhusudan Purohit",
@@ -309,12 +203,7 @@
     "day_key": "day3",
     "venue_code": "V3",
     "start_time": "11:31",
-    "end_time": "11:43",
-    "paper_payment": {
-      "reference_ids": [
-        "537581293096"
-      ]
-    }
+    "end_time": "11:43"
   },
   "CONF-2026-00050": {
     "attendee": "Mr. Romi Dhakad",
@@ -322,12 +211,7 @@
     "day_key": "day3",
     "venue_code": "V4",
     "start_time": "15:14",
-    "end_time": "15:26",
-    "paper_payment": {
-      "reference_ids": [
-        "487141983102"
-      ]
-    }
+    "end_time": "15:26"
   },
   "CONF-2026-00055": {
     "attendee": "Miss RASHMI PANDEY",
@@ -335,12 +219,7 @@
     "day_key": "day4",
     "venue_code": "M",
     "start_time": "09:50",
-    "end_time": "10:02",
-    "paper_payment": {
-      "reference_ids": [
-        "319544729438"
-      ]
-    }
+    "end_time": "10:02"
   },
   "CONF-2026-00056": {
     "attendee": "Shambhu Kumar Tati",
@@ -349,8 +228,7 @@
     "venue_code": "M",
     "start_time": "11:50",
     "end_time": "12:02",
-    "contributed_directory": false,
-    "same_paper_payment_unconfirmed": true
+    "contributed_directory": false
   },
   "CONF-2026-00058": {
     "attendee": "Miss Dasari Navya",
@@ -358,12 +236,7 @@
     "day_key": "day3",
     "venue_code": "M",
     "start_time": "09:26",
-    "end_time": "09:38",
-    "paper_payment": {
-      "reference_ids": [
-        "633819943786"
-      ]
-    }
+    "end_time": "09:38"
   },
   "CONF-2026-00059": {
     "attendee": "Mr. Soumyadeep Das",
@@ -371,12 +244,7 @@
     "day_key": "day4",
     "venue_code": "G",
     "start_time": "11:59",
-    "end_time": "12:11",
-    "paper_payment": {
-      "reference_ids": [
-        "659160742994"
-      ]
-    }
+    "end_time": "12:11"
   },
   "CONF-2026-00060": {
     "attendee": "Mr. SOUVIK PAL",
@@ -384,12 +252,7 @@
     "day_key": "day2",
     "venue_code": "V3",
     "start_time": "09:02",
-    "end_time": "09:14",
-    "paper_payment": {
-      "reference_ids": [
-        "292269417401"
-      ]
-    }
+    "end_time": "09:14"
   },
   "CONF-2026-00062": {
     "attendee": "Dr. D S Kushan",
@@ -397,12 +260,7 @@
     "day_key": "day3",
     "venue_code": "G",
     "start_time": "09:14",
-    "end_time": "09:26",
-    "paper_payment": {
-      "reference_ids": [
-        "667522777567"
-      ]
-    }
+    "end_time": "09:26"
   },
   "CONF-2026-00063": {
     "attendee": "Mr. Sonu Kumar",
@@ -410,12 +268,7 @@
     "day_key": "day3",
     "venue_code": "G",
     "start_time": "09:02",
-    "end_time": "09:14",
-    "paper_payment": {
-      "reference_ids": [
-        "575305937157"
-      ]
-    }
+    "end_time": "09:14"
   },
   "CONF-2026-00064": {
     "attendee": "Mr. Ratnakar Lande",
@@ -423,12 +276,7 @@
     "day_key": "day2",
     "venue_code": "V3",
     "start_time": "15:17",
-    "end_time": "15:29",
-    "paper_payment": {
-      "reference_ids": [
-        "253469890042"
-      ]
-    }
+    "end_time": "15:29"
   },
   "CONF-2026-00065": {
     "attendee": "Mr. Sanjeet Kumar",
@@ -436,12 +284,7 @@
     "day_key": "day2",
     "venue_code": "G",
     "start_time": "09:14",
-    "end_time": "09:26",
-    "paper_payment": {
-      "reference_ids": [
-        "348942103549"
-      ]
-    }
+    "end_time": "09:26"
   },
   "CONF-2026-00066": {
     "attendee": "Abhinav Singh",
@@ -450,8 +293,7 @@
     "venue_code": "M",
     "start_time": "09:38",
     "end_time": "09:50",
-    "contributed_directory": false,
-    "same_paper_payment_unconfirmed": true
+    "contributed_directory": false
   },
   "CONF-2026-00069": {
     "attendee": "Dr. R GANESH NARAYANAN",
@@ -460,12 +302,7 @@
     "venue_code": "G",
     "start_time": "09:38",
     "end_time": "09:50",
-    "scheduled_presenter": "Vakkanthula Phanidhar",
-    "paper_payment": {
-      "reference_ids": [
-        "631499475478"
-      ]
-    }
+    "scheduled_presenter": "Vakkanthula Phanidhar"
   },
   "CONF-2026-00070": {
     "attendee": "Souvik Mahata",
@@ -474,8 +311,7 @@
     "venue_code": "V4",
     "start_time": "12:24",
     "end_time": "12:36",
-    "contributed_directory": false,
-    "same_paper_payment_unconfirmed": true
+    "contributed_directory": false
   },
   "CONF-2026-00075": {
     "attendee": "Dr. M Arrutselvi",
@@ -483,12 +319,7 @@
     "day_key": "day2",
     "venue_code": "G",
     "start_time": "12:34",
-    "end_time": "12:46",
-    "paper_payment": {
-      "reference_ids": [
-        "630860821661"
-      ]
-    }
+    "end_time": "12:46"
   },
   "CONF-2026-00076": {
     "attendee": "Mr. Milind Singh",
@@ -496,13 +327,7 @@
     "day_key": "day3",
     "venue_code": "V3",
     "start_time": "12:47",
-    "end_time": "12:59",
-    "paper_payment": {
-      "reference_ids": [
-        "429012163066",
-        "429125883066"
-      ]
-    }
+    "end_time": "12:59"
   },
   "CONF-2026-00077": {
     "attendee": "Miss Prajakta Pawar",
@@ -510,12 +335,7 @@
     "day_key": "day2",
     "venue_code": "M",
     "start_time": "16:16",
-    "end_time": "16:28",
-    "paper_payment": {
-      "reference_ids": [
-        "385344394844"
-      ]
-    }
+    "end_time": "16:28"
   },
   "CONF-2026-00078": {
     "attendee": "Mr. Dinesh",
@@ -523,12 +343,7 @@
     "day_key": "day2",
     "venue_code": "V3",
     "start_time": "12:22",
-    "end_time": "12:34",
-    "paper_payment": {
-      "reference_ids": [
-        "630709595455"
-      ]
-    }
+    "end_time": "12:34"
   },
   "CONF-2026-00079": {
     "attendee": "Prashanth Shivanoor Ravikumar",
@@ -537,8 +352,7 @@
     "venue_code": "G",
     "start_time": "18:28",
     "end_time": "18:40",
-    "contributed_directory": false,
-    "same_paper_payment_unconfirmed": true
+    "contributed_directory": false
   },
   "CONF-2026-00080": {
     "attendee": "Mr. Ashutosh Kumar",
@@ -546,12 +360,7 @@
     "day_key": "day2",
     "venue_code": "V3",
     "start_time": "09:26",
-    "end_time": "09:38",
-    "paper_payment": {
-      "reference_ids": [
-        "497799603649"
-      ]
-    }
+    "end_time": "09:38"
   },
   "CONF-2026-00081": {
     "attendee": "Manish Agrawal",
@@ -560,10 +369,6 @@
     "venue_code": "V3",
     "start_time": "15:38",
     "end_time": "15:50",
-    "paper_payment": {
-      "payer": "Manish Agrawal",
-      "upi_transaction_id": "634976491840"
-    },
     "scheduled_presenter": "Jatin Sharma"
   },
   "CONF-2026-00083": {
@@ -572,13 +377,7 @@
     "day_key": "day3",
     "venue_code": "M",
     "start_time": "11:19",
-    "end_time": "11:31",
-    "paper_payment": {
-      "reference_ids": [
-        "741293497479",
-        "675796489163"
-      ]
-    }
+    "end_time": "11:31"
   },
   "CONF-2026-00084": {
     "attendee": "Mr. Flasio Tennessee Colaco",
@@ -586,12 +385,7 @@
     "day_key": "day2",
     "venue_code": "M",
     "start_time": "16:04",
-    "end_time": "16:16",
-    "paper_payment": {
-      "reference_ids": [
-        "631253894011"
-      ]
-    }
+    "end_time": "16:16"
   },
   "CONF-2026-00085": {
     "attendee": "Miss Aditi Choudhury",
@@ -599,12 +393,7 @@
     "day_key": "day2",
     "venue_code": "G",
     "start_time": "12:46",
-    "end_time": "12:58",
-    "paper_payment": {
-      "reference_ids": [
-        "666294170140"
-      ]
-    }
+    "end_time": "12:58"
   },
   "CONF-2026-00087": {
     "attendee": "Miss G V Madhavi Reddy",
@@ -612,12 +401,7 @@
     "day_key": "day3",
     "venue_code": "V3",
     "start_time": "11:07",
-    "end_time": "11:19",
-    "paper_payment": {
-      "reference_ids": [
-        "630644565206"
-      ]
-    }
+    "end_time": "11:19"
   },
   "CONF-2026-00088": {
     "attendee": "Mr. Akshat Mishra",
@@ -633,12 +417,7 @@
     "day_key": "day3",
     "venue_code": "V3",
     "start_time": "11:19",
-    "end_time": "11:31",
-    "paper_payment": {
-      "reference_ids": [
-        "628914949179"
-      ]
-    }
+    "end_time": "11:31"
   },
   "CONF-2026-00090": {
     "attendee": "Mr. Vishwa S",
@@ -654,13 +433,7 @@
     "day_key": "day3",
     "venue_code": "M",
     "start_time": "15:02",
-    "end_time": "15:14",
-    "paper_payment": {
-      "reference_ids": [
-        "403297129714",
-        "799771296917"
-      ]
-    }
+    "end_time": "15:14"
   },
   "CONF-2026-00093": {
     "attendee": "Mr. AKULA DEEPCHANDER",
@@ -668,12 +441,7 @@
     "day_key": "day2",
     "venue_code": "G",
     "start_time": "09:38",
-    "end_time": "09:50",
-    "paper_payment": {
-      "reference_ids": [
-        "122809695810"
-      ]
-    }
+    "end_time": "09:50"
   },
   "CONF-2026-00094": {
     "attendee": "Dr. Devendra Sahu",
@@ -681,12 +449,7 @@
     "day_key": "day2",
     "venue_code": "G",
     "start_time": "16:16",
-    "end_time": "16:28",
-    "paper_payment": {
-      "reference_ids": [
-        "631861924875"
-      ]
-    }
+    "end_time": "16:28"
   },
   "CONF-2026-00095": {
     "attendee": "Mr. BHUKYA SHOBHAN",
@@ -694,12 +457,7 @@
     "day_key": "day3",
     "venue_code": "G",
     "start_time": "09:26",
-    "end_time": "09:38",
-    "paper_payment": {
-      "reference_ids": [
-        "427324741282"
-      ]
-    }
+    "end_time": "09:38"
   },
   "CONF-2026-00097": {
     "attendee": "Mr. PRABHU PRASAD PATHY",
@@ -707,12 +465,7 @@
     "day_key": "day3",
     "venue_code": "G",
     "start_time": "17:52",
-    "end_time": "18:04",
-    "paper_payment": {
-      "reference_ids": [
-        "184624695998"
-      ]
-    }
+    "end_time": "18:04"
   },
   "CONF-2026-00098": {
     "attendee": "Subhankar Pal",
@@ -721,8 +474,7 @@
     "venue_code": "V4",
     "start_time": "12:36",
     "end_time": "12:48",
-    "contributed_directory": false,
-    "same_paper_payment_unconfirmed": true
+    "contributed_directory": false
   },
   "CONF-2026-00100": {
     "attendee": "Mr. Balakrishna",
@@ -730,12 +482,7 @@
     "day_key": "day3",
     "venue_code": "V4",
     "start_time": "15:02",
-    "end_time": "15:14",
-    "paper_payment": {
-      "reference_ids": [
-        "630913481455"
-      ]
-    }
+    "end_time": "15:14"
   },
   "CONF-2026-00102": {
     "attendee": "Dr. Ritwik Maiti",
@@ -744,12 +491,7 @@
     "venue_code": "M",
     "start_time": "15:26",
     "end_time": "15:38",
-    "scheduled_presenter": "Gaurav Kumar Mishra",
-    "paper_payment": {
-      "reference_ids": [
-        "667500617691"
-      ]
-    }
+    "scheduled_presenter": "Gaurav Kumar Mishra"
   },
   "CONF-2026-00103": {
     "attendee": "Mr. KARTICK MANNA",
@@ -757,12 +499,7 @@
     "day_key": "day4",
     "venue_code": "G",
     "start_time": "09:50",
-    "end_time": "10:02",
-    "paper_payment": {
-      "reference_ids": [
-        "666630042170"
-      ]
-    }
+    "end_time": "10:02"
   },
   "CONF-2026-00105": {
     "attendee": "Mr. Manoj Paul",
@@ -770,12 +507,7 @@
     "day_key": "day2",
     "venue_code": "V3",
     "start_time": "18:04",
-    "end_time": "18:16",
-    "paper_payment": {
-      "reference_ids": [
-        "630404974815"
-      ]
-    }
+    "end_time": "18:16"
   },
   "CONF-2026-00106": {
     "attendee": "Mr. Ghanshyam Sitaram Bharate",
@@ -783,12 +515,7 @@
     "day_key": "day3",
     "venue_code": "M",
     "start_time": "15:38",
-    "end_time": "15:50",
-    "paper_payment": {
-      "reference_ids": [
-        "630766949267"
-      ]
-    }
+    "end_time": "15:50"
   },
   "CONF-2026-00107": {
     "attendee": "Mr. Gagan Chaudhary",
@@ -796,12 +523,7 @@
     "day_key": "day2",
     "venue_code": "M",
     "start_time": "12:34",
-    "end_time": "12:46",
-    "paper_payment": {
-      "reference_ids": [
-        "100845513672"
-      ]
-    }
+    "end_time": "12:46"
   },
   "CONF-2026-00109": {
     "attendee": "Mr. Ayushman Kundu",
@@ -809,12 +531,7 @@
     "day_key": "day4",
     "venue_code": "M",
     "start_time": "11:02",
-    "end_time": "11:14",
-    "paper_payment": {
-      "reference_ids": [
-        "367304105122"
-      ]
-    }
+    "end_time": "11:14"
   },
   "CONF-2026-00110": {
     "attendee": "Mr. Naveen Kumar",
@@ -822,12 +539,7 @@
     "day_key": "day3",
     "venue_code": "M",
     "start_time": "09:02",
-    "end_time": "09:14",
-    "paper_payment": {
-      "reference_ids": [
-        "388251341104"
-      ]
-    }
+    "end_time": "09:14"
   },
   "CONF-2026-00111": {
     "attendee": "Pravat Kumar Behera",
@@ -836,8 +548,7 @@
     "venue_code": "V4",
     "start_time": "12:48",
     "end_time": "13:00",
-    "contributed_directory": false,
-    "same_paper_payment_unconfirmed": true
+    "contributed_directory": false
   },
   "CONF-2026-00113": {
     "attendee": "Miss Vanshika",
@@ -845,12 +556,7 @@
     "day_key": "day2",
     "venue_code": "M",
     "start_time": "09:26",
-    "end_time": "09:38",
-    "paper_payment": {
-      "reference_ids": [
-        "181319894386"
-      ]
-    }
+    "end_time": "09:38"
   },
   "CONF-2026-00114": {
     "attendee": "Dr. RAJ KUMAR",
@@ -867,12 +573,7 @@
     "venue_code": "M",
     "start_time": "09:38",
     "end_time": "09:50",
-    "scheduled_presenter": "Amit Chaudhary",
-    "paper_payment": {
-      "reference_ids": [
-        "629858693119"
-      ]
-    }
+    "scheduled_presenter": "Amit Chaudhary"
   },
   "CONF-2026-00118": {
     "attendee": "Mr. SOURAV KUMAR",
@@ -880,12 +581,7 @@
     "day_key": "day3",
     "venue_code": "V4",
     "start_time": "13:00",
-    "end_time": "13:12",
-    "paper_payment": {
-      "reference_ids": [
-        "133678878661"
-      ]
-    }
+    "end_time": "13:12"
   },
   "CONF-2026-00119": {
     "attendee": "Izhar Sabri",
@@ -894,8 +590,7 @@
     "venue_code": "V4",
     "start_time": "09:26",
     "end_time": "09:38",
-    "contributed_directory": false,
-    "same_paper_payment_unconfirmed": true
+    "contributed_directory": false
   },
   "CONF-2026-00121": {
     "attendee": "Mr. Amritanshu Pandey",
@@ -903,12 +598,7 @@
     "day_key": "day2",
     "venue_code": "V3",
     "start_time": "17:52",
-    "end_time": "18:04",
-    "paper_payment": {
-      "reference_ids": [
-        "630365448607"
-      ]
-    }
+    "end_time": "18:04"
   },
   "CONF-2026-00122": {
     "attendee": "Miss Shreeya Rajesh Tumme",
@@ -916,12 +606,7 @@
     "day_key": "day2",
     "venue_code": "M",
     "start_time": "12:46",
-    "end_time": "12:58",
-    "paper_payment": {
-      "reference_ids": [
-        "160152094911"
-      ]
-    }
+    "end_time": "12:58"
   },
   "CONF-2026-00123": {
     "attendee": "Aamir Anwar Nezami",
@@ -930,8 +615,7 @@
     "venue_code": "M",
     "start_time": "10:02",
     "end_time": "10:14",
-    "contributed_directory": false,
-    "same_paper_payment_unconfirmed": true
+    "contributed_directory": false
   },
   "CONF-2026-00124": {
     "attendee": "Mr. Dileep R Sekhar",
@@ -939,12 +623,7 @@
     "day_key": "day3",
     "venue_code": "M",
     "start_time": "17:29",
-    "end_time": "17:41",
-    "paper_payment": {
-      "reference_ids": [
-        "667561478765"
-      ]
-    }
+    "end_time": "17:41"
   },
   "CONF-2026-00127": {
     "attendee": "Shuvranil Sanyal",
@@ -953,8 +632,7 @@
     "venue_code": "V4",
     "start_time": "13:12",
     "end_time": "13:24",
-    "contributed_directory": false,
-    "same_paper_payment_unconfirmed": true
+    "contributed_directory": false
   },
   "CONF-2026-00130": {
     "attendee": "Mr. Sourav Ganguly",
@@ -962,12 +640,7 @@
     "day_key": "day2",
     "venue_code": "M",
     "start_time": "17:52",
-    "end_time": "18:04",
-    "paper_payment": {
-      "reference_ids": [
-        "630778104198"
-      ]
-    }
+    "end_time": "18:04"
   },
   "CONF-2026-00132": {
     "attendee": "Chaudhary Varun",
@@ -976,8 +649,7 @@
     "venue_code": "V3",
     "start_time": "09:50",
     "end_time": "10:02",
-    "contributed_directory": false,
-    "same_paper_payment_unconfirmed": true
+    "contributed_directory": false
   },
   "CONF-2026-00134": {
     "attendee": "Dr. Paritosh Mahata",
@@ -985,12 +657,7 @@
     "day_key": "day2",
     "venue_code": "V3",
     "start_time": "12:34",
-    "end_time": "12:46",
-    "paper_payment": {
-      "reference_ids": [
-        "630974516992"
-      ]
-    }
+    "end_time": "12:46"
   },
   "CONF-2026-00136": {
     "attendee": "Mr. Pradeep Toppo",
@@ -998,12 +665,7 @@
     "day_key": "day3",
     "venue_code": "G",
     "start_time": "09:38",
-    "end_time": "09:50",
-    "paper_payment": {
-      "reference_ids": [
-        "304152402296"
-      ]
-    }
+    "end_time": "09:50"
   },
   "CONF-2026-00137": {
     "attendee": "Mr. PANKAJ DHIMAN",
@@ -1019,12 +681,7 @@
     "day_key": "day2",
     "venue_code": "V3",
     "start_time": "18:16",
-    "end_time": "18:28",
-    "paper_payment": {
-      "reference_ids": [
-        "215671409244"
-      ]
-    }
+    "end_time": "18:28"
   },
   "CONF-2026-00140": {
     "attendee": "Miss Kasturi Priyadarshinee Borah",
@@ -1032,12 +689,7 @@
     "day_key": "day2",
     "venue_code": "V4",
     "start_time": "12:46",
-    "end_time": "12:58",
-    "paper_payment": {
-      "reference_ids": [
-        "667506416977"
-      ]
-    }
+    "end_time": "12:58"
   },
   "CONF-2026-00148": {
     "attendee": "Mr. NEERAJ KUMAR SHARMA",
@@ -1045,12 +697,7 @@
     "day_key": "day4",
     "venue_code": "G",
     "start_time": "09:26",
-    "end_time": "09:38",
-    "paper_payment": {
-      "reference_ids": [
-        "372980488285"
-      ]
-    }
+    "end_time": "09:38"
   },
   "CONF-2026-00149": {
     "attendee": "Mr. Thangavel Sudeep",
@@ -1058,12 +705,7 @@
     "day_key": "day2",
     "venue_code": "M",
     "start_time": "12:58",
-    "end_time": "13:10",
-    "paper_payment": {
-      "reference_ids": [
-        "665953221863"
-      ]
-    }
+    "end_time": "13:10"
   },
   "CONF-2026-00152": {
     "attendee": "Miss Shayani S V",
@@ -1071,12 +713,7 @@
     "day_key": "day3",
     "venue_code": "M",
     "start_time": "11:07",
-    "end_time": "11:19",
-    "paper_payment": {
-      "reference_ids": [
-        "843069909637"
-      ]
-    }
+    "end_time": "11:19"
   },
   "CONF-2026-00154": {
     "attendee": "Mr. Md Nisar Ahmed",
@@ -1084,12 +721,7 @@
     "day_key": "day3",
     "venue_code": "V4",
     "start_time": "17:41",
-    "end_time": "17:53",
-    "paper_payment": {
-      "reference_ids": [
-        "457518723180"
-      ]
-    }
+    "end_time": "17:53"
   },
   "CONF-2026-00161": {
     "attendee": "Miss GOTTIPATI AKHILA",
@@ -1097,12 +729,7 @@
     "day_key": "day4",
     "venue_code": "G",
     "start_time": "09:02",
-    "end_time": "09:14",
-    "paper_payment": {
-      "reference_ids": [
-        "617517179409"
-      ]
-    }
+    "end_time": "09:14"
   },
   "CONF-2026-00164": {
     "attendee": "Mr. Putty sai vishal",
@@ -1111,12 +738,7 @@
     "venue_code": "G",
     "start_time": "18:04",
     "end_time": "18:16",
-    "scheduled_presenter": "Vemula Chinna Srinivasa Rao",
-    "paper_payment": {
-      "reference_ids": [
-        "390083159176"
-      ]
-    }
+    "scheduled_presenter": "Vemula Chinna Srinivasa Rao"
   },
   "CONF-2026-00165": {
     "attendee": "Mohammad Junaid Siddiqui",
@@ -1125,8 +747,7 @@
     "venue_code": "M",
     "start_time": "11:26",
     "end_time": "11:38",
-    "contributed_directory": false,
-    "same_paper_payment_unconfirmed": true
+    "contributed_directory": false
   },
   "CONF-2026-00167": {
     "attendee": "Miss Akansha Singh",
@@ -1134,12 +755,7 @@
     "day_key": "day3",
     "venue_code": "G",
     "start_time": "18:16",
-    "end_time": "18:28",
-    "paper_payment": {
-      "reference_ids": [
-        "630618701724"
-      ]
-    }
+    "end_time": "18:28"
   },
   "CONF-2026-00174": {
     "attendee": "Mr. Suraj Singh",
@@ -1147,12 +763,7 @@
     "day_key": "day3",
     "venue_code": "V4",
     "start_time": "15:50",
-    "end_time": "16:02",
-    "paper_payment": {
-      "reference_ids": [
-        "546079970128"
-      ]
-    }
+    "end_time": "16:02"
   },
   "CONF-2026-00177": {
     "attendee": "Mr. Santosh Kumar Shaw",
@@ -1160,12 +771,7 @@
     "day_key": "day3",
     "venue_code": "V3",
     "start_time": "12:59",
-    "end_time": "13:11",
-    "paper_payment": {
-      "reference_ids": [
-        "132387662550"
-      ]
-    }
+    "end_time": "13:11"
   },
   "CONF-2026-00178": {
     "attendee": "Mr. Shubhadip Mondal",
@@ -1173,12 +779,7 @@
     "day_key": "day2",
     "venue_code": "V3",
     "start_time": "15:41",
-    "end_time": "15:53",
-    "paper_payment": {
-      "reference_ids": [
-        "667422160210"
-      ]
-    }
+    "end_time": "15:53"
   },
   "CONF-2026-00179": {
     "attendee": "Miss Asmita Rahatgaonkar",
@@ -1186,12 +787,7 @@
     "day_key": "day3",
     "venue_code": "G",
     "start_time": "15:02",
-    "end_time": "15:14",
-    "paper_payment": {
-      "reference_ids": [
-        "221325330907"
-      ]
-    }
+    "end_time": "15:14"
   },
   "CONF-2026-00180": {
     "attendee": "Mr. Nitin Kumar Aman",
@@ -1199,12 +795,7 @@
     "day_key": "day3",
     "venue_code": "G",
     "start_time": "11:07",
-    "end_time": "11:19",
-    "paper_payment": {
-      "reference_ids": [
-        "630834332000"
-      ]
-    }
+    "end_time": "11:19"
   },
   "CONF-2026-00181": {
     "attendee": "Dr. BABLU KUMAR JHA",
@@ -1212,12 +803,7 @@
     "day_key": "day2",
     "venue_code": "G",
     "start_time": "18:16",
-    "end_time": "18:28",
-    "paper_payment": {
-      "reference_ids": [
-        "417086413242"
-      ]
-    }
+    "end_time": "18:28"
   },
   "CONF-2026-00183": {
     "attendee": "Dr. Boda Ramalingaiah",
@@ -1225,12 +811,7 @@
     "day_key": "day3",
     "venue_code": "M",
     "start_time": "12:12",
-    "end_time": "12:24",
-    "paper_payment": {
-      "reference_ids": [
-        "144641770711"
-      ]
-    }
+    "end_time": "12:24"
   },
   "CONF-2026-00184": {
     "attendee": "Akshit Jain",
@@ -1239,8 +820,7 @@
     "venue_code": "V4",
     "start_time": "15:26",
     "end_time": "15:38",
-    "contributed_directory": false,
-    "same_paper_payment_unconfirmed": true
+    "contributed_directory": false
   },
   "CONF-2026-00185": {
     "attendee": "Mr. Viswasarathi N M",
@@ -1257,13 +837,7 @@
     "venue_code": "G",
     "start_time": "15:14",
     "end_time": "15:26",
-    "scheduled_presenter": "Aditya Tiwari",
-    "payment_recorded_under": "CONF-2026-00305",
-    "paper_payment": {
-      "reference_ids": [
-        "670910406642"
-      ]
-    }
+    "scheduled_presenter": "Aditya Tiwari"
   },
   "CONF-2026-00187": {
     "attendee": "Miss Kashvi Agrawal",
@@ -1271,12 +845,7 @@
     "day_key": "day4",
     "venue_code": "V4",
     "start_time": "09:14",
-    "end_time": "09:26",
-    "paper_payment": {
-      "reference_ids": [
-        "629133425539"
-      ]
-    }
+    "end_time": "09:26"
   },
   "CONF-2026-00188": {
     "attendee": "Dr. T Nilavarasan",
@@ -1284,12 +853,7 @@
     "day_key": "day3",
     "venue_code": "G",
     "start_time": "15:26",
-    "end_time": "15:38",
-    "paper_payment": {
-      "reference_ids": [
-        "669252975093"
-      ]
-    }
+    "end_time": "15:38"
   },
   "CONF-2026-00192": {
     "attendee": "Mr. G S S Chandrasekhar varma",
@@ -1305,12 +869,7 @@
     "day_key": "day3",
     "venue_code": "V3",
     "start_time": "15:14",
-    "end_time": "15:26",
-    "paper_payment": {
-      "reference_ids": [
-        "511594619506"
-      ]
-    }
+    "end_time": "15:26"
   },
   "CONF-2026-00195": {
     "attendee": "Mr. Sangeet Borpuzari",
@@ -1318,12 +877,7 @@
     "day_key": "day2",
     "venue_code": "M",
     "start_time": "18:04",
-    "end_time": "18:16",
-    "paper_payment": {
-      "reference_ids": [
-        "667554913317"
-      ]
-    }
+    "end_time": "18:16"
   },
   "CONF-2026-00196": {
     "attendee": "Mr. Arpit Mathur",
@@ -1331,13 +885,7 @@
     "day_key": "day3",
     "venue_code": "G",
     "start_time": "12:59",
-    "end_time": "13:11",
-    "paper_payment": {
-      "reference_ids": [
-        "630935218450",
-        "630935179835"
-      ]
-    }
+    "end_time": "13:11"
   },
   "CONF-2026-00197": {
     "attendee": "Miss Anushruti",
@@ -1345,12 +893,7 @@
     "day_key": "day3",
     "venue_code": "G",
     "start_time": "12:47",
-    "end_time": "12:59",
-    "paper_payment": {
-      "reference_ids": [
-        "221119231472"
-      ]
-    }
+    "end_time": "12:59"
   },
   "CONF-2026-00198": {
     "attendee": "Dr. Ved Prakash Sharma",
@@ -1359,13 +902,7 @@
     "venue_code": "M",
     "start_time": "17:53",
     "end_time": "18:05",
-    "scheduled_presenter": "Mubahat Bashir",
-    "paper_payment": {
-      "reference_ids": [
-        "133024283177",
-        "133024363164"
-      ]
-    }
+    "scheduled_presenter": "Mubahat Bashir"
   },
   "CONF-2026-00200": {
     "attendee": "Dr. Somnath Santra",
@@ -1381,12 +918,7 @@
     "day_key": "day3",
     "venue_code": "V4",
     "start_time": "09:02",
-    "end_time": "09:14",
-    "paper_payment": {
-      "reference_ids": [
-        "602483238402"
-      ]
-    }
+    "end_time": "09:14"
   },
   "CONF-2026-00203": {
     "attendee": "Mr. Parees Ashish Palkar",
@@ -1394,12 +926,7 @@
     "day_key": "day3",
     "venue_code": "M",
     "start_time": "09:14",
-    "end_time": "09:26",
-    "paper_payment": {
-      "reference_ids": [
-        "100852028509"
-      ]
-    }
+    "end_time": "09:26"
   },
   "CONF-2026-00206": {
     "attendee": "Miss DEEPIKA SHAW",
@@ -1407,12 +934,7 @@
     "day_key": "day2",
     "venue_code": "V3",
     "start_time": "15:29",
-    "end_time": "15:41",
-    "paper_payment": {
-      "reference_ids": [
-        "124049846862"
-      ]
-    }
+    "end_time": "15:41"
   },
   "CONF-2026-00207": {
     "attendee": "Dr. Nagappa Siddgonde",
@@ -1420,12 +942,7 @@
     "day_key": "day3",
     "venue_code": "G",
     "start_time": "11:19",
-    "end_time": "11:31",
-    "paper_payment": {
-      "reference_ids": [
-        "630971725219"
-      ]
-    }
+    "end_time": "11:31"
   },
   "CONF-2026-00208": {
     "attendee": "Anubhav Roy",
@@ -1434,8 +951,7 @@
     "venue_code": "V4",
     "start_time": "17:53",
     "end_time": "18:05",
-    "contributed_directory": false,
-    "same_paper_payment_unconfirmed": true
+    "contributed_directory": false
   },
   "CONF-2026-00209": {
     "attendee": "Dr. Ushasi Roy",
@@ -1444,12 +960,7 @@
     "venue_code": "M",
     "start_time": "17:17",
     "end_time": "17:29",
-    "scheduled_presenter": "Lalit Kushwaha",
-    "paper_payment": {
-      "reference_ids": [
-        "632065457263"
-      ]
-    }
+    "scheduled_presenter": "Lalit Kushwaha"
   },
   "CONF-2026-00210": {
     "attendee": "Rahul Roy",
@@ -1458,8 +969,7 @@
     "venue_code": "V3",
     "start_time": "15:50",
     "end_time": "16:02",
-    "contributed_directory": false,
-    "same_paper_payment_unconfirmed": true
+    "contributed_directory": false
   },
   "CONF-2026-00212": {
     "attendee": "Mr. Rohit Kumar",
@@ -1467,12 +977,7 @@
     "day_key": "day2",
     "venue_code": "V4",
     "start_time": "18:04",
-    "end_time": "18:16",
-    "paper_payment": {
-      "reference_ids": [
-        "132419193408"
-      ]
-    }
+    "end_time": "18:16"
   },
   "CONF-2026-00213": {
     "attendee": "Miss Sharma Anjali",
@@ -1489,8 +994,7 @@
     "venue_code": "V3",
     "start_time": "10:02",
     "end_time": "10:14",
-    "contributed_directory": false,
-    "same_paper_payment_unconfirmed": true
+    "contributed_directory": false
   },
   "CONF-2026-00218": {
     "attendee": "Mr. Saksham Pathak",
@@ -1498,12 +1002,7 @@
     "day_key": "day2",
     "venue_code": "V4",
     "start_time": "17:52",
-    "end_time": "18:04",
-    "paper_payment": {
-      "reference_ids": [
-        "832877547913"
-      ]
-    }
+    "end_time": "18:04"
   },
   "CONF-2026-00219": {
     "attendee": "Mr. Sudip Banik",
@@ -1511,12 +1010,7 @@
     "day_key": "day4",
     "venue_code": "V4",
     "start_time": "09:02",
-    "end_time": "09:14",
-    "paper_payment": {
-      "reference_ids": [
-        "630363179807"
-      ]
-    }
+    "end_time": "09:14"
   },
   "CONF-2026-00222": {
     "attendee": "Mr. Rachit Panda",
@@ -1524,12 +1018,7 @@
     "day_key": "day3",
     "venue_code": "V4",
     "start_time": "17:29",
-    "end_time": "17:41",
-    "paper_payment": {
-      "reference_ids": [
-        "556162323359"
-      ]
-    }
+    "end_time": "17:41"
   },
   "CONF-2026-00225": {
     "attendee": "Mr. Vishabjeet Singh",
@@ -1545,12 +1034,7 @@
     "day_key": "day3",
     "venue_code": "M",
     "start_time": "11:31",
-    "end_time": "11:43",
-    "paper_payment": {
-      "reference_ids": [
-        "210220954419"
-      ]
-    }
+    "end_time": "11:43"
   },
   "CONF-2026-00227": {
     "attendee": "Mr. Jugabrat Saikia",
@@ -1558,12 +1042,7 @@
     "day_key": "day4",
     "venue_code": "G",
     "start_time": "11:35",
-    "end_time": "11:47",
-    "paper_payment": {
-      "reference_ids": [
-        "630989733192"
-      ]
-    }
+    "end_time": "11:47"
   },
   "CONF-2026-00229": {
     "attendee": "Mr. CHAPATI VENKATA SRIKANTH REDDY",
@@ -1571,12 +1050,7 @@
     "day_key": "day3",
     "venue_code": "V3",
     "start_time": "17:17",
-    "end_time": "17:29",
-    "paper_payment": {
-      "reference_ids": [
-        "536072273841"
-      ]
-    }
+    "end_time": "17:29"
   },
   "CONF-2026-00230": {
     "attendee": "Mr. Aashwin Agrawal",
@@ -1584,12 +1058,7 @@
     "day_key": "day3",
     "venue_code": "V3",
     "start_time": "17:29",
-    "end_time": "17:41",
-    "paper_payment": {
-      "reference_ids": [
-        "629625096212"
-      ]
-    }
+    "end_time": "17:41"
   },
   "CONF-2026-00231": {
     "attendee": "Mr. Vinod Kumar Jaiswal",
@@ -1597,12 +1066,7 @@
     "day_key": "day3",
     "venue_code": "V3",
     "start_time": "17:41",
-    "end_time": "17:53",
-    "paper_payment": {
-      "reference_ids": [
-        "629665150309"
-      ]
-    }
+    "end_time": "17:53"
   },
   "CONF-2026-00234": {
     "attendee": "Deepanjan Das",
@@ -1611,8 +1075,7 @@
     "venue_code": "M",
     "start_time": "18:16",
     "end_time": "18:28",
-    "contributed_directory": false,
-    "same_paper_payment_unconfirmed": true
+    "contributed_directory": false
   },
   "CONF-2026-00235": {
     "attendee": "Mr. Tumu sai teja",
@@ -1620,12 +1083,7 @@
     "day_key": "day2",
     "venue_code": "M",
     "start_time": "15:52",
-    "end_time": "16:04",
-    "paper_payment": {
-      "reference_ids": [
-        "665665115318"
-      ]
-    }
+    "end_time": "16:04"
   },
   "CONF-2026-00236": {
     "attendee": "Dr. Atri Nath",
@@ -1633,12 +1091,7 @@
     "day_key": "day3",
     "venue_code": "V4",
     "start_time": "11:08",
-    "end_time": "11:20",
-    "paper_payment": {
-      "reference_ids": [
-        "630260146767"
-      ]
-    }
+    "end_time": "11:20"
   },
   "CONF-2026-00237": {
     "attendee": "Siddharth Durgaprasad Sharma",
@@ -1647,8 +1100,7 @@
     "venue_code": "M",
     "start_time": "11:38",
     "end_time": "11:50",
-    "contributed_directory": false,
-    "same_paper_payment_unconfirmed": true
+    "contributed_directory": false
   },
   "CONF-2026-00238": {
     "attendee": "Mr. Yuvanesh J",
@@ -1656,12 +1108,7 @@
     "day_key": "day3",
     "venue_code": "V4",
     "start_time": "10:32",
-    "end_time": "10:44",
-    "paper_payment": {
-      "reference_ids": [
-        "667570048628"
-      ]
-    }
+    "end_time": "10:44"
   },
   "CONF-2026-00240": {
     "attendee": "Mr. Prashant Kumar Gautam",
@@ -1669,12 +1116,7 @@
     "day_key": "day3",
     "venue_code": "V3",
     "start_time": "15:26",
-    "end_time": "15:38",
-    "paper_payment": {
-      "reference_ids": [
-        "414708476634"
-      ]
-    }
+    "end_time": "15:38"
   },
   "CONF-2026-00244": {
     "attendee": "Mr. Rahul Kumar",
@@ -1682,12 +1124,7 @@
     "day_key": "day3",
     "venue_code": "V4",
     "start_time": "17:17",
-    "end_time": "17:29",
-    "paper_payment": {
-      "reference_ids": [
-        "132403433831"
-      ]
-    }
+    "end_time": "17:29"
   },
   "CONF-2026-00248": {
     "attendee": "Arjun Shergill",
@@ -1696,8 +1133,7 @@
     "venue_code": "V3",
     "start_time": "17:53",
     "end_time": "18:05",
-    "contributed_directory": false,
-    "same_paper_payment_unconfirmed": true
+    "contributed_directory": false
   },
   "CONF-2026-00249": {
     "attendee": "Mr. Himanshu Katwal",
@@ -1713,12 +1149,7 @@
     "day_key": "day4",
     "venue_code": "M",
     "start_time": "09:26",
-    "end_time": "09:38",
-    "paper_payment": {
-      "reference_ids": [
-        "630799264300"
-      ]
-    }
+    "end_time": "09:38"
   },
   "CONF-2026-00255": {
     "attendee": "Mr. Aquib Ahmad Siddiqui",
@@ -1726,12 +1157,7 @@
     "day_key": "day4",
     "venue_code": "V3",
     "start_time": "09:14",
-    "end_time": "09:26",
-    "paper_payment": {
-      "reference_ids": [
-        "829881112488"
-      ]
-    }
+    "end_time": "09:26"
   },
   "CONF-2026-00257": {
     "attendee": "Mr. ASWIN",
@@ -1739,12 +1165,7 @@
     "day_key": "day4",
     "venue_code": "M",
     "start_time": "09:14",
-    "end_time": "09:26",
-    "paper_payment": {
-      "reference_ids": [
-        "666618434263"
-      ]
-    }
+    "end_time": "09:26"
   },
   "CONF-2026-00259": {
     "attendee": "Mr. Sourav Goswami",
@@ -1752,12 +1173,7 @@
     "day_key": "day3",
     "venue_code": "V4",
     "start_time": "09:38",
-    "end_time": "09:50",
-    "paper_payment": {
-      "reference_ids": [
-        "667475141736"
-      ]
-    }
+    "end_time": "09:50"
   },
   "CONF-2026-00260": {
     "attendee": "Mr. Sanjeev Kumar",
@@ -1765,12 +1181,7 @@
     "day_key": "day4",
     "venue_code": "V3",
     "start_time": "09:26",
-    "end_time": "09:38",
-    "paper_payment": {
-      "reference_ids": [
-        "134155516824"
-      ]
-    }
+    "end_time": "09:38"
   },
   "CONF-2026-00262": {
     "attendee": "Mr. Sudhakar Karunamurthy",
@@ -1778,12 +1189,7 @@
     "day_key": "day2",
     "venue_code": "G",
     "start_time": "09:02",
-    "end_time": "09:14",
-    "paper_payment": {
-      "reference_ids": [
-        "132398082605"
-      ]
-    }
+    "end_time": "09:14"
   },
   "CONF-2026-00263": {
     "attendee": "Mr. Augustine Charly",
@@ -1791,12 +1197,7 @@
     "day_key": "day2",
     "venue_code": "G",
     "start_time": "12:58",
-    "end_time": "13:10",
-    "paper_payment": {
-      "reference_ids": [
-        "630985448431"
-      ]
-    }
+    "end_time": "13:10"
   },
   "CONF-2026-00264": {
     "attendee": "Dr. Swarup Bag",
@@ -1805,23 +1206,13 @@
     "venue_code": "G",
     "start_time": "15:38",
     "end_time": "15:50",
-    "scheduled_presenter": "Ashimjyoti Chutia",
-    "paper_payment": {
-      "reference_ids": [
-        "132968992787"
-      ]
-    }
+    "scheduled_presenter": "Ashimjyoti Chutia"
   },
   "CONF-2026-00267": {
     "attendee": "Miss KIMUDU KUSUMA SAI SRI",
     "slot_id": "S008",
     "day_key": "day2",
     "venue_code": "V3",
-    "paper_payment": {
-      "reference_ids": [
-        "190683041946"
-      ]
-    },
     "start_time": "15:53",
     "end_time": "16:05"
   },
@@ -1831,12 +1222,7 @@
     "day_key": "day4",
     "venue_code": "G",
     "start_time": "11:47",
-    "end_time": "11:59",
-    "paper_payment": {
-      "reference_ids": [
-        "132249312821"
-      ]
-    }
+    "end_time": "11:59"
   },
   "CONF-2026-00270": {
     "attendee": "Dr. Rajesh Ghosh",
@@ -1845,12 +1231,7 @@
     "venue_code": "V4",
     "start_time": "18:16",
     "end_time": "18:28",
-    "scheduled_presenter": "Hima Vamsi, K. A.",
-    "paper_payment": {
-      "reference_ids": [
-        "111232842989"
-      ]
-    }
+    "scheduled_presenter": "Hima Vamsi, K. A."
   },
   "CONF-2026-00271": {
     "attendee": "Mr. AMIT KUMAR SINGH",
@@ -1858,12 +1239,7 @@
     "day_key": "day3",
     "venue_code": "V3",
     "start_time": "09:02",
-    "end_time": "09:14",
-    "paper_payment": {
-      "reference_ids": [
-        "667371699494"
-      ]
-    }
+    "end_time": "09:14"
   },
   "CONF-2026-00272": {
     "attendee": "Mr. Arnab Roy",
@@ -1871,12 +1247,7 @@
     "day_key": "day2",
     "venue_code": "M",
     "start_time": "12:22",
-    "end_time": "12:34",
-    "paper_payment": {
-      "reference_ids": [
-        "630720750744"
-      ]
-    }
+    "end_time": "12:34"
   },
   "CONF-2026-00274": {
     "attendee": "Mr. ANJAN CHOUDHURY",
@@ -1884,12 +1255,7 @@
     "day_key": "day3",
     "venue_code": "V3",
     "start_time": "09:14",
-    "end_time": "09:26",
-    "paper_payment": {
-      "reference_ids": [
-        "630749664199"
-      ]
-    }
+    "end_time": "09:26"
   },
   "CONF-2026-00276": {
     "attendee": "Mr. UMANG TIWARI",
@@ -1897,13 +1263,7 @@
     "day_key": "day3",
     "venue_code": "V4",
     "start_time": "09:26",
-    "end_time": "09:38",
-    "paper_payment": {
-      "reference_ids": [
-        "223356275382",
-        "232432394898"
-      ]
-    }
+    "end_time": "09:38"
   },
   "CONF-2026-00277": {
     "attendee": "Mr. Vishva",
@@ -1912,12 +1272,7 @@
     "venue_code": "G",
     "start_time": "15:50",
     "end_time": "16:02",
-    "scheduled_presenter": "Yuvanesh J",
-    "paper_payment": {
-      "reference_ids": [
-        "668804221475"
-      ]
-    }
+    "scheduled_presenter": "Yuvanesh J"
   },
   "CONF-2026-00278": {
     "attendee": "Dr. Sambit Majumder",
@@ -1926,13 +1281,7 @@
     "venue_code": "G",
     "start_time": "09:14",
     "end_time": "09:26",
-    "scheduled_presenter": "Navaneeth C K",
-    "paper_payment": {
-      "payer": "Sambit Majumder",
-      "reference_ids": [
-        "630924727791"
-      ]
-    }
+    "scheduled_presenter": "Navaneeth C K"
   },
   "CONF-2026-00279": {
     "attendee": "Dr. Soumya Mukherjee",
@@ -1949,12 +1298,7 @@
     "day_key": "day3",
     "venue_code": "V4",
     "start_time": "11:20",
-    "end_time": "11:32",
-    "paper_payment": {
-      "reference_ids": [
-        "936150305786"
-      ]
-    }
+    "end_time": "11:32"
   },
   "CONF-2026-00282": {
     "attendee": "Mr. Anirban Das",
@@ -1962,12 +1306,7 @@
     "day_key": "day2",
     "venue_code": "G",
     "start_time": "17:52",
-    "end_time": "18:04",
-    "paper_payment": {
-      "reference_ids": [
-        "630325919908"
-      ]
-    }
+    "end_time": "18:04"
   },
   "CONF-2026-00288": {
     "attendee": "Dr. Kethavath Naveen Naik",
@@ -1975,12 +1314,7 @@
     "day_key": "day2",
     "venue_code": "G",
     "start_time": "18:04",
-    "end_time": "18:16",
-    "paper_payment": {
-      "reference_ids": [
-        "870535992252"
-      ]
-    }
+    "end_time": "18:16"
   },
   "CONF-2026-00290": {
     "attendee": "Miss KAUSHAL",
@@ -1988,12 +1322,7 @@
     "day_key": "day3",
     "venue_code": "V4",
     "start_time": "15:38",
-    "end_time": "15:50",
-    "paper_payment": {
-      "reference_ids": [
-        "667551428298"
-      ]
-    }
+    "end_time": "15:50"
   },
   "CONF-2026-00297": {
     "attendee": "Rugveda Rajendra Petare",
@@ -2002,8 +1331,7 @@
     "venue_code": "V4",
     "start_time": "12:58",
     "end_time": "13:10",
-    "contributed_directory": false,
-    "same_paper_payment_unconfirmed": true
+    "contributed_directory": false
   },
   "CONF-2026-00306": {
     "attendee": "Mr. Iqbal Ahmed",
@@ -2011,12 +1339,7 @@
     "day_key": "day3",
     "venue_code": "M",
     "start_time": "12:48",
-    "end_time": "13:00",
-    "paper_payment": {
-      "reference_ids": [
-        "671198288500"
-      ]
-    }
+    "end_time": "13:00"
   },
   "CONF-2026-00307": {
     "attendee": "Mr. Md Zia Khurshid",
@@ -2024,11 +1347,6 @@
     "day_key": "day4",
     "venue_code": "V4",
     "start_time": "09:38",
-    "end_time": "09:50",
-    "paper_payment": {
-      "reference_ids": [
-        "212698430229"
-      ]
-    }
+    "end_time": "09:50"
   }
 }

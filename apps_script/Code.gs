@@ -261,12 +261,26 @@ function doPost(e) {
   var payload = buildDirectoryPayload_(true);
   payload.ok = true;
   payload.logged_in_email = auth.email;
+  if (auth.email) payload.paper_payments = readPrivatePaperPayments_();
   payload.can_remove_any_broadcast = isConferenceOrganizer_(auth.email);
   payload.can_edit_registration = auth.email === REGISTRATION_DESK_EMAIL_ && Boolean(registrationDeskPin_());
   if (auth.email && !body.remember_token && isOpsRememberToken_(body.remember_device)) {
     payload.remember_until = saveOpsRememberedSession_(body.remember_device, auth.email);
   }
   return jsonResponse_(payload);
+}
+
+function readPrivatePaperPayments_() {
+  var stored = PropertiesService.getScriptProperties().getProperty("M3PM_PRIVATE_PAPER_PAYMENTS");
+  if (!stored) return {};
+  try {
+    var compressed = Utilities.newBlob(Utilities.base64Decode(stored.trim()), "application/gzip");
+    var records = JSON.parse(Utilities.ungzip(compressed).getDataAsString("UTF-8"));
+    return records && typeof records === "object" && !Array.isArray(records) ? records : {};
+  } catch (err) {
+    console.error("The private paper payment property could not be read.");
+    return {};
+  }
 }
 
 function updatePresence_(sessionId) {

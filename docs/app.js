@@ -356,6 +356,7 @@
     if (!includeOps) {
       delete dataset.roles_responsibilities;
       delete dataset.programme_operations;
+      delete dataset.paper_payments;
       delete dataset.can_edit_registration;
       for (const group of dataset.volunteer_groups || []) {
         delete group.responsibilities;
@@ -668,13 +669,22 @@
       : `<span class="reg-pill ${tone}">${esc(text)}</span>`;
   }
 
+  function privatePaperPayment(paperId) {
+    return state.mode === "ops" && state.loggedInEmail ? state.data?.paper_payments?.[paperId] : undefined;
+  }
+
   function renderRegistrationFee(person, iconOnly) {
+    if (state.mode !== "ops" || !state.loggedInEmail) return "";
     const entries = state.attendeePresentations.get(paymentNameKey(person.registration_name || person.name));
-    if (entries?.some((entry) => entry.paper_payment?.payer)) {
+    if (entries?.some(({ paperId }) => {
+      const payment = privatePaperPayment(paperId);
+      return payment?.payer || payment?.coauthor_payment_confirmed ||
+        payment?.upi_transaction_id || payment?.reference_ids?.length;
+    })) {
       return renderFeeStatus("Paid", "Paper registration fee", iconOnly);
     }
     if (isScheduledKeynote(person) || person.chairAssignments?.sessionChairs) return "";
-    if (state.mode !== "ops" || !isAttendee(person)) return "";
+    if (!isAttendee(person)) return "";
     return renderFeeStatus(person.registration_fee_status, "Registration fee", iconOnly);
   }
 
@@ -1109,6 +1119,12 @@
     }
   }
 
+  function cacheOpsDirectory() {
+    const snapshot = { ...state.data };
+    delete snapshot.paper_payments;
+    sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(snapshot));
+  }
+
   async function loadInitialData() {
     [state.enrichment, state.verifiedProfiles, state.scheduledPapers, state.parallelTracks, state.venueContacts, state.keynoteTalks, state.posterPresentations, state.attendeePresentations, state.talkAbstracts, state.speakerBios] = await Promise.all([
       loadPublicLookup("./data/profiles_enrichment.json"),
@@ -1136,7 +1152,9 @@
         const pin = sessionStorage.getItem(CACHE_OPS_PIN_KEY);
         if (pin && parsed?.mode === "ops" && Array.isArray(parsed.people)) {
           state.sessionPin = pin;
+          delete parsed.paper_payments;
           state.data = applyEnrichment(parsed, true);
+          cacheOpsDirectory();
           setModeUI("ops", parsed.logged_in_email || localStorage.getItem(LAST_EMAIL_KEY) || "");
           updateAttendeeCount();
           processIncomingBroadcasts(state.data.broadcasts || []);
@@ -1243,7 +1261,7 @@
       if (json && json.ok && json.mode === "ops" && Array.isArray(json.people)) {
         json.logged_in_email = json.logged_in_email || loggedInEmail;
         state.data = applyEnrichment(reconcileDirectoryBroadcasts(json, request), true);
-        if (!rememberedOps) sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(state.data));
+        if (!rememberedOps) cacheOpsDirectory();
         setModeUI("ops", json.logged_in_email);
         updateAttendeeCount();
         processIncomingBroadcasts(state.data.broadcasts || []);
@@ -1853,9 +1871,7 @@
         inContributedDirectory: entry.contributed_directory !== false,
         scheduledPresenter: entry.scheduled_presenter,
         duplicateOf: entry.duplicate_of,
-        paymentRecordedUnder: entry.payment_recorded_under,
         presenterName: entry.scheduled_presenter || person.name,
-        samePaperPaymentUnconfirmed: entry.same_paper_payment_unconfirmed,
         title: state.scheduledPapers[entry.paperId]?.title,
         day: slot.day_key,
         date: slot.date,
@@ -1871,7 +1887,8 @@
   function renderPaperPaymentNote(paperId, presenterName) {
     const paper = state.attendeePapers[paperId];
     if (!paper || paper.contributed_directory === false) return "";
-    const payment = paper.paper_payment;
+    const payment = privatePaperPayment(paperId);
+    if (!payment || payment.same_paper_payment_unconfirmed) return "";
     const payerIsCoauthor = payment?.payer && paper.scheduled_presenter &&
       paymentNameKey(payment.payer) === paymentNameKey(paper.attendee);
     const upiId = payment?.upi_transaction_id;
@@ -1880,8 +1897,9 @@
     return `<details class="paper-payment-note">
       <summary class="pill tone-violet">Payment note</summary>
       ${payment?.payer ? `<p>${esc(payment.payer)}${payerIsCoauthor ? " (co-author)" : ""} registered and paid the registration fee for this paper. The scheduled presenter is ${esc(presenterName)}.</p>` : ""}
-      ${paper.payment_recorded_under
-        ? `<p>The workbook records this payment under ${esc(paper.payment_recorded_under)}.</p>` : ""}
+
+      ${payment.payment_recorded_under
+        ? `<p>The workbook records this payment under ${esc(payment.payment_recorded_under)}.</p>` : ""}
       <p>${references.length
         ? `<strong>${label}</strong> <span>${esc(references.join(", "))}</span>`
         : "Payment is confirmed. A reference could not be verified from the available receipt."}</p>
@@ -1900,11 +1918,9 @@
           ${talk.duplicateOf ? `<span>Duplicate of paper ${esc(talk.duplicateOf)}.</span>` : ""}
           ${renderPaperPaymentNote(talk.paperId, talk.presenterName)}
           ${talk.scheduledPresenter ? `
-            <span><strong>Scheduled presenter:</strong> ${esc(talk.scheduledPresenter)}.
-              ${talk.paymentRecordedUnder
-                ? `The co-author paid the registration fee. The workbook records the payment under ${esc(talk.paymentRecordedUnder)}, while this talk is scheduled under ${esc(talk.paperId)}.`
-                : "The co-author's payment is confirmed for this paper. No separate payment is recorded for the scheduled presenter under this paper ID."}</span>`
-            : talk.samePaperPaymentUnconfirmed ? '<span>Payment for this paper ID was not confirmed in the workbook.</span>' : ""}
+            <span><strong>Scheduled presenter:</strong> ${esc(talk.scheduledPresenter)}.</span>` : ""}
+          ${privatePaperPayment(talk.paperId)?.same_paper_payment_unconfirmed
+            ? '<span>Payment for this paper ID was not confirmed in the workbook.</span>' : ""}
         </li>`).join("")}
     </ul>`;
   }
@@ -2231,7 +2247,7 @@
         <div class="detail-block">
           <h4>Why this card is under Other attendees</h4>
           <p class="muted-text">${contributedTalks.length
-            ? "The programme lists a contributed talk, but the registration workbook has no confirmed payment for the paper ID shown below."
+            ? "The programme lists a contributed talk for this attendee."
             : "The conference programme has no confirmed presenting slot under this attendee’s name."}</p>
         </div>` : ""}
       ${contributedTalks.length ? `
@@ -3188,7 +3204,7 @@
         }
         json.logged_in_email = json.logged_in_email || email;
         state.data = applyEnrichment(json, true);
-        if (!state.rememberedOps) sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(state.data));
+        if (!state.rememberedOps) cacheOpsDirectory();
         setModeUI("ops", json.logged_in_email);
         updateAttendeeCount();
         processIncomingBroadcasts(state.data.broadcasts || []);
@@ -3610,7 +3626,7 @@
       if (JSON.stringify(state.data.broadcasts) === JSON.stringify(broadcasts)) return;
       state.data.broadcasts = broadcasts;
       if (mode === "ops" && !rememberedOps) {
-        sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(state.data));
+        cacheOpsDirectory();
       }
       processIncomingBroadcasts(broadcasts);
     }).catch(() => {}).finally(() => { broadcastRefresh = null; });
@@ -3829,7 +3845,7 @@
       }
       if (state.data) {
         state.data.broadcasts = Array.isArray(json.broadcasts) ? json.broadcasts : [];
-        if (!state.rememberedOps) sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(state.data));
+        if (!state.rememberedOps) cacheOpsDirectory();
       }
       if (els.broadcastTitle) els.broadcastTitle.value = "";
       if (els.broadcastMessage) els.broadcastMessage.value = "";
@@ -3877,7 +3893,7 @@
       addBroadcastIdToSet(REMOVED_BROADCASTS_KEY, broadcastId);
       if (state.mode === "ops" && state.data) {
         state.data.broadcasts = state.data.broadcasts.filter((item) => item.broadcast_id !== broadcastId);
-        if (!state.rememberedOps) sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(state.data));
+        if (!state.rememberedOps) cacheOpsDirectory();
       }
       renderBroadcastBanner();
       renderBroadcastFeed();
