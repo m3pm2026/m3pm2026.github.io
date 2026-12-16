@@ -225,7 +225,11 @@
     rememberOpsInput: document.getElementById("rememberOpsInput"),
     opsError: document.getElementById("opsError"),
     opsSubmitBtn: document.getElementById("opsSubmitBtn"),
-    closeOpsBtn: document.getElementById("closeOpsBtn")
+    closeOpsBtn: document.getElementById("closeOpsBtn"),
+    photoModal: document.getElementById("photoModal"),
+    photoModalName: document.getElementById("photoModalName"),
+    photoModalImg: document.getElementById("photoModalImg"),
+    closePhotoBtn: document.getElementById("closePhotoBtn")
   };
 
   function getAppsScriptUrl() {
@@ -661,10 +665,10 @@
     const photo = normalizePhotoUrl(person.photo_url);
     if (photo) {
       return `
-        <span class="avatar ${sizeClass} ${tone}">
-          <img src="${esc(photo)}" alt="${esc(person.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <button type="button" class="avatar ${sizeClass} ${tone} avatar-zoomable" data-photo-src="${esc(photo)}" data-photo-name="${esc(person.name || "")}" aria-label="View profile photo of ${esc(person.name || "person")}">
+          <img src="${esc(photo)}" alt="${esc(person.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';this.parentElement.classList.remove('avatar-zoomable');this.parentElement.removeAttribute('data-photo-src');">
           <span class="avatar-fallback" style="display:none;">${initials}</span>
-        </span>
+        </button>
       `;
     }
     return `
@@ -2912,7 +2916,29 @@
     }
   }
 
+  let lastPhotoTrigger = null;
+
+  function openPhotoModal(src, name, trigger = null) {
+    if (!els.photoModal || !src) return;
+    lastPhotoTrigger = trigger;
+    els.photoModalName.textContent = name || "Profile Photo";
+    els.photoModalImg.src = src;
+    els.photoModalImg.alt = name ? `${name} profile photo` : "Profile photo";
+    els.photoModal.classList.remove("hidden");
+    els.closePhotoBtn?.focus();
+  }
+
+  function closePhotoModal() {
+    if (!els.photoModal || els.photoModal.classList.contains("hidden")) return;
+    els.photoModal.classList.add("hidden");
+    if (els.photoModalImg) els.photoModalImg.src = "";
+    const trigger = lastPhotoTrigger;
+    lastPhotoTrigger = null;
+    if (trigger && trigger.isConnected) trigger.focus();
+  }
+
   function hideNavigationPanels() {
+    closePhotoModal();
     [els.detailModal, els.dutiesModal, els.opsModal, els.installModal, els.alertsModal]
       .forEach((modal) => modal?.classList.add("hidden"));
     els.opsPinInput.value = "";
@@ -3239,6 +3265,26 @@
       if (e.target === els.opsModal) closeNavigationPanel("login");
     });
 
+    document.addEventListener("click", (e) => {
+      const avatarBtn = e.target.closest("[data-photo-src]");
+      if (!avatarBtn) return;
+      const img = avatarBtn.querySelector("img");
+      if (!img || img.style.display === "none") return;
+      e.stopPropagation();
+      openPhotoModal(avatarBtn.dataset.photoSrc, avatarBtn.dataset.photoName, avatarBtn);
+    });
+
+    if (els.closePhotoBtn) {
+      els.closePhotoBtn.addEventListener("click", closePhotoModal);
+    }
+    if (els.photoModal) {
+      els.photoModal.addEventListener("click", (e) => {
+        if (!e.target.closest(".photo-lightbox-frame") && !e.target.closest(".photo-lightbox-name")) {
+          closePhotoModal();
+        }
+      });
+    }
+
     els.lockOpsBtn.addEventListener("click", signOutOfOps);
 
     if (els.openBroadcastBtn) {
@@ -3459,6 +3505,11 @@
     });
 
     document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && els.photoModal && !els.photoModal.classList.contains("hidden")) {
+        e.preventDefault();
+        closePhotoModal();
+        return;
+      }
       if (e.key === "Escape" && navigationPanel) {
         e.preventDefault();
         closeNavigationPanel();

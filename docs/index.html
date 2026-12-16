@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="./styles.css?v=73">
+  <link rel="stylesheet" href="./styles.css?v=74">
   <link rel="stylesheet" href="./homepage.css?v=2">
 </head>
 <body class="landing-mode">
@@ -431,6 +431,23 @@
     </div>
   </div>
 
+  <!-- Profile Photo Lightbox Modal -->
+  <div class="modal-backdrop photo-lightbox hidden" id="photoModal" role="dialog" aria-modal="true" aria-labelledby="photoModalName">
+    <div class="photo-lightbox-dialog">
+      <div class="photo-lightbox-bar">
+        <span class="photo-lightbox-name" id="photoModalName"></span>
+        <button type="button" class="photo-lightbox-close" id="closePhotoBtn" aria-label="Close profile photo">
+          <svg viewBox="0 0 24 24" width="22" height="22">
+            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="photo-lightbox-frame">
+        <img id="photoModalImg" src="" alt="">
+      </div>
+    </div>
+  </div>
+
   <!-- Floating Toast Banner -->
   <div class="toast-banner hidden" id="toastBanner" role="status" aria-live="polite">
     <span id="toastText"></span>
@@ -444,7 +461,7 @@
   <script src="./config.js?v=32"></script>
   <script src="./reminder-schedule.js?v=36"></script>
   <script src="./web-push.js?v=34"></script>
-  <script src="./app.js?v=103"></script>
+  <script src="./app.js?v=104"></script>
   <script>
     {
       const countSource = document.getElementById("participantsPill");
