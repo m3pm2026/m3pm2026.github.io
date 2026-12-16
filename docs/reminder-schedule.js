@@ -29,6 +29,10 @@
       .replace(/\bParallel (?:Technical(?: and Contributed)?|Contributed) Sessions\b/gi, label);
   }
 
+  function applyScheduleUpdates(slots, supplement) {
+    return slots.map((slot) => ({ ...slot, ...supplement?.updates?.[slot.slot_id] }));
+  }
+
   function getReminderId(session) {
     return session.reminder_id || session.slot_id;
   }
@@ -99,7 +103,7 @@
   }
 
   const schedule = { DAY_DATE_MAP, TRACK_HALLS, getParallelTracks, getReminderId, normalizeParallelSessionLabel, resolveReminderId,
-    trackReminder, getSelectedReminders, upcomingReminderSessions, parseSessionWindow };
+    applyScheduleUpdates, trackReminder, getSelectedReminders, upcomingReminderSessions, parseSessionWindow };
   if (typeof module === "object" && module.exports) module.exports = schedule;
   else window.M3PM_REMINDER_SCHEDULE = schedule;
 })();

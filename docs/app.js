@@ -486,8 +486,7 @@
         const day = dataset.schedule.find((slot) => slot.day_key === item.day_key && slot.date);
         if (day) slots.set(item.slot_id, { day_label: day.day_label, date: day.date, format: "Logistics", ...item });
       }
-      dataset.schedule = [...slots.values()].map((slot) => {
-        const s = { ...slot, ...state.scheduleSupplement.updates?.[slot.slot_id] };
+      dataset.schedule = reminderSchedule.applyScheduleUpdates([...slots.values()], state.scheduleSupplement).map((s) => {
         const titleLower = String(s.session_title || "").toLowerCase();
         const fmtLower = String(s.format || "").toLowerCase();
         let linkedGroups = Array.isArray(s.linked_volunteer_groups) ? [...s.linked_volunteer_groups] : [];
@@ -1073,12 +1072,17 @@
     }
   }
 
-  async function loadPublicLookup(url) {
+  async function loadPublicLookup(url, options = {}) {
     try {
-      const res = await fetch(url, { cache: "no-store" });
+      const res = await fetch(url, { cache: "no-store", ...options });
       if (res.ok) return await res.json();
     } catch (_) {}
     return {};
+  }
+
+  async function refreshScheduleSupplement() {
+    const supplement = await loadPublicLookup("./data/schedule_supplement.json", { signal: AbortSignal.timeout(8_000) });
+    if (Array.isArray(supplement.sessions) || supplement.updates) state.scheduleSupplement = supplement;
   }
 
   function savedOrganizerAccess(operation, value) {
@@ -1116,7 +1120,6 @@
       }
       state.rememberedOps = access;
       if (await syncOpsData(true)) return true;
-      if (state.rememberedOps === access) state.rememberedOps = null;
     } catch (_) {}
     return false;
   }
@@ -2868,7 +2871,7 @@
   function openOrganizerLogin() {
     els.opsError.classList.add("hidden");
     els.opsEmailInput.value = localStorage.getItem(LAST_EMAIL_KEY) || "";
-    els.rememberOpsInput.checked = false;
+    els.rememberOpsInput.checked = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
     showNavigationPanel(els.opsModal, { kind: "login" });
     if (!restoringNavigation) (els.opsEmailInput.value ? els.opsPinInput : els.opsEmailInput).focus();
   }
@@ -4065,6 +4068,7 @@
   async function getOrganizerPushGrant(token) {
     const { mode, sessionPin, loggedInEmail, rememberedOps } = state;
     const url = getAppsScriptUrl();
+    if (state.initialLoading || (mode !== "ops" && rememberedOps)) return undefined;
     if (mode !== "ops" || !url || url !== window.M3PM_CONFIG?.appsScriptUrl ||
         !hasOpsCredentials() || !loggedInEmail || (rememberedOps && rememberedOps.expires <= Date.now())) return null;
     if (organizerPushGrant?.token === token && organizerPushGrant.expires > Date.now() + 15 * 60_000) {
@@ -4078,15 +4082,17 @@
         body: JSON.stringify({ action: "web_push_grant", device_token: token, ...getOpsCredentials() }),
         signal: AbortSignal.timeout(8_000)
       });
-      if (!res.ok) return null;
+      if (!res.ok) return undefined;
       const grant = await res.json();
       if (grant.ok && grant.signature && state.mode === "ops" &&
           state.sessionPin === sessionPin && state.rememberedOps === rememberedOps && state.loggedInEmail === loggedInEmail) {
         organizerPushGrant = { token, expires: grant.expires, signature: grant.signature };
         return organizerPushGrant;
       }
-    } catch (_) {}
-    return null;
+      return grant.error === "UNAUTHORIZED" ? null : undefined;
+    } catch (_) {
+      return undefined;
+    }
   }
 
   async function enableBrowserNotifications({ automatic = false } = {}) {
@@ -4453,11 +4459,10 @@
     const now = Date.now();
     if (now - state.lastPollAt < 20000) return;
     state.lastPollAt = now;
-    if (state.mode === "ops" && hasOpsCredentials()) {
-      syncOpsData(true);
-    } else {
-      syncPublicData();
-    }
+    refreshScheduleSupplement().then(() => {
+      if (hasOpsCredentials()) syncOpsData(true);
+      else syncPublicData();
+    });
   }
 
   bindEvents();
@@ -4475,6 +4480,7 @@
   });
   loadInitialData().finally(() => {
     state.initialLoading = false;
+    backgroundPush.sync();
     const entry = history.state.conferenceNavigation;
     if (entry.panel && !navigationPanel) renderNavigation(entry);
     else render();

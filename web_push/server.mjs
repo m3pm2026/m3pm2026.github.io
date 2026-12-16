@@ -99,6 +99,8 @@ async function getJSON(url, options) {
 function createSources({ directoryUrl, tracksUrl, sharedSecret }) {
   let trackTable;
   let trackLoadedAt = 0;
+  let scheduleSupplement;
+  const supplementUrl = new URL('schedule_supplement.json', tracksUrl);
   let devices;
   let revision;
   function broker(action, data) {
@@ -121,7 +123,15 @@ function createSources({ directoryUrl, tracksUrl, sharedSecret }) {
           if (!trackTable) throw error;
         }
       }
-      const result = await broker('web_push_feed', { device_revision: revision });
+      const currentSupplementUrl = new URL(supplementUrl);
+      currentSupplementUrl.searchParams.set('revision', String(Math.floor(now / INTERVAL_MS)));
+      const [result, supplement] = await Promise.all([
+        broker('web_push_feed', { device_revision: revision }),
+        getJSON(currentSupplementUrl).catch(() => null)
+      ]);
+      if (supplement && typeof supplement === 'object' && !Array.isArray(supplement)) {
+        scheduleSupplement = supplement;
+      }
       if (!result.ok || result.mode !== 'web_push' || !Array.isArray(result.schedule) ||
           !Array.isArray(result.broadcasts)) throw new Error(result.error || 'Invalid Apps Script sender feed');
       if (Array.isArray(result.devices)) {
@@ -129,7 +139,8 @@ function createSources({ directoryUrl, tracksUrl, sharedSecret }) {
         revision = result.revision;
       }
       if (!devices) throw new Error('Apps Script sender feed did not include a device snapshot');
-      return { directory: result, tracks: trackTable, devices };
+      const schedule = reminderSchedule.applyScheduleUpdates(result.schedule, scheduleSupplement);
+      return { directory: { ...result, schedule }, tracks: trackTable, devices };
     },
     async pruneDevices(devices) {
       const result = await broker('web_push_prune', { devices });

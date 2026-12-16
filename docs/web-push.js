@@ -57,6 +57,7 @@
       }
       const token = getToken(true);
       const grant = await getOrganizerGrant(token);
+      if (grant === undefined) return null;
       const prefs = getPreferences();
       if (!prefs.enabled) {
         setActive(false);

@@ -4,10 +4,60 @@ import assert from 'node:assert/strict';
 import { createECDH, createHmac, createHash, randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import reminderSchedule from '../docs/reminder-schedule.js';
 import { createPushSender, sendPhoneTest } from './server.mjs';
 
 const tracks = JSON.parse(readFileSync(new URL('../docs/data/parallel_tracks.json', import.meta.url), 'utf8'));
 const snapshot = JSON.parse(readFileSync(new URL('../docs/data/public_snapshot.json', import.meta.url), 'utf8'));
+
+test('schedule updates move the reminder and preserve its selection id', () => {
+  const slot = snapshot.schedule.find((session) => session.slot_id === 'S002');
+  const changed = reminderSchedule.applyScheduleUpdates([slot], {
+    updates: { [slot.slot_id]: { start_time: '10:15', session_title: 'Revised inaugural' } }
+  });
+  const [selected] = reminderSchedule.upcomingReminderSessions(
+    changed, { allSessions: false, selectedSlots: [slot.slot_id] }, tracks);
+  assert.equal(selected.session_title, 'Revised inaugural');
+  assert.equal(reminderSchedule.parseSessionWindow(selected).startMs, Date.parse('2026-12-17T10:15:00+05:30'));
+  assert.notEqual(slot.start_time, selected.start_time);
+});
+
+test('startup and a failed organizer grant refresh preserve the existing push registration', async () => {
+  let grant;
+  const posted = [];
+  const data = new Map([['m3pm_push_device_v1', 'test-token'], ['m3pm_push_registered_v1', 'yes']]);
+  const window = { PushManager: {} };
+  const ctx = {
+    window, navigator: { serviceWorker: {} },
+    localStorage: { getItem: key => data.get(key), setItem: (key, value) => data.set(key, value),
+      removeItem: key => data.delete(key) },
+    Date, AbortSignal,
+    fetch: async (_, request) => {
+      posted.push(JSON.parse(request.body));
+      return { ok: true, json: async () => ({ ok: true, organizerUntil: grant?.expires || 0 }) };
+    }
+  };
+  vm.runInNewContext(readFileSync(new URL('../docs/web-push.js', import.meta.url), 'utf8'), ctx);
+  const push = window.createConferencePushClient({
+    endpoint: 'https://example.org', publicKey: 'public', getPreferences: () => ({ enabled: true, allSessions: true, selectedSlots: [] }),
+    getOrganizerGrant: () => grant, onChange() {}
+  });
+  await push.start({ pushManager: { getSubscription: async () => ({ toJSON: () => ({ endpoint: 'device' }) }) } });
+  assert.equal(posted.length, 0);
+  assert.equal(push.active, true);
+  grant = { signature: 'test', expires: Date.now() + 60000 };
+  await push.sync();
+  assert.equal(posted.length, 1);
+  assert.equal(push.organizerUntil, grant.expires);
+  grant = undefined;
+  await push.sync();
+  assert.equal(posted.length, 1);
+  assert.ok(push.organizerUntil > Date.now());
+  grant = null;
+  await push.sync();
+  assert.equal(posted.length, 2);
+  assert.equal(push.organizerUntil, 0);
+});
 
 test('sender delivers exact track reminders, separates organizer notices, and deduplicates', async (t) => {
   const slots = snapshot.schedule.filter((s) => s.slot_id === 'S004');
