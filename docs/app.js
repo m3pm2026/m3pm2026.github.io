@@ -19,9 +19,13 @@
   const { TRACK_HALLS, getReminderId, trackReminder, parseSessionWindow, normalizeParallelSessionLabel, resolveReminderId } = reminderSchedule;
   // Keep the website programme in sync while the reminder sender still reads the live master.
   const PAPER_REVISIONS = {
-    S008: { venue: "V3", add: "CONF-2026-00267" },
-    S016: { venue: "V4", add: "CONF-2026-00208" },
-    S017: { venue: "M", remove: "CONF-2026-00267" }
+    S008: [{ venue: "V3", add: "CONF-2026-00267" }],
+    S013: [{ venue: "V4", remove: "CONF-2026-00018" }],
+    S016: [{ venue: "V4", add: "CONF-2026-00208" }],
+    S017: [
+      { venue: "G", remove: "CONF-2026-00120" },
+      { venue: "M", remove: "CONF-2026-00267" }
+    ]
   };
 
   function revisePaperIds(ids, { add, remove }) {
@@ -497,8 +501,7 @@
           ].join("\n");
         }
 
-        const paperRevision = PAPER_REVISIONS[s.slot_id];
-        const paperIds = paperRevision ? revisePaperIds(s.paper_ids, paperRevision) : s.paper_ids;
+        const paperIds = (PAPER_REVISIONS[s.slot_id] || []).reduce(revisePaperIds, s.paper_ids);
         const sessionTracks = getParallelTracks({ ...s, paper_ids: paperIds });
         if (sessionTracks.length) {
           const listedHalls = new Set(Object.values(TRACK_HALLS).map((hall) => hall.group));
@@ -508,6 +511,7 @@
 
         return {
           ...s,
+          ...(s.slot_id === "S002" ? { start_time: "09:45", end_time: "11:15" } : {}),
           session_title: normalizeParallelSessionLabel(s.session_title),
           linked_volunteer_groups: linkedGroups,
           paper_ids: paperIds,
@@ -1096,9 +1100,11 @@
   }
 
   function applyTrackPaperRevisions(trackTable) {
-    for (const [slotId, revision] of Object.entries(PAPER_REVISIONS)) {
-      const track = trackTable[slotId]?.find((item) => item.venue_code === revision.venue);
-      if (track) track.paper_ids = revisePaperIds(track.paper_ids, revision);
+    for (const [slotId, revisions] of Object.entries(PAPER_REVISIONS)) {
+      for (const revision of revisions) {
+        const track = trackTable[slotId]?.find((item) => item.venue_code === revision.venue);
+        if (track) track.paper_ids = revisePaperIds(track.paper_ids, revision);
+      }
     }
   }
 
