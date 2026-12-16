@@ -487,7 +487,9 @@
       "photo_url": "./avatars/linkedin-sunil-manohar-maharana.jpg"
     },
     "sunrit mukherjee": {
-      "linkedin_url": "https://www.linkedin.com/in/sunritm/"
+      "linkedin_url": "https://www.linkedin.com/in/sunritm/",
+      "photo_url": "./avatars/sunrit-mukherjee.jpg",
+      "public_email": "sunritmukherjee@gmail.com"
     },
     "supratik mukhopadhyay": {
       "linkedin_url": "https://in.linkedin.com/in/supratik-mukhopadhyay-b2840679",
@@ -1460,7 +1462,8 @@
         "name_key": "sunrit mukherjee",
         "affiliation": "Jadavpur University, Mechanical Engineering",
         "linkedin_url": "https://www.linkedin.com/in/sunritm/",
-        "public_email": "sunritmukherjee@gmail.com"
+        "public_email": "sunritmukherjee@gmail.com",
+        "photo_url": "./avatars/sunrit-mukherjee.jpg"
       },
       "CONF-2026-00006": {
         "name_key": "nandigana vishal",
