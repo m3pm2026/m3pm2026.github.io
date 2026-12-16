@@ -767,8 +767,10 @@ body:not(.landing-mode) .quick-days small::before {
   transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
 }
 
-:is(#attendee-panel-sessionChairs, #attendee-panel-trackChairs, #attendee-panel-other) .cards-grid > .card {
+:where(body[data-view="attendees"] #resultsContainer) .cards-grid > .card {
+  --edge: var(--border);
   background: var(--card-bg);
+  border-inline-start: 1px solid var(--edge);
 }
 
 .card:hover {
