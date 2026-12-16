@@ -362,6 +362,7 @@
       delete dataset.roles_responsibilities;
       delete dataset.programme_operations;
       delete dataset.paper_payments;
+      delete dataset.chair_phones;
       delete dataset.can_edit_registration;
       for (const group of dataset.volunteer_groups || []) {
         delete group.responsibilities;
@@ -773,6 +774,11 @@
     const publicProfile = { ...person, ...profile, name: displayName };
     const affiliation = profile.affiliation || person?.department_or_affiliation || person?.institute;
     const icons = profileActionIcons(publicProfile);
+    if (state.mode === "ops" && state.loggedInEmail && /^(Session|Track) chair$/i.test(role)) {
+      const key = canonicalNameKey(displayName).replace(/[^a-z0-9]/g, "");
+      const phone = state.data?.chair_phones?.[key];
+      if (/^\+\d{10,15}$/.test(phone || "")) icons.unshift(renderContactIcon("call", phone, "Call " + displayName));
+    }
     return `<div class="programme-person mini-person-row">
       <div class="mini-person-top">
         <div class="person-head">
@@ -1136,6 +1142,7 @@
   function cacheOpsDirectory() {
     const snapshot = { ...state.data };
     delete snapshot.paper_payments;
+    delete snapshot.chair_phones;
     sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(snapshot));
   }
 
@@ -1168,6 +1175,7 @@
         if (pin && parsed?.mode === "ops" && Array.isArray(parsed.people)) {
           state.sessionPin = pin;
           delete parsed.paper_payments;
+          delete parsed.chair_phones;
           state.data = applyEnrichment(parsed, true);
           cacheOpsDirectory();
           setModeUI("ops", parsed.logged_in_email || localStorage.getItem(LAST_EMAIL_KEY) || "");

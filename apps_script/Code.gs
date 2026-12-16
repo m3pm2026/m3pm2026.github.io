@@ -261,13 +261,42 @@ function doPost(e) {
   var payload = buildDirectoryPayload_(true);
   payload.ok = true;
   payload.logged_in_email = auth.email;
-  if (auth.email) payload.paper_payments = readPrivatePaperPayments_();
+  if (auth.email) {
+    payload.paper_payments = readPrivatePaperPayments_();
+    payload.chair_phones = readPrivateChairPhones_();
+  }
   payload.can_remove_any_broadcast = isConferenceOrganizer_(auth.email);
   payload.can_edit_registration = auth.email === REGISTRATION_DESK_EMAIL_ && Boolean(registrationDeskPin_());
   if (auth.email && !body.remember_token && isOpsRememberToken_(body.remember_device)) {
     payload.remember_until = saveOpsRememberedSession_(body.remember_device, auth.email);
   }
   return jsonResponse_(payload);
+}
+
+function readPrivateChairPhones_() {
+  var phones = Object.create(null);
+  try {
+    var roster = SpreadsheetApp.openById("14X3zTkG9qRpoa8vJ_bKcLGTe0W25JbblcH2ie7h_4G8");
+    roster.getSheets().filter(function (tab) {
+      return [0, 351716345].indexOf(tab.getSheetId()) !== -1;
+    }).forEach(function (tab) {
+      tab.getDataRange().getDisplayValues().slice(2).forEach(function (row) {
+        var name = String(row[1] || "").toLowerCase()
+          .replace(/^(prof(?:essor)?|dr|mr|mrs|ms|miss|shri)\.?\s+/, "").replace(/[^a-z0-9]/g, "");
+        var raw = String(row[4] || "").trim();
+        if (!name || !/^\+?[\d\s().-]+$/.test(raw)) return;
+        var digits = raw.replace(/\D/g, "");
+        if (digits.length === 10 && !raw.startsWith("+")) digits = "91" + digits;
+        if (!/^\d{10,15}$/.test(digits)) return;
+        var phone = "+" + digits;
+        phones[name] = !Object.prototype.hasOwnProperty.call(phones, name) || phones[name] === phone ? phone : "";
+      });
+    });
+  } catch (err) {
+    console.error("The chair contact roster could not be read.");
+    return {};
+  }
+  return phones;
 }
 
 function readPrivatePaperPayments_() {
