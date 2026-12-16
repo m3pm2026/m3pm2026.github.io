@@ -213,3 +213,71 @@ body.landing-mode .tool-btn {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+.home-campus-map {
+  display: none;
+}
+
+.landing-mode .home-campus-map {
+  display: grid;
+  gap: 12px;
+  margin: 16px clamp(16px, 3vw, 24px) 24px;
+  padding: 14px;
+  border: 1px solid #bdcce3;
+  border-radius: 18px;
+  background: #f8fbff;
+  color: #142b4a;
+  min-width: 0;
+}
+
+.home-campus-map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.home-campus-map-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.home-campus-map-header a {
+  color: #193e79;
+  font-size: .875rem;
+}
+
+.home-campus-map-venues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.home-campus-map-venues a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 1px solid #aebfe0;
+  border-radius: 9px;
+  background: #eaf0fc;
+  color: #173969;
+  font-size: .8rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.home-campus-map-venues a:hover,
+.home-campus-map-venues a:focus-visible {
+  background: #d8e7ff;
+}
+
+.home-campus-map iframe {
+  display: block;
+  width: 100%;
+  height: clamp(240px, 65vw, 380px);
+  border: 0;
+  border-radius: 12px;
+  background: #e4ecf6;
+}

@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <link rel="stylesheet" href="./styles.css?v=74">
-  <link rel="stylesheet" href="./homepage.css?v=2">
+  <link rel="stylesheet" href="./homepage.css?v=3">
 </head>
 <body class="landing-mode">
   <div class="app-shell">
@@ -170,6 +170,22 @@
         <div class="result-meta" id="resultMeta"></div>
       </div>
     </header>
+
+    <section class="home-campus-map" aria-labelledby="homeCampusMapTitle">
+      <div class="home-campus-map-header">
+        <h2 id="homeCampusMapTitle">Campus map</h2>
+        <a href="https://www.google.com/maps/@22.316181,87.3110687,180m/data=!3m1!1e3" target="_blank" rel="noopener">Open Google Maps</a>
+      </div>
+      <nav class="home-campus-map-venues" aria-label="Locate a conference venue">
+        <a href="https://www.google.com/maps?q=Kalidas+Auditorium%2C+IIT+Kharagpur&amp;z=19&amp;t=k&amp;output=embed" target="conference-campus-view">Kalidas Auditorium</a>
+        <a href="https://www.google.com/maps?q=Gargi+Auditorium%2C+IIT+Kharagpur&amp;z=19&amp;t=k&amp;output=embed" target="conference-campus-view">Gargi Auditorium</a>
+        <a href="https://www.google.com/maps?q=Maitree+Auditorium%2C+IIT+Kharagpur&amp;z=19&amp;t=k&amp;output=embed" target="conference-campus-view">Maitreyi Auditorium</a>
+        <a href="https://www.google.com/maps?q=V3+Vikramshila%2C+IIT+Kharagpur&amp;z=19&amp;t=k&amp;output=embed" target="conference-campus-view">V3</a>
+        <a href="https://www.google.com/maps?q=V4+Vikramshila%2C+IIT+Kharagpur&amp;z=19&amp;t=k&amp;output=embed" target="conference-campus-view">V4</a>
+      </nav>
+      <iframe name="conference-campus-view" title="Interactive satellite map of IIT Kharagpur conference venues"
+        src="https://www.google.com/maps?ll=22.316181%2C87.3110687&amp;z=18&amp;t=k&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </section>
 
     <main class="results-container hidden" id="resultsContainer" aria-live="polite"></main>
 
