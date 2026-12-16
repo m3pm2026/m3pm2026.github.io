@@ -182,7 +182,6 @@
     opsBtn: document.getElementById("opsBtn"),
     opsBtnText: document.getElementById("opsBtnText"),
     opsBanner: document.getElementById("opsBanner"),
-    openProgrammeOpsBtn: document.getElementById("openProgrammeOpsBtn"),
     opsBannerText: document.getElementById("opsBannerText"),
     lockOpsBtn: document.getElementById("lockOpsBtn"),
     detailModal: document.getElementById("detailModal"),
@@ -892,7 +891,7 @@
       s.tracks_summary,
       ...getParallelTracks(s).map((track) => track.title),
       ...(s.paper_ids || []).map(scheduledPaperSearchText),
-      ...postersForSession(s).map(posterSearchText),
+      ...assignedPostersForSession(s).map(posterSearchText),
       s.venue_code,
       s.venue_full,
       venueAliases(s.venue_code, s.venue_full),
@@ -2112,28 +2111,6 @@
     els.resultsContainer.querySelector('[data-accommodation-tab][aria-selected="true"]')?.focus();
   }
 
-  function openProgrammeOperations() {
-    if (state.mode !== "ops") return;
-    const grouped = new Map();
-    for (const row of state.data?.programme_operations || []) {
-      if ([REGISTRATION_FEE_SECTION, ACCOMMODATION_CONTACT_SECTION, ...Object.values(ACCOMMODATION_SECTIONS)].includes(row.section)) continue;
-      if (!grouped.has(row.section)) grouped.set(row.section, []);
-      grouped.get(row.section).push(row);
-    }
-    els.detailEyebrow.textContent = "Organizer & Volunteer Mode";
-    els.detailTitle.textContent = "Programme operations";
-    els.detailBody.innerHTML = [...grouped].map(([section, rows]) => `
-      <div class="detail-block detail-panel tone-blue">
-        <h4>${esc(section)}</h4>
-        ${rows.map((row) => `<div class="mini-link-card">
-          <strong>${esc(row.subject)}</strong>
-          <div class="card-sub">${esc([row.assignment, row.status].filter(Boolean).join(" · "))}</div>
-          ${row.details ? `<p class="card-sub">${esc(row.details)}</p>` : ""}
-        </div>`).join("")}
-      </div>`).join("") || '<p class="card-sub">Programme operations are not available yet.</p>';
-    showNavigationPanel(els.detailModal, { kind: "programme" });
-  }
-
   function openPersonDetail(personId) {
     const p = (state.data.people || []).find((x) => x.person_id === personId);
     if (!p) return;
@@ -2253,14 +2230,15 @@
     return /^poster session\b/i.test(slot.format);
   }
 
-  function postersForSession(slot) {
-    const posters = state.posterPresentations[slot.slot_id];
-    return Array.isArray(posters) && isPosterSession(slot) ? posters : [];
+  function assignedPostersForSession(slot) {
+    const assigned = state.posterPresentations[slot.slot_id];
+    return Array.isArray(assigned) && isPosterSession(slot) ? assigned : [];
   }
 
-  function sharedPosters() {
-    const posters = state.posterPresentations.shared || state.posterPresentations.unassigned;
-    return Array.isArray(posters) ? posters : [];
+  function postersForSession(slot) {
+    if (!isPosterSession(slot)) return [];
+    const shared = state.posterPresentations.shared || state.posterPresentations.unassigned;
+    return [...assignedPostersForSession(slot), ...(Array.isArray(shared) ? shared : [])];
   }
 
   function posterSearchText(poster) {
@@ -2285,15 +2263,9 @@
 
   function openPosterFinder() {
     const sessions = (state.data?.schedule || []).filter(isPosterSession);
-    const shared = sharedPosters();
-    const hasPosters = shared.length || sessions.some((slot) => postersForSession(slot).length);
     els.detailEyebrow.textContent = "Conference schedule";
     els.detailTitle.textContent = "Poster finder";
     els.detailBody.innerHTML = `
-      ${hasPosters ? `<div class="detail-block ops-form">
-        <label class="field-label" for="posterSearch">Find a poster</label>
-        <input id="posterSearch" type="search" placeholder="Paper ID, title, or presenter">
-      </div>` : ""}
       ${sessions.map((slot) => `<div class="detail-block detail-panel tone-violet">
         <h4>${esc(slot.format)}</h4>
         <p class="card-sub">${esc(slot.date)} &middot; ${esc(slot.start_time)}&ndash;${esc(slot.end_time)} IST</p>
@@ -2301,15 +2273,10 @@
         <div class="map-links-row">
           <button type="button" class="pill tone-violet" data-poster-session="${esc(slot.slot_id)}" aria-label="Open ${esc(slot.format)}">Session details</button>
         </div>
-        ${postersForSession(slot).length ? `<div data-poster-list="${esc(slot.slot_id)}" aria-live="polite">${renderPosterList(postersForSession(slot))}</div>` : ""}
       </div>`).join("") || '<p class="card-sub">The poster schedule is currently unavailable.</p>'}
-      ${shared.length ? `<div class="detail-block detail-panel tone-blue">
-        <h4>Posters on display (${shared.length})</h4>
-        <div data-poster-list="shared" aria-live="polite">${renderPosterList(shared)}</div>
-      </div>` : ""}
     `;
     showNavigationPanel(els.detailModal, { kind: "posters" });
-    if (!restoringNavigation) (els.detailBody.querySelector("#posterSearch") || els.closeDetailBtn).focus();
+    if (!restoringNavigation) els.closeDetailBtn.focus();
   }
 
   function renderScheduledPapers(paperIds) {
@@ -2482,6 +2449,7 @@
     if (!s) return;
 
     const tracks = getParallelTracks(s);
+    const posters = postersForSession(s);
     const assignedVolunteers = [];
     const seenIds = new Set();
     const linkedGroups = s.linked_volunteer_groups || [];
@@ -2523,7 +2491,11 @@
         ${renderProgrammeSpeakers(s)}
         ${isPosterSession(s) ? `<div class="detail-block detail-panel tone-violet">
           <h4>Posters</h4>
-          ${renderPosterList([...postersForSession(s), ...sharedPosters()])}
+          ${posters.length ? `<div class="ops-form">
+            <label class="field-label" for="posterSearch">Find a poster</label>
+            <input id="posterSearch" type="search" placeholder="Paper ID, title, or presenter">
+          </div>` : ""}
+          <div data-poster-list="${esc(s.slot_id)}" aria-live="polite">${renderPosterList(posters)}</div>
         </div>` : renderScheduledPapers(s.paper_ids || [])}
       `}
 
@@ -2716,7 +2688,6 @@
         case "venue": if (state.data) openVenueDetail(panel.id); break;
         case "posters": openPosterFinder(); break;
         case "talk-abstract": openTalkAbstract(panel.abstractKind, panel.id); break;
-        case "programme": openProgrammeOperations(); break;
         case "duties-person": openDutiesForPerson(panel.id); break;
         case "duties-group": openDutiesForGroup(panel.id); break;
         case "login": openOrganizerLogin(); break;
@@ -2888,16 +2859,9 @@
 
     els.detailBody.addEventListener("input", (e) => {
       if (e.target.id !== "posterSearch") return;
-      const query = e.target.value.trim();
-      const sessions = state.data?.schedule || [];
-      els.detailBody.querySelectorAll("[data-poster-list]").forEach((list) => {
-        const slot = sessions.find((session) => session.slot_id === list.dataset.posterList);
-        if (list.dataset.posterList === "shared") {
-          list.innerHTML = renderPosterList(sharedPosters(), query);
-        } else if (slot) {
-          list.innerHTML = renderPosterList(postersForSession(slot), query);
-        }
-      });
+      const list = els.detailBody.querySelector("[data-poster-list]");
+      const slot = (state.data?.schedule || []).find((session) => session.slot_id === list?.dataset.posterList);
+      if (slot) list.innerHTML = renderPosterList(postersForSession(slot), e.target.value.trim());
     });
 
     els.detailBody.addEventListener("click", (e) => {
@@ -3130,7 +3094,6 @@
         }
       });
     }
-    els.openProgrammeOpsBtn.addEventListener("click", openProgrammeOperations);
     els.browserNotifyBtn.addEventListener("click", () => toggleBrowserNotifications());
     els.phoneTestCodeBtn.addEventListener("click", async () => {
       els.phoneTestCodeBtn.disabled = true;
