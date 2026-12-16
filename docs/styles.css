@@ -2694,3 +2694,100 @@ body:has(.modal-backdrop:not(.hidden)) {
   line-height: 1.65;
   overflow-wrap: anywhere;
 }
+
+/* Contributor sessions start with themes and open one programme at a time. */
+.contributor-themes h3 {
+  margin: 0 0 12px;
+  color: var(--navy-deep);
+  font-size: 1.04rem;
+}
+
+.contributor-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.contributor-theme {
+  --theme-ink: #21479a;
+  --theme-tint: #e8f0ff;
+  --theme-edge: #bbcef5;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  align-items: start;
+  gap: 7px 8px;
+  min-height: 100px;
+  padding: 13px 11px;
+  background: var(--theme-tint);
+  border: 1px solid var(--theme-edge);
+  border-radius: 12px;
+  color: var(--theme-ink);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.contributor-theme:nth-child(2) {
+  --theme-ink: #12624f;
+  --theme-tint: #e3f6ed;
+  --theme-edge: #b3dfd0;
+}
+
+.contributor-theme:nth-child(3) {
+  --theme-ink: #855106;
+  --theme-tint: #fff2cd;
+  --theme-edge: #ecd18b;
+}
+
+.contributor-theme:nth-child(4) {
+  --theme-ink: #913560;
+  --theme-tint: #fbe9f2;
+  --theme-edge: #efbfd5;
+}
+
+.contributor-theme:hover {
+  border-color: var(--theme-ink);
+}
+
+.contributor-theme-name {
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.contributor-theme-count {
+  grid-column: 1;
+  font-size: 0.75rem;
+  font-weight: 550;
+}
+
+.contributor-theme-arrow {
+  grid-area: 1 / 2;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.contributor-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  margin-bottom: 10px;
+  padding: 0 12px;
+  border: 1px solid #bbcef5;
+  border-radius: 9px;
+  background: #edf4ff;
+  color: #21479a;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.contributor-theme-detail .track-panel-heading {
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}

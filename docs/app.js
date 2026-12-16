@@ -2381,7 +2381,6 @@
     });
     const requestedIndex = tracks.findIndex((track) => trackReminder(slot, track).reminder_id === reminderId);
     const selectedIndex = requestedIndex >= 0 ? requestedIndex : scores.indexOf(Math.max(...scores));
-    const time = [slot.start_time, slot.end_time].filter(Boolean).join(" – ");
     return `
       <div class="detail-block parallel-tracks">
         <h4>Parallel tracks</h4>
@@ -2399,35 +2398,77 @@
             `;
           }).join("")}
         </div>
-        ${tracks.map((track, index) => {
-          const hall = TRACK_HALLS[track.venue_code];
-          const metadata = [time, hall?.label, track.keynote && !keynoteOnly ? "Includes a keynote" : "",
-            track.tentative ? "Tentative track placement" : ""].filter(Boolean);
-          return `
-            <section class="track-panel" id="track-panel-${index}" role="tabpanel"
-              aria-labelledby="track-tab-${index}" ${index === selectedIndex ? "" : "hidden"}>
-              <div class="track-panel-heading">
-                <h3>${esc(track.title)}${keynoteOnly ? " · Keynote" : ""}</h3>
-                <p class="card-sub">${esc(metadata.join(" · "))}</p>
-                <div class="map-links-row">
-                  ${hall ? `
-                    <a class="map-link-pill" href="${esc(googleMapsSearchUrl(hall.label + ", IIT Kharagpur"))}" target="_blank" rel="noopener">
-                      ${SVG.mapPin} <span>Hall map</span>
-                    </a>
-                  ` : ""}
-                  ${renderReminderBell(trackReminder(slot, track))}
-                </div>
-              </div>
-              ${renderChairs(track)}
-              ${renderProgrammeSpeakers(slot, track)}
-              ${track.paper_ids.length
-                ? renderScheduledPapers(track.paper_ids)
-                : keynoteOnly ? "" : '<p class="card-sub track-no-papers">The program lists no paper IDs for this track.</p>'}
-              ${hall ? renderTechnicalVolunteers(hall.group, "Volunteers") : ""}
-            </section>
-          `;
-        }).join("")}
+        ${tracks.map((track, index) => `
+          <section class="track-panel" id="track-panel-${index}" role="tabpanel"
+            aria-labelledby="track-tab-${index}" ${index === selectedIndex ? "" : "hidden"}>
+            ${renderParallelTrackDetails(slot, track)}
+          </section>
+        `).join("")}
       </div>
+    `;
+  }
+
+  function renderParallelTrackDetails(slot, track, contributor = false) {
+    const keynoteOnly = slot.format === "Parallel Keynotes";
+    const time = [slot.start_time, slot.end_time].filter(Boolean).join(" – ");
+    const hall = TRACK_HALLS[track.venue_code];
+    const metadata = [time, hall?.label, track.keynote && !keynoteOnly ? "Includes a keynote" : "",
+      track.tentative ? "Tentative track placement" : ""].filter(Boolean);
+    const chairs = renderChairs(track);
+    return `
+      <div class="track-panel-heading">
+        <h3 ${contributor ? 'id="contributorThemeTitle" tabindex="-1"' : ""}>
+          ${esc(track.title)}${keynoteOnly ? " · Keynote" : ""}
+        </h3>
+        <p class="card-sub">${esc(metadata.join(" · "))}</p>
+        <div class="map-links-row">
+          ${hall ? `
+            <a class="map-link-pill" href="${esc(googleMapsSearchUrl(hall.label + ", IIT Kharagpur"))}" target="_blank" rel="noopener">
+              ${SVG.mapPin} <span>Hall map</span>
+            </a>
+          ` : ""}
+          ${renderReminderBell(trackReminder(slot, track))}
+        </div>
+      </div>
+      ${contributor ? "" : chairs}
+      ${renderProgrammeSpeakers(slot, track)}
+      ${track.paper_ids.length
+        ? renderScheduledPapers(track.paper_ids)
+        : keynoteOnly ? "" : '<p class="card-sub track-no-papers">The program lists no paper IDs for this track.</p>'}
+      ${contributor ? chairs : ""}
+      ${hall ? renderTechnicalVolunteers(hall.group, "Volunteers") : ""}
+    `;
+  }
+
+  function renderContributorThemes(slot, tracks, selectedTheme) {
+    if (selectedTheme) {
+      return `
+        <section class="contributor-theme-detail" aria-labelledby="contributorThemeTitle">
+          <button type="button" class="contributor-back" data-contributor-theme="">
+            <span aria-hidden="true">←</span> All themes
+          </button>
+          ${renderParallelTrackDetails(slot, selectedTheme, true)}
+        </section>
+      `;
+    }
+    return `
+      <section class="contributor-themes" aria-labelledby="contributorThemeTitle">
+        <h3 id="contributorThemeTitle" tabindex="-1">Choose a theme</h3>
+        <div class="contributor-theme-grid">
+          ${tracks.map((track) => {
+            const paperCount = track.paper_ids.length;
+            const contents = [track.keynote ? "Keynote" : "", paperCount ? `${paperCount} ${paperCount === 1 ? "paper" : "papers"}` : ""]
+              .filter(Boolean).join(" · ");
+            return `
+              <button type="button" class="contributor-theme" data-contributor-theme="${esc(trackReminder(slot, track).reminder_id)}">
+                <span class="contributor-theme-name">${esc(track.title)}</span>
+                ${contents ? `<span class="contributor-theme-count">${esc(contents)}</span>` : ""}
+                <span class="contributor-theme-arrow" aria-hidden="true">›</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      </section>
     `;
   }
 
@@ -2473,11 +2514,16 @@
     `;
   }
 
-  function openScheduleDetail(slotId, reminderId) {
+  function openScheduleDetail(slotId, reminderId, changingTheme = false) {
     const s = (state.data.schedule || []).find((x) => x.slot_id === slotId);
     if (!s) return;
 
     const tracks = getParallelTracks(s);
+    const contributor = tracks.length > 0 && /\bParallel Contributor Sessions\b/i.test(s.session_title);
+    const selectedTheme = contributor
+      ? tracks.find((track) => trackReminder(s, track).reminder_id === reminderId)
+      : undefined;
+    const showBlockDetails = !contributor || Boolean(selectedTheme);
     const posters = postersForSession(s);
     const assignedVolunteers = [];
     const seenIds = new Set();
@@ -2497,6 +2543,7 @@
 
     const schedMap = getScheduleVenueMapLink(s);
     els.detailBody.innerHTML = `
+      ${contributor ? "" : `
       <div class="detail-block detail-panel tone-blue">
         <h4>Venue</h4>
         <p style="margin:0;"><strong>${esc(s.venue_full)}</strong></p>
@@ -2509,9 +2556,10 @@
             ${renderReminderBell(s)}
           </div>
         `}
-      </div>
+      </div>`}
 
-      ${tracks.length ? renderParallelTracks(s, tracks, reminderId) : `
+      ${contributor ? renderContributorThemes(s, tracks, selectedTheme)
+        : tracks.length ? renderParallelTracks(s, tracks, reminderId) : `
         <div class="detail-block detail-panel tone-gold">
           <h4>Tracks & Schedule Details</h4>
           ${renderTracksSummary(s.tracks_summary, false)}
@@ -2528,7 +2576,7 @@
         </div>` : renderScheduledPapers(s.paper_ids || [])}
       `}
 
-      ${(s.linked_speakers || []).length ? `
+      ${showBlockDetails && (s.linked_speakers || []).length ? `
         <div class="detail-block detail-panel tone-pink">
           <h4>Linked Speakers / Dignitaries</h4>
           ${s.linked_speakers.map((spName) => {
@@ -2547,22 +2595,33 @@
         </div>
       ` : ""}
 
-      ${tracks.length && linkedGroups.includes(TECHNICAL_LEAD_GROUP) ? renderTechnicalVolunteers(TECHNICAL_LEAD_GROUP, TECHNICAL_LEAD_GROUP) : !tracks.length ? `
+      ${showBlockDetails && tracks.length && linkedGroups.includes(TECHNICAL_LEAD_GROUP) ? renderTechnicalVolunteers(TECHNICAL_LEAD_GROUP, TECHNICAL_LEAD_GROUP) : !tracks.length ? `
         <div class="detail-block detail-panel tone-green">
           <h4>Assigned Volunteers & Leads (${assignedVolunteers.length})</h4>
           ${assignedVolunteers.length ? assignedVolunteers.map((person) => renderRosterPerson(person, detailGroups)).join("") : '<p class="muted-text">No volunteer group mapped yet.</p>'}
         </div>
       ` : ""}
 
-      ${state.mode === "ops" && s.ops_notes ? `
+      ${showBlockDetails && state.mode === "ops" && s.ops_notes ? `
         <div class="detail-block detail-panel tone-blue">
           <h4>Volunteer Ops Note</h4>
           <p class="muted-text">${renderTextWithContactIcons(s.ops_notes)}</p>
         </div>
       ` : ""}
     `;
-    const selectedTrack = els.detailBody.querySelector('.track-tab[aria-selected="true"]')?.dataset.track;
-    showNavigationPanel(els.detailModal, { kind: "schedule", id: slotId, track: selectedTrack || "" });
+    const selectedTrack = contributor
+      ? selectedTheme && trackReminder(s, selectedTheme).reminder_id
+      : els.detailBody.querySelector('.track-tab[aria-selected="true"]')?.dataset.track;
+    const track = selectedTrack || "";
+    if (changingTheme) {
+      changePanelTab("track", track);
+    } else {
+      showNavigationPanel(els.detailModal, { kind: "schedule", id: slotId, track });
+    }
+    if (contributor) {
+      els.detailBody.scrollTop = 0;
+      els.detailBody.querySelector("#contributorThemeTitle").focus({ preventScroll: true });
+    }
   }
 
   function openGroupDetail(groupId) {
@@ -2903,6 +2962,16 @@
       if (posterSession) {
         openScheduleDetail(posterSession.dataset.posterSession);
         els.closeDetailBtn.focus();
+        return;
+      }
+      const theme = e.target.closest("[data-contributor-theme]");
+      if (theme && navigationPanel?.kind === "schedule") {
+        const track = theme.dataset.contributorTheme;
+        if (!track && navigationPanel.steps) {
+          history.back();
+        } else {
+          openScheduleDetail(navigationPanel.id, track, true);
+        }
         return;
       }
       const trackTab = e.target.closest(".track-tab");
