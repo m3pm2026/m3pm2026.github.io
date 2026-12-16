@@ -767,6 +767,10 @@ body:not(.landing-mode) .quick-days small::before {
   transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
 }
 
+#attendee-panel-sessionChairs .cards-grid > .card {
+  background: var(--card-bg);
+}
+
 .card:hover {
   border-color: rgba(15, 41, 66, 0.35);
   box-shadow: var(--shadow-hover);
