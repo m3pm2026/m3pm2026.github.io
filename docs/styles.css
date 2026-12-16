@@ -1095,6 +1095,16 @@ body:not(.landing-mode) .quick-days small::before {
   margin: 0 0 10px;
 }
 
+.paper-payment-note {
+  margin-block: 4px 0;
+}
+
+.paper-payment-note p {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
 .card-footer-row {
   display: flex;
   align-items: center;

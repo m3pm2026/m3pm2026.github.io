@@ -92,6 +92,7 @@
     verifiedProfiles: {},
     scheduledPapers: {},
     attendeePresentations: new Map(),
+    attendeePapers: {},
     talkAbstracts: {},
     posterPresentations: {},
     parallelTracks: {},
@@ -1087,7 +1088,10 @@
       loadPublicLookup("./data/venue_contacts.json"),
       loadPublicLookup("./data/keynote_talks.json"),
       loadPublicLookup("./data/poster_presentations.json"),
-      loadPublicLookup("./data/attendee_presentations.json").then(indexAttendeePresentations),
+      loadPublicLookup("./data/attendee_presentations.json").then((papers) => {
+        state.attendeePapers = papers;
+        return indexAttendeePresentations(papers);
+      }),
       loadPublicLookup("./data/talk_abstracts.json"),
       loadPublicLookup("./data/speaker_bios.json")
     ]);
@@ -1812,7 +1816,6 @@
         scheduledPresenter: entry.scheduled_presenter,
         duplicateOf: entry.duplicate_of,
         paymentRecordedUnder: entry.payment_recorded_under,
-        paperPayment: entry.paper_payment,
         presenterName: person.name,
         samePaperPaymentUnconfirmed: entry.same_paper_payment_unconfirmed,
         title: state.scheduledPapers[entry.paperId]?.title,
@@ -1826,6 +1829,24 @@
     }).sort((a, b) => a.day.localeCompare(b.day) || a.time.localeCompare(b.time));
   }
 
+  function renderPaperPaymentNote(paperId, presenterName) {
+    const paper = state.attendeePapers[paperId];
+    if (!paper || paper.contributed_directory === false) return "";
+    const payment = paper.paper_payment;
+    const upiId = payment?.upi_transaction_id;
+    const references = upiId ? [upiId] : payment?.reference_ids || [];
+    const label = upiId ? "UPI transaction ID" : references.length === 1 ? "Payment reference ID" : "Payment reference IDs";
+    return `<details class="paper-payment-note">
+      <summary class="pill tone-violet">Payment note</summary>
+      ${payment?.payer ? `<p>${esc(payment.payer)} registered and paid the registration fee for this paper. The scheduled presenter is ${esc(presenterName)}.</p>` : ""}
+      ${paper.payment_recorded_under
+        ? `<p>The workbook records this payment under ${esc(paper.payment_recorded_under)}.</p>` : ""}
+      <p>${references.length
+        ? `<strong>${label}</strong> <span>${esc(references.join(", "))}</span>`
+        : "Payment is confirmed. A reference could not be verified from the available receipt."}</p>
+    </details>`;
+  }
+
   function renderAttendeeProgramme(talks) {
     if (!talks.length) return "";
     return `<ul class="attendee-programme">
@@ -1836,9 +1857,7 @@
           <span>${esc([talk.date, talk.time && ([talk.time, talk.end].filter(Boolean).join("–") + " IST")].filter(Boolean).join(" · "))}</span>
           <span>${esc([talk.venue, talk.session].filter(Boolean).join(" · "))}</span>
           ${talk.duplicateOf ? `<span>Duplicate of paper ${esc(talk.duplicateOf)}.</span>` : ""}
-          ${talk.paperPayment?.payer ? `
-            <span>${esc(talk.paperPayment.payer)} registered and paid the registration fee for this paper. The scheduled presenter is ${esc(talk.presenterName)}.</span>
-            ${talk.paperPayment.upi_transaction_id ? `<span><strong>UPI transaction ID</strong> ${esc(talk.paperPayment.upi_transaction_id)}</span>` : ""}` : ""}
+          ${renderPaperPaymentNote(talk.paperId, talk.presenterName)}
           ${talk.scheduledPresenter ? `
             <span><strong>Scheduled presenter:</strong> ${esc(talk.scheduledPresenter)}.
               ${talk.paymentRecordedUnder
@@ -2307,6 +2326,7 @@
           ${renderProgrammePerson(presenter, "Scheduled presenter", {
             profile: verifiedPresenterProfile(presenter, id)
           })}
+          ${renderPaperPaymentNote(id, presenter)}
         </li>
       `);
     });
