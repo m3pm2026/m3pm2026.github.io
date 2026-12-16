@@ -89,17 +89,6 @@
       ]
     }
   },
-  "CONF-2026-00018": {
-    "attendee": "Sudhir Kumar",
-    "duplicate_of": "CONF-2026-00281",
-    "slot_id": "S013",
-    "day_key": "day3",
-    "venue_code": "V4",
-    "start_time": "12:12",
-    "end_time": "12:24",
-    "contributed_directory": false,
-    "same_paper_payment_unconfirmed": true
-  },
   "CONF-2026-00022": {
     "attendee": "Dr. Ashish P U",
     "slot_id": "S014",
@@ -565,7 +554,7 @@
     }
   },
   "CONF-2026-00081": {
-    "attendee": "Jatin Sharma",
+    "attendee": "Manish Agrawal",
     "slot_id": "S014",
     "day_key": "day3",
     "venue_code": "V3",
@@ -574,7 +563,8 @@
     "paper_payment": {
       "payer": "Manish Agrawal",
       "upi_transaction_id": "634976491840"
-    }
+    },
+    "scheduled_presenter": "Jatin Sharma"
   },
   "CONF-2026-00083": {
     "attendee": "Mr. Sayantan Dawn",
@@ -906,19 +896,6 @@
     "end_time": "09:38",
     "contributed_directory": false,
     "same_paper_payment_unconfirmed": true
-  },
-  "CONF-2026-00120": {
-    "attendee": "Mr. Navaneeth C K",
-    "slot_id": "S017",
-    "day_key": "day4",
-    "venue_code": "G",
-    "start_time": "10:02",
-    "end_time": "10:14",
-    "paper_payment": {
-      "reference_ids": [
-        "629978023017"
-      ]
-    }
   },
   "CONF-2026-00121": {
     "attendee": "Mr. Amritanshu Pandey",
@@ -1941,6 +1918,7 @@
     "end_time": "09:26",
     "scheduled_presenter": "Navaneeth C K",
     "paper_payment": {
+      "payer": "Sambit Majumder",
       "reference_ids": [
         "630924727791"
       ]

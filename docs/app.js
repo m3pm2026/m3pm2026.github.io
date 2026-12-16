@@ -1816,7 +1816,7 @@
         scheduledPresenter: entry.scheduled_presenter,
         duplicateOf: entry.duplicate_of,
         paymentRecordedUnder: entry.payment_recorded_under,
-        presenterName: person.name,
+        presenterName: entry.scheduled_presenter || person.name,
         samePaperPaymentUnconfirmed: entry.same_paper_payment_unconfirmed,
         title: state.scheduledPapers[entry.paperId]?.title,
         day: slot.day_key,
@@ -1833,12 +1833,14 @@
     const paper = state.attendeePapers[paperId];
     if (!paper || paper.contributed_directory === false) return "";
     const payment = paper.paper_payment;
+    const payerIsCoauthor = payment?.payer && paper.scheduled_presenter &&
+      paymentNameKey(payment.payer) === paymentNameKey(paper.attendee);
     const upiId = payment?.upi_transaction_id;
     const references = upiId ? [upiId] : payment?.reference_ids || [];
     const label = upiId ? "UPI transaction ID" : references.length === 1 ? "Payment reference ID" : "Payment reference IDs";
     return `<details class="paper-payment-note">
       <summary class="pill tone-violet">Payment note</summary>
-      ${payment?.payer ? `<p>${esc(payment.payer)} registered and paid the registration fee for this paper. The scheduled presenter is ${esc(presenterName)}.</p>` : ""}
+      ${payment?.payer ? `<p>${esc(payment.payer)}${payerIsCoauthor ? " (co-author)" : ""} registered and paid the registration fee for this paper. The scheduled presenter is ${esc(presenterName)}.</p>` : ""}
       ${paper.payment_recorded_under
         ? `<p>The workbook records this payment under ${esc(paper.payment_recorded_under)}.</p>` : ""}
       <p>${references.length
@@ -2167,7 +2169,7 @@
       <div class="modal-person-hero">
         ${renderAvatar(p, "avatar-lg")}
         <div>
-          <p style="margin:0 0 6px;">${esc(personAffiliationLabel(p) || (isAttendee(p) ? "M3PM 2026 Attendee" : "M3PM 2026 Team"))}</p>
+          <p style="margin:0 0 6px;">${esc(personAffiliationLabel(p) || (isAttendee(p) || p.programmePresenter ? "M3PM 2026 Attendee" : "M3PM 2026 Team"))}</p>
           <div class="badge-row" style="margin-top:0;">
             ${renderChairBadges(p)}
             ${renderCoauthorBadge(p)}
