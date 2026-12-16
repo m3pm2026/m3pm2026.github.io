@@ -3706,7 +3706,7 @@
           `M3PM 2026 | ${audTag}`,
           `${newest.title}: ${newest.message}`,
           newest.broadcast_id,
-          { announcement: true, privateAnnouncement: newest.audience === "organizers" }
+          { privateAnnouncement: newest.audience === "organizers" }
         );
       }
     }
@@ -3921,7 +3921,7 @@
     const appleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
       (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     let installed = standalone.matches || navigator.standalone === true;
-    let autoEnableAttempted = false;
+    let nextAutoEnableAt = 0;
 
     function refreshSetup({ tryGranted = false } = {}) {
       const permission = browserNotificationPermission();
@@ -3930,6 +3930,7 @@
 
       els.installAppBtn.classList.toggle("hidden", installed);
       if (installed && notificationsReady) {
+        nextAutoEnableAt = 0;
         if (dialog.open) dialog.close();
         return;
       }
@@ -3950,11 +3951,11 @@
       }
 
       if (!dialog.open) dialog.showModal();
-      if (permission !== "granted") autoEnableAttempted = false;
-      if (tryGranted && installed && permission === "granted" && !autoEnableAttempted && !enablingNotifications &&
-          (!backgroundPush.supported || pushRegistrationReady)) {
-        autoEnableAttempted = true;
-        enableBrowserNotifications();
+      if (permission !== "granted") nextAutoEnableAt = 0;
+      if (tryGranted && installed && permission === "granted" && Date.now() >= nextAutoEnableAt &&
+          !enablingNotifications && (!backgroundPush.supported || pushRegistrationReady)) {
+        nextAutoEnableAt = Date.now() + 30_000;
+        enableBrowserNotifications({ automatic: true });
       }
     }
 
@@ -4003,6 +4004,7 @@
       refreshSetup({ tryGranted: true });
     });
     standalone.addEventListener("change", checkSetupOnReturn);
+    window.addEventListener("online", () => refreshSetup({ tryGranted: true }));
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) checkSetupOnReturn();
     });
@@ -4070,9 +4072,9 @@
     return null;
   }
 
-  async function enableBrowserNotifications() {
-    if (enablingNotifications) return;
+  async function enableBrowserNotifications({ automatic = false } = {}) {
     const permission = browserNotificationPermission();
+    if (enablingNotifications || (automatic && permission !== "granted")) return;
     enablingNotifications = true;
     updateBrowserNotificationButton(getAlertsPrefs());
     refreshRequiredSetup();
@@ -4081,9 +4083,11 @@
         const subscription = await backgroundPush.subscribe();
         saveAlertsPrefs({ ...getAlertsPrefs(), enabled: true });
         await backgroundPush.finishSubscription(subscription);
-        await dispatchSessionNotification("M3PM 2026 | Notifications on",
-          "Announcements and reminders can arrive while the app is closed.", "m3pm-notifications-enabled",
-          { localOnly: true });
+        if (!automatic) {
+          await dispatchSessionNotification("M3PM 2026 | Notifications on",
+            "Announcements and reminders can arrive while the app is closed.", "m3pm-notifications-enabled",
+            { localOnly: true });
+        }
       } else {
         const granted = permission === "default" ? await Notification.requestPermission() : permission;
         if (granted !== "granted") {
@@ -4096,17 +4100,21 @@
           return;
         }
         saveAlertsPrefs({ ...getAlertsPrefs(), enabled: true });
-        await dispatchSessionNotification("M3PM 2026 | Notifications on",
-          "You'll receive announcements and reminders while the conference app is open.", "m3pm-notifications-enabled");
+        if (!automatic) {
+          await dispatchSessionNotification("M3PM 2026 | Notifications on",
+            "You'll receive announcements and reminders while the conference app is open.", "m3pm-notifications-enabled");
+        }
       }
 
       checkUpcomingAlerts();
       pollLiveUpdates();
     } catch (_) {
       const currentPermission = browserNotificationPermission();
-      showToast(currentPermission === "denied"
-        ? "Notifications are blocked. Allow them in your browser's site settings."
-        : "Background notifications are unavailable right now. Please try again.");
+      if (!automatic) {
+        showToast(currentPermission === "denied"
+          ? "Notifications are blocked. Allow them in your browser's site settings."
+          : "Background notifications are unavailable right now. Please try again.");
+      }
     } finally {
       enablingNotifications = false;
       updateAlertsButtonUI();
@@ -4235,7 +4243,7 @@
     }, 5500);
   }
 
-  async function dispatchSessionNotification(title, body, tag, { localOnly, announcement, privateAnnouncement } = {}) {
+  async function dispatchSessionNotification(title, body, tag, { localOnly, privateAnnouncement } = {}) {
     showToast(`${title}: ${body}`);
     const deliveredByPush = backgroundPush.active &&
       (!privateAnnouncement || backgroundPush.organizerUntil > Date.now());
@@ -4254,14 +4262,14 @@
             badge: "./icons/icon-192.png",
             tag: tag || "m3pm-2026-alert",
             renotify: true,
-            ...(announcement ? { vibrate: [200] } : {})
+            vibrate: [200]
           });
           return;
         }
       }
       new Notification(title, {
         body, icon: "./icons/icon-192.png", tag,
-        ...(announcement ? { vibrate: [200] } : {})
+        vibrate: [200]
       });
     } catch (_) {}
   }
@@ -4463,7 +4471,10 @@
     if (!document.hidden) refreshBroadcasts();
   }, BROADCAST_REFRESH_MS);
   broadcastChanges?.addEventListener("message", () => refreshBroadcasts());
-  if (backgroundPush.supported) setInterval(() => backgroundPush.sync(), 120_000);
+  if (backgroundPush.supported) setInterval(async () => {
+    await backgroundPush.sync();
+    if (!document.hidden) refreshRequiredSetup({ tryGranted: true });
+  }, 120_000);
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) {
       updateActiveNow();

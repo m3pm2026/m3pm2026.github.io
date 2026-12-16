@@ -1,4 +1,4 @@
-const CACHE_NAME = "m3pm-2026-v101";
+const CACHE_NAME = "m3pm-2026-v102";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -7,7 +7,7 @@ const SHELL_ASSETS = [
   "./config.js?v=32",
   "./reminder-schedule.js?v=35",
   "./web-push.js?v=33",
-  "./app.js?v=92",
+  "./app.js?v=93",
   "./manifest.webmanifest",
   "./data/public_snapshot.json",
   "./data/profiles_enrichment.json",
@@ -75,7 +75,7 @@ self.addEventListener("push", (event) => {
     icon: "./icons/icon-192.png",
     badge: "./icons/icon-192.png",
     tag: message.tag,
-    ...(message.view === "announcements" ? { vibrate: [200] } : {}),
+    vibrate: [200],
     data: { view: message.view === "announcements" ? "announcements" : "reminders" }
   });
   if (message.view !== "announcements") {

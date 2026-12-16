@@ -97,7 +97,7 @@ test('the worker displays a push with no client page and opens Alerts on click',
 
   handlers.push({waitUntil, data:{json:()=>({title:'M3PM', body:'Reminder', tag:'reminder', view:'reminders'})}});
   await completion;
-  assert.equal(shown.at(-1)[1].vibrate, undefined);
+  assert.deepEqual(Array.from(shown.at(-1)[1].vibrate), [200]);
 });
 
 
