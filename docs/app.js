@@ -134,6 +134,9 @@
   let alertSessionOptions = "";
   let organizerPushGrant;
   let reminderSyncRevision = 0;
+  let refreshRequiredSetup = () => {};
+  let enablingNotifications = false;
+  let pushRegistrationReady = false;
   const backgroundPush = window.createConferencePushClient({
     endpoint: window.M3PM_CONFIG?.webPushEnabled ? window.M3PM_CONFIG.appsScriptUrl : "",
     publicKey: window.M3PM_CONFIG?.webPushPublicKey,
@@ -3251,7 +3254,7 @@
         }
       });
     }
-    els.browserNotifyBtn.addEventListener("click", () => toggleBrowserNotifications());
+    els.browserNotifyBtn.addEventListener("click", enableBrowserNotifications);
     els.phoneTestCodeBtn.addEventListener("click", async () => {
       els.phoneTestCodeBtn.disabled = true;
       els.phoneTestCodeStatus.hidden = false;
@@ -3702,7 +3705,7 @@
           `M3PM 2026 | ${audTag}`,
           `${newest.title}: ${newest.message}`,
           newest.broadcast_id,
-          { privateAnnouncement: newest.audience === "organizers" }
+          { announcement: true, privateAnnouncement: newest.audience === "organizers" }
         );
       }
     }
@@ -3914,46 +3917,55 @@
     const message = document.getElementById("appSetupMessage");
     const status = document.getElementById("appSetupStatus");
     const standalone = window.matchMedia("(display-mode: standalone)");
-    let installed = standalone.matches || navigator.standalone === true;
     const appleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
       (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    const shown = new Set();
+    let installed = standalone.matches || navigator.standalone === true;
+    let autoEnableAttempted = false;
 
-    function refreshSetup() {
-      els.installAppBtn.classList.toggle("hidden", installed);
+    function refreshSetup({ tryGranted = false } = {}) {
       const permission = browserNotificationPermission();
-      const needsInstall = !installed;
-      const needsNotifications = permission !== "unavailable" &&
-        (!appleMobile || standalone.matches || navigator.standalone === true) &&
-        !browserNotificationsEnabled();
+      const notificationsReady = browserNotificationsEnabled() &&
+        (!backgroundPush.supported || backgroundPush.active);
 
-      if (!needsInstall && !needsNotifications) {
+      els.installAppBtn.classList.toggle("hidden", installed);
+      if (installed && notificationsReady) {
         if (dialog.open) dialog.close();
         return;
       }
 
-      installButton.hidden = !needsInstall;
-      notifyButton.hidden = !needsNotifications || permission === "denied";
-      const steps = [];
-      if (needsInstall) steps.push("Add the conference app to your Home Screen for quick access to the schedule.");
-      if (needsNotifications) {
-        steps.push(permission === "denied"
-          ? "Notifications are blocked. To receive alerts, allow notifications in your browser or device settings."
-          : "Allow notifications for conference announcements and session reminders.");
-      } else if (needsInstall && appleMobile) {
-        steps.push("On iPhone or iPad, open the app from your Home Screen to enable notifications.");
+      installButton.hidden = installed || !state.deferredInstallPrompt;
+      notifyButton.hidden = !installed || permission === "denied" || permission === "unavailable";
+      notifyButton.disabled = enablingNotifications;
+      if (!installed) {
+        message.textContent = appleMobile
+          ? "In Safari, tap Share, choose Add to Home Screen, then open M3PM from your Home Screen."
+          : "Install M3PM to continue. If the install button is unavailable, use Install app in your browser menu or open M3PM from your app launcher.";
+      } else if (permission === "denied") {
+        message.textContent = "Notifications are blocked. Allow notifications for M3PM in your device or browser settings, then return here.";
+      } else if (permission === "unavailable") {
+        message.textContent = "This browser cannot enable notifications. Open M3PM as an installed app from a browser that supports notifications.";
+      } else {
+        message.textContent = "Allow notifications to continue and receive conference announcements and reminders.";
       }
-      message.textContent = steps.join(" ");
 
-      if (document.hidden || navigationPanel || typeof dialog.showModal !== "function") return;
-      const key = installed ? "m3pm_setup_seen_installed_v1" : "m3pm_setup_seen_browser_v1";
-      if (shown.has(key)) return;
-      try {
-        if (localStorage.getItem(key)) return;
-      } catch (_) {}
       if (!dialog.open) dialog.showModal();
-      shown.add(key);
-      try { localStorage.setItem(key, "yes"); } catch (_) {}
+      if (permission !== "granted") autoEnableAttempted = false;
+      if (tryGranted && installed && permission === "granted" && !autoEnableAttempted && !enablingNotifications &&
+          (!backgroundPush.supported || pushRegistrationReady)) {
+        autoEnableAttempted = true;
+        enableBrowserNotifications();
+      }
+    }
+
+    async function checkInstallation() {
+      installed ||= standalone.matches || navigator.standalone === true;
+      if (!installed && typeof navigator.getInstalledRelatedApps === "function") {
+        try {
+          const apps = await navigator.getInstalledRelatedApps();
+          installed ||= apps.some((app) => app.platform === "webapp");
+        } catch (_) {}
+      }
+      refreshSetup();
     }
 
     async function requestInstall() {
@@ -3962,62 +3974,49 @@
         state.deferredInstallPrompt = null;
         try {
           await prompt.prompt();
-          const choice = await prompt.userChoice;
-          if (choice.outcome === "accepted") {
-            installed = true;
-            refreshSetup();
-          }
-          return;
+          await prompt.userChoice;
         } catch (_) {}
       }
-      if (dialog.open) dialog.close();
-      showNavigationPanel(els.installModal, { kind: "install" });
+      await checkInstallation();
     }
 
+    async function checkSetupOnReturn() {
+      await checkInstallation();
+      refreshSetup({ tryGranted: true });
+    }
+
+    refreshRequiredSetup = refreshSetup;
+    dialog.addEventListener("cancel", (event) => event.preventDefault());
     window.addEventListener("beforeinstallprompt", (event) => {
       event.preventDefault();
       state.deferredInstallPrompt = event;
+      refreshSetup();
     });
     window.addEventListener("appinstalled", () => {
       installed = true;
       state.deferredInstallPrompt = null;
-      closeNavigationPanel("install");
-      refreshSetup();
+      refreshSetup({ tryGranted: true });
     });
-    standalone.addEventListener("change", () => {
-      if (standalone.matches) installed = true;
-      refreshSetup();
+    standalone.addEventListener("change", checkSetupOnReturn);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) checkSetupOnReturn();
     });
+    navigator.permissions?.query({ name: "notifications" }).then((permission) => {
+      permission.addEventListener("change", () => refreshSetup({ tryGranted: true }));
+    }).catch(() => {});
 
     els.installAppBtn.addEventListener("click", requestInstall);
     installButton.addEventListener("click", requestInstall);
     notifyButton.addEventListener("click", async () => {
-      if (els.browserNotifyBtn.disabled) return;
-      notifyButton.disabled = true;
       status.textContent = "";
-      try { await toggleBrowserNotifications({ enableOnly: true }); }
-      finally {
-        notifyButton.disabled = false;
-        refreshSetup();
-        if (dialog.open && !browserNotificationsEnabled() && browserNotificationPermission() !== "denied") {
-          status.textContent = "Notifications are still off. You can try again here or from the top bar.";
-        }
+      await enableBrowserNotifications();
+      if (dialog.open && !notifyButton.hidden) {
+        status.textContent = "Notifications are still off. Allow them in the browser prompt, or try again when connected.";
       }
     });
 
-    async function checkInstallation() {
-      if (!installed && typeof navigator.getInstalledRelatedApps === "function") {
-        try {
-          const apps = await navigator.getInstalledRelatedApps();
-          if (apps.some((app) => app.platform === "webapp")) installed = true;
-        } catch (_) {}
-      }
-      refreshSetup();
-      document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) refreshSetup();
-      });
-    }
-    checkInstallation();
+    refreshSetup();
+    checkSetupOnReturn();
   }
 
   function browserNotificationPermission() {
@@ -4033,16 +4032,10 @@
     const button = els.browserNotifyBtn;
     button.classList.toggle("is-active", active);
     button.setAttribute("aria-pressed", String(active));
-    const needsBackground = active && backgroundPush.supported && !backgroundPush.active;
-    if (!prefs.enabled && backgroundPush.active) {
-      button.querySelector("span").textContent = "Retry pause";
-      button.title = "Retry pausing browser notifications";
-      return;
-    }
-    button.querySelector("span").textContent =
-      needsBackground ? "Enable background push" : (active ? "Notifications on" : "Allow notifications");
-    button.title = needsBackground ? "Enable notifications when the app is closed" :
-      (active ? "Pause browser notifications" : "Enable browser notifications");
+    const ready = active && (!backgroundPush.supported || backgroundPush.active);
+    button.disabled = enablingNotifications || ready;
+    button.querySelector("span").textContent = ready ? "Notifications on" : "Allow notifications";
+    button.title = ready ? "Notifications on" : "Enable browser notifications";
   }
 
   async function getOrganizerPushGrant(token) {
@@ -4072,19 +4065,13 @@
     return null;
   }
 
-  async function toggleBrowserNotifications({ enableOnly = false } = {}) {
+  async function enableBrowserNotifications() {
+    if (enablingNotifications) return;
     const permission = browserNotificationPermission();
-    const prefs = getAlertsPrefs();
-    const button = els.browserNotifyBtn;
-    button.disabled = true;
+    enablingNotifications = true;
+    updateBrowserNotificationButton(getAlertsPrefs());
+    refreshRequiredSetup();
     try {
-      if (!enableOnly && (prefs.enabled || backgroundPush.active) && (backgroundPush.active || !backgroundPush.supported)) {
-        saveAlertsPrefs({ ...prefs, enabled: false });
-        const stopped = await backgroundPush.stop();
-        showToast(stopped ? "Browser notifications paused." : "Could not pause background notifications. Try again when online.");
-        return;
-      }
-
       if (backgroundPush.supported && (permission === "granted" || permission === "default")) {
         const subscription = await backgroundPush.subscribe();
         saveAlertsPrefs({ ...getAlertsPrefs(), enabled: true });
@@ -4114,10 +4101,11 @@
       const currentPermission = browserNotificationPermission();
       showToast(currentPermission === "denied"
         ? "Notifications are blocked. Allow them in your browser's site settings."
-        : "Background notifications are unavailable right now. Try again from the top bar.");
+        : "Background notifications are unavailable right now. Please try again.");
     } finally {
-      button.disabled = false;
+      enablingNotifications = false;
       updateAlertsButtonUI();
+      refreshRequiredSetup();
     }
   }
 
@@ -4242,7 +4230,7 @@
     }, 5500);
   }
 
-  async function dispatchSessionNotification(title, body, tag, { localOnly, privateAnnouncement } = {}) {
+  async function dispatchSessionNotification(title, body, tag, { localOnly, announcement, privateAnnouncement } = {}) {
     showToast(`${title}: ${body}`);
     const deliveredByPush = backgroundPush.active &&
       (!privateAnnouncement || backgroundPush.organizerUntil > Date.now());
@@ -4260,12 +4248,16 @@
             icon: "./icons/icon-192.png",
             badge: "./icons/icon-192.png",
             tag: tag || "m3pm-2026-alert",
-            renotify: true
+            renotify: true,
+            ...(announcement ? { vibrate: [200] } : {})
           });
           return;
         }
       }
-      new Notification(title, { body, icon: "./icons/icon-192.png", tag });
+      new Notification(title, {
+        body, icon: "./icons/icon-192.png", tag,
+        ...(announcement ? { vibrate: [200] } : {})
+      });
     } catch (_) {}
   }
 
@@ -4377,7 +4369,12 @@
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js")
         .then(() => backgroundPush.supported ? navigator.serviceWorker.ready : null)
-        .then((registration) => registration && backgroundPush.start(registration))
+        .then((registration) => {
+          if (!registration) return;
+          pushRegistrationReady = true;
+          return backgroundPush.start(registration);
+        })
+        .then(() => refreshRequiredSetup({ tryGranted: true }))
         .catch(() => {});
       navigator.serviceWorker.addEventListener("message", (e) => {
         if (e.data?.type === "m3pm-refresh-broadcasts") refreshBroadcasts();

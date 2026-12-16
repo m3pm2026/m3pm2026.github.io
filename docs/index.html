@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="./styles.css?v=70">
+  <link rel="stylesheet" href="./styles.css?v=71">
   <link rel="stylesheet" href="./homepage.css?v=1">
 </head>
 <body class="landing-mode">
@@ -282,11 +282,8 @@
       <p class="muted-text" id="appSetupMessage"></p>
       <div id="appSetupStatus" class="muted-text" role="status"></div>
       <div class="setup-actions">
-        <button type="button" class="primary-btn" id="setupInstallBtn">Install app</button>
-        <button type="button" class="pill tone-blue" id="setupNotifyBtn">Allow notifications</button>
-        <form method="dialog">
-          <button type="submit" class="pill" autofocus>Not now</button>
-        </form>
+        <button type="button" class="primary-btn" id="setupInstallBtn" hidden>Install app</button>
+        <button type="button" class="pill tone-blue" id="setupNotifyBtn" hidden>Allow notifications</button>
       </div>
     </div>
   </dialog>
@@ -446,7 +443,7 @@
   <script src="./config.js?v=32"></script>
   <script src="./reminder-schedule.js?v=35"></script>
   <script src="./web-push.js?v=33"></script>
-  <script src="./app.js?v=90"></script>
+  <script src="./app.js?v=91"></script>
   <script>
     {
       const countSource = document.getElementById("participantsPill");

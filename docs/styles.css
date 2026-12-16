@@ -1379,6 +1379,10 @@ body.landing-mode .app-footer {
   gap: 8px;
 }
 
+.setup-actions [hidden] {
+  display: none;
+}
+
 .setup-actions .pill {
   width: 100%;
   min-height: 44px;

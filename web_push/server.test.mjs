@@ -86,6 +86,7 @@ test('the worker displays a push with no client page and opens Alerts on click',
   await completion;
   assert.equal(shown[0][0], 'M3PM');
   assert.equal(shown[0][1].data.view, 'announcements');
+  assert.deepEqual(Array.from(shown[0][1].vibrate), [200]);
   handlers.notificationclick({waitUntil, notification:{data:shown[0][1].data, close(){}}});
   await completion;
   assert.equal(opened[0], './?alert=announcements');
@@ -93,6 +94,10 @@ test('the worker displays a push with no client page and opens Alerts on click',
   handlers.push({waitUntil, data:{json:()=>({title:'M3PM', body:'Update', tag:'test', view:'announcements'})}});
   await completion;
   assert.deepEqual(messages, ['m3pm-refresh-broadcasts']);
+
+  handlers.push({waitUntil, data:{json:()=>({title:'M3PM', body:'Reminder', tag:'reminder', view:'reminders'})}});
+  await completion;
+  assert.equal(shown.at(-1)[1].vibrate, undefined);
 });
 
 
