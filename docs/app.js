@@ -764,6 +764,17 @@
     return btns;
   }
 
+  function organizerChairPhone(name) {
+    if (state.mode !== "ops" || !state.loggedInEmail) return "";
+    const key = canonicalNameKey(name).replace(/[^a-z0-9]/g, "");
+    const identity = CHAIR_NAME_ALIASES[key] || key;
+    const matches = new Set(Object.keys(state.data?.chair_phones || {})
+      .filter((candidate) => (CHAIR_NAME_ALIASES[candidate] || candidate) === identity)
+      .map((candidate) => state.data.chair_phones[candidate])
+      .filter((phone) => /^[+][0-9]{10,15}$/.test(phone || "")));
+    return matches.size === 1 ? matches.values().next().value : "";
+  }
+
   function renderProgrammePerson(name, role, { person, profile = {} } = {}) {
     const displayName = String(name || "").trim();
     if (!displayName) return "";
@@ -774,10 +785,9 @@
     const publicProfile = { ...person, ...profile, name: displayName };
     const affiliation = profile.affiliation || person?.department_or_affiliation || person?.institute;
     const icons = profileActionIcons(publicProfile);
-    if (state.mode === "ops" && state.loggedInEmail && /^(Session|Track) chair$/i.test(role)) {
-      const key = canonicalNameKey(displayName).replace(/[^a-z0-9]/g, "");
-      const phone = state.data?.chair_phones?.[key];
-      if (/^\+\d{10,15}$/.test(phone || "")) icons.unshift(renderContactIcon("call", phone, "Call " + displayName));
+    if (/^(Session|Track) chair$/i.test(role)) {
+      const phone = organizerChairPhone(displayName);
+      if (phone) icons.unshift(renderContactIcon("call", phone, "Call " + displayName));
     }
     return `<div class="programme-person mini-person-row">
       <div class="mini-person-top">
@@ -817,6 +827,10 @@
       );
     }
 
+    const chairPhone = person.chairAssignments ? organizerChairPhone(person.name) : "";
+    if (chairPhone && !person.phone) {
+      btns.push(renderContactIcon("call", chairPhone, "Call " + person.name));
+    }
     if (showOps && person.phone) {
       const digits = String(person.phone).replace(/\D/g, "");
       const international = digits.length === 10 ? "91" + digits : digits;
