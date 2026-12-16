@@ -145,6 +145,7 @@
     onChange: () => {
       updateAlertsButtonUI();
       if (!els.alertsModal.classList.contains("hidden")) renderAlertsModal();
+      refreshRequiredSetup();
     }
   });
 
@@ -3987,6 +3988,10 @@
 
     refreshRequiredSetup = refreshSetup;
     dialog.addEventListener("cancel", (event) => event.preventDefault());
+    dialog.addEventListener("close", () => refreshSetup());
+    dialog.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") event.preventDefault();
+    });
     window.addEventListener("beforeinstallprompt", (event) => {
       event.preventDefault();
       state.deferredInstallPrompt = event;
