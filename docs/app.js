@@ -2362,7 +2362,6 @@
           ${renderProgrammePerson(presenter, "Scheduled presenter", {
             profile: verifiedPresenterProfile(presenter, id)
           })}
-          ${renderPaperPaymentNote(id, presenter)}
         </li>
       `);
     });
@@ -2468,10 +2467,10 @@
       </div>
       ${contributor ? "" : chairs}
       ${renderProgrammeSpeakers(slot, track)}
+      ${contributor ? chairs : ""}
       ${track.paper_ids.length
         ? renderScheduledPapers(track.paper_ids)
         : keynoteOnly ? "" : '<p class="card-sub track-no-papers">The program lists no paper IDs for this track.</p>'}
-      ${contributor ? chairs : ""}
       ${hall ? renderTechnicalVolunteers(hall.group, "Volunteers") : ""}
     `;
   }
@@ -2492,9 +2491,13 @@
         <h3 id="contributorThemeTitle" tabindex="-1">Choose a theme</h3>
         <div class="contributor-theme-grid">
           ${tracks.map((track) => {
+            const hall = TRACK_HALLS[track.venue_code]?.label;
             const paperCount = track.paper_ids.length;
-            const contents = [track.keynote ? "Keynote" : "", paperCount ? `${paperCount} ${paperCount === 1 ? "paper" : "papers"}` : ""]
-              .filter(Boolean).join(" · ");
+            const contents = [
+              hall,
+              track.keynote ? "Keynote" : "",
+              paperCount ? `${paperCount} ${paperCount === 1 ? "paper" : "papers"}` : ""
+            ].filter(Boolean).join(" · ");
             return `
               <button type="button" class="contributor-theme" data-contributor-theme="${esc(trackReminder(slot, track).reminder_id)}">
                 <span class="contributor-theme-name">${esc(track.title)}</span>
