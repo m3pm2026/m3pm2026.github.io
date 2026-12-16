@@ -2261,10 +2261,10 @@
     </ul>`;
   }
 
-  function openPosterFinder() {
+  function openPosterSessions() {
     const sessions = (state.data?.schedule || []).filter(isPosterSession);
     els.detailEyebrow.textContent = "Conference schedule";
-    els.detailTitle.textContent = "Poster finder";
+    els.detailTitle.textContent = "Poster Sessions";
     els.detailBody.innerHTML = `
       ${sessions.map((slot) => `<div class="detail-block detail-panel tone-violet">
         <h4>${esc(slot.format)}</h4>
@@ -2686,7 +2686,7 @@
         case "schedule": if (state.data) openScheduleDetail(panel.id, panel.track); break;
         case "group": if (state.data) openGroupDetail(panel.id); break;
         case "venue": if (state.data) openVenueDetail(panel.id); break;
-        case "posters": openPosterFinder(); break;
+        case "posters": openPosterSessions(); break;
         case "talk-abstract": openTalkAbstract(panel.abstractKind, panel.id); break;
         case "duties-person": openDutiesForPerson(panel.id); break;
         case "duties-group": openDutiesForGroup(panel.id); break;
@@ -2766,7 +2766,7 @@
       const act = btn.dataset.action;
       const val = btn.dataset.value;
       if (act === "posters") {
-        openPosterFinder();
+        openPosterSessions();
         return;
       }
       state.query = "";
