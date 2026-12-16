@@ -780,10 +780,24 @@ body:not(.landing-mode) .quick-days small::before {
 }
 
 .card-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(40%);
+  align-items: start;
   gap: 12px;
+}
+
+.card-top > :first-child {
+  overflow-wrap: anywhere;
+}
+
+.card-top .badge {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.card-top > .badge {
+  justify-self: end;
 }
 
 .person-head {
@@ -1549,21 +1563,20 @@ body:has(.modal-backdrop:not(.hidden)) {
   margin-top: 0;
 }
 
+.card-footer-row > :is(.icon-actions, .duties-pill-btn),
+.mini-person-row > :is(.icon-actions, .mini-person-actions) {
+  justify-content: flex-end;
+  margin-inline-start: auto;
+}
+
 @media (max-width: 600px) {
   .card-top {
-    flex-wrap: wrap;
     gap: 8px 10px;
   }
+
   .card-top .person-head {
-    flex: 1 1 210px;
-  }
-  .card-footer-row {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 9px;
-  }
-  .card-footer-row .icon-actions {
-    width: 100%;
+    gap: 8px;
+    align-items: flex-start;
   }
 }
 
@@ -1713,7 +1726,16 @@ body:has(.modal-backdrop:not(.hidden)) {
   border-inline-start: 4px solid var(--day-accent, var(--navy));
 }
 
+.schedule-card .card-top {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.schedule-card .card-top-meta {
+  flex-wrap: nowrap;
+}
+
 .card.schedule-card .badge.cat-time {
+  white-space: nowrap;
   background: var(--day-accent, var(--navy));
 }
 
@@ -1732,10 +1754,12 @@ body:has(.modal-backdrop:not(.hidden)) {
 
 /* Registration Status Icons */
 .card-top-meta {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: 7px;
-  flex-shrink: 0;
+  min-width: 0;
 }
 
 .reg-badge {
@@ -2624,11 +2648,8 @@ body:has(.modal-backdrop:not(.hidden)) {
   flex-direction: column;
 }
 
-.venue-card .card-top .badge {
-  flex-shrink: 0;
-}
-
 .venue-card-actions {
+  justify-content: flex-end;
   margin-top: auto;
   padding-top: 12px;
 }
