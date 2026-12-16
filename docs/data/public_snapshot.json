@@ -2110,8 +2110,8 @@
       "session_title": "Pre-Conference Workshop on ANSYS Fluent Multiphysics Modeling",
       "tracks_summary": "- Morning Lectures: Introduction to Ansys Fluent & Discovery, latest Fluent updates, and MSMD battery modeling.\n- Morning Hands-On Workshops: Geometry creation/repair in Discovery, Mixing Tee single-window workflow, and 1P3S battery cell & pack simulations.\n- Afternoon Sessions: Two-way FSI simulation of a hyper-elastic beam and dynamic meshing (store separation using overset approach).\n- Conducted By: Ansys (part of Synopsys) & infinipoint.ai (Shri. Vivek Kumar).",
       "paper_ids": [],
-      "venue_code": "Workshop Venue",
-      "venue_full": "Pre-Conference Workshop Venue (IIT Kharagpur)",
+      "venue_code": "VIKRAMSHILA-FOYER",
+      "venue_full": "Vikramshila Foyer, PC Lab 3",
       "linked_speakers": [
         "Shri. Vivek Kumar"
       ],

@@ -135,6 +135,10 @@
     }
   ],
   "updates": {
+    "S001": {
+      "venue_code": "VIKRAMSHILA-FOYER",
+      "venue_full": "Vikramshila Foyer, PC Lab 3"
+    },
     "S002": {
       "tracks_summary": "Inaugural keynote by Prof. Suman Chakraborty and plenary lecture by Prof. Ajay Kumar Sood."
     },

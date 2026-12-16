@@ -72,6 +72,7 @@
     V005: [campusPins.v3, campusPins.v4],
     "V005-V3": [campusPins.v3],
     "V005-V4": [campusPins.v4],
+    "VIKRAMSHILA-FOYER": [campusPins.vikramshilaFoyer],
     V006: [{ label: "RK Hall", coordinates: [22.3221576, 87.3063714] }],
     // The BEE charging-station register locates the charger on the hotel property.
     V007: [{ label: "Hotel Greenland Towers", coordinates: [22.380721, 87.365968] }],
@@ -1710,6 +1711,9 @@
   }
 
   function getScheduleVenueMapLinks(session) {
+    if (session.venue_code === "VIKRAMSHILA-FOYER") {
+      return getVenueMapLinks({ item_id: session.venue_code });
+    }
     const venue = `${session.venue_code || ""} ${session.venue_full || ""}`;
     if (/kalidas/i.test(venue) || /^foyer$/i.test(session.venue_code || "")) {
       return getVenueMapLinks({ item_id: "V002" });
