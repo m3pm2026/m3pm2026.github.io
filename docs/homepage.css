@@ -1,0 +1,259 @@
+/* Homepage presentation. Results and dialogs use the existing app stylesheet. */
+.home-navigation,
+.install-label-home {
+  display: none;
+}
+
+body.landing-mode .home-navigation,
+body.landing-mode .install-label-home {
+  display: block;
+}
+
+body.landing-mode #quickPills > .quick-section,
+body.landing-mode .install-label-internal {
+  display: none;
+}
+
+body.landing-mode .search-header {
+  width: min(calc(100% - 40px), 980px);
+  margin: max(16px, env(safe-area-inset-top)) auto 28px;
+}
+
+body.landing-mode .brand-row {
+  padding: clamp(18px, 4vw, 36px);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px #17346824;
+}
+
+body.landing-mode .brand-row::after {
+  top: -130px;
+  right: -100px;
+  width: 350px;
+  height: 350px;
+}
+
+body.landing-mode .brand-top-actions {
+  justify-content: flex-start;
+  gap: 5px;
+}
+
+body.landing-mode .brand-top-actions :is(.install-chip, .brand-badge) {
+  min-height: 38px;
+}
+
+body.landing-mode .brand-top-actions :focus-visible {
+  outline-color: #fff;
+}
+
+body.landing-mode .brand-title {
+  margin: 16px 0 9px;
+  font-size: clamp(2rem, 5.7vw, 4rem);
+}
+
+body.landing-mode .brand-kicker {
+  margin-bottom: 12px;
+  font-size: clamp(1rem, 2.4vw, 1.32rem);
+  line-height: 1.28;
+}
+
+body.landing-mode .search-bar-wrap {
+  margin-top: 18px;
+  padding-block: 8px;
+  border-radius: 12px;
+}
+
+body.landing-mode .quick-pills {
+  margin-top: 22px;
+}
+
+.home-browse-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin-bottom: 10px;
+  padding: 4px;
+  border: 1px solid #cbd8ec;
+  border-radius: 13px;
+  background: #ffffffbf;
+}
+
+.home-browse-tab {
+  display: grid;
+  position: relative;
+  place-items: center;
+  min-height: 44px;
+  padding: 5px;
+  border-radius: 9px;
+  color: #17365b;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+
+.home-browse-tab:has(:checked) {
+  background: #193f76;
+  color: #fff;
+}
+
+.home-browse-tab:has(:focus-visible) {
+  outline: 2px solid #014492;
+  outline-offset: 2px;
+}
+
+.home-browse-tab input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.home-navigation:has([value="schedule"]:checked) #home-directory,
+.home-navigation:has([value="directory"]:checked) #home-schedule {
+  display: none;
+}
+
+body.landing-mode .home-navigation :is(.quick-days, .quick-directory) {
+  gap: 8px;
+}
+
+body.landing-mode .home-navigation .quick-directory {
+  grid-template-columns: repeat(auto-fit, minmax(98px, 1fr));
+}
+
+body.landing-mode .home-navigation .pill {
+  min-width: 0;
+  border-radius: 9px;
+}
+
+body.landing-mode .home-navigation .pill:hover {
+  background: color-mix(in srgb, var(--pill-tint), var(--pill-edge) 30%);
+  border-color: var(--pill-accent);
+  color: var(--pill-accent);
+}
+
+body.landing-mode .home-navigation .quick-days .pill {
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px 10px;
+  min-height: 58px;
+  padding: 13px 16px;
+  font-size: 1rem;
+}
+
+body.landing-mode .home-navigation .quick-directory .pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  min-height: 88px;
+  padding: 15px 4px 9px;
+  border-inline-start-width: 1px;
+  font-size: 0.81rem;
+  line-height: 1.15;
+  text-align: center;
+}
+
+body.landing-mode .home-navigation .quick-directory .pill-link {
+  grid-column: auto;
+}
+
+.home-navigation .directory-icon {
+  width: 25px;
+  height: 25px;
+}
+
+body.landing-mode .app-footer {
+  width: min(calc(100% - 40px), 980px);
+  flex-direction: row;
+  justify-content: space-between;
+  margin-inline: auto;
+  padding: 10px 0 17px;
+  border-top: 1px solid #cbd8ec;
+}
+
+body.landing-mode .tool-btn {
+  min-height: 44px;
+  border-radius: 8px;
+}
+
+@media (max-width: 660px) {
+  body.landing-mode .search-header {
+    width: calc(100% - 28px);
+    margin: max(8px, env(safe-area-inset-top)) auto 22px;
+  }
+
+  body.landing-mode .brand-row {
+    padding: 18px 16px 22px;
+  }
+
+  body.landing-mode .brand-title {
+    font-size: clamp(1.8rem, 8vw, 2.6rem);
+  }
+
+  body.landing-mode .brand-logos {
+    margin-top: 0;
+  }
+
+  body.landing-mode .search-bar-wrap {
+    margin-top: 12px;
+    padding-block: 5px;
+  }
+
+  body.landing-mode .quick-pills {
+    margin-top: 19px;
+  }
+
+  body.landing-mode .home-navigation .quick-days .pill {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 3px;
+    padding: 8px 10px;
+  }
+
+  body.landing-mode .home-navigation .quick-directory {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  body.landing-mode .home-navigation .quick-directory .pill {
+    min-height: 76px;
+    padding-top: 10px;
+    font-size: 0.73rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 450px) {
+  body.landing-mode #installAppBtn {
+    width: 44px;
+    justify-content: center;
+  }
+
+  body.landing-mode #installAppBtn .install-label-home {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  body.landing-mode .search-header {
+    width: calc(100% - 20px);
+  }
+
+  body.landing-mode #browserNotifyBtn {
+    min-width: 44px;
+    justify-content: center;
+  }
+
+  body.landing-mode #browserNotifyBtn span {
+    display: none;
+  }
+}
+
+@media (max-width: 355px) {
+  body.landing-mode .home-navigation .quick-directory {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

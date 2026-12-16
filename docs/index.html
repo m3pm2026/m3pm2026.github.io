@@ -11,6 +11,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <link rel="stylesheet" href="./styles.css?v=67">
+  <link rel="stylesheet" href="./homepage.css?v=1">
 </head>
 <body class="landing-mode">
   <div class="app-shell">
@@ -35,7 +36,8 @@
             <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
               <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <span>Install App / Pin on Home Screen</span>
+            <span class="install-label-internal">Install App / Pin on Home Screen</span>
+            <span class="install-label-home">Install app</span>
           </button>
         </div>
         <div class="brand-heading">
@@ -84,6 +86,62 @@
       </div>
 
       <nav class="quick-pills" id="quickPills" aria-label="Browse the conference">
+        <div class="home-navigation">
+          <div class="home-browse-tabs" role="group" aria-label="Homepage sections">
+            <label class="home-browse-tab">
+              <input type="radio" name="homepage-section" value="schedule" aria-controls="home-schedule" checked>
+              <span>Schedule</span>
+            </label>
+            <label class="home-browse-tab">
+              <input type="radio" name="homepage-section" value="directory" aria-controls="home-directory">
+              <span>Conference Directory</span>
+            </label>
+          </div>
+          <div class="home-section" id="home-schedule">
+            <div class="quick-links quick-days">
+              <button type="button" class="pill day-theme-day1" data-action="day" data-value="day1"><span>Day 1</span><small>Thu, 17 Dec</small></button>
+              <button type="button" class="pill day-theme-day2" data-action="day" data-value="day2"><span>Day 2</span><small>Fri, 18 Dec</small></button>
+              <button type="button" class="pill day-theme-day3" data-action="day" data-value="day3"><span>Day 3</span><small>Sat, 19 Dec</small></button>
+              <button type="button" class="pill day-theme-day4" data-action="day" data-value="day4"><span>Day 4</span><small>Sun, 20 Dec</small></button>
+            </div>
+          </div>
+          <div class="home-section" id="home-directory">
+            <div class="quick-links quick-directory">
+              <button type="button" class="pill tone-blue" data-action="tab" data-value="speakers" aria-label="Speakers">
+                <svg class="directory-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1m-7 8v3m-3 0h6"/></svg>
+                <span>Speakers</span>
+              </button>
+              <button type="button" class="pill tone-violet" data-action="tab" data-value="attendees">
+                <svg class="directory-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m3 9v-2a4 4 0 0 0-2-3.46"/></svg>
+                <span id="homeAttendeeLabel">Attendees</span>
+              </button>
+              <button type="button" class="pill tone-violet" data-action="posters" aria-label="Poster Sessions">
+                <svg class="directory-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H4zm8 12v5m-4 0h8M8 8h8m-8 4h5"/></svg>
+                <span>Posters</span>
+              </button>
+              <button type="button" class="pill tone-gold" data-action="tab" data-value="venues" aria-label="Venues &amp; Info">
+                <svg class="directory-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                <span>Venues</span>
+              </button>
+              <button type="button" class="pill tone-pink" data-action="tab" data-value="organizers" aria-label="Organizing Committee">
+                <svg class="directory-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4m-6 4v-4h12v4"/></svg>
+                <span>Committee</span>
+              </button>
+              <button type="button" class="pill tone-green" data-action="tab" data-value="groups" aria-label="Volunteers">
+                <svg class="directory-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 5.6a4.4 4.4 0 0 0-6.2 0L12 7.9l-2.3-2.3a4.4 4.4 0 1 0-6.2 6.2L12 20l8.5-8.2a4.4 4.4 0 0 0 0-6.2Z"/><path d="M8 12h2l1-2 2 4 1-2h2"/></svg>
+                <span>Volunteers</span>
+              </button>
+              <button type="button" class="pill tone-green hidden" data-ops-section data-action="tab" data-value="accommodation" aria-label="Accommodation">
+                <svg class="directory-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V6m18 12v-6a2 2 0 0 0-2-2h-8v5m-8 0h18"/><circle cx="7" cy="11" r="2"/></svg>
+                <span>Accommodation</span>
+              </button>
+              <a class="pill pill-link tone-blue" href="https://docs.google.com/forms/d/e/1FAIpQLSf0a_36cXG79JJrrcB2C_8v669xB54cyDBBdug8LphvXm9few/viewform" aria-label="PPT submission">
+                <svg class="directory-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H6V3zm7 0v5h4m-6 9v-5m-2 2 2-2 2 2"/></svg>
+                <span>PPT Submission</span>
+              </a>
+            </div>
+          </div>
+        </div>
         <div class="quick-section">
           <h2 class="quick-heading">Schedule by day</h2>
           <div class="quick-links quick-days">
@@ -389,5 +447,14 @@
   <script src="./reminder-schedule.js?v=35"></script>
   <script src="./web-push.js?v=33"></script>
   <script src="./app.js?v=80"></script>
+  <script>
+    {
+      const countSource = document.getElementById("participantsPill");
+      const homeLabel = document.getElementById("homeAttendeeLabel");
+      const updateHomeLabel = () => { homeLabel.textContent = countSource.textContent; };
+      new MutationObserver(updateHomeLabel).observe(countSource, { childList: true });
+      updateHomeLabel();
+    }
+  </script>
 </body>
 </html>
