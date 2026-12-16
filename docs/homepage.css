@@ -286,6 +286,7 @@ body.landing-mode .tool-btn {
 }
 
 .home-campus-map-view {
+  isolation: isolate;
   display: block;
   width: 100%;
   height: clamp(240px, 65vw, 380px);
