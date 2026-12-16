@@ -18,8 +18,12 @@ body.landing-mode .install-label-internal {
   display: none;
 }
 
+body.landing-mode {
+  --landing-content-width: min(calc(100% - 40px), 980px);
+}
+
 body.landing-mode .search-header {
-  width: min(calc(100% - 40px), 980px);
+  width: var(--landing-content-width);
   margin: max(16px, env(safe-area-inset-top)) auto 28px;
 }
 
@@ -136,8 +140,11 @@ body.landing-mode .tool-btn {
 }
 
 @media (max-width: 660px) {
+  body.landing-mode {
+    --landing-content-width: calc(100% - 28px);
+  }
+
   body.landing-mode .search-header {
-    width: calc(100% - 28px);
     margin: max(8px, env(safe-area-inset-top)) auto 22px;
   }
 
@@ -221,7 +228,9 @@ body.landing-mode .tool-btn {
 .landing-mode .home-campus-map {
   display: grid;
   gap: 12px;
-  margin: 16px clamp(16px, 3vw, 24px) 24px;
+  box-sizing: border-box;
+  width: var(--landing-content-width);
+  margin: 16px auto 24px;
   padding: 14px;
   border: 1px solid #bdcce3;
   border-radius: 18px;
