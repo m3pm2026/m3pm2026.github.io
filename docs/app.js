@@ -61,14 +61,27 @@
     email: "connect@infinipoint.ai"
   };
 
-  const DEFAULT_VENUE_MAPS = {
-    V001: [{ label: "Kalidas Auditorium Map", coords: "22.3164, 87.3106", query: "Kalidas Auditorium, IIT Kharagpur" }],
-    V002: [{ label: "Kalidas & Foyer Map", coords: "22.3164, 87.3106", query: "Kalidas Auditorium, IIT Kharagpur" }],
-    V003: [{ label: "Gargi Auditorium Map", coords: "22.3164, 87.3106", query: "Gargi Auditorium, IIT Kharagpur" }],
-    V004: [{ label: "Maitreyi Auditorium Map", coords: "22.3164, 87.3106", query: "Maitreyi Auditorium, IIT Kharagpur" }],
-    V005: [{ label: "Vikramshila (V3/V4) Map", coords: "22.3164, 87.3106", query: "Vikramshila, IIT Kharagpur" }],
-    V007: [{ label: "Hotel Greenland Map", coords: "22.342222, 87.316778", query: "22.342222, 87.316778" }],
-    V008: [{ label: "Wonder Country Club Map", query: "Wonder Country Club & Resort, Kharagpur" }]
+  const CAMPUS_MAP_URL = "https://student.iitkgp.ac.in/docs/UGAdmManual2024.pdf#page=6";
+  const TRACK_VENUE_IDS = { G: "V003", M: "V004", V3: "V005-V3", V4: "V005-V4" };
+  const campusPins = window.M3PM_CAMPUS_VENUE_PINS;
+  const VENUE_MAP_PINS = {
+    V001: [campusPins.kalidas],
+    V002: [campusPins.kalidas],
+    V003: [campusPins.gargi],
+    V004: [campusPins.maitreyi],
+    V005: [campusPins.v3, campusPins.v4],
+    "V005-V3": [campusPins.v3],
+    "V005-V4": [campusPins.v4],
+    V006: [{ label: "RK Hall", coordinates: [22.3221576, 87.3063714] }],
+    // The BEE charging-station register locates the charger on the hotel property.
+    V007: [{ label: "Hotel Greenland Towers", coordinates: [22.380721, 87.365968] }],
+    // Coordinates from the resort's own location page.
+    V008: [{ label: "Wonder Country Club & Resort", coordinates: [22.367440875673253, 87.33919412311062] }],
+    V009: [{ label: "Technology Guest House", coordinates: [22.31589, 87.30401] }],
+    V010: [
+      { label: "Sarojini Naidu Hall", coordinates: [22.3183537, 87.3074867] },
+      { label: "Indira Gandhi Hall", coordinates: [22.3177436, 87.3068611] }
+    ]
   };
 
   const VENUE_FILTERS = [
@@ -683,6 +696,7 @@
     male: "Male Accommodation",
     female: "Female Accommodation"
   };
+  const ACCOMMODATION_VENUE_IDS = { tgh: "V009", male: "V006", female: "V010" };
   const REGISTRATION_FEE_SECTION = "Registration fee payments";
   const ACCOMMODATION_CONTACT_SECTION = "Accommodation contacts";
 
@@ -1673,40 +1687,52 @@
 
   function getVenueMapLinks(v) {
     if (!v) return [];
+    // The shared pins take precedence over the legacy coordinates in the venue feed.
+    const pins = VENUE_MAP_PINS[v.item_id];
+    if (pins) {
+      return pins.map(({ label, coordinates }) => ({
+        label: label + " map",
+        url: googleMapsSearchUrl(coordinates.join(",")),
+        coords: coordinates.join(", ")
+      }));
+    }
+
     const customUrl = String(v.map_url || "").trim();
     const customCoords = String(v.coordinates || "").trim();
-    const hasCoordPair = /^-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?$/.test(customCoords);
-
     if (customUrl.toLowerCase().startsWith("http")) {
       return [{ label: "Open in Google Maps", url: customUrl, coords: customCoords }];
     }
-    if (hasCoordPair) {
-      const compact = customCoords.replace(/\s+/g, "");
-      return [{ label: "Open in Google Maps", url: googleMapsSearchUrl(compact), coords: customCoords }];
-    }
-    const preset = DEFAULT_VENUE_MAPS[v.item_id];
-    if (preset && preset.length) {
-      return preset.map((item) => ({
-        label: item.label,
-        url: googleMapsSearchUrl(item.coords ? item.coords.replace(/\s+/g, "") : item.query),
-        coords: item.coords || ""
-      }));
+    if (/^-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?$/.test(customCoords)) {
+      return [{ label: "Open in Google Maps", url: googleMapsSearchUrl(customCoords.replace(/\s+/g, "")), coords: customCoords }];
     }
     const fallbackQuery = [v.title, v.location_or_code, "IIT Kharagpur"].filter(Boolean).join(", ");
     return [{ label: "Open in Google Maps", url: googleMapsSearchUrl(fallbackQuery), coords: "" }];
   }
 
-  function getScheduleVenueMapLink(s) {
-    const vStr = `${s.venue_code || ""} ${s.venue_full || ""}`.toLowerCase();
-    if (vStr.includes("kalidas")) return getVenueMapLinks({ item_id: "V002" })[0];
-    if (vStr.includes("gargi") || /\bg\b/.test(vStr)) return getVenueMapLinks({ item_id: "V003" })[0];
-    if (vStr.includes("maitreyi") || /\bm\b/.test(vStr)) return getVenueMapLinks({ item_id: "V004" })[0];
-    if (vStr.includes("v3") || vStr.includes("v4")) return getVenueMapLinks({ item_id: "V005" })[0];
-    return {
-      label: "Venue Map",
-      url: googleMapsSearchUrl(`${s.venue_full || s.venue_code || "IIT Kharagpur"}, IIT Kharagpur`),
-      coords: "22.3164, 87.3106"
-    };
+  function getScheduleVenueMapLinks(session) {
+    const venue = `${session.venue_code || ""} ${session.venue_full || ""}`;
+    if (/kalidas/i.test(venue) || /^foyer$/i.test(session.venue_code || "")) {
+      return getVenueMapLinks({ item_id: "V002" });
+    }
+
+    const codeList = String(session.venue_code || "").toUpperCase().split(/\s*\+\s*/);
+    const codes = [
+      ["G", /\bgargi\b/i],
+      ["M", /\b(?:maitree|maitrayee|maitreyi)\b/i],
+      ["V3", /\bV3\b/i],
+      ["V4", /\bV4\b/i],
+    ].filter(([code, match]) => codeList.includes(code) || match.test(venue));
+    if (codes.length) {
+      return codes.flatMap(([code]) => getVenueMapLinks({ item_id: TRACK_VENUE_IDS[code] }));
+    }
+
+    if (!venue.trim() || /^Workshop Venue$/i.test(session.venue_code || "")) {
+      return [{ label: "Campus map", url: CAMPUS_MAP_URL }];
+    }
+    return [{
+      label: "Venue map",
+      url: googleMapsSearchUrl(`${session.venue_full || session.venue_code}, IIT Kharagpur`)
+    }];
   }
 
   function venueVolunteerGroups(venue) {
@@ -1752,7 +1778,7 @@
       <section class="venue-explorer" aria-labelledby="venueExplorerHeading">
         <div class="venue-explorer-heading">
           <h2 id="venueExplorerHeading">Venues &amp; Info</h2>
-          <a class="map-link-pill" href="https://student.iitkgp.ac.in/docs/UGAdmManual2024.pdf#page=6"
+          <a class="map-link-pill" href="${esc(CAMPUS_MAP_URL)}"
             target="_blank" rel="noopener">${SVG.mapPin} Campus map</a>
         </div>
         <div class="venue-filters" role="group" aria-label="Filter places by category">
@@ -1765,12 +1791,15 @@
     `;
   }
 
-  function renderVenueCard(v) {
-    const map = getVenueMapLinks(v)[0];
+  function venueDirectionsUrl(map) {
     const destination = map.coords || new URL(map.url).searchParams.get("query");
-    const directions = destination
+    return destination
       ? "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(destination)
       : map.url;
+  }
+
+  function renderVenueCard(v) {
+    const maps = getVenueMapLinks(v);
     const tone = venueCategory(v)?.tone || "gold";
     return `
       <article class="card venue-card tone-${tone}" data-kind="venue" data-id="${esc(v.item_id)}">
@@ -1784,8 +1813,14 @@
         ${v.details && v.category !== "Partner Hotel" ? `<p class="card-snippet">${renderTextWithContactIcons(v.details)}</p>` : ""}
         ${renderVenueContacts(v)}
         <div class="venue-card-actions">
-          <a class="map-link-pill" href="${esc(directions)}" target="_blank" rel="noopener"
-            aria-label="Directions to ${esc(v.title)}">${SVG.mapPin} Directions</a>
+          ${maps.map((map) => {
+            const name = maps.length > 1 ? map.label.replace(/ map$/, "") : v.title;
+            return `
+              <a class="map-link-pill" href="${esc(venueDirectionsUrl(map))}" target="_blank" rel="noopener"
+                aria-label="Directions to ${esc(name)}">${SVG.mapPin}
+                ${maps.length > 1 ? esc(name) : "Directions"}</a>
+            `;
+          }).join("")}
           <button class="pill tone-${tone}" type="button" data-venue-detail="${esc(v.item_id)}"
             aria-label="Details for ${esc(v.title)}">Details</button>
         </div>
@@ -2204,7 +2239,8 @@
         const slot = schedule.find((session) => session.slot_id === talk.slot_id);
         const venue = talk.venue_id && venueInfo.find((item) => item.item_id === talk.venue_id);
         const venueName = venue?.title || talk.venue || "Venue to be announced";
-        const mapLink = venue && getVenueMapLinks(venue)[0];
+        const mappedVenue = venue || (VENUE_MAP_PINS[talk.venue_id] ? { item_id: talk.venue_id } : null);
+        const mapLink = getVenueMapLinks(mappedVenue)[0];
         const time = programmeTalkTime(talk, slot);
         const date = slot?.date && slot.date !== slot.day_label ? slot.date : "";
         return `<div class="mini-link-card">
@@ -2276,6 +2312,14 @@
           aria-labelledby="accommodation-tab-${key}" ${key === section ? "" : "hidden"}>
           ${key === section ? `
             <h4>${esc(label)} (${ordered.length})</h4>
+            <div class="map-links-row">
+              ${getVenueMapLinks({ item_id: ACCOMMODATION_VENUE_IDS[key] }).map((map) => `
+                <a class="map-link-pill" href="${esc(venueDirectionsUrl(map))}" target="_blank" rel="noopener"
+                  aria-label="Directions to ${esc(map.label.replace(/ map$/, ""))}">
+                  ${SVG.mapPin} ${esc(map.label)}
+                </a>
+              `).join("")}
+            </div>
             <div class="accommodation-list">
               ${ordered.map((row) => {
                 const key = paymentNameKey(row.subject);
@@ -2592,6 +2636,7 @@
     const keynoteOnly = slot.format === "Parallel Keynotes";
     const time = [slot.start_time, slot.end_time].filter(Boolean).join(" – ");
     const hall = TRACK_HALLS[track.venue_code];
+    const hallMap = hall && getVenueMapLinks({ item_id: TRACK_VENUE_IDS[track.venue_code] })[0];
     const metadata = [time, hall?.label, track.keynote && !keynoteOnly ? "Includes a keynote" : "",
       track.tentative ? "Tentative track placement" : ""].filter(Boolean);
     const chairs = renderChairs(track);
@@ -2602,8 +2647,8 @@
         </h3>
         <p class="card-sub">${esc(metadata.join(" · "))}</p>
         <div class="map-links-row">
-          ${hall ? `
-            <a class="map-link-pill" href="${esc(googleMapsSearchUrl(hall.label + ", IIT Kharagpur"))}" target="_blank" rel="noopener">
+          ${hallMap ? `
+            <a class="map-link-pill" href="${esc(hallMap.url)}" target="_blank" rel="noopener">
               ${SVG.mapPin} <span>Hall map</span>
             </a>
           ` : ""}
@@ -2729,7 +2774,7 @@
     els.detailEyebrow.textContent = `${s.day_label} (${s.date}) | ${s.start_time}${s.end_time ? " - " + s.end_time : ""}`;
     els.detailTitle.textContent = s.session_title;
 
-    const schedMap = getScheduleVenueMapLink(s);
+    const scheduleMaps = tracks.length ? [] : getScheduleVenueMapLinks(s);
     els.detailBody.innerHTML = `
       ${contributor ? "" : `
       <div class="detail-block detail-panel tone-blue">
@@ -2737,10 +2782,12 @@
         <p style="margin:0;"><strong>${esc(s.venue_full)}</strong></p>
         ${tracks.length ? "" : `
           <div class="map-links-row">
-            <a class="map-link-pill" href="${esc(schedMap.url)}" target="_blank" rel="noopener">
-              ${SVG.mapPin}
-              <span>${esc(schedMap.label)}</span>
-            </a>
+            ${scheduleMaps.map(({ url, label }) => `
+              <a class="map-link-pill" href="${esc(url)}" target="_blank" rel="noopener">
+                ${SVG.mapPin}
+                <span>${esc(label)}</span>
+              </a>
+            `).join("")}
             ${renderReminderBell(s)}
           </div>
         `}

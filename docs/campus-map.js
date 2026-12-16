@@ -2,14 +2,7 @@
   const container = document.getElementById("homeCampusView");
   if (!container || !window.L) return;
 
-  const venues = {
-    kalidas: [22.3165587, 87.3105769],
-    gargi: [22.3164565, 87.3111126],
-    maitreyi: [22.3165269, 87.3110893],
-    // V3 and V4 are on the southern frontage of the lecture halls.
-    v3: [22.31563, 87.31064],
-    v4: [22.31566, 87.31085]
-  };
+  const venues = window.M3PM_CAMPUS_VENUE_PINS;
   const map = L.map(container, {
     zoomSnap: 0.001,
     zoomDelta: 1,
@@ -24,7 +17,7 @@
 
   const buttons = document.querySelectorAll("[data-campus-venue]");
   for (const button of buttons) {
-    const coordinates = venues[button.dataset.campusVenue];
+    const { coordinates } = venues[button.dataset.campusVenue];
     const name = button.textContent.trim();
     const marker = L.marker(coordinates, {
       title: name,
