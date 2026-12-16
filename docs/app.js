@@ -10,6 +10,7 @@
   const SEEN_BROADCASTS_KEY = "m3pm_2026_seen_broadcasts_v1";
   const DISMISSED_BROADCASTS_KEY = "m3pm_2026_dismissed_broadcasts_v1";
   const REMOVED_BROADCASTS_KEY = "m3pm_2026_removed_broadcasts_v1";
+  const BROADCAST_REFRESH_MS = 20_000;
   const RETIRED_TEST_BROADCASTS = new Set([
     "B-1797071581398", "B-1797071673687", "B-1797072924049", "B-1797073041527", "B-1797073058514"
   ]);
@@ -1215,6 +1216,7 @@
   async function syncOpsData(silent = true) {
     const appsUrl = getAppsScriptUrl();
     const { sessionPin, loggedInEmail, rememberedOps } = state;
+    const request = ++broadcastRequest;
     if (!appsUrl || !hasOpsCredentials()) return false;
     if (rememberedOps && rememberedOps.expires <= Date.now()) {
       await signOutOfOps();
@@ -1240,7 +1242,7 @@
       }
       if (json && json.ok && json.mode === "ops" && Array.isArray(json.people)) {
         json.logged_in_email = json.logged_in_email || loggedInEmail;
-        state.data = applyEnrichment(json, true);
+        state.data = applyEnrichment(reconcileDirectoryBroadcasts(json, request), true);
         if (!rememberedOps) sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(state.data));
         setModeUI("ops", json.logged_in_email);
         updateAttendeeCount();
@@ -1265,10 +1267,13 @@
   }
 
   async function syncPublicData(target = getAppsScriptUrl() || SNAPSHOT_URL) {
+    const request = ++broadcastRequest;
     try {
       const res = await fetch(target, { cache: "no-store" });
       if (!res.ok) throw new Error("HTTP " + res.status);
-      return applyPublicPayload(await res.json(), true);
+      const payload = await res.json();
+      if (state.mode === "ops" || payload?.mode !== "public" || !Array.isArray(payload.people)) return false;
+      return applyPublicPayload(reconcileDirectoryBroadcasts(payload, request), true);
     } catch (_) {
       return false;
     }
@@ -3125,9 +3130,9 @@
           showToast("Announcement removed on this device.");
           return;
         }
-        const hideBtn = e.target.closest("[data-hide-broadcast]");
-        if (hideBtn) {
-          deactivateBroadcast(hideBtn.dataset.hideBroadcast, hideBtn);
+        const removeForEveryoneBtn = e.target.closest("[data-remove-broadcast-for-everyone]");
+        if (removeForEveryoneBtn) {
+          removeBroadcastForEveryone(removeForEveryoneBtn.dataset.removeBroadcastForEveryone, removeForEveryoneBtn);
         }
       });
     }
@@ -3568,6 +3573,51 @@
     }
   }
 
+  let broadcastRequest = 0;
+  let latestBroadcastUpdate = 0;
+  let broadcastRefresh = null;
+  const broadcastChanges = typeof BroadcastChannel === "function" ? new BroadcastChannel("m3pm-broadcasts") : null;
+
+  function reconcileDirectoryBroadcasts(payload, request) {
+    if (request < latestBroadcastUpdate && state.data) {
+      payload.broadcasts = state.data.broadcasts;
+    } else {
+      latestBroadcastUpdate = request;
+    }
+    return payload;
+  }
+
+  function refreshBroadcasts() {
+    if (broadcastRefresh) return broadcastRefresh;
+    const appsUrl = getAppsScriptUrl();
+    if (!appsUrl || !state.data) return;
+    const { mode, loggedInEmail, sessionPin, rememberedOps } = state;
+    if (mode === "ops" && !hasOpsCredentials()) return;
+    const request = ++broadcastRequest;
+    const credentials = mode === "ops" ? getOpsCredentials() : {};
+    broadcastRefresh = fetch(appsUrl, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "broadcast_feed", mode, ...credentials })
+    }).then(async (response) => {
+      if (!response.ok) return;
+      const json = await response.json();
+      if (!json.ok || json.action !== "broadcast_feed" || !Array.isArray(json.broadcasts) ||
+          request < latestBroadcastUpdate || !state.data || state.mode !== mode ||
+          state.loggedInEmail !== loggedInEmail || state.sessionPin !== sessionPin ||
+          state.rememberedOps !== rememberedOps) return;
+      latestBroadcastUpdate = request;
+      const broadcasts = json.broadcasts.filter((item) => !RETIRED_TEST_BROADCASTS.has(item.broadcast_id));
+      if (JSON.stringify(state.data.broadcasts) === JSON.stringify(broadcasts)) return;
+      state.data.broadcasts = broadcasts;
+      if (mode === "ops" && !rememberedOps) {
+        sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(state.data));
+      }
+      processIncomingBroadcasts(broadcasts);
+    }).catch(() => {}).finally(() => { broadcastRefresh = null; });
+    return broadcastRefresh;
+  }
+
   function getVisibleBroadcasts() {
     const raw = (state.data && Array.isArray(state.data.broadcasts)) ? state.data.broadcasts : [];
     const removed = getBroadcastIdSet(REMOVED_BROADCASTS_KEY);
@@ -3678,6 +3728,13 @@
     `;
   }
 
+  function canRemoveBroadcastForEveryone(broadcast) {
+    return state.mode === "ops" && Boolean(state.loggedInEmail) && (
+      state.data?.can_remove_any_broadcast === true ||
+      broadcast.sender_email?.trim().toLowerCase() === state.loggedInEmail.toLowerCase()
+    );
+  }
+
   function renderBroadcastFeed() {
     if (!els.broadcastFeedList) return;
     if (els.broadcastComposerBox) {
@@ -3706,7 +3763,7 @@
             <div class="broadcast-banner-actions">
               <button type="button" class="link-btn" data-remove-broadcast="${esc(b.broadcast_id)}"
                 aria-label="Remove announcement on this device">Remove</button>
-              ${state.mode === "ops" ? `<button type="button" class="link-btn" data-hide-broadcast="${esc(b.broadcast_id)}">Hide for everyone</button>` : ""}
+              ${canRemoveBroadcastForEveryone(b) ? `<button type="button" class="link-btn" data-remove-broadcast-for-everyone="${esc(b.broadcast_id)}">Remove for everyone</button>` : ""}
             </div>
           </div>
           <div class="broadcast-card-title">${renderTextWithContactIcons(b.title)}</div>
@@ -3766,6 +3823,8 @@
         throw new Error(json.message || json.error || "Unable to send broadcast.");
       }
 
+      latestBroadcastUpdate = ++broadcastRequest;
+      broadcastChanges?.postMessage("changed");
       if (json.broadcast && json.broadcast.broadcast_id) {
         addBroadcastIdToSet(SEEN_BROADCASTS_KEY, json.broadcast.broadcast_id);
       }
@@ -3792,44 +3851,44 @@
     }
   }
 
-  async function deactivateBroadcast(broadcastId, btnEl) {
+  async function removeBroadcastForEveryone(broadcastId, button) {
+    const broadcast = getVisibleBroadcasts().find((item) => item.broadcast_id === broadcastId);
     const appsUrl = getAppsScriptUrl();
-    if (!appsUrl || state.mode !== "ops" || !hasOpsCredentials()) {
-      showToast("Please sign in via Organizer Login to hide announcements.");
-      return;
-    }
-    if (btnEl) {
-      btnEl.disabled = true;
-      btnEl.textContent = "Hiding...";
-    }
+    if (!appsUrl || !hasOpsCredentials() || !broadcast || !canRemoveBroadcastForEveryone(broadcast)) return;
+    if (!window.confirm("Remove this announcement for everyone? It will disappear from other devices when they sync.")) return;
+
+    button.disabled = true;
+    button.textContent = "Removing…";
     try {
       const res = await fetch(appsUrl, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
-          action: "deactivate_broadcast",
+          action: "remove_broadcast_for_everyone",
           ...getOpsCredentials(),
           broadcast_id: broadcastId
         })
       });
       const json = await res.json();
-      if (!json.ok || json.action !== "deactivate_broadcast") {
-        throw new Error(json.message || "Could not hide announcement.");
+      if (!json.ok || json.action !== "remove_broadcast_for_everyone") {
+        throw new Error(json.message || "Could not remove the announcement for everyone.");
       }
-      if (state.data) {
-        state.data.broadcasts = Array.isArray(json.broadcasts) ? json.broadcasts : [];
+      latestBroadcastUpdate = ++broadcastRequest;
+      broadcastChanges?.postMessage("changed");
+      addBroadcastIdToSet(REMOVED_BROADCASTS_KEY, broadcastId);
+      if (state.mode === "ops" && state.data) {
+        state.data.broadcasts = state.data.broadcasts.filter((item) => item.broadcast_id !== broadcastId);
         if (!state.rememberedOps) sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(state.data));
       }
       renderBroadcastBanner();
       renderBroadcastFeed();
       updateAlertsButtonUI();
-      showToast("Announcement removed.");
+      showToast("Announcement removed for everyone.");
     } catch (err) {
-      if (btnEl) {
-        btnEl.disabled = false;
-        btnEl.textContent = "Hide";
-      }
-      showToast(err.message || "Unable to hide announcement.");
+      showToast(err.message || "Unable to remove the announcement for everyone.");
+    } finally {
+      button.disabled = false;
+      button.textContent = "Remove for everyone";
     }
   }
 
@@ -4306,7 +4365,12 @@
         .then((registration) => registration && backgroundPush.start(registration))
         .catch(() => {});
       navigator.serviceWorker.addEventListener("message", (e) => {
-        if (e.data?.type === "m3pm-open-alerts") openAlertsModal(e.data.view === "announcements" ? "announcements" : "reminders");
+        if (e.data?.type === "m3pm-refresh-broadcasts") refreshBroadcasts();
+        if (e.data?.type === "m3pm-open-alerts") {
+          const announcements = e.data.view === "announcements";
+          if (announcements) refreshBroadcasts();
+          openAlertsModal(announcements ? "announcements" : "reminders");
+        }
       });
     }
   }
@@ -4378,6 +4442,10 @@
   updateActiveNow();
   setInterval(updateActiveNow, 60000);
   setInterval(pollLiveUpdates, 60000);
+  setInterval(() => {
+    if (!document.hidden) refreshBroadcasts();
+  }, BROADCAST_REFRESH_MS);
+  broadcastChanges?.addEventListener("message", () => refreshBroadcasts());
   if (backgroundPush.supported) setInterval(() => backgroundPush.sync(), 120_000);
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) {
@@ -4386,6 +4454,7 @@
       updateAlertsButtonUI();
       if (!els.alertsModal.classList.contains("hidden")) renderAlertsModal();
       checkUpcomingAlerts();
+      refreshBroadcasts();
       pollLiveUpdates();
     }
   });

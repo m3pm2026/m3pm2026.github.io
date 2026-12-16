@@ -75,8 +75,10 @@ test('the worker displays a push with no client page and opens Alerts on click',
   const handlers = {};
   const shown = [];
   const opened = [];
-  const self = { registration:{showNotification:async (...args)=>shown.push(args)}, addEventListener:(name, fn)=>handlers[name]=fn };
-  const clients = { matchAll:async()=>[], openWindow:async (url)=>opened.push(url) };
+  const messages = [];
+  let windows = [];
+  const self = { registration:{scope:'https://example.org/',showNotification:async (...args)=>shown.push(args)}, addEventListener:(name, fn)=>handlers[name]=fn };
+  const clients = { matchAll:async()=>windows, openWindow:async (url)=>opened.push(url) };
   vm.runInNewContext(readFileSync(new URL('../docs/sw.js', import.meta.url),'utf8'), { self, clients });
   let completion;
   const waitUntil = (promise) => { completion = promise; };
@@ -87,6 +89,10 @@ test('the worker displays a push with no client page and opens Alerts on click',
   handlers.notificationclick({waitUntil, notification:{data:shown[0][1].data, close(){}}});
   await completion;
   assert.equal(opened[0], './?alert=announcements');
+  windows = [{url:'https://example.org/', postMessage:(message)=>messages.push(message.type)}];
+  handlers.push({waitUntil, data:{json:()=>({title:'M3PM', body:'Update', tag:'test', view:'announcements'})}});
+  await completion;
+  assert.deepEqual(messages, ['m3pm-refresh-broadcasts']);
 });
 
 
@@ -148,6 +154,80 @@ test('Apps Script enrolls private devices, binds organizer access to their token
   assert.notEqual(remaining.revision,feed.revision);
   assert.equal(call('web_push_prune',{secret,devices:remaining.devices}).ok,true);
   assert.equal(call('web_push_feed',{secret}).devices.length,0);
+});
+
+test('announcement removal checks the sender and committee on both routes and removes the row from live feeds', () => {
+  const secretary = 'secretary@example.org';
+  const sender = 'sender@example.org';
+  const volunteer = 'volunteer@example.org';
+  const pin = 'test-team-password';
+  const secret = 'test secret for the announcement push feed';
+  const people = [
+    ['email', 'primary_category', 'all_categories'],
+    [secretary, 'Speaker', 'Speaker | Secretary'],
+    [sender, 'Volunteer', 'Volunteer'],
+    [volunteer, 'Volunteer Leadership', 'Volunteer Leadership']
+  ];
+  const rows = [
+    ['broadcast_id', 'timestamp_utc', 'audience', 'title', 'message', 'sender_email', 'active'],
+    ['B-public', new Date().toISOString(), 'all', 'Public update', 'Details', sender.toUpperCase(), 'yes'],
+    ['', '', '', '', '', '', ''],
+    ['', new Date().toISOString(), 'organizers', 'Legacy update', 'Details', '', 'yes']
+  ];
+  let writes = 0;
+  const asSheet = (values) => ({ getDataRange: () => ({ getValues: () => values }) });
+  const broadcasts = {
+    ...asSheet(rows),
+    getLastColumn: () => rows[0].length,
+    getRange(row, col) {
+      return {
+        getValues: () => [rows[row - 1]],
+        setValue(value) { rows[row - 1][col - 1] = value; writes++; }
+      };
+    }
+  };
+  const sheets = { People: asSheet(people), Broadcasts: broadcasts };
+  const properties = { TEAM_LOGIN_PASSWORD: pin, WEB_PUSH_SHARED_SECRET: secret };
+  const ctx = vm.createContext({
+    PropertiesService: { getScriptProperties: () => ({ getProperty: (key) => properties[key] ?? null }) },
+    SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: (name) => sheets[name] }), flush() {} },
+    LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock() {} }) }
+  });
+  vm.runInContext(readFileSync(new URL('../apps_script/Code.gs', import.meta.url), 'utf8'), ctx);
+  ctx.jsonResponse_ = (response) => response;
+  ctx.buildDirectoryPayload_ = (includeOps) => ({ broadcasts: ctx.readBroadcasts_(broadcasts, includeOps) });
+
+  const post = (body) => ctx.doPost({ postData: { contents: JSON.stringify(body) } });
+  const remove = (email, id, action = 'remove_broadcast_for_everyone') => post({ action, email, pin, broadcast_id: id });
+  const pushFeed = () => post({ action: 'web_push_feed', secret, device_revision: '0' }).broadcasts;
+  const publicFeed = () => post({ action: 'broadcast_feed', mode: 'public' }).broadcasts;
+  assert.equal(ctx.doGet().broadcasts[0].broadcast_id, 'B-public');
+  assert.equal(publicFeed().length, 1);
+  assert.equal('sender_email' in publicFeed()[0], false);
+  assert.equal(post({ action: 'broadcast_feed', mode: 'ops', email: sender }).ok, false);
+  assert.equal(post({ action: 'broadcast_feed', mode: 'ops', email: sender, pin }).broadcasts.length, 2);
+  assert.equal(pushFeed().length, 2);
+  assert.equal(post({ mode: 'ops', email: secretary, pin }).can_remove_any_broadcast, true);
+  assert.equal(post({ mode: 'ops', email: volunteer, pin }).can_remove_any_broadcast, false);
+  assert.equal(post({ action: 'remove_broadcast_for_everyone', broadcast_id: 'B-public' }).ok, false);
+  assert.equal(remove(volunteer, 'B-public').error, 'BROADCAST_REMOVAL_FORBIDDEN');
+  assert.equal(remove(volunteer, 'B-public', 'deactivate_broadcast').error, 'BROADCAST_REMOVAL_FORBIDDEN');
+  assert.equal(writes, 0);
+
+  assert.equal(remove(sender, 'B-public').ok, true);
+  assert.equal(remove(sender, 'B-public').ok, true);
+  assert.equal(writes, 1);
+  assert.equal(ctx.doGet().broadcasts.length, 0);
+  assert.equal(publicFeed().length, 0);
+  assert.equal(pushFeed().length, 1);
+  assert.equal(pushFeed()[0].broadcast_id, 'B-ROW-3');
+
+  assert.equal(remove(secretary, 'missing').error, 'BROADCAST_NOT_FOUND');
+  const legacyResult = remove(secretary, 'B-ROW-3', 'deactivate_broadcast');
+  assert.equal(legacyResult.ok, true);
+  assert.equal(legacyResult.broadcasts.length, 0);
+  assert.equal(rows[3][6], 'no');
+  assert.equal(pushFeed().length, 0);
 });
 
 test('phone test picks exactly one subscription and refuses unmatched or ambiguous codes', async () => {

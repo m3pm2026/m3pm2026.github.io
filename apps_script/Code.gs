@@ -189,6 +189,16 @@ function doPost(e) {
     }
     return jsonResponse_({ ok: true });
   }
+  if (action === "broadcast_feed") {
+    var includeOps = body.mode === "ops";
+    if (includeOps) {
+      var authFeed = verifyOpsAuth_(body, true);
+      if (!authFeed.ok) return jsonResponse_(authFeed);
+    }
+    var feedSheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Broadcasts");
+    return jsonResponse_({ ok: true, action: action, broadcasts: readBroadcasts_(feedSheet, includeOps) });
+  }
+
   if (action === "broadcast") {
     var authB = verifyOpsAuth_(body, true);
     if (!authB.ok) return jsonResponse_(authB);
@@ -215,7 +225,7 @@ function doPost(e) {
     });
   }
 
-  if (action === "deactivate_broadcast") {
+  if (action === "remove_broadcast_for_everyone" || action === "deactivate_broadcast") {
     var authD = verifyOpsAuth_(body, true);
     if (!authD.ok) return jsonResponse_(authD);
 
@@ -228,12 +238,13 @@ function doPost(e) {
       });
     }
 
-    var remaining = deactivateBroadcast_(targetId);
-    return jsonResponse_({
-      ok: true,
-      action: "deactivate_broadcast",
-      broadcasts: remaining
-    });
+    var result = removeBroadcastForEveryone_(targetId, authD.email);
+    result.action = action;
+    if (result.ok && action === "deactivate_broadcast") {
+      var ss = SpreadsheetApp.getActiveSpreadsheet();
+      result.broadcasts = readBroadcasts_(ss.getSheetByName("Broadcasts"), true);
+    }
+    return jsonResponse_(result);
   }
 
   if (body.mode !== "ops") {
@@ -250,6 +261,7 @@ function doPost(e) {
   var payload = buildDirectoryPayload_(true);
   payload.ok = true;
   payload.logged_in_email = auth.email;
+  payload.can_remove_any_broadcast = isConferenceOrganizer_(auth.email);
   payload.can_edit_registration = auth.email === REGISTRATION_DESK_EMAIL_ && Boolean(registrationDeskPin_());
   if (auth.email && !body.remember_token && isOpsRememberToken_(body.remember_device)) {
     payload.remember_until = saveOpsRememberedSession_(body.remember_device, auth.email);
@@ -674,18 +686,61 @@ function appendBroadcast_(audience, title, message, senderEmail) {
   };
 }
 
-function deactivateBroadcast_(broadcastId) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sheet = ss.getSheetByName("Broadcasts");
-  if (!sheet) return [];
-  var vals = sheet.getDataRange().getValues();
-  for (var r = 1; r < vals.length; r++) {
-    if (str_(vals[r][0]) === broadcastId) {
-      sheet.getRange(r + 1, 7).setValue("no");
-      break;
-    }
+function removeBroadcastForEveryone_(broadcastId, email) {
+  var isOrganizer = isConferenceOrganizer_(email);
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(3000)) {
+    return { ok: false, error: "BROADCAST_BUSY", message: "Announcements are being updated. Please try again." };
   }
-  return readBroadcasts_(sheet, true);
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Broadcasts");
+    var rows = readObjects_(sheet, true);
+    var index = rows.findIndex(function (row, i) { return broadcastId_(row, i) === broadcastId; });
+    if (index === -1) {
+      return { ok: false, error: "BROADCAST_NOT_FOUND", message: "This announcement could not be found." };
+    }
+
+    var row = rows[index];
+    if (!isOrganizer && (!email || cleanEmail_(row.sender_email).toLowerCase() !== email)) {
+      return {
+        ok: false,
+        error: "BROADCAST_REMOVAL_FORBIDDEN",
+        message: "Only the sender or a conference organizer can remove this announcement for everyone."
+      };
+    }
+
+    var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(str_);
+    var activeColumn = headers.lastIndexOf("active") + 1;
+    if (!activeColumn) {
+      return { ok: false, error: "MISSING_BROADCAST_STATUS", message: "The Broadcasts sheet is missing its active column." };
+    }
+    if (str_(row.active).toLowerCase() !== "no") {
+      sheet.getRange(row.sheetRow, activeColumn).setValue("no");
+      SpreadsheetApp.flush();
+    }
+    return { ok: true };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function broadcastId_(row, index) {
+  return str_(row.broadcast_id) || ("B-ROW-" + (index + 2));
+}
+
+function hasOrganizerCategory_(primary, categories) {
+  return [primary].concat(categories).some(function (category) {
+    return ["Chief Patron", "Convener", "Co-Convener", "Secretary", "Treasurer"].indexOf(category) !== -1;
+  });
+}
+
+function isConferenceOrganizer_(email) {
+  if (!email) return false;
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  return readObjects_(ss.getSheetByName("People")).some(function (person) {
+    return cleanEmail_(person.email).toLowerCase() === email &&
+      hasOrganizerCategory_(str_(person.primary_category), splitPipe_(person.all_categories));
+  });
 }
 
 function readBroadcasts_(sheet, includeOps) {
@@ -706,7 +761,7 @@ function readBroadcasts_(sheet, includeOps) {
     if (!title && !message) continue;
 
     var ts = str_(row.timestamp_utc);
-    var id = str_(row.broadcast_id) || ("B-ROW-" + (i + 2));
+    var id = broadcastId_(row, i);
     var item = {
       broadcast_id: id,
       timestamp_utc: ts,
@@ -836,9 +891,7 @@ function buildDirectoryPayload_(includeOps) {
     if (!includeOps) {
       var email = cleanEmail_(p.email);
       var volunteer = categories.indexOf("Volunteer") !== -1 || categories.indexOf("Volunteer Leadership") !== -1;
-      var organizer = [primary].concat(categories).some(function (category) {
-        return ["Chief Patron", "Convener", "Co-Convener", "Secretary", "Treasurer"].indexOf(category) !== -1;
-      });
+      var organizer = hasOrganizerCategory_(primary, categories);
       if (isDirectoryEmail_(email) && (volunteer || (organizer && /@(?:[a-z0-9-]+\.)*iitkgp\.ac\.in$/i.test(email)))) {
         item.public_email = email;
       }
@@ -963,7 +1016,7 @@ function readConfigMap_(sheet) {
   return out;
 }
 
-function readObjects_(sheet) {
+function readObjects_(sheet, includeSheetRow) {
   if (!sheet) return [];
   var vals = sheet.getDataRange().getValues();
   if (vals.length < 2) return [];
@@ -978,7 +1031,10 @@ function readObjects_(sheet) {
       obj[headers[c]] = row[c];
       if (str_(row[c]) !== "") empty = false;
     }
-    if (!empty) rows.push(obj);
+    if (!empty) {
+      if (includeSheetRow) obj.sheetRow = r + 1;
+      rows.push(obj);
+    }
   }
   return rows;
 }

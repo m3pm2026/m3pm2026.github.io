@@ -1,4 +1,4 @@
-const CACHE_NAME = "m3pm-2026-v92";
+const CACHE_NAME = "m3pm-2026-v94";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -7,7 +7,7 @@ const SHELL_ASSETS = [
   "./config.js?v=32",
   "./reminder-schedule.js?v=35",
   "./web-push.js?v=33",
-  "./app.js?v=85",
+  "./app.js?v=87",
   "./manifest.webmanifest",
   "./data/public_snapshot.json",
   "./data/profiles_enrichment.json",
@@ -70,13 +70,23 @@ self.addEventListener("push", (event) => {
     return;
   }
   if (!message || typeof message.title !== "string" || typeof message.body !== "string") return;
-  event.waitUntil(self.registration.showNotification(message.title, {
+  const notification = self.registration.showNotification(message.title, {
     body: message.body,
     icon: "./icons/icon-192.png",
     badge: "./icons/icon-192.png",
     tag: message.tag,
     data: { view: message.view === "announcements" ? "announcements" : "reminders" }
-  }));
+  });
+  if (message.view !== "announcements") {
+    event.waitUntil(notification);
+    return;
+  }
+  const refresh = clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+    for (const client of list) {
+      if (client.url.startsWith(self.registration.scope)) client.postMessage({ type: "m3pm-refresh-broadcasts" });
+    }
+  });
+  event.waitUntil(Promise.all([notification, refresh]));
 });
 
 self.addEventListener("notificationclick", (event) => {
