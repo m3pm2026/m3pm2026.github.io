@@ -6,14 +6,15 @@
     kalidas: [22.3165587, 87.3105769],
     gargi: [22.3164565, 87.3111126],
     maitreyi: [22.3165269, 87.3110893],
-    v3: [22.3160787, 87.3107716],
-    v4: [22.31609145, 87.31088325]
+    // V3 and V4 are on the southern frontage of the lecture halls.
+    v3: [22.31563, 87.31064],
+    v4: [22.31566, 87.31085]
   };
   const map = L.map(container, {
     zoomSnap: 0.001,
     zoomDelta: 1,
     scrollWheelZoom: false
-  }).setView([22.31632, 87.31085], 18 + Math.log2(0.985));
+  }).setView([22.31609, 87.31085], 18 + Math.log2(0.985));
 
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
     maxNativeZoom: 19,
