@@ -151,6 +151,7 @@
       "tracks_summary": "The cultural programme starts at 19:00. Gala dinner follows from 19:30."
     },
     "S015": {
+      "end_time": "19:30",
       "tracks_summary": "Poster Session 2 starts at 18:30 in the Foyer, 10 minutes before the parallel contributor sessions end at 18:40."
     }
   }

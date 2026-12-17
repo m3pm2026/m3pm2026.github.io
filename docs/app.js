@@ -2516,11 +2516,14 @@
     </ul>`;
   }
 
+  const posterAttendanceNote = "All individual research posters and laboratory or research group posters will be presented in both sessions. Individual presenters and laboratory representatives should attend both sessions.";
+
   function openPosterSessions() {
     const sessions = (state.data?.schedule || []).filter(isPosterSession);
     els.detailEyebrow.textContent = "Conference schedule";
     els.detailTitle.textContent = "Poster Sessions";
     els.detailBody.innerHTML = `
+      ${sessions.length ? `<p class="card-sub detail-block">${posterAttendanceNote}</p>` : ""}
       ${sessions.map((slot) => `<div class="detail-block detail-panel tone-violet">
         <h4>${esc(slot.format)}</h4>
         <p class="card-sub">${esc(slot.date)} &middot; ${esc(slot.start_time)}&ndash;${esc(slot.end_time)} IST</p>
@@ -2814,6 +2817,7 @@
             <label class="field-label" for="posterSearch">Find a poster</label>
             <input id="posterSearch" type="search" placeholder="Paper ID, title, or presenter">
           </div>` : ""}
+          <p class="card-sub">${posterAttendanceNote}</p>
           <div data-poster-list="${esc(s.slot_id)}" aria-live="polite">${renderPosterList(posters)}</div>
         </div>` : renderScheduledPapers(s.paper_ids || [])}
       `}
