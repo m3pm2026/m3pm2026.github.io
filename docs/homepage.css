@@ -221,11 +221,13 @@ body.landing-mode .tool-btn {
   }
 }
 
-.home-campus-map {
+.home-campus-map,
+.home-livestream {
   display: none;
 }
 
-.landing-mode .home-campus-map {
+.landing-mode .home-campus-map,
+.landing-mode .home-livestream {
   display: grid;
   gap: 12px;
   box-sizing: border-box;
@@ -237,6 +239,22 @@ body.landing-mode .tool-btn {
   background: #f8fbff;
   color: #142b4a;
   min-width: 0;
+}
+
+.home-livestream a {
+  display: grid;
+  gap: 10px;
+  width: min(100%, 640px);
+  margin-inline: auto;
+  color: inherit;
+  font-weight: 700;
+}
+
+.home-livestream img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
 }
 
 .home-campus-map-header {
