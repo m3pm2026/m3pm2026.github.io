@@ -222,11 +222,13 @@ body.landing-mode .tool-btn {
 }
 
 .home-campus-map,
+.home-wifi,
 .home-livestream {
   display: none;
 }
 
 .landing-mode .home-campus-map,
+.landing-mode .home-wifi,
 .landing-mode .home-livestream {
   display: grid;
   gap: 12px;
@@ -239,6 +241,39 @@ body.landing-mode .tool-btn {
   background: #f8fbff;
   color: #142b4a;
   min-width: 0;
+}
+
+.home-wifi {
+  background: #eaf4ff;
+}
+
+.home-wifi h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.home-wifi-credentials {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.home-wifi-credentials div {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.home-wifi-credentials dt {
+  font-size: 0.875rem;
+  color: #425873;
+}
+
+.home-wifi-credentials dd {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+  font-weight: 700;
 }
 
 .home-livestream a {
