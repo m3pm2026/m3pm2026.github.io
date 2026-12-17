@@ -74,8 +74,17 @@ function notificationsFor(device, directory, tracks, now) {
     });
   }
 
-  const prefs = device.prefs;
-  for (const session of reminderSchedule.upcomingReminderSessions(directory.schedule, prefs, tracks)) {
+  const automaticActivities = directory.schedule.filter((session) =>
+    session.slot_id && /^(registration|breakfast|coffee break|coffee service during the plenary|lunch|(?:gala )?dinner)$/i
+      .test(String(session.session_title || '').trim())
+  );
+  const automaticIds = new Set(automaticActivities.map(reminderSchedule.getReminderId));
+  const personalized = reminderSchedule.upcomingReminderSessions(directory.schedule, device.prefs, tracks);
+  const reminders = [
+    ...automaticActivities,
+    ...personalized.filter((session) => !automaticIds.has(reminderSchedule.getReminderId(session)))
+  ];
+  for (const session of reminders) {
     const start = reminderSchedule.parseSessionWindow(session)?.startMs;
     if (!start || start <= now || start - now > REMINDER_MS) continue;
     items.push({
@@ -83,7 +92,7 @@ function notificationsFor(device, directory, tracks, now) {
       expires: start,
       view: 'reminders',
       title: 'M3PM 2026 | Starts in ' + Math.ceil((start - now) / 60_000) + ' min',
-      body: reminderSchedule.normalizeParallelSessionLabel(session.session_title) + ' at ' + session.venue_full
+      body: reminderSchedule.normalizeParallelSessionLabel(session.session_title) + (session.venue_full ? ' at ' + session.venue_full : '')
     });
   }
   return items;

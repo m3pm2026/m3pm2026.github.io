@@ -59,6 +59,43 @@ test('startup and a failed organizer grant refresh preserve the existing push re
   assert.equal(push.organizerUntil, 0);
 });
 
+test('scheduled activities reach guests and organizers without session selections', async (t) => {
+  const start = Date.parse('2026-12-17T08:00:00+05:30');
+  let now = start - 300_001;
+  const sent = [];
+  const key = createECDH('prime256v1').generateKeys().toString('base64url');
+  const devices = [false, true].map((organizer, index) => {
+    const endpoint = 'https://fcm.googleapis.com/fcm/send/activity-' + index;
+    return {
+      endpoint, token_hash: String(index).repeat(64),
+      subscription: { endpoint, keys: { p256dh: key, auth: Buffer.alloc(16, index).toString('base64url') } },
+      prefs: { allSessions: false, selectedSlots: organizer ? ['D1-BREAKFAST'] : [] },
+      organizer_until: organizer ? start + 600_000 : 0
+    };
+  });
+  const schedule = ['Breakfast', 'Registration', 'Workshop'].map((session_title) => ({
+    day_key: snapshot.schedule[0].day_key, start_time: '08:00', venue_full: 'Foyer', session_title,
+    slot_id: 'D1-' + session_title.toUpperCase()
+  }));
+  const sender = createPushSender({
+    database: ':memory:', clock: () => now,
+    loadSources: async () => ({ directory: { schedule, broadcasts: [] }, tracks, devices }),
+    pruneDevices: async () => {},
+    sendPush: async (subscriber, message) => sent.push([subscriber.endpoint, JSON.parse(message).body])
+  });
+  t.after(sender.close);
+  await sender.tick();
+  assert.equal(sent.length, 0);
+  now += 1;
+  await sender.tick();
+  await sender.tick();
+  assert.equal(sent.length, 4);
+  for (const { endpoint } of devices) {
+    assert.deepEqual(sent.filter(([to]) => to === endpoint).map(([, body]) => body).sort(),
+      ['Breakfast at Foyer', 'Registration at Foyer']);
+  }
+});
+
 test('sender delivers exact track reminders, separates organizer notices, and deduplicates', async (t) => {
   const slots = snapshot.schedule.filter((s) => s.slot_id === 'S004');
   const start = Date.parse('2026-12-17T' + slots[0].start_time + ':00+05:30');
