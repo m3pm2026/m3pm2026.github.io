@@ -275,7 +275,8 @@
       "paper_ids": [
         "CONF-2026-00152",
         "CONF-2026-00083",
-        "CONF-2026-00226"
+        "CONF-2026-00226",
+        "CONF-2026-00248"
       ],
       "keynote": true,
       "venue_code": "M",
@@ -447,8 +448,7 @@
       "paper_ids": [
         "CONF-2026-00229",
         "CONF-2026-00230",
-        "CONF-2026-00231",
-        "CONF-2026-00248"
+        "CONF-2026-00231"
       ],
       "venue_code": "V3",
       "session_chair": "Anirban Bhattacharyya",

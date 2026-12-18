@@ -21,8 +21,12 @@
   // Keep the website programme in sync while the reminder sender still reads the live master.
   const PAPER_REVISIONS = {
     S008: [{ venue: "V3", add: "CONF-2026-00267" }],
+    S012: [{ venue: "M", add: "CONF-2026-00248" }],
     S013: [{ venue: "V4", remove: "CONF-2026-00018" }],
-    S016: [{ venue: "V4", add: "CONF-2026-00208" }],
+    S016: [
+      { venue: "V4", add: "CONF-2026-00208" },
+      { venue: "V3", remove: "CONF-2026-00248" }
+    ],
     S017: [
       { venue: "G", remove: "CONF-2026-00120" },
       { venue: "M", remove: "CONF-2026-00267" }

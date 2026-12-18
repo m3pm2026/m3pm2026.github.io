@@ -1128,11 +1128,9 @@
   },
   "CONF-2026-00248": {
     "attendee": "Arjun Shergill",
-    "slot_id": "S016",
+    "slot_id": "S012",
     "day_key": "day3",
-    "venue_code": "V3",
-    "start_time": "17:53",
-    "end_time": "18:05",
+    "venue_code": "M",
     "contributed_directory": false
   },
   "CONF-2026-00249": {
