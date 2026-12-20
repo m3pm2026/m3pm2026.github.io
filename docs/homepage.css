@@ -308,6 +308,13 @@ body.landing-mode .tool-btn {
   font-weight: 700;
 }
 
+.home-photo-album img {
+  display: block;
+  width: min(32%, 160px);
+  height: auto;
+  border-radius: 8px;
+}
+
 .home-campus-map-header {
   display: flex;
   justify-content: space-between;
