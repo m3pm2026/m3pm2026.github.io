@@ -292,6 +292,22 @@ body.landing-mode .tool-btn {
   border-radius: 10px;
 }
 
+.home-photo-album {
+  display: none;
+}
+
+.landing-mode .home-photo-album {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 16px;
+  border: 1px solid #bdcce3;
+  border-radius: 12px;
+  background: #f8fbff;
+  color: #142b4a;
+  font-weight: 700;
+}
+
 .home-campus-map-header {
   display: flex;
   justify-content: space-between;
